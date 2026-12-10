@@ -1,0 +1,66 @@
+# design_summary
+
+Hit rates of space-filling designs for inclusions of arbitrary shape: the report, the literature position, the simulation scripts and their result tables.
+
+A campaign that measures at the sites of a design needs to know, before the first measurement, which inclusions it can find. The material here gives the probability that a design places a site inside an inclusion, for balls in one to six dimensions and for shapes assembled from overlapping discs, and a guarantee on the number found among several inclusions.
+
+## Contents
+
+| Folder | Holds |
+| --- | --- |
+| `report/` | Internal technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
+| `papers/` | Place for the source PDFs |
+| `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
+| `simulations/` | Seven scripts, one per study, and the session notebook with the printed output of each run |
+| `results/` | The tables the scripts write, as used in the report |
+
+## Main results
+
+| Result | Scope | Status |
+| --- | --- | --- |
+| P_find = qμ | Any shape of diameter ≤ r_P, any dimension | Exact |
+| P_find = qμ − q²b₂ | Balls to 0.577 r_P; shapes that cannot hold three sites | Exact |
+| Closed-form hit curve | Saturated design, d = 1 | Exact |
+| Binomial matched to μ and b₂ | All other cases tested | Within 0.054 (balls), 0.044 (42 disc unions), 0.017 (16 random-walk families) |
+| Shape enters through area and G | Any union of discs | Exact at second order |
+| P(X ≥ x) ≥ binomial tail | Number found among n disjoint inclusions | Guarantee; conservative in all 24 cells tested |
+
+μ is the expected number of design sites in the inclusion, q the chance that a site inside it is measured and flags it, b₂ the expected number of site pairs inside it, r_P the minimum distance between sites, and G the pair correlation of the design averaged over the distances between two random points of the shape.
+
+## Simulations
+
+| Script | Study | Tables written |
+| --- | --- | --- |
+| `01_balls_d1_to_3.py` | Balls on maximal Poisson-disk designs, d = 1 to 3; lattice, jitter, Sobol and uniform designs | `formula_checks.csv`, `detection_sizes_by_design.csv`, `pfind_approximations_hardcore.csv` |
+| `02_third_and_fourth_moment_terms.py` | Higher-moment terms between 0.577 r_P and r_P | printed only; reads the cache written by script 01 |
+| `03_number_found_among_n.py` | Number found among n inclusions against the binomial law | `found_count_campaigns.csv`, `found_count_vs_binomial.csv` |
+| `04_balls_d4_to_6.py` | Balls on hard-core designs, d = 4 to 6 | `highdim_design_summary.csv`, `highdim_pfind_approximations.csv` |
+| `05_disc_union_shapes.py` | Chains and clusters of equal discs | `disc_union_shapes.csv` |
+| `06_pairs_vs_unbroken_chords.py` | All-pairs distances against unbroken chords as shape descriptor | `pairs_vs_unbroken_chords.csv` |
+| `07_random_walk_shapes.py` | Random-walk chains of discs | `random_walk_shapes.csv` |
+
+Each script writes into the current folder, so run it from the folder that should receive the tables:
+
+```
+mkdir run && cd run
+python ../simulations/01_balls_d1_to_3.py
+python ../simulations/02_third_and_fourth_moment_terms.py
+```
+
+Requirements: Python 3 with NumPy 2, SciPy and pandas. Seeds are fixed in each script. The longest script takes about a minute and a half on one machine.
+
+The scripts are the cells of the working session, joined per study and otherwise unchanged; they are a record of the checks, not a library.
+
+## Building the report
+
+```
+cd report
+xelatex report.tex
+xelatex report.tex
+```
+
+The source needs the TeX Gyre Termes font, which ships with TeX Live.
+
+## Status
+
+Draft. The report carries no LBNL report number. Three sources that bear on novelty have not been read in full (Niederreiter 1988, Torquato, Lu and Rubinstein 1990, ASTM D6982-22); the report and `docs/literature-position.md` mark each source with how it was read.
