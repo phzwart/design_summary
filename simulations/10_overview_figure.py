@@ -71,7 +71,7 @@ def walk(m, rho, step):
         return [np.array([x, y, rho]) for x, y in p]
     return f
 
-SIZES = [("Large: always hit", 1.0), ("Intermediate: approximate", 0.7), ("Small: exact", 0.3)]
+SIZES = [("Large: always hit", 1.0), ("Middle: approximate", 0.7), ("Small: exact", 0.3)]
 LAYOUT = {  # (generator, number of inclusions, clearance, hits by a point probe)
     (0, 0): (ball(1.0), 2, 2.9, 2), (0, 1): (ball(0.7), 3, 2.0, 2), (0, 2): (ball(0.3), 6, 1.3, 1),
     (1, 0): (ball(1.0), 2, 2.9, 2), (1, 1): (ball(0.7), 3, 2.0, 2), (1, 2): (ball(0.3), 6, 1.3, 1),
@@ -79,8 +79,8 @@ LAYOUT = {  # (generator, number of inclusions, clearance, hits by a point probe
 INK, MISS, HIT = "#222222", "#B8B8B8", "#3B6FB6"
 cmap = LinearSegmentedColormap.from_list("resp", ["#FFF3E0", "#F4A259", "#B5400B"])
 
-fig, axes = plt.subplots(3, 3, figsize=(6.5, 4.75), gridspec_kw=dict(wspace=0.05, hspace=0.05, left=0.09, right=0.99, top=0.95, bottom=0.13))
-ROWS = ["Point probe", "Probe of finite width,\ngraded response", "Complex shapes,\nsame probe"]
+fig, axes = plt.subplots(3, 3, figsize=(5.2, 3.95), gridspec_kw=dict(wspace=0.05, hspace=0.05, left=0.10, right=0.99, top=0.95, bottom=0.15))
+ROWS = ["Point probe", "Finite probe,\ngraded response", "Complex shapes,\nsame probe"]
 im = None
 for i in range(3):
     for j in range(3):
@@ -119,8 +119,8 @@ h1 = plt.Line2D([], [], marker="o", ls="", ms=5.5, mfc=HIT, mec=INK, mew=0.6, la
 h2 = plt.Line2D([], [], marker="s", ls="", ms=7, mfc=HIT, mec="none", alpha=0.45, label="inclusion hit")
 h3 = plt.Line2D([], [], marker="s", ls="", ms=7, mfc=MISS, mec="none", alpha=0.55, label="inclusion missed")
 h4 = plt.Line2D([], [], marker="o", ls="", ms=7, mfc="none", mec=INK, mew=0.9, label="probe overlapping inclusion")
-fig.legend(handles=[h1, h2, h3, h4], loc="lower left", bbox_to_anchor=(0.09, 0.012), ncol=2, fontsize=8, handletextpad=0.4, columnspacing=1.2, borderaxespad=0)
-cax = fig.add_axes([0.72, 0.035, 0.22, 0.018]); cb = fig.colorbar(im, cax=cax, orientation="horizontal"); cb.set_ticks([0, 0.5, 1]); cb.outline.set_linewidth(0.4)
+fig.legend(handles=[h1, h2, h3, h4], loc="lower left", bbox_to_anchor=(0.06, 0.012), ncol=2, fontsize=8, handletextpad=0.4, columnspacing=0.8, borderaxespad=0)
+cax = fig.add_axes([0.74, 0.04, 0.22, 0.02]); cb = fig.colorbar(im, cax=cax, orientation="horizontal"); cb.set_ticks([0, 0.5, 1]); cb.outline.set_linewidth(0.4)
 cb.ax.tick_params(labelsize=7, length=2); cb.set_label("detection probability,\nprobe centred here", fontsize=8, labelpad=5)
 cb.ax.xaxis.set_label_position("top")
 

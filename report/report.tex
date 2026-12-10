@@ -75,6 +75,8 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}\fancyhead[L]{\small Hit rates of space-filling designs}\fancyhead[R]{\small AI-assisted technical report}
 \renewcommand{\headrulewidth}{0.3pt}
+\usepackage{float}
+\floatplacement{figure}{H}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -187,18 +189,22 @@ campaigns that assemble datasets for foundation models, where the
 detection probability of a rare feature sets how well that feature is
 represented.
 
+Figure 1 summarises what is treated. Its columns are the three regimes
+of inclusion size met throughout: large inclusions that a design always
+hits, small ones whose detection probability is exact, and the range
+between, served by an approximation. Its rows are the three levels of
+the analysis: a point probe, a probe of finite width whose response
+rises with overlap, and inclusions of complex shape.
+
 \begin{figure}
 \centering
-\includegraphics[width=1\textwidth,height=\textheight]{figures/design_overview.png}
-\caption{The three regimes of detection on one Poisson-disk design, for
-inclusions of radius 1.0, 0.7 and 0.3 r\textsubscript{P} (columns). Top: a point probe
-hits an inclusion when a site lies inside it; inclusions of radius r\textsubscript{P}
-or more always hold a site, small ones hold one site at most and their
-hit probability is exact. Middle: the same inclusions under a disc probe
-of radius 0.2 r\textsubscript{P}; shading gives the detection probability of a probe
-centred at that position, from the share of the probe that overlaps the
-inclusion. Bottom: unions of discs under the same probe, with column
-labels denoting size class. The bar marks r\textsubscript{P}.}
+\includegraphics[width=0.8\textwidth,height=\textheight]{figures/design_overview.png}
+\caption{Detection on one Poisson-disk design for inclusions of radius
+1.0, 0.7 and 0.3 r\textsubscript{P} (columns). Top: point probe; an inclusion is hit
+when a site lies inside it. Middle: disc probe of radius 0.2 r\textsubscript{P};
+shading gives the detection probability of a probe centred at that
+position. Bottom: unions of discs under the same probe; column labels
+denote size class. The bar marks r\textsubscript{P}.}
 \end{figure}
 
 \textbf{Preparation.} The report was prepared with the assistance of
