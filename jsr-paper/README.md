@@ -15,7 +15,7 @@ Working directory for the manuscript "Detection limits and staged search for nes
 
 - The source uses the IUCr journals class (`iucrjournals.cls`, with `iucr.bst` and `harvard.sty`, from the template package of IUCr Journals), which sets line numbers, spacing, the synopsis and the reference style.
 - Funding, the conflict-of-interest statement and the ORCID are placeholders for the author to fill in.
-- A dagger after a citation marks a source cited from its record or abstract. The macro `\nr` in the preamble removes the marks.
+- Dagger marks are switched off (`\nr` is empty in the preamble). Which sources have been read in full is tracked in `papers/INDEX.md`.
 - All results are simulated. A replay on measured beamline data and a sinogram-space simulation for scattering tomography are open.
 
 ## To do before submission
