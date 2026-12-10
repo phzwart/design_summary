@@ -6,6 +6,8 @@ Purpose: a survey of detection probabilities for probe-based methods. A campaign
 
 The report is AI-assisted: derivations, simulation code, literature search and drafting were produced with Claude (Anthropic) under the direction of the author.
 
+![Detection regimes on a Poisson-disk design](report/figures/design_overview.png)
+
 ## Contents
 
 | Folder | Holds |
@@ -13,7 +15,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Nine scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Ten scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -44,6 +46,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `07_random_walk_shapes.py` | Random-walk chains of discs | `random_walk_shapes.csv` |
 | `08_probe_width.py` | Square probes of finite width on disc inclusions: dilation identity, Steiner area, pair moment | `probe_width_checks.csv` |
 | `09_overlap_response.py` | Detection probability as a monotone function of the overlapped share of the probe: effective radius, weighted one- and two-term forms, matched binomial | `overlap_response_effective_radius.csv`, `overlap_response_checks.csv` |
+| `10_overview_figure.py` | Overview figure of the report: design, probes and inclusions in three size classes | `design_overview.png` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 
