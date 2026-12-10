@@ -1,0 +1,20 @@
+Part A, unit = sites of a design with r_P equal to the disc diameter
+                              ladder  found  sites_stop_on_hit    se  rounds  sites_straight_to_certainty
+oracle: design with r_P equal to r_f  1.000                NaN   NaN   1.000                        4.000
+                             ratio 2  0.996              2.295 0.008   2.451                        6.937
+                       ratio 2^(1/4)  1.000              1.284 0.004   6.835                        4.766
+                       ratio sqrt(2)  1.000              1.549 0.003   3.918                        5.759
+design 0: points per level [93, 197, 382, 790, 1536, 3108, 6226]
+design 1: points per level [98, 192, 393, 776, 1581, 3101, 6255]
+design 2: points per level [96, 186, 388, 777, 1556, 3114, 6254]
+design 3: points per level [99, 195, 395, 774, 1581, 3116, 6263]
+design 4: points per level [99, 188, 390, 766, 1557, 3107, 6241]
+design 5: points per level [99, 185, 391, 776, 1565, 3115, 6210]
+design 6: points per level [98, 188, 383, 786, 1566, 3141, 6233]
+design 7: points per level [98, 188, 389, 776, 1554, 3119, 6257]
+paired difference in sites, ratio 2 minus ratio sqrt(2): 10.24 +/- 0.45
+Part B, 2000 campaigns
+                                                  strategy    sites  P_find  rounds  sites_sd  sites_median    se  sites_saved_factor
+                          all of the finest level measured 6242.375    0.99   1.000       NaN           NaN   NaN                 NaN
+deepest shape found is refined, stop on hit, ratio sqrt(2)  134.463    0.99   5.340    18.631         133.0 0.002              46.424
+      deepest shape found is refined, stop on hit, ratio 2  144.700    0.99   3.398    32.638         145.0 0.002              43.140

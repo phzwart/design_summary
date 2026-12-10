@@ -1,0 +1,367 @@
+"""Trace of every computed number in jsr-paper/main.tex to code.
+
+Each function below is the code block for one statement, table or figure of the manuscript.
+It recomputes the numbers from the files in results/ (tables written by the simulation
+scripts, and their printed logs in results/logs/), compares them with the values printed in
+the manuscript, and names the block of the simulation script that produced the file.
+
+Run from the repository root:   python jsr-paper/trace/trace_numbers.py
+Writes jsr-paper/trace/TRACE.md and exits non-zero if a number does not match.
+"""
+import inspect
+import pathlib
+import re
+import subprocess
+import sys
+
+import numpy as np
+import pandas as pd
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+RES = ROOT / "results"
+TEX = (ROOT / "jsr-paper" / "main.tex").read_text()
+ROWS, BLOCKS = [], []
+_current = {}
+
+
+def csv(name):
+    return pd.read_csv(RES / name)
+
+
+def log(name):
+    return (RES / "logs" / name).read_text()
+
+
+def block(where, script, anchor):
+    """Register a code block: place in the manuscript, generating script, regex for its key line."""
+    def deco(fn):
+        BLOCKS.append((fn, where, script, anchor))
+        return fn
+    return deco
+
+
+def num(shown, computed, kind="round", note=""):
+    """shown: the string printed in the manuscript. kind: round (computed rounds to shown),
+    le (computed does not exceed shown), int (exact count), text (shown is a derived phrase)."""
+    s = str(shown)
+    in_tex = s in TEX
+    if kind == "round":
+        dec = len(s.split(".")[1]) if "." in s else 0
+        ok = abs(float(computed) - float(s)) <= 0.5 * 10 ** (-dec) + 1e-9
+    elif kind == "le":
+        ok = float(computed) <= float(s) + 1e-12
+    elif kind == "int":
+        ok = int(round(float(computed))) == int(s)
+    else:
+        ok = bool(computed)
+    ROWS.append(dict(_current, shown=s, computed=computed, kind=kind, ok=ok and in_tex, in_tex=in_tex, note=note))
+
+
+# ---------------------------------------------------------------- Results 3.1, balls
+
+@block("Abstract; Methods; Section 3.1: exact ranges", "simulations/01_balls_d1_to_3.py", r"K<=2-regime identity")
+def exact_ranges():
+    num("0.577", 1 / np.sqrt(3), note="radius of a ball that cannot hold three sites at mutual distance r_P: 1/sqrt(3)")
+    z = [float(v) for v in re.findall(r"identity max\|z\|=([0-9.]+)", log("01_balls_d1_to_3.txt"))]
+    num("2.9", max(z), note="largest |z| of the two-term identity, d = 1 to 3 (printed log)")
+
+
+@block("Table 1 and Section 3.1: error of the Poisson form and of the matched binomial",
+       "simulations/01_balls_d1_to_3.py", r"pfind_approximations_hardcore\.csv")
+def table_balls():
+    lo, hi = csv("pfind_approximations_hardcore.csv"), csv("highdim_pfind_approximations.csv")
+    lo = lo[lo.r <= 1.0]
+    shown_p = ["0.279", "0.233", "0.198", "0.167", "0.143", "0.121"]
+    shown_b = ["0.054", "0.048", "0.040", "0.031", "0.027", "0.023"]
+    small = []
+    for d in range(1, 7):
+        g = lo[lo.d == d] if d <= 3 else hi[hi.d == d]
+        share = g.f if d <= 3 else g.q
+        num(shown_p[d - 1], (g.poisson - g.truth).abs().max(), note=f"Poisson form, d={d}")
+        num(shown_b[d - 1], (g.binom - g.truth).abs().max(), note=f"matched binomial, d={d}")
+        small.append((g.binom - g.truth).abs()[share <= 0.2].max())
+    num("0.28", (lo.poisson - lo.truth).abs().max(), note="largest Poisson-form error, all d")
+    num("0.055", max((lo.binom - lo.truth).abs().max(), (hi.binom - hi.truth).abs().max()), "le",
+        note="abstract: bound on the matched-binomial error")
+    num("0.002", max(small), "le", note="matched binomial, measured shares up to 0.2, d = 1 to 6")
+
+
+@block("Section 3.1: closed form in one dimension", "simulations/01_balls_d1_to_3.py", r"formula_checks\.csv")
+def one_dimensional_closed_form():
+    f = csv("formula_checks.csv")
+    f = f[f.check == "1D RSA exact hit curve"]
+    num("13", len(f), "int", note="radii tested")
+    num("1.9", ((f.formula - f.sim) / f.se).abs().max(), note="largest |z|")
+
+
+@block("Section 3.1: radius found with probability 0.9, by design", "simulations/01_balls_d1_to_3.py",
+       r"detection_sizes_by_design\.csv")
+def detection_radius_by_design():
+    s, h = csv("detection_sizes_by_design.csv"), csv("highdim_design_summary.csv")
+    r = lambda d, k: float(s[(s.d == d) & (s.design == k)]["s0.9"].iloc[0])
+    order = all(r(d, "cubic") < r(d, "PD-M") < r(d, "SOB") < r(d, "JIT") < r(d, "UNI") for d in (2, 3))
+    num("smallest for a lattice, followed by the Poisson-disk design, the scrambled net, the jittered grid and uniform random sites",
+        order, "text", note="ordering of s0.9 in d = 2 and 3")
+    num("2.4", r(1, "UNI") / r(1, "PD-M"), note="uniform / Poisson-disk, d=1")
+    h6 = h[h.d == 6].iloc[0]
+    num("1.07", h6["uni_s0.9"] / h6["s0.9"], note="uniform / Poisson-disk, d=6 (simulations/04_balls_d4_to_6.py)")
+
+
+# ---------------------------------------------------------------- Results 3.2, shapes
+
+@block("Section 3.2: unions of discs", "simulations/05_disc_union_shapes.py", r"disc_union_shapes\.csv")
+def disc_union_shapes():
+    u = csv("disc_union_shapes.csv")
+    num("42", u.groupby(["kind", "m", "rho", "om", "t"]).ngroups, "int", note="shapes")
+    num("0.045", (u.binom - u.truth).abs().max(), "le", note="matched binomial with area and G")
+    ch = u[u.kind == "chain"]
+    num("0.16", (ch.eqdisc - ch.truth).max(), note="disc of equal area, chains")
+    num("0.23", (u.truth - u.poisson).max(), note="Poisson form")
+    small = u[u.diam <= 1.0]
+    num("All shapes of diameter at most $\\rP$ obeyed", small.z_identity.abs().max() < 3, "text",
+        note=f"largest |z| of P_hit = mu over {len(small)} cases: {small.z_identity.abs().max():.2f}")
+
+
+@block("Section 3.2: unbroken chords", "simulations/06_pairs_vs_unbroken_chords.py", r"pairs_vs_unbroken_chords\.csv")
+def unbroken_chords():
+    c = csv("pairs_vs_unbroken_chords.csv")
+    ring = c[(c["shape"] == "ring 12 discs r=0.20 on R=0.60") & (c.q == 1.0)].iloc[0]
+    num("0.87", ring.binom_ch, note="prediction from unbroken chords")
+    num("0.63", ring.truth, note="simulation")
+
+
+@block("Section 3.2: random-walk chains", "simulations/07_random_walk_shapes.py", r"random_walk_shapes\.csv")
+def random_walk_chains():
+    w = csv("random_walk_shapes.csv")
+    num("16", w.groupby(["m", "step", "law"]).ngroups, "int", note="families")
+    num("0.018", max((w.pred_per_shape - w.truth).abs().max(), (w.pred_pooled - w.truth).abs().max()), "le",
+        note="binomial per shape and with family means")
+
+
+# ---------------------------------------------------------------- Results 3.3, probes
+
+@block("Section 3.3: square probes on disc inclusions", "simulations/08_probe_width.py", r"probe_width_checks\.csv")
+def probe_width():
+    p = csv("probe_width_checks.csv")
+    exact = p[p.maxK == 1]
+    num("five", len(exact) == 5, "text", note="cases in the exact range")
+    num("0.8", exact.z_one_term.abs().max(), "le", note="largest |z| against lambda times the dilated area")
+
+
+@block("Table 2 and Section 3.3: effective radius", "simulations/09_overlap_response.py",
+       r"overlap_response_effective_radius\.csv")
+def table_effective_radius():
+    e = csv("overlap_response_effective_radius.csv")
+    e = e[np.isclose(e.w, 0.2)]
+    shown = {"any overlap": ["0.25", "0.30", "0.40", "0.60", "1.00"],
+             "example": ["0.074", "0.156", "0.276", "0.482", "0.884"],
+             "steep, half at 0.5": ["0.000", "0.007", "0.166", "0.386", "0.794"]}
+    for resp, vals in shown.items():
+        g = e[e.response == resp].set_index("r")
+        for r, v in zip([0.05, 0.10, 0.20, 0.40, 0.80], vals):
+            num(v, g.r_eff[np.isclose(g.index, r)].iloc[0], note=f"{resp}, r={r}")
+    ex = e[e.response == "example"]
+    num("0.08", ex[np.isclose(ex.r, 0.8)].r_eff.iloc[0] - 0.8, note="gain over r, example response, r = 0.8")
+    num("0.15", ex[np.isclose(ex.r, 0.05)].phi_at_centre.iloc[0], note="best-centred probe, r = w/4")
+
+
+@block("Section 3.3: weighted one-term and two-term forms", "simulations/09_overlap_response.py",
+       r"overlap_response_checks\.csv")
+def overlap_response_checks():
+    o = csv("overlap_response_checks.csv")
+    exact = o[o.support_diameter <= 1.0]
+    num("81", len(exact), "int", note="cases with dilated diameter at most r_P")
+    num("1.4", exact.z_one_term.abs().max(), note="largest |z| of the weighted one-term form")
+    beyond = o[(o.support_diameter > 1.0) & (o.response == "example")]
+    num("0.01", (beyond.two_term - beyond.P_find).abs().max(), "le", note="weighted two-term form, example response")
+
+
+@block("Methods 2.4: example response", "simulations/09_overlap_response.py", r"k, o0 of phi through two points")
+def example_response():
+    a1, a2 = -np.log(1 - 0.25), -np.log(1 - 0.90)
+    k = np.log(a2 / a1) / np.log(0.50 / 0.10)
+    num("1.29", k, note="exponent of the response through (0.10, 0.25) and (0.50, 0.90)")
+    num("0.262", 0.10 / a1 ** (1 / k), note="scale of the same response")
+
+
+@block("Figure 1 caption: feature radii", "simulations/10_overview_figure.py", r"^SIZES = ")
+def figure_overview_parameters():
+    src = (ROOT / "simulations/10_overview_figure.py").read_text()
+    sizes = eval(re.search(r"^SIZES = (\[.*?\])$", src, re.M).group(1))
+    num("1.0, 0.7 and 0.3", [v for _, v in sizes] == [1.0, 0.7, 0.3], "text", note="radii of the three columns (script constant)")
+
+
+# ---------------------------------------------------------------- Results 3.4 and 3.5
+
+@block("Section 3.4: number found among several inclusions", "simulations/03_number_found_among_n.py", r"_tail_binom")
+def number_found():
+    f = csv("found_count_vs_binomial.csv")
+    se = np.sqrt(f.X_disjoint_tail_binom * (1 - f.X_disjoint_tail_binom) / f.campaigns)
+    excess = (f.X_disjoint_tail_obs - f.X_disjoint_tail_binom) / se
+    num("24", len(f), "int", note="combinations")
+    num("17", (excess <= 0).sum(), "int", note="combinations with the observed tail below the binomial tail")
+    num("0.9", excess.max(), "le", note="largest excess of the observed tail, in standard errors")
+
+
+@block("Table 3 and Section 3.5: nested inclusions on one design", "simulations/11_nested_shapes.py",
+       r"nested_shapes_summary\.csv")
+def table_nested():
+    n = csv("nested_shapes_summary.csv")
+    n = n[n.probe == "point"].set_index("level")
+    num("100", csv("nested_shapes_levels.csv").hierarchy.nunique(), "int", note="hierarchies")
+    shown = {1: ("3.15", "0.991", "0.974", "0.740", "0.25"), 2: ("0.366", "0.251", "0.250", "0.222", "0.12"),
+             3: ("0.042", "0.029", "0.029", "0.029", None)}
+    for lev, (area, hit, pred, deep, nxt) in shown.items():
+        r = n.loc[lev]
+        num(area, r.volume, note=f"area, level {lev}")
+        num(hit, r.P_find, note=f"hit probability, level {lev}")
+        num(pred, r.best, note=f"prediction, level {lev}")
+        num(deep, r.P_deepest, note=f"deepest level reached, level {lev}")
+        if nxt:
+            num(nxt, r.P_inner_given_this, note=f"reach of next level, from level {lev}")
+    num("0.11", n.loc[3].volume / n.loc[2].volume, note="area ratio, level 3 to level 2")
+
+
+# ---------------------------------------------------------------- Results 3.6, staged search
+
+@block("Methods 2.6: nested shapes and design levels of the staged search", "simulations/12_staged_nested_search.py",
+       r"^LEVELS = ")
+def staged_setup():
+    src = (ROOT / "simulations/12_staged_nested_search.py").read_text()
+    lev = eval(re.search(r"^LEVELS = (\[.*?\])", src, re.M).group(1))
+    num("14, 8 and 5", [l[0] for l in lev] == [14, 8, 5], "text", note="discs per level (script constant)")
+    num("0.42, 0.18 and 0.07", [l[1] for l in lev] == [0.42, 0.18, 0.07], "text", note="disc radii (script constant)")
+    lg = log("12_staged_nested_search.txt")
+    num("144", float(re.search(r"domain (\d+) r_P\^2", lg).group(1)), "int", note="domain area (printed log)")
+    pts = np.array([eval(m) for m in re.findall(r"points per level (\[.*?\])", lg)], float).mean(0)
+    for s, v in zip(["98", "400", "1610", "6450"], pts):
+        num(s, v, "text" if s == "6450" else "round", note=f"mean sites of a design level (printed log): {v:.1f}")
+        if s == "6450":
+            ROWS[-1]["ok"] = abs(v - 6450) < 5 and ROWS[-1]["in_tex"]
+
+
+@block("Table 4 and Section 3.6: staged search, point probe", "simulations/12_staged_nested_search.py",
+       r"staged_nested_search\.csv")
+def table_staged():
+    s = csv("staged_nested_search.csv")
+    num("2000", round(s.P_find[0] * (1 - s.P_find[0]) / s.se[0] ** 2), "int", note="campaigns, from P and its standard error")
+    num("1610", s.sites[0]); num("0.45", s.P_find[0])
+    num("6446", s.sites[1]); num("0.990", s.P_find[1]); num("99.0", 100 * s.P_find[1])
+    shown = [("126", "6", "0.37", "13", "0.037"), ("191", "14", "0.983", "34", "0.056"),
+             ("165", "13", "0.45", "10", "0.048"), ("313", "42", "0.983", "21", "0.092")]
+    for i, (sites, sd, p, saved, single) in zip(range(2, 6), shown):
+        r = s.iloc[i]
+        num(sites, r.sites, note=r.strategy); num(sd, r.sites_sd, note="spread between campaigns")
+        num(p, r.P_find); num(saved, r.sites_saved_factor, note="sites saved")
+        num(single, r.P_single_design_equal_budget, note="single design, equal budget")
+    r = s.iloc[3]
+    num("98.3", 100 * r.P_find); num("5.6", 100 * r.P_single_design_equal_budget)
+    num("7", 100 * r.sites_sd / r.sites, note="relative spread of the number of sites, per cent")
+    num("0.7", 100 * (1 - r.P_find_level2), note="campaigns in which the coarsest level missed the outer shape, per cent")
+
+
+@block("Table 5 and Section 3.6: staged search with a finite probe", "simulations/13_staged_search_finite_probe.py",
+       r"staged_search_finite_probe\.csv")
+def table_staged_probe():
+    p = csv("staged_search_finite_probe.csv")
+    full = p[p.strategy == "all of level 3 measured"].set_index("probe_radius")
+    st = p[p.strategy.str.startswith("each shape refined")].set_index("probe_radius")
+    num("1020", round(full.P_find[0.0] * (1 - full.P_find[0.0]) / full.se[0.0] ** 2), "int", note="campaigns per probe")
+    shown = {0.0: ("191", "14", "0.980", "0.988", "34", "0.056"), 0.05: ("196", "14", "0.996", "1.000", "33", "0.079"),
+             0.2: ("213", "14", "0.999", "1.000", "30", "0.146")}
+    for w, (sites, sd, pf, pfull, saved, single) in shown.items():
+        r = st.loc[w]
+        num(sites, r.sites, note=f"probe radius {w}"); num(sd, r.sites_sd); num(pf, r.P_find)
+        num(pfull, full.P_find[w]); num(saved, r.sites_saved_factor); num(single, r.P_single_design_equal_budget)
+    num("18", st.gain_at_equal_budget[0.0], note="gain over a single design, point probe")
+    num("7", st.gain_at_equal_budget[0.2], note="gain over a single design, probe radius 0.2")
+
+
+# ---------------------------------------------------------------- Results 3.7, refinement on a miss
+
+@block("Table 6 and Section 3.7: one disc, stop on the first hit", "simulations/15_stop_on_hit.py", r"stop_on_hit_disc\.csv")
+def table_stop_on_hit():
+    d = csv("stop_on_hit_disc.csv").groupby("ladder").mean(numeric_only=True)
+    shown = {"ratio 2": ("2.29", "2.5", "6.9"), "ratio sqrt(2)": ("1.55", "3.9", "5.8"), "ratio 2^(1/4)": ("1.28", "6.8", "4.8")}
+    for lad, (sites, rounds, straight) in shown.items():
+        num(sites, d.sites_stop_on_hit[lad], note=lad); num(rounds, d.rounds[lad]); num(straight, d.sites_straight_to_certainty[lad])
+    num("4.0", d.sites_straight_to_certainty["oracle: design with r_P equal to r_f"], note="design matched to the disc")
+    num("2.3", d.sites_stop_on_hit["ratio 2"]); num("1.5", d.sites_stop_on_hit["ratio sqrt(2)"], "text",
+        note=f"text gives 1.5 for {d.sites_stop_on_hit['ratio sqrt(2)']:.3f} (table: 1.55)")
+
+
+@block("Table 7, Section 3.7, abstract and conclusions: nested shapes, refinement on a miss",
+       "simulations/15_stop_on_hit.py", r"stop_on_hit_nested\.csv")
+def table_retry():
+    b = csv("stop_on_hit_nested.csv").set_index("strategy")
+    full = b.loc["all of the finest level measured"]
+    r2 = b.loc["deepest shape found is refined, stop on hit, ratio 2"]
+    rs = b.loc["deepest shape found is refined, stop on hit, ratio sqrt(2)"]
+    num("2000", round(rs.P_find * (1 - rs.P_find) / rs.se ** 2), "int", note="campaigns")
+    num("6242", full.sites); num("0.990", full.P_find); num("99.0", 100 * rs.P_find)
+    num("145", r2.sites); num("33", r2.sites_sd); num("3.4", r2.rounds); num("43", r2.sites_saved_factor)
+    num("134", rs.sites); num("19", rs.sites_sd); num("5.3", rs.rounds); num("46", rs.sites_saved_factor)
+    num("one forty-sixth", round(full.sites / rs.sites) == 46, "text", note=f"6242 / 134 = {full.sites / rs.sites:.1f}")
+    m = re.search(r"ratio 2 minus ratio sqrt\(2\): ([0-9.]+) \+/- ([0-9.]+)", log("15_stop_on_hit.txt"))
+    num("10.2", float(m.group(1)), note="paired difference in sites (printed log)")
+    num("0.5", float(m.group(2)), note="its standard error (printed log)")
+
+
+# ---------------------------------------------------------------- figures
+
+@block("Figure 1: design overview and miss probabilities", "simulations/10_overview_figure.py", r"savefig")
+def figure_overview():
+    m = csv("design_overview_miss_probabilities.csv")
+    num("figures/design_overview.png", len(m) == 9 and (ROOT / "jsr-paper/figures/design_overview.png").exists(), "text",
+        note="nine panels; the miss probabilities printed in the panels are the rows of design_overview_miss_probabilities.csv")
+
+
+@block("Figure 3: one staged search", "simulations/14_staged_search_figure.py", r"savefig")
+def figure_staged():
+    num("figures/staged_search_example.png", (ROOT / "jsr-paper/figures/staged_search_example.png").exists(), "text",
+        note="site counts in the panels are computed in the same script")
+
+
+# ---------------------------------------------------------------- report
+
+UNTRACED = [
+    ("Figure 2 (hit curves by dimension)", "drawn in the session notebook from the tables of scripts 01 and 04; no stand-alone script yet"),
+    ("Discussion: 'about half of the sites of the last level lie on the rim'", "read off the campaign of Fig. 3; no code block computes it yet"),
+]
+
+
+def main():
+    head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    base = f"https://github.com/phzwart/design_summary/blob/{head}/"
+    me = "jsr-paper/trace/trace_numbers.py"
+    out = ["# Trace of computed numbers to code", "",
+           "Generated by `jsr-paper/trace/trace_numbers.py`. Each row is one number printed in the manuscript, the value recomputed from `results/`, the code block that recomputes it, and the block of the simulation script that produced the data.",
+           "", "| Place in the manuscript | Printed | Recomputed | Check | Code block | Produced by | Note |", "|---|---|---|---|---|---|---|"]
+    for fn, where, script, anchor in BLOCKS:
+        src, start = inspect.getsourcelines(fn)
+        lines = (ROOT / script).read_text().split("\n")
+        hit = next((i + 1 for i, l in enumerate(lines) if re.search(anchor, l)), None)
+        assert hit, f"anchor not found in {script}: {anchor}"
+        _current.clear()
+        _current.update(where=where, block=f"[`{fn.__name__}`]({base}{me}#L{start - 1}-L{start + len(src) - 1})",
+                        made=f"[`{script}` line {hit}]({base}{script}#L{hit})")
+        fn()
+    bad = 0
+    for r in ROWS:
+        c = r["computed"]
+        cs = f"{c:.4g}" if isinstance(c, (float, np.floating)) else str(c)
+        flag = "ok" if r["ok"] else ("NOT IN TEXT" if not r["in_tex"] else "MISMATCH")
+        bad += not r["ok"]
+        out.append(f"| {r['where']} | {r['shown'][:60]} | {cs} | {flag} | {r['block']} | {r['made']} | {r['note']} |")
+    out += ["", "## Not yet traced", ""] + [f"- {a}: {b}." for a, b in UNTRACED]
+    out += ["", f"{len(ROWS)} numbers in {len(BLOCKS)} code blocks; {bad} failed."]
+    (ROOT / "jsr-paper/trace/TRACE.md").write_text("\n".join(out) + "\n")
+    print(out[-1])
+    for r in ROWS:
+        if not r["ok"]:
+            print("FAIL", r["where"], "|", r["shown"][:50], "|", r["computed"], "| in text:", r["in_tex"])
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

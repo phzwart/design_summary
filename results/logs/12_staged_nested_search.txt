@@ -1,0 +1,16 @@
+design 0: points per level [97, 396, 1604, 6425]
+design 1: points per level [95, 404, 1623, 6476]
+design 2: points per level [100, 393, 1574, 6459]
+design 3: points per level [100, 402, 1613, 6456]
+design 4: points per level [98, 395, 1620, 6460]
+design 5: points per level [100, 406, 1613, 6431]
+design 6: points per level [99, 399, 1601, 6442]
+design 7: points per level [97, 406, 1629, 6421]
+domain 144 r_P^2, innermost area 0.0420, 2000 campaigns
+                               strategy  finest_level    sites  P_find    se  sites_sd  P_find_level2  sites_saved_factor  P_relative_to_full  P_single_design_equal_budget  gain_at_equal_budget
+                all of level 2 measured             2 1609.625   0.450 0.011       NaN            NaN                 NaN                 NaN                           NaN                   NaN
+                all of level 3 measured             3 6446.250   0.990 0.002       NaN            NaN                 NaN                 NaN                           NaN                   NaN
+matched: level l refines inside shape l             2  125.814   0.372 0.011     6.308          0.829              12.794               0.829                         0.037                10.142
+                     one level of slack             3  191.460   0.983 0.003    14.194          0.993              33.669               0.993                         0.056                17.588
+          refine all of the outer shape             2  164.786   0.446 0.011    12.758          0.993               9.768               0.991                         0.048                 9.261
+   refine all of the outer shape, finer             3  313.467   0.983 0.003    41.623          0.993              20.564               0.993                         0.092                10.742

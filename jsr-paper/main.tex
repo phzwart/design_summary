@@ -19,11 +19,11 @@
 \maketitle
 
 \begin{synopsis}
-The probability that a set of measurement sites detects a feature of given size and shape is given for scanning-probe experiments, including probes of finite width, and a staged search for nested features is shown to keep that probability at about one forty-fifth of the sites.
+The probability that a set of measurement sites detects a feature of given size and shape is given for scanning-probe experiments, including probes of finite width, and a staged search for nested features is shown to keep that probability at about one forty-sixth of the sites.
 \end{synopsis}
 
 \begin{abstract}
-Probe-based imaging assembles a map from measurements at discrete sites, and the choice of sites fixes which features can be found. The geometric principles behind this limit are known in separate fields and are gathered here as a reference for the planning of scanning and autonomous experiments at synchrotron sources. The probability that a set of sites detects a feature of given size and shape is given for space-filling designs in one to six dimensions and tested by simulation. For Poisson-disk designs the detection probability is exact for features up to 0.577 of the minimum site distance, and a binomial form matched to two moments of the site count stays within 0.05 beyond that range. A feature of arbitrary shape enters through its volume and one further number, the pair correlation of the design averaged over the distances within the shape. A probe of finite width acts as a point probe on the feature dilated by the probe footprint, and a detection probability that rises with probe overlap is handled by a weight function. For nested features a staged search on a hierarchical design, in which each finer level is measured only at the contact neighbours of earlier hits, found the innermost of three nested shapes as often as the full grid, in 99\,\% of simulated campaigns, with 134 sites against 6242 when the resolution was raised by $\sqrt{2}$ per level and only after a miss. The results give the geometric limit on what a measurement campaign can detect, available before the first measurement.
+Probe-based imaging assembles a map from measurements at discrete sites, and the choice of sites fixes which features can be found. The geometric principles behind this limit are known in separate fields and are gathered here as a reference for the planning of scanning and autonomous experiments at synchrotron sources. The probability that a set of sites detects a feature of given size and shape is given for space-filling designs in one to six dimensions and tested by simulation. For Poisson-disk designs the detection probability is exact for features up to 0.577 of the minimum site distance, and a binomial form matched to two moments of the site count stays within 0.055 beyond that range. A feature of arbitrary shape enters through its volume and one further number, the pair correlation of the design averaged over the distances within the shape. A probe of finite width acts as a point probe on the feature dilated by the probe footprint, and a detection probability that rises with probe overlap is handled by a weight function. For nested features a staged search on a hierarchical design, in which each finer level is measured only at the contact neighbours of earlier hits, found the innermost of three nested shapes as often as the full grid, in 99\,\% of simulated campaigns, with 134 sites against 6242 when the resolution was raised by $\sqrt{2}$ per level and only after a miss. The results give the geometric limit on what a measurement campaign can detect, available before the first measurement.
 \end{abstract}
 
 \keywords{scanning probe imaging; experimental design; Poisson-disk sampling; adaptive sampling; scattering tomography}
@@ -99,7 +99,7 @@ A design is characterised first by the size of feature that it finds with a give
 \label{fig:curves}
 \end{figure}
 
-Between $0.577\,\rP$ and $\rP$ the matched binomial applies (Table~\ref{tab:balls}). Its largest error over all radii and measured shares was 0.054, against 0.28 for the Poisson form that ignores the hard core. For measured shares up to 0.2 the error stayed below 0.001. In one dimension the hit curve of the saturated design has a closed form, which the simulation reproduced within 1.9 standard errors at 13 radii.
+Between $0.577\,\rP$ and $\rP$ the matched binomial applies (Table~\ref{tab:balls}). Its largest error over all radii and measured shares was 0.054, against 0.28 for the Poisson form that ignores the hard core. For measured shares up to 0.2 the error stayed below 0.002. In one dimension the hit curve of the saturated design has a closed form, which the simulation reproduced within 1.9 standard errors at 13 radii.
 
 \begin{table}
 \centering
@@ -110,7 +110,7 @@ Between $0.577\,\rP$ and $\rP$ the matched binomial applies (Table~\ref{tab:ball
 Dimension & 1 & 2 & 3 & 4 & 5 & 6 \\
 \midrule
 Poisson form & 0.279 & 0.233 & 0.198 & 0.167 & 0.143 & 0.121 \\
-Matched binomial & 0.054 & 0.048 & 0.040 & 0.032 & 0.027 & 0.023 \\
+Matched binomial & 0.054 & 0.048 & 0.040 & 0.031 & 0.027 & 0.023 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -119,9 +119,9 @@ At equal site density the radius found with probability 0.9 is smallest for a la
 
 \subsection{Inclusions of arbitrary shape}
 
-Features in real samples are seldom round, and a description by a small number of quantities is needed. For 42 unions of equal discs, chains and clusters with a range of overlap, the matched binomial with the area and $G$ of each shape stayed within 0.044 of the simulated find probability. Replacing a shape by a disc of equal area overestimated the hit probability by up to 0.16 for chains, and the Poisson form underestimated it by up to 0.23. All shapes of diameter at most $\rP$ obeyed $P_{\mathrm{hit}} = \mu$.
+Features in real samples are seldom round, and a description by a small number of quantities is needed. For 42 unions of equal discs, chains and clusters with a range of overlap, the matched binomial with the area and $G$ of each shape stayed within 0.045 of the simulated find probability. Replacing a shape by a disc of equal area overestimated the hit probability by up to 0.16 for chains, and the Poisson form underestimated it by up to 0.23. All shapes of diameter at most $\rP$ obeyed $P_{\mathrm{hit}} = \mu$.
 
-The average $G$ runs over all pairs of points of the shape, whether or not the segment between them stays inside it. A description by unbroken chords was tested and fails for non-convex shapes: for a ring it predicted a hit probability of 0.87 where the simulation gave 0.63. For 16 families of random-walk chains the binomial stayed within 0.017, also when the area and $G$ of a family were replaced by their means.
+The average $G$ runs over all pairs of points of the shape, whether or not the segment between them stays inside it. A description by unbroken chords was tested and fails for non-convex shapes: for a ring it predicted a hit probability of 0.87 where the simulation gave 0.63. For 16 families of random-walk chains the binomial stayed within 0.018, also when the area and $G$ of a family were replaced by their means.
 
 \subsection{Probes of finite width}
 
@@ -138,19 +138,19 @@ A graded response reduces the widening. Table~\ref{tab:reff} gives the effective
 $r$ & $r/w$ & Any overlap & Example response & Threshold near $o = 0.5$ \\
 \midrule
 0.05 & 0.25 & 0.25 & 0.074 & 0.000 \\
-0.10 & 0.5 & 0.30 & 0.157 & 0.007 \\
+0.10 & 0.5 & 0.30 & 0.156 & 0.007 \\
 0.20 & 1 & 0.40 & 0.276 & 0.166 \\
 0.40 & 2 & 0.60 & 0.482 & 0.386 \\
-0.80 & 4 & 1.00 & 0.885 & 0.794 \\
+0.80 & 4 & 1.00 & 0.884 & 0.794 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-In simulation the weighted one-term form held in all 81 cases in which the dilated inclusion had diameter at most $\rP$, with a largest deviation of 1.4 standard errors. Beyond that range the weighted two-term form stayed within 0.009 of the simulated value for the example response.
+In simulation the weighted one-term form held in all 81 cases in which the dilated inclusion had diameter at most $\rP$, with a largest deviation of 1.4 standard errors. Beyond that range the weighted two-term form stayed within 0.01 of the simulated value for the example response.
 
 \subsection{Number found among several inclusions}
 
-A campaign usually faces more than one feature, and a statement on the number found is required. For $n$ disjoint inclusions the number found is at least as large, in distribution, as a binomial count with $n$ trials and the single-inclusion find probability, following the comparison of sums of independent indicators with the binomial distribution \cite{hoeffding1956}\nr\ and negative association under sampling without replacement \cite{joagdev1983}\nr. In simulation the binomial lower tail was conservative in all 24 combinations of design size, inclusion size and measured share.
+A campaign usually faces more than one feature, and a statement on the number found is required. For $n$ disjoint inclusions the number found is at least as large, in distribution, as a binomial count with $n$ trials and the single-inclusion find probability, following the comparison of sums of independent indicators with the binomial distribution \cite{hoeffding1956}\nr\ and negative association under sampling without replacement \cite{joagdev1983}\nr. In simulation over 24 combinations of design size, inclusion size and measured share, the observed lower tail lay below the binomial tail in 17 and exceeded it by at most 0.9 standard errors in the others.
 
 \subsection{Nested inclusions on a single design}
 
@@ -165,7 +165,7 @@ For nested inclusions measured with one design the hierarchy adds no term of its
 Level & Area & Hit probability & Prediction & Deepest level reached & Reach of next level \\
 \midrule
 1 & 3.15 & 0.991 & 0.974 & 0.740 & 0.25 \\
-2 & 0.366 & 0.251 & 0.251 & 0.222 & 0.12 \\
+2 & 0.366 & 0.251 & 0.250 & 0.222 & 0.12 \\
 3 & 0.042 & 0.029 & 0.029 & 0.029 & \\
 \bottomrule
 \end{tabular}
@@ -236,7 +236,7 @@ A nested design allows the resolution to be raised only when a level has found n
 \toprule
 Ratio per level & Sites until the hit & Rounds & Sites, first level that guarantees a hit \\
 \midrule
-$2$ & 2.30 & 2.5 & 6.9 \\
+$2$ & 2.29 & 2.5 & 6.9 \\
 $\sqrt{2}$ & 1.55 & 3.9 & 5.8 \\
 $2^{1/4}$ & 1.28 & 6.8 & 4.8 \\
 Design matched to the disc & & 1 & 4.0 \\
@@ -275,7 +275,7 @@ Several limits apply. All results are simulated, on synthetic inclusions; a repl
 
 \section{Conclusions}
 
-The probability that a set of measurement sites detects a feature can be stated before the measurement, from the site density, the minimum site distance, and two numbers for the feature. A finite probe enters as a dilation of the feature, and a graded probe response as a weight. For nested features a staged search at the contact neighbours of hits on a hierarchical design keeps the detection probability of the full grid at about one forty-fifth of the sites in the case studied, when the resolution is raised in small steps and only after a miss. These numbers bound what any acquisition and analysis scheme can find, and they allow a campaign to state its geometric reach in advance.
+The probability that a set of measurement sites detects a feature can be stated before the measurement, from the site density, the minimum site distance, and two numbers for the feature. A finite probe enters as a dilation of the feature, and a graded probe response as a weight. For nested features a staged search at the contact neighbours of hits on a hierarchical design keeps the detection probability of the full grid at about one forty-sixth of the sites in the case studied, when the resolution is raised in small steps and only after a miss. These numbers bound what any acquisition and analysis scheme can find, and they allow a campaign to state its geometric reach in advance.
 
 \appendix
 \section{Formulas}
