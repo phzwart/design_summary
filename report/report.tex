@@ -1140,6 +1140,26 @@ number of sites varies by 7 \% between campaigns, so the budget is close
 to fixed in advance: the coarse level is its constant part, and the
 refinement scales with the size of what is found.
 
+The parts of this search are established. Measuring the neighbours of a
+unit that meets a condition is adaptive cluster sampling
+(\href{https://doi.org/10.1080/01621459.1990.10474975}{Thompson 1990})
+(not read in full), where the sites spent on the rim of a cluster are
+known as edge units
+(\href{https://doi.org/10.1007/s10144-008-0089-1}{Brown, Salehi, Moradi
+2008}) (not read in full). Gains of sequential refinement over any fixed
+sample are proven for sparse signals in noise
+(\href{https://doi.org/10.1109/TIT.2011.2162269}{Haupt, Castro, Nowak
+2011}) (not read in full), and tree searches over a hierarchy are
+analysed in \href{https://doi.org/10.1109/isit.2012.6283595}{Davenport
+and Arias-Castro 2012},
+\href{https://doi.org/10.1109/tit.2020.3041780}{Wang, Cohen, Zhao 2021}
+and \href{https://doi.org/10.1214/08-AOAS180}{Meinshausen, Bickel, Rice
+2009} (none read in full). Those studies aim at unbiased population
+estimates or at noise limits. The combination treated here, nested
+shapes as targets on a hierarchical space-filling design with the
+detection probability of each stage taken from geometry, was not found
+in a first search.
+
 Figure 3 follows one campaign level by level under the rule of the
 fourth row.
 
@@ -1514,6 +1534,18 @@ Tail bounds, sampling without replacement & Record \\
 Mecke 2013} & Dilation and the Minkowski sum & Record \\
 \href{https://doi.org/10.1017/CBO9781139003858}{Schneider 2013} &
 Steiner formula & Record \\
+\href{https://doi.org/10.1080/01621459.1990.10474975}{Thompson 1990} &
+Adaptive cluster sampling & Abstract \\
+\href{https://doi.org/10.1007/s10144-008-0089-1}{Brown, Salehi, Moradi
+2008} & Edge units in adaptive designs & Abstract \\
+\href{https://doi.org/10.1109/TIT.2011.2162269}{Haupt, Castro, Nowak
+2011} & Gain of sequential refinement & Abstract \\
+\href{https://doi.org/10.1109/isit.2012.6283595}{Davenport and
+Arias-Castro 2012} & Adaptive binary search & Abstract \\
+\href{https://doi.org/10.1109/tit.2020.3041780}{Wang, Cohen, Zhao 2021}
+& Search on a hierarchy & Abstract \\
+\href{https://doi.org/10.1214/08-AOAS180}{Meinshausen, Bickel, Rice
+2009} & Coarse-to-fine search & Abstract \\
 \end{longtable}
 
 Three of the record-only sources decide what may be claimed as new:

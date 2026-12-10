@@ -38,6 +38,19 @@ DOIs of the sources cited in the report, for collecting the PDFs into `papers/`.
 | Chiu, Stoyan, Kendall, Mecke 2013 (book) | [10.1002/9781118658222](https://doi.org/10.1002/9781118658222) | Dilation and the Minkowski sum | Record |
 | Schneider 2013 (book) | [10.1017/CBO9781139003858](https://doi.org/10.1017/CBO9781139003858) | Steiner formula | Record |
 
+## Staged search (section 9.1)
+
+Thompson 1990 is the closest precedent and decides how the staged search is positioned.
+
+| Source | DOI | Used for | Read so far |
+| --- | --- | --- | --- |
+| Thompson 1990 | [10.1080/01621459.1990.10474975](https://doi.org/10.1080/01621459.1990.10474975) | Adaptive cluster sampling | Abstract |
+| Brown, Salehi, Moradi 2008 | [10.1007/s10144-008-0089-1](https://doi.org/10.1007/s10144-008-0089-1) | Edge units in adaptive designs | Abstract |
+| Haupt, Castro, Nowak 2011 | [10.1109/TIT.2011.2162269](https://doi.org/10.1109/TIT.2011.2162269) | Gain of sequential refinement | Abstract |
+| Davenport and Arias-Castro 2012 | [10.1109/isit.2012.6283595](https://doi.org/10.1109/isit.2012.6283595) | Adaptive binary search | Abstract |
+| Wang, Cohen, Zhao 2021 | [10.1109/tit.2020.3041780](https://doi.org/10.1109/tit.2020.3041780) | Search on a hierarchy | Abstract |
+| Meinshausen, Bickel, Rice 2009 | [10.1214/08-AOAS180](https://doi.org/10.1214/08-AOAS180) | Coarse-to-fine search | Abstract |
+
 ## No DOI
 
 - Kailkhura et al. 2020, "A statistical mechanics framework for task-agnostic sample design in machine learning", NeurIPS 33 (proceedings page)
@@ -72,4 +85,10 @@ DOIs of the sources cited in the report, for collecting the PDFs into `papers/`.
 10.1214/aos/1176346079
 10.1002/9781118658222
 10.1017/CBO9781139003858
+10.1080/01621459.1990.10474975
+10.1007/s10144-008-0089-1
+10.1109/TIT.2011.2162269
+10.1109/isit.2012.6283595
+10.1109/tit.2020.3041780
+10.1214/08-AOAS180
 ```

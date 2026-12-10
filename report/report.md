@@ -316,6 +316,8 @@ Simulation: 2000 campaigns, one three-level hierarchy as above placed in a perio
 
 Refining each shape one level finer than its own index finds the innermost shape in 98.3 % of campaigns with 191 sites, against 99.0 % with the 6446 sites of the full finest level: 34 times fewer sites for 99.3 % of the detection. A single design of 191 sites would find it in 5.6 % of campaigns, a gain of 18 in probability at equal budget. The number of sites varies by 7 % between campaigns, so the budget is close to fixed in advance: the coarse level is its constant part, and the refinement scales with the size of what is found.
 
+The parts of this search are established. Measuring the neighbours of a unit that meets a condition is adaptive cluster sampling ([Thompson 1990](https://doi.org/10.1080/01621459.1990.10474975)) (not read in full), where the sites spent on the rim of a cluster are known as edge units ([Brown, Salehi, Moradi 2008](https://doi.org/10.1007/s10144-008-0089-1)) (not read in full). Gains of sequential refinement over any fixed sample are proven for sparse signals in noise ([Haupt, Castro, Nowak 2011](https://doi.org/10.1109/TIT.2011.2162269)) (not read in full), and tree searches over a hierarchy are analysed in [Davenport and Arias-Castro 2012](https://doi.org/10.1109/isit.2012.6283595), [Wang, Cohen, Zhao 2021](https://doi.org/10.1109/tit.2020.3041780) and [Meinshausen, Bickel, Rice 2009](https://doi.org/10.1214/08-AOAS180) (none read in full). Those studies aim at unbiased population estimates or at noise limits. The combination treated here, nested shapes as targets on a hierarchical space-filling design with the detection probability of each stage taken from geometry, was not found in a first search.
+
 Figure 3 follows one campaign level by level under the rule of the fourth row.
 
 <figure>
@@ -586,5 +588,11 @@ The one-dimensional hit curve, the lattice form, the jitter form, the chain area
 | [Joag-Dev and Proschan 1983](https://doi.org/10.1214/aos/1176346079)                                                           | Negative association                                        | Record       |
 | [Chiu, Stoyan, Kendall, Mecke 2013](https://doi.org/10.1002/9781118658222)                                                     | Dilation and the Minkowski sum                              | Record       |
 | [Schneider 2013](https://doi.org/10.1017/CBO9781139003858)                                                                     | Steiner formula                                             | Record       |
+| [Thompson 1990](https://doi.org/10.1080/01621459.1990.10474975)                                                                | Adaptive cluster sampling                                   | Abstract     |
+| [Brown, Salehi, Moradi 2008](https://doi.org/10.1007/s10144-008-0089-1)                                                        | Edge units in adaptive designs                              | Abstract     |
+| [Haupt, Castro, Nowak 2011](https://doi.org/10.1109/TIT.2011.2162269)                                                          | Gain of sequential refinement                               | Abstract     |
+| [Davenport and Arias-Castro 2012](https://doi.org/10.1109/isit.2012.6283595)                                                   | Adaptive binary search                                      | Abstract     |
+| [Wang, Cohen, Zhao 2021](https://doi.org/10.1109/tit.2020.3041780)                                                             | Search on a hierarchy                                       | Abstract     |
+| [Meinshausen, Bickel, Rice 2009](https://doi.org/10.1214/08-AOAS180)                                                           | Coarse-to-fine search                                       | Abstract     |
 
 Three of the record-only sources decide what may be claimed as new: Niederreiter 1988 for the net guarantee, Torquato, Lu and Rubinstein 1990 for the terminating series, and ASTM D6982-22 for the scope of the hot-spot standard.
