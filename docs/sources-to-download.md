@@ -39,7 +39,7 @@ DOIs of the sources cited in the report, for collecting the PDFs into `papers/`.
 ## No DOI
 
 - Kailkhura et al. 2020, "A statistical mechanics framework for task-agnostic sample design in machine learning", NeurIPS 33 (proceedings page)
-- Singer and Wickman 1969, "Probability tables for locating elliptical targets with square, rectangular and hexagonal point nets", Penn State Mineral Sciences Experiment Station Special Publication 1-69
+- Singer and Wickman 1969, probability tables for elliptical targets on point nets, Penn State Mineral Sciences Experiment Station Special Publication 1-69
 
 ## Plain list
 
