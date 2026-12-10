@@ -1,0 +1,73 @@
+{
+  "@context": "context.jsonld",
+  "@graph": [
+    {
+      "@id": "plan:source-snaps",
+      "@type": "prov:Plan",
+      "name": "source snaps for the manuscript",
+      "prompt_digest": "53bd8ebed6a5d74684d6fce1f80f395b8c60b43c6dbf7ff27f268b570bea6758",
+      "schema_digest": "e1c54ac8a388c820f0e34131f5ab3613eb9d181751cc74c7919f02cece991769",
+      "agent": "claude-fable-5-2"
+    },
+    {
+      "@id": "evi:haupt2011-quote",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "quote",
+      "agent": "claude-fable-5-2",
+      "source": {
+        "uri": "https://arxiv.org/abs/1001.5311v2",
+        "sha256": "7c9c8ee644b1a69eadfc95afc5f107ba87da1b78e0b5384dcc2c17998405133b"
+      },
+      "target": {
+        "hasSource": "https://arxiv.org/abs/1001.5311v2",
+        "selector": {
+          "@type": "oa:TextQuoteSelector",
+          "exact": "DS can detect and localize far weaker signals than possible from non-adaptive measurements",
+          "prefix": "ata collection, ",
+          "suffix": ". In particular,"
+        }
+      }
+    },
+    {
+      "@id": "ent:haupt2011-claim-gain",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "derived",
+      "agent": "claude-fable-5-2",
+      "summary": "The gain of sequential refinement over any fixed sample is established for sparse signals in noise. (Stated in jsr-paper/main.tex, Introduction.)",
+      "rationale": "Distilled sensing (DS) is a sequential sampling-and-refinement procedure for sparse signals in Gaussian noise; the quote states its advantage over non-adaptive measurement."
+    },
+    {
+      "@id": "act:haupt2011-claim-gain-support",
+      "@type": "prov:Activity",
+      "plan": "plan:source-snaps",
+      "kind": "support",
+      "performed_by": "claude-fable-5-2",
+      "used": [
+        "evi:haupt2011-quote",
+        "ent:haupt2011-claim-gain"
+      ]
+    },
+    {
+      "@id": "ent:haupt2011-claim-stages",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "derived",
+      "agent": "claude-fable-5-2",
+      "summary": "Multi-stage refinement is analysed for sparse signals in noise. (Stated in jsr-paper/main.tex, Discussion.)",
+      "rationale": "The source describes DS as multi-stage; it retains a subset of locations at each stage and is not a tree search, which is why the manuscript sentence names multi-stage refinement next to tree searches."
+    },
+    {
+      "@id": "act:haupt2011-claim-stages-support",
+      "@type": "prov:Activity",
+      "plan": "plan:source-snaps",
+      "kind": "support",
+      "performed_by": "claude-fable-5-2",
+      "used": [
+        "evi:haupt2011-quote",
+        "ent:haupt2011-claim-stages"
+      ]
+    }
+  ]
+}

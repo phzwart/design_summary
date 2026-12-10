@@ -1,0 +1,53 @@
+{
+  "@context": "context.jsonld",
+  "@graph": [
+    {
+      "@id": "plan:source-snaps",
+      "@type": "prov:Plan",
+      "name": "source snaps for the manuscript",
+      "prompt_digest": "53bd8ebed6a5d74684d6fce1f80f395b8c60b43c6dbf7ff27f268b570bea6758",
+      "schema_digest": "e1c54ac8a388c820f0e34131f5ab3613eb9d181751cc74c7919f02cece991769",
+      "agent": "claude-fable-5-2"
+    },
+    {
+      "@id": "evi:middlemas2020-quote",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "quote",
+      "agent": "claude-fable-5-2",
+      "source": {
+        "uri": "https://arxiv.org/abs/2009.00123v2",
+        "sha256": "b5e03e9210fa0e9b992bc025ef2b68e5671049aae680cd12d12415d2b9278358"
+      },
+      "target": {
+        "hasSource": "https://arxiv.org/abs/2009.00123v2",
+        "selector": {
+          "@type": "oa:TextQuoteSelector",
+          "exact": "find that a finite number suffice",
+          "prefix": " functions, and ",
+          "suffix": ". Via theoretica"
+        }
+      }
+    },
+    {
+      "@id": "ent:middlemas2020-claim",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "derived",
+      "agent": "claude-fable-5-2",
+      "summary": "For stealthy hyperuniform systems a finite number of n-point correlation functions determines the nearest-neighbour functions. (Stated in report/report.md, source table.)",
+      "rationale": "The quoted clause answers the question, posed in the same sentence of the abstract, of how many n-point correlation functions are needed."
+    },
+    {
+      "@id": "act:middlemas2020-claim-support",
+      "@type": "prov:Activity",
+      "plan": "plan:source-snaps",
+      "kind": "support",
+      "performed_by": "claude-fable-5-2",
+      "used": [
+        "evi:middlemas2020-quote",
+        "ent:middlemas2020-claim"
+      ]
+    }
+  ]
+}

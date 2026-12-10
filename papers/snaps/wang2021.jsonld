@@ -1,0 +1,53 @@
+{
+  "@context": "context.jsonld",
+  "@graph": [
+    {
+      "@id": "plan:source-snaps",
+      "@type": "prov:Plan",
+      "name": "source snaps for the manuscript",
+      "prompt_digest": "53bd8ebed6a5d74684d6fce1f80f395b8c60b43c6dbf7ff27f268b570bea6758",
+      "schema_digest": "e1c54ac8a388c820f0e34131f5ab3613eb9d181751cc74c7919f02cece991769",
+      "agent": "claude-fable-5-2"
+    },
+    {
+      "@id": "evi:wang2021-quote",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "quote",
+      "agent": "claude-fable-5-2",
+      "source": {
+        "uri": "https://arxiv.org/abs/1612.09067v4",
+        "sha256": "1dfa28fde4047d96eb5b75d1fe9d703bbc10e77fbec20912f04bef18151b686e"
+      },
+      "target": {
+        "hasSource": "https://arxiv.org/abs/1612.09067v4",
+        "selector": {
+          "@type": "oa:TextQuoteSelector",
+          "exact": "The chosen subset conforms to a predetermined tree structure",
+          "prefix": "ses to observe. ",
+          "suffix": ". The (aggregate"
+        }
+      }
+    },
+    {
+      "@id": "ent:wang2021-claim",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "derived",
+      "agent": "claude-fable-5-2",
+      "summary": "A tree search over a hierarchy is analysed for rare events. (Stated in jsr-paper/main.tex, Discussion.)",
+      "rationale": "The source treats detection of rare anomalous processes with aggregated observations taken on the nodes of a tree."
+    },
+    {
+      "@id": "act:wang2021-claim-support",
+      "@type": "prov:Activity",
+      "plan": "plan:source-snaps",
+      "kind": "support",
+      "performed_by": "claude-fable-5-2",
+      "used": [
+        "evi:wang2021-quote",
+        "ent:wang2021-claim"
+      ]
+    }
+  ]
+}

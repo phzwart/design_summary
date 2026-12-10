@@ -1,0 +1,53 @@
+{
+  "@context": "context.jsonld",
+  "@graph": [
+    {
+      "@id": "plan:source-snaps",
+      "@type": "prov:Plan",
+      "name": "source snaps for the manuscript",
+      "prompt_digest": "53bd8ebed6a5d74684d6fce1f80f395b8c60b43c6dbf7ff27f268b570bea6758",
+      "schema_digest": "e1c54ac8a388c820f0e34131f5ab3613eb9d181751cc74c7919f02cece991769",
+      "agent": "claude-fable-5-2"
+    },
+    {
+      "@id": "evi:davenport2012-quote",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "quote",
+      "agent": "claude-fable-5-2",
+      "source": {
+        "uri": "https://arxiv.org/abs/1202.0937v2",
+        "sha256": "dcf03bea3cdbc779a456d99234e8c5ea5d1dde92d22dcde9016d008bf1ce98c8"
+      },
+      "target": {
+        "hasSource": "https://arxiv.org/abs/1202.0937v2",
+        "selector": {
+          "@type": "oa:TextQuoteSelector",
+          "exact": "show that it improves on what any nonadaptive method can achieve",
+          "prefix": "nary search and ",
+          "suffix": ". We also establ"
+        }
+      }
+    },
+    {
+      "@id": "ent:davenport2012-claim",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "derived",
+      "agent": "claude-fable-5-2",
+      "summary": "A tree search over a hierarchy is analysed for a sparse signal in noise. (Stated in jsr-paper/main.tex, Discussion.)",
+      "rationale": "The method referred to is a recursive bisection of the search interval, a binary tree search, for one non-zero entry observed in noise."
+    },
+    {
+      "@id": "act:davenport2012-claim-support",
+      "@type": "prov:Activity",
+      "plan": "plan:source-snaps",
+      "kind": "support",
+      "performed_by": "claude-fable-5-2",
+      "used": [
+        "evi:davenport2012-quote",
+        "ent:davenport2012-claim"
+      ]
+    }
+  ]
+}

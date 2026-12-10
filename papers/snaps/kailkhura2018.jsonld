@@ -1,0 +1,53 @@
+{
+  "@context": "context.jsonld",
+  "@graph": [
+    {
+      "@id": "plan:source-snaps",
+      "@type": "prov:Plan",
+      "name": "source snaps for the manuscript",
+      "prompt_digest": "53bd8ebed6a5d74684d6fce1f80f395b8c60b43c6dbf7ff27f268b570bea6758",
+      "schema_digest": "e1c54ac8a388c820f0e34131f5ab3613eb9d181751cc74c7919f02cece991769",
+      "agent": "claude-fable-5-2"
+    },
+    {
+      "@id": "evi:kailkhura2018-quote",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "quote",
+      "agent": "claude-fable-5-2",
+      "source": {
+        "uri": "https://arxiv.org/abs/1712.06028v1",
+        "sha256": "15331e56030a93be822bed841913b93a0d0b7d622c1daf15a617092ab2a63870"
+      },
+      "target": {
+        "hasSource": "https://arxiv.org/abs/1712.06028v1",
+        "selector": {
+          "@type": "oa:TextQuoteSelector",
+          "exact": "strong connection between the proposed space-filling spectral designs and coverage based designs",
+          "prefix": "hat, there is a ",
+          "suffix": " such as Poisson"
+        }
+      }
+    },
+    {
+      "@id": "ent:kailkhura2018-claim",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "derived",
+      "agent": "claude-fable-5-2",
+      "summary": "Sample-design studies treat Poisson-disk patterns and their variants as space-filling designs. (Stated in jsr-paper/main.tex, Introduction.)",
+      "rationale": "The sentence continues with Poisson disk sampling as the coverage-based design meant, and the source defines its space-filling designs through a pair correlation function with an empty disc around each point."
+    },
+    {
+      "@id": "act:kailkhura2018-claim-support",
+      "@type": "prov:Activity",
+      "plan": "plan:source-snaps",
+      "kind": "support",
+      "performed_by": "claude-fable-5-2",
+      "used": [
+        "evi:kailkhura2018-quote",
+        "ent:kailkhura2018-claim"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "@context": "context.jsonld",
+  "@graph": [
+    {
+      "@id": "plan:source-snaps",
+      "@type": "prov:Plan",
+      "name": "source snaps for the manuscript",
+      "prompt_digest": "53bd8ebed6a5d74684d6fce1f80f395b8c60b43c6dbf7ff27f268b570bea6758",
+      "schema_digest": "e1c54ac8a388c820f0e34131f5ab3613eb9d181751cc74c7919f02cece991769",
+      "agent": "claude-fable-5-2"
+    },
+    {
+      "@id": "evi:torquato2003-quote",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "quote",
+      "agent": "claude-fable-5-2",
+      "source": {
+        "uri": "https://arxiv.org/abs/cond-mat/0311532v1",
+        "sha256": "551c8606e7d2def2594a37c9e3b2fca1f807092b10afa58328b140a244ab7a52"
+      },
+      "target": {
+        "hasSource": "https://arxiv.org/abs/cond-mat/0311532v1",
+        "selector": {
+          "@type": "oa:TextQuoteSelector",
+          "exact": "variance in the number of points contained within a regularly-shaped window",
+          "prefix": "re to study the ",
+          "suffix": " Ω of arbitrary "
+        }
+      }
+    },
+    {
+      "@id": "ent:torquato2003-claim",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "derived",
+      "agent": "claude-fable-5-2",
+      "summary": "The variance of the number of points of a pattern inside a window is treated for general point patterns. (Stated in report/report.md, source table.)",
+      "rationale": "The source states this quantity as its object of study."
+    },
+    {
+      "@id": "act:torquato2003-claim-support",
+      "@type": "prov:Activity",
+      "plan": "plan:source-snaps",
+      "kind": "support",
+      "performed_by": "claude-fable-5-2",
+      "used": [
+        "evi:torquato2003-quote",
+        "ent:torquato2003-claim"
+      ]
+    }
+  ]
+}

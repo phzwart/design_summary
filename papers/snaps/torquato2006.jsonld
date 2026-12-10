@@ -1,0 +1,53 @@
+{
+  "@context": "context.jsonld",
+  "@graph": [
+    {
+      "@id": "plan:source-snaps",
+      "@type": "prov:Plan",
+      "name": "source snaps for the manuscript",
+      "prompt_digest": "53bd8ebed6a5d74684d6fce1f80f395b8c60b43c6dbf7ff27f268b570bea6758",
+      "schema_digest": "e1c54ac8a388c820f0e34131f5ab3613eb9d181751cc74c7919f02cece991769",
+      "agent": "claude-fable-5-2"
+    },
+    {
+      "@id": "evi:torquato2006-quote",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "quote",
+      "agent": "claude-fable-5-2",
+      "source": {
+        "uri": "https://arxiv.org/abs/cond-mat/0608402v1",
+        "sha256": "44646d022c632723ebdccb4b6a4a76383db1674f72b7dcc898b53b924029ff1a"
+      },
+      "target": {
+        "hasSource": "https://arxiv.org/abs/cond-mat/0608402v1",
+        "selector": {
+          "@type": "oa:TextQuoteSelector",
+          "exact": "we determine the saturation density, pair correlation function, cumulative coordination number",
+          "prefix": ". Specifically, ",
+          "suffix": " and the structu"
+        }
+      }
+    },
+    {
+      "@id": "ent:torquato2006-claim",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "derived",
+      "agent": "claude-fable-5-2",
+      "summary": "Statistical physics describes the pair correlation of hard-core point patterns. (Stated in jsr-paper/main.tex, Introduction.)",
+      "rationale": "The source reports the pair correlation function of random sequential addition of hard spheres, a hard-core point pattern, in one to six dimensions."
+    },
+    {
+      "@id": "act:torquato2006-claim-support",
+      "@type": "prov:Activity",
+      "plan": "plan:source-snaps",
+      "kind": "support",
+      "performed_by": "claude-fable-5-2",
+      "used": [
+        "evi:torquato2006-quote",
+        "ent:torquato2006-claim"
+      ]
+    }
+  ]
+}
