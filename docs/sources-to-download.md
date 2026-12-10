@@ -64,6 +64,7 @@ Thompson 1990 is the closest precedent and decides how the staged search is posi
 | Koepp et al. 2026 | [10.1021/photonsci.5c00044](https://doi.org/10.1021/photonsci.5c00044) | Autonomous scattering | Abstract or record |
 | Schloz et al. 2023 | [10.1038/s41598-023-35740-1](https://doi.org/10.1038/s41598-023-35740-1) | Adaptive scanning in ptychography | Abstract or record |
 | Kandel et al. 2023 | [10.1038/s41467-023-40339-1](https://doi.org/10.1038/s41467-023-40339-1) | Autonomous scanning microscopy | Abstract or record |
+| Kelly 1956 | [10.1002/j.1538-7305.1956.tb03809.x](https://doi.org/10.1002/j.1538-7305.1956.tb03809.x) | Proportional betting | Record |
 
 ## No DOI
 
