@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\renewcommand{\ttdefault}{pcr}
+\usepackage{booktabs,longtable,array}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\renewcommand{\arraystretch}{1.2}
+\title{Supporting information\\[4pt]\large Detection limits and staged search for nested features in probe-based imaging}
+\author{Petrus H. Zwart}
+\date{Draft, 10 December 2026}
+\begin{document}
+\maketitle
+\renewcommand{\thesection}{S\arabic{section}}
+
+\noindent Each section describes one study, the script that runs it and the table it writes. Scripts are in the folder \texttt{simulations} and tables in the folder \texttt{results} of the repository. All designs are generated in periodic boxes in units of the minimum site distance; inclusions are placed uniformly at random with uniform orientation. A rerun of the scripts reproduces the tables.
+
+{\small\begin{longtable}{p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}}
+\toprule
+Section & Study & Script & Tables \\
+\midrule
+\endhead
+S1 & Balls on maximal Poisson-disk designs, $d=1$ to 3; lattice, jitter, Sobol and uniform designs; exact regimes, one-dimensional closed form, approximations. Seed 20261210. & \texttt{01\_\allowbreak balls\_\allowbreak d1\_\allowbreak to\_\allowbreak 3.py} & \texttt{formula\_\allowbreak checks}, \texttt{detection\_\allowbreak sizes\_\allowbreak by\_\allowbreak design}, \texttt{pfind\_\allowbreak approximations\_\allowbreak hardcore} \\
+S2 & Third- and fourth-moment terms between 0.577 and 1 minimum distance. & \texttt{02\_\allowbreak third\_\allowbreak and\_\allowbreak fourth\_\allowbreak moment\_\allowbreak terms.py} & printed \\
+S3 & Number found among $n$ disjoint inclusions against the binomial law, $d=2$. Seed 20261212. & \texttt{03\_\allowbreak number\_\allowbreak found\_\allowbreak among\_\allowbreak n.py} & \texttt{found\_\allowbreak count\_\allowbreak campaigns}, \texttt{found\_\allowbreak count\_\allowbreak vs\_\allowbreak binomial} \\
+S4 & Balls on hard-core designs, $d=4$ to 6. Seed 20261213. & \texttt{04\_\allowbreak balls\_\allowbreak d4\_\allowbreak to\_\allowbreak 6.py} & \texttt{highdim\_\allowbreak design\_\allowbreak summary}, \texttt{highdim\_\allowbreak pfind\_\allowbreak approximations} \\
+S5 & 42 unions of equal discs, chains and clusters. Seed 20261214. & \texttt{05\_\allowbreak disc\_\allowbreak union\_\allowbreak shapes.py} & \texttt{disc\_\allowbreak union\_\allowbreak shapes} \\
+S6 & All-pairs distances against unbroken chords as shape descriptor. Seed 20261215. & \texttt{06\_\allowbreak pairs\_\allowbreak vs\_\allowbreak unbroken\_\allowbreak chords.py} & \texttt{pairs\_\allowbreak vs\_\allowbreak unbroken\_\allowbreak chords} \\
+S7 & 16 families of random-walk chains. Seed 20261216. & \texttt{07\_\allowbreak random\_\allowbreak walk\_\allowbreak shapes.py} & \texttt{random\_\allowbreak walk\_\allowbreak shapes} \\
+S8 & Square probes on disc inclusions: dilation identity, Steiner area, pair moment. Seed 20261217; 40 designs, $2\times10^5$ placements each. & \texttt{08\_\allowbreak probe\_\allowbreak width.py} & \texttt{probe\_\allowbreak width\_\allowbreak checks} \\
+S9 & Graded overlap response for disc probes on disc inclusions: effective radius, weighted one- and two-term forms, matched binomial. Seed 20261218; 30 designs, $2\times10^5$ placements each. & \texttt{09\_\allowbreak overlap\_\allowbreak response.py} & \texttt{overlap\_\allowbreak response\_\allowbreak effective\_\allowbreak radius}, \texttt{overlap\_\allowbreak response\_\allowbreak checks} \\
+S10 & Overview figure (Fig.~1) and the miss probabilities shown in its panels. Seeds 20261219 and 20261220. & \texttt{10\_\allowbreak overview\_\allowbreak figure.py} & \texttt{design\_\allowbreak overview\_\allowbreak miss\_\allowbreak probabilities} \\
+S11 & Three-level nested inclusions on a single design, point and finite probe. Seed 20261221; 100 hierarchies, 4000 placements each. & \texttt{11\_\allowbreak nested\_\allowbreak shapes.py} & \texttt{nested\_\allowbreak shapes\_\allowbreak levels}, \texttt{nested\_\allowbreak shapes\_\allowbreak summary} \\
+S12 & Staged search on a hierarchical design, point probe, four strategies. Seed 20261222; 8 designs, 2000 campaigns. & \texttt{12\_\allowbreak staged\_\allowbreak nested\_\allowbreak search.py} & \texttt{staged\_\allowbreak nested\_\allowbreak search} \\
+S13 & Staged search with disc probes and graded response. Seed 20261223; 6 designs, 1020 campaigns per probe. & \texttt{13\_\allowbreak staged\_\allowbreak search\_\allowbreak finite\_\allowbreak probe.py} & \texttt{staged\_\allowbreak search\_\allowbreak finite\_\allowbreak probe} \\
+S14 & Figure of one staged search (Fig.~3). Seed 20261224. & \texttt{14\_\allowbreak staged\_\allowbreak search\_\allowbreak figure.py} & figure only \\
+\bottomrule
+\end{longtable}}
+
+\section*{Reading status of the references (draft only)}
+
+Two sources were read in full or in an automatic summary of their full text: Sego and Wilson (2007) and Kailkhura et al.\ (2017). All other references in the main text were cited from their bibliographic record or abstract and carry a dagger there. Three of them bear on the novelty of the results and are to be read first: Niederreiter (1988), not cited in this draft, on the dispersion of low-discrepancy sequences; Torquato, Lu and Rubinstein (1990) on nearest-neighbour and void statistics; and ASTM D6982-22 on grid search for hot spots. Thompson (1990) decides how the staged search is positioned against adaptive cluster sampling.
+
+\end{document}

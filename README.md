@@ -12,6 +12,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 
 | Folder | Holds |
 | --- | --- |
+| `manuscript/` | Manuscript draft centred on the staged search: LaTeX source, bibliography, supporting information, PDFs |
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
