@@ -1,4 +1,4 @@
-\begin{thebibliography}{26}
+\begin{thebibliography}{27}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -10,6 +10,15 @@
 \newblock {Practice for Detecting Hot Spots Using Point-Net (Grid) Search
   Patterns}.
 \newblock ASTM Standard D6982-22, 2022.
+
+\bibitem[Bleuet et~al.(2008)Bleuet, Welcomme, Dooryhée, Susini, Hodeau, and
+  Walter]{bleuet2008}
+Pierre Bleuet, Eléonore Welcomme, Eric Dooryhée, Jean Susini, Jean-Louis
+  Hodeau, and Philippe Walter.
+\newblock {Probing the structure of heterogeneous diluted materials by
+  diffraction tomography}.
+\newblock \emph{Nature Materials}, 7\penalty0 (6):\penalty0 468--472, 2008.
+\newblock \doi{10.1038/nmat2168}.
 
 \bibitem[Brown et~al.(2008)Brown, Salehi~M., Moradi, Bell, and
   Smith]{brown2008}
@@ -68,16 +77,6 @@ Elizabeth~A. Holman, Yuan-Sheng Fang, Liang Chen, Michael DeWeese, Hoi-Ying~N.
 \newblock \emph{Communications Biology}, 3\penalty0 (1), 2020.
 \newblock \doi{10.1038/s42003-020-01385-3}.
 
-\bibitem[Hu et~al.(2022)Hu, Helminiak, Yang, Unsihuay, Hilger, Ye, and
-  Laskin]{hu2022}
-Hang Hu, David Helminiak, Manxi Yang, Daisy Unsihuay, Ryan~T. Hilger, Dong~Hye
-  Ye, and Julia Laskin.
-\newblock {High-Throughput Mass Spectrometry Imaging with Dynamic Sparse
-  Sampling}.
-\newblock \emph{ACS Measurement Science Au}, 2\penalty0 (5):\penalty0 466--474,
-  2022.
-\newblock \doi{10.1021/acsmeasuresciau.2c00031}.
-
 \bibitem[Joag-Dev and Proschan(1983)]{joagdev1983}
 Kumar Joag-Dev and Frank Proschan.
 \newblock {Negative Association of Random Variables with Applications}.
@@ -120,6 +119,15 @@ B.~O. Koopman.
 \newblock {The Theory of Search. II. Target Detection}.
 \newblock \emph{Operations Research}, 4\penalty0 (5):\penalty0 503--531, 1956.
 \newblock \doi{10.1287/opre.4.5.503}.
+
+\bibitem[Liebi et~al.(2015)Liebi, Georgiadis, Menzel, Schneider, Kohlbrecher,
+  Bunk, and Guizar-Sicairos]{liebi2015}
+Marianne Liebi, Marios Georgiadis, Andreas Menzel, Philipp Schneider, Joachim
+  Kohlbrecher, Oliver Bunk, and Manuel Guizar-Sicairos.
+\newblock {Nanostructure surveys of macroscopic specimens by small-angle
+  scattering tensor tomography}.
+\newblock \emph{Nature}, 527\penalty0 (7578):\penalty0 349--352, 2015.
+\newblock \doi{10.1038/nature16056}.
 
 \bibitem[Lin et~al.(2024)Lin, Jiang, Deng, Marin, and Di]{lin2024}
 Dergan Lin, Yi~Jiang, Junjing Deng, Fabricio~S. Marin, and Zichao~Wendy Di.

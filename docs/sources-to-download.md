@@ -51,6 +51,20 @@ Thompson 1990 is the closest precedent and decides how the staged search is posi
 | Wang, Cohen, Zhao 2021 | [10.1109/tit.2020.3041780](https://doi.org/10.1109/tit.2020.3041780) | Search on a hierarchy | Abstract |
 | Meinshausen, Bickel, Rice 2009 | [10.1214/08-AOAS180](https://doi.org/10.1214/08-AOAS180) | Coarse-to-fine search | Abstract |
 
+## Manuscript introduction
+
+| Source | DOI | Used for | Read so far |
+| --- | --- | --- | --- |
+| Holman et al. 2020 | [10.1038/s42003-020-01385-3](https://doi.org/10.1038/s42003-020-01385-3) | Infrared spectromicroscopy, adaptive sampling | Abstract or record |
+| Ágústsson et al. 2024 | [10.1063/5.0204663](https://doi.org/10.1063/5.0204663) | Spatially resolved ARPES, autonomous search | Abstract or record |
+| Lin et al. 2024 | [10.1107/S1600577523009657](https://doi.org/10.1107/S1600577523009657) | Ptychography, boundary-guided scanning | Abstract or record |
+| Bleuet et al. 2008 | [10.1038/nmat2168](https://doi.org/10.1038/nmat2168) | Diffraction tomography | Abstract or record |
+| Liebi et al. 2015 | [10.1038/nature16056](https://doi.org/10.1038/nature16056) | Small-angle scattering tensor tomography | Abstract or record |
+| Noack et al. 2021 | [10.1038/s42254-021-00345-y](https://doi.org/10.1038/s42254-021-00345-y) | Gaussian-process steering | Abstract or record |
+| Koepp et al. 2026 | [10.1021/photonsci.5c00044](https://doi.org/10.1021/photonsci.5c00044) | Autonomous scattering | Abstract or record |
+| Schloz et al. 2023 | [10.1038/s41598-023-35740-1](https://doi.org/10.1038/s41598-023-35740-1) | Adaptive scanning in ptychography | Abstract or record |
+| Kandel et al. 2023 | [10.1038/s41467-023-40339-1](https://doi.org/10.1038/s41467-023-40339-1) | Autonomous scanning microscopy | Abstract or record |
+
 ## No DOI
 
 - Kailkhura et al. 2020, "A statistical mechanics framework for task-agnostic sample design in machine learning", NeurIPS 33 (proceedings page)
