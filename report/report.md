@@ -13,7 +13,7 @@ The probability that a space-filling design places a site inside an inclusion fo
 | Closed-form hit curve            | Saturated design, d = 1                                 | Exact                 | 13 radii, all within 1.9 standard errors                                                             |
 | Matched binomial from μ and b₂   | Everything else                                         | Approximate           | Error ≤ 0.054 for balls (0.023 at d = 6), ≤ 0.044 for 42 shapes, ≤ 0.017 for 16 random-walk families |
 | Shape enters through area and G  | Any union of discs                                      | Exact at second order | b₂ counted in simulation matches the all-pairs value in every shape                                  |
-| Finite probe = dilated inclusion | Any inclusion and probe footprint, any dimension        | Exact                 | Square probes on discs: 5 one-term cases within 0.8 standard errors, b₂ matched                      |
+| Finite probe = dilated inclusion | Any inclusion and probe footprint, any dimension        | Exact                 | Square probes on discs within 0.8 standard errors; overlap response within 1.4                       |
 | P(X ≥ x) ≥ binomial tail         | Number found among n disjoint inclusions                | Guarantee             | Conservative in all 24 cells tested                                                                  |
 
 Symbols: μ is the expected number of design sites in the inclusion, q the chance that a site inside it is measured and flags it, b₂ the expected number of site pairs inside it, r_P the minimum distance between sites, and G the pair correlation of the design averaged over the distances between two random points of the shape.
@@ -229,7 +229,42 @@ The identity was tested with a probe that is no ball: squares of side a centred 
 
 Lengths are in units of r_P; 40 designs, 2·10<sup>5</sup> placements each. In three further cases with dilated diameter 1.02 to 1.27 r_P the pair moment counted in simulation matched the value computed from the pair distances of the design and the dilated shape (0.0017 against 0.0017, 0.0306 against 0.0307), and the two-term form held within 1.5 standard errors where K stayed at or below 2.
 
-The identity covers detection by any overlap. A probe that flags only above a minimum overlap, or whose false-negative rate depends on the overlapped share of the footprint, detects on a smaller set, for balls a concentric ball of radius between \|r − w\| and r + w. That case is left open.
+### Detection that depends on overlap
+
+A probe that barely touches an inclusion seldom flags it, so a response is needed that rises with the overlapped share o of the footprint. Let a measured site flag with probability q·φ(o), φ monotone with φ(0) = 0. The indicator of the dilated inclusion is then replaced by the weight φ(o) of each site, and the earlier results keep their form with two weighted quantities: the effective volume V_φ, the integral of φ(o) over probe positions, and the weighted pair moment (appendix).
+
+- **Exact regime.** When the dilated inclusion has diameter at most r_P, the find probability is qλV_φ. In terms of detection the inclusion acts as a ball of the effective radius r_eff that has volume V_φ.
+
+- **Larger inclusions.** The two-term form uses the weighted pair moment, computed from the pair distances of the design. The matched binomial applies with the weighted mean and pair moment.
+
+- **Tunable response.** φ(o) = 1 − exp(−(o/o₀)<sup>k</sup>) starts at zero and has two parameters, fixed by two stated points. It contains both limits: o₀ → 0 gives detection by any overlap, and large k a threshold at o₀. The points φ(0.10) = 0.25 and φ(0.50) = 0.90 give k = 1.29 and o₀ = 0.262.
+
+Effective radius of a disc inclusion of radius r under a disc probe of radius w = 0.2 r_P, in units of r_P:
+
+| r    | r / w | Any overlap (r + w) | Example response | Threshold near o = 0.5 | Example response at full centring |
+|:-----|:------|:--------------------|:-----------------|:-----------------------|-----------------------------------|
+| 0.05 | 0.25  | 0.25                | 0.074            | 0.000                  | 0.15                              |
+| 0.10 | 0.5   | 0.30                | 0.157            | 0.007                  | 0.61                              |
+| 0.20 | 1     | 0.40                | 0.276            | 0.166                  | 1.00                              |
+| 0.40 | 2     | 0.60                | 0.482            | 0.386                  | 1.00                              |
+| 0.80 | 4     | 1.00                | 0.885            | 0.794                  | 1.00                              |
+
+The last column is φ at the largest overlap the inclusion can reach, (r/w)² when r \< w.
+
+Three statements follow. A graded response removes more than half of the widening: with the example response the gain over r is 0.08 r_P at large r, against w = 0.2 r_P for detection by any overlap. A threshold at half overlap removes the widening, and r_eff falls slightly below r. An inclusion smaller than the probe is diluted: at r = w/4 the best-centred probe flags it with probability 0.15, and the effective radius is a third of r + w.
+
+Simulation on Poisson-disk designs in d = 2 (30 designs, 2·10<sup>5</sup> placements each; r = 0.1 to 0.6, w = 0.1 to 0.3, q = 0.2, 0.5, 1; three responses) gave the following.
+
+| Check                                              | Result                                            |
+|:---------------------------------------------------|:--------------------------------------------------|
+| qλV_φ where the dilated diameter is at most r_P    | 81 cells, largest deviation 1.4 standard errors   |
+| Mean weight against λV_φ                           | Within 0.4 % in all 135 cells                     |
+| Weighted pair moment, counted against design pairs | Within 0.003 (values up to 0.88)                  |
+| Matched binomial, largest error                    | 0.047 any overlap, 0.039 example, 0.010 threshold |
+
+For the example response at q = 1 and r = 0.6 r_P, where up to four probes overlap the inclusion, the two-term form stays closer than the binomial (errors 0.000, 0.002 and 0.009 against 0.022, 0.032 and 0.039 for w = 0.1, 0.2, 0.3), so the two-term form is preferred while the weighted pair moment stays below about 0.25.
+
+The response was taken as a function of overlapped footprint share only, for disc probes and disc inclusions. A response that weights the footprint unevenly, such as a beam profile, enters the same formulas through its own weight function and was not run.
 
 ## Number found among n inclusions
 
@@ -262,7 +297,7 @@ The results rest on simulation with designs generated for this study, and severa
 
 - **Shapes.** Unions of equal discs in d = 2 only; mixed radii and d ≥ 3 follow from the same two numbers and were not run. The ordering between the Poisson value and the equal-area disc is an observation with no proof.
 
-- **Probe response.** Detection by any overlap is assumed. A minimum overlap, or a signal that scales with the overlapped share of the footprint, was not treated.
+- **Probe response.** The overlap response was tested for disc probes on disc inclusions in d = 2 with one family of response functions. Uneven footprints, other shapes and d ≥ 3 follow the same formulas and were not run. Beyond the exact regime the weighted forms are approximations whose error was measured only in these cases.
 
 - **Higher moments.** The third and fourth binomial moments were read from simulated counts. Computing them from the design needs triple and quadruple overlaps of balls.
 
@@ -409,6 +444,34 @@ Disc of radius r dilated by a square of side a:
 $$
 |S \oplus B| = \pi r^2 + 4ar + a^2
 $$
+
+Response that depends on the overlapped share of the footprint, o(x) = \|(x + B) ∩ S\| / \|B\|, with weight φ(o(x)) for a site at x:
+
+$$
+P_{\mathrm{find}} = 1 - E\Big[\prod_i \big(1 - q\,\varphi(o(x_i))\big)\Big]
+$$
+
+$$
+V_\varphi = \int \varphi(o(x))\,dx
+$$
+
+$$
+\mu_\varphi = \lambda V_\varphi
+$$
+
+$$
+b_{2,\varphi} = \frac{\lambda^2}{2}\iint g(x-y)\,\varphi(o(x))\,\varphi(o(y))\,dx\,dy
+$$
+
+$$
+P_{\mathrm{find}} = q\mu_\varphi - q^2 b_{2,\varphi} + \dots
+$$
+
+$$
+\varphi(o) = 1 - \exp\left(-(o/o_0)^k\right)
+$$
+
+The series is the expansion of the probability generating functional of the design (Chiu et al. 2013) and ends after the first term when the dilated inclusion holds one site at most.
 
 Number found among n disjoint inclusions each holding at least k sites:
 
