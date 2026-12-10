@@ -15,7 +15,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Twelve scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Fourteen scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -51,6 +51,8 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `10_overview_figure.py` | Overview figure of the report: design, probes and inclusions in three size classes | `design_overview.png`, `design_overview_miss_probabilities.csv` |
 | `11_nested_shapes.py` | Three-level nested shapes: per-level detection, deepest level reached, conditional reach, point and finite probe | `nested_shapes_levels.csv`, `nested_shapes_summary.csv` |
 | `12_staged_nested_search.py` | Staged tree search for nested shapes on a hierarchical Poisson-disk design: refinement at contact neighbours of hits, sites used, detection of the innermost shape | `staged_nested_search.csv` |
+| `13_staged_search_finite_probe.py` | Staged search with a probe of finite width and graded overlap response | `staged_search_finite_probe.csv` |
+| `14_staged_search_figure.py` | Figure of one staged search, level by level | `staged_search_example.png` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 

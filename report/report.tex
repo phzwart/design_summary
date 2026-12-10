@@ -1140,11 +1140,68 @@ number of sites varies by 7 \% between campaigns, so the budget is close
 to fixed in advance: the coarse level is its constant part, and the
 refinement scales with the size of what is found.
 
+Figure 3 follows one campaign level by level under the rule of the
+fourth row.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\textwidth,height=\textheight]{figures/staged_search_example.png}
+\caption{One staged search on a hierarchical Poisson-disk design, point
+probe. Each panel shows one grid level in a window around a three-level
+nested shape. Level 0 is measured in full; at each finer level only the
+contact neighbours of the hits are measured. Hits are sites inside the
+outer shape at levels 1 and 2 and inside the middle shape at level 3.
+Counts refer to the whole domain: 201 of 6434 sites are measured, and
+the innermost shape is reached.}
+\end{figure}
+
 The loss against the full design has one source, a miss at a coarser
 level: the outer shape is missed by D\textsubscript{0} in 0.7 \% of campaigns. The
 detection probability of the staged search is thus bounded by the hit
 probabilities of each shape at the level where it must first be hit,
 which the earlier sections supply.
+
+A probe of finite width fits the same rule. Each measurement reports the
+deepest level it detects, with the graded response of the section on
+probes applied to the share of the probe that overlaps each level, and
+the reported depth drives the refinement. For 1020 campaigns per probe,
+under the rule of the fourth row:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2419}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1371}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1452}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1210}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1129}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2258}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Probe radius (coarsest r\textsubscript{P})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sites measured
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Innermost found
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Full level 3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sites saved
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Single design, equal budget
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Point probe & 191 ± 14 & 0.980 & 0.988 & 34 × & 0.056 \\
+0.05 & 196 ± 14 & 0.996 & 1.000 & 33 × & 0.079 \\
+0.20 & 213 ± 14 & 0.999 & 1.000 & 30 × & 0.146 \\
+\end{longtable}
+
+A wider probe raises the detection at every stage, so fewer campaigns
+are lost at the coarse level, at the cost of some further sites around
+the dilated shapes. The saving in sites stays near thirty. The gain over
+a single design of equal budget falls from 18 to 7, since the wider
+probe helps the single design as well.
 
 \hypertarget{number-found-among-n-inclusions}{%
 \section{Number found among n
@@ -1243,9 +1300,9 @@ and several statements await a primary source or a further test.
 \item
   \textbf{Nested shapes and staged search.} One family of three-level
   hierarchies, one domain size and one hierarchical design were run,
-  with a point probe, all selected sites measured and no false
-  negatives. One inclusion per domain was assumed; several inclusions
-  add their refinement costs.
+  with all selected sites measured and no false negatives beyond the
+  probe response. One inclusion per domain was assumed; several
+  inclusions add their refinement costs.
 \item
   \textbf{Higher moments.} The third and fourth binomial moments were
   read from simulated counts. Computing them from the design needs

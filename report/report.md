@@ -316,7 +316,24 @@ Simulation: 2000 campaigns, one three-level hierarchy as above placed in a perio
 
 Refining each shape one level finer than its own index finds the innermost shape in 98.3 % of campaigns with 191 sites, against 99.0 % with the 6446 sites of the full finest level: 34 times fewer sites for 99.3 % of the detection. A single design of 191 sites would find it in 5.6 % of campaigns, a gain of 18 in probability at equal budget. The number of sites varies by 7 % between campaigns, so the budget is close to fixed in advance: the coarse level is its constant part, and the refinement scales with the size of what is found.
 
+Figure 3 follows one campaign level by level under the rule of the fourth row.
+
+<figure>
+<img src="figures/staged_search_example.png" style="width:92.0%" alt="One staged search on a hierarchical Poisson-disk design, point probe. Each panel shows one grid level in a window around a three-level nested shape. Level 0 is measured in full; at each finer level only the contact neighbours of the hits are measured. Hits are sites inside the outer shape at levels 1 and 2 and inside the middle shape at level 3. Counts refer to the whole domain: 201 of 6434 sites are measured, and the innermost shape is reached." />
+<figcaption aria-hidden="true">One staged search on a hierarchical Poisson-disk design, point probe. Each panel shows one grid level in a window around a three-level nested shape. Level 0 is measured in full; at each finer level only the contact neighbours of the hits are measured. Hits are sites inside the outer shape at levels 1 and 2 and inside the middle shape at level 3. Counts refer to the whole domain: 201 of 6434 sites are measured, and the innermost shape is reached.</figcaption>
+</figure>
+
 The loss against the full design has one source, a miss at a coarser level: the outer shape is missed by D_0 in 0.7 % of campaigns. The detection probability of the staged search is thus bounded by the hit probabilities of each shape at the level where it must first be hit, which the earlier sections supply.
+
+A probe of finite width fits the same rule. Each measurement reports the deepest level it detects, with the graded response of the section on probes applied to the share of the probe that overlaps each level, and the reported depth drives the refinement. For 1020 campaigns per probe, under the rule of the fourth row:
+
+| Probe radius (coarsest r_P) | Sites measured | Innermost found | Full level 3 | Sites saved | Single design, equal budget |
+|:----------------------------|:---------------|:----------------|:-------------|:------------|-----------------------------|
+| Point probe                 | 191 ± 14       | 0.980           | 0.988        | 34 ×        | 0.056                       |
+| 0.05                        | 196 ± 14       | 0.996           | 1.000        | 33 ×        | 0.079                       |
+| 0.20                        | 213 ± 14       | 0.999           | 1.000        | 30 ×        | 0.146                       |
+
+A wider probe raises the detection at every stage, so fewer campaigns are lost at the coarse level, at the cost of some further sites around the dilated shapes. The saving in sites stays near thirty. The gain over a single design of equal budget falls from 18 to 7, since the wider probe helps the single design as well.
 
 ## Number found among n inclusions
 
@@ -351,7 +368,7 @@ The results rest on simulation with designs generated for this study, and severa
 
 - **Probe response.** The overlap response was tested for disc probes on disc inclusions in d = 2 with one family of response functions. Uneven footprints, other shapes and d ≥ 3 follow the same formulas and were not run. Beyond the exact regime the weighted forms are approximations whose error was measured only in these cases.
 
-- **Nested shapes and staged search.** One family of three-level hierarchies, one domain size and one hierarchical design were run, with a point probe, all selected sites measured and no false negatives. One inclusion per domain was assumed; several inclusions add their refinement costs.
+- **Nested shapes and staged search.** One family of three-level hierarchies, one domain size and one hierarchical design were run, with all selected sites measured and no false negatives beyond the probe response. One inclusion per domain was assumed; several inclusions add their refinement costs.
 
 - **Higher moments.** The third and fourth binomial moments were read from simulated counts. Computing them from the design needs triple and quadruple overlaps of balls.
 
