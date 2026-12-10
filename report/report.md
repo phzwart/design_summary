@@ -297,7 +297,26 @@ Simulation: 100 hierarchies of three levels on Poisson-disk designs in d = 2, 40
 
 The outermost shape is missed in 0.9 % of placements. Levels 2 and 3 agree with the prediction within simulation noise (root-mean-square difference per hierarchy 0.006 and 0.003, at standard errors 0.007 and 0.003); for level 1, near certain detection, the binomial is low by 0.02. The conditional reach 0.12 of level 3 compares with the area ratio 0.11. The finite probe with the graded response of the previous section raises the innermost level from 0.029 to 0.068, predicted 0.068 by the one-term form.
 
-The second statement carries a design consequence. A single design that finds the innermost level needs a site density near 1/\|S_M\| over the whole domain of volume V, so of order V/\|S_M\| sites. A staged campaign that refines only inside the level already found needs of order V/\|S_1\| + \|S_1\|/\|S_2\| + … + \|S_M−1\|/\|S_M\| sites, a sum of ratios in place of their product. For the hierarchy above in a domain of 100 \|S_1\| the two counts are of order 7500 and 120. This estimate assumes that a hit reveals the extent of the level found; it was derived, and has not been simulated.
+### Staged search on a hierarchical design
+
+A budget is best spent where a hit has already shown something to be present. A hierarchical design D_0 ⊂ D_1 ⊂ D_2 ⊂ D_3, with the minimum distance halved at each level, allows this as a tree search. All sites of D_0 are measured. At each finer level the sites interrogated are the contact neighbours, in the design of that level, of the hits so far, repeated within the level until no new hit appears. A hit at grid level l is a measured site that lies at least as deep in the hierarchy of shapes as the rule requires.
+
+The second statement above gives the expected saving. A single design that finds the innermost level needs of order V/\|S_M\| sites in a domain of volume V; the staged search needs of order V/\|S_1\| + \|S_1\|/\|S_2\| + … + \|S_M−1\|/\|S_M\|, a sum of ratios in place of their product.
+
+Simulation: 2000 campaigns, one three-level hierarchy as above placed in a periodic domain of 144 r_P² (about 98, 400, 1610 and 6450 sites at the four levels), on eight hierarchical Poisson-disk designs. The equal-budget column is the one-term value for a single design with the same number of sites.
+
+| Strategy                           | Finest level | Sites measured | Innermost found | Sites saved | Single design, equal budget |
+|:-----------------------------------|:-------------|:---------------|:----------------|:------------|-----------------------------|
+| All of level 2 measured            | 2            | 1610           | 0.45            |             |                             |
+| All of level 3 measured            | 3            | 6446           | 0.990           |             |                             |
+| Level l refined inside shape l     | 2            | 126 ± 6        | 0.37            | 13 ×        | 0.037                       |
+| As above, one level finer          | 3            | 191 ± 14       | 0.983           | 34 ×        | 0.056                       |
+| Outer shape refined at every level | 2            | 165 ± 13       | 0.45            | 10 ×        | 0.048                       |
+| Outer shape refined at every level | 3            | 313 ± 42       | 0.983           | 21 ×        | 0.092                       |
+
+Refining each shape one level finer than its own index finds the innermost shape in 98.3 % of campaigns with 191 sites, against 99.0 % with the 6446 sites of the full finest level: 34 times fewer sites for 99.3 % of the detection. A single design of 191 sites would find it in 5.6 % of campaigns, a gain of 18 in probability at equal budget. The number of sites varies by 7 % between campaigns, so the budget is close to fixed in advance: the coarse level is its constant part, and the refinement scales with the size of what is found.
+
+The loss against the full design has one source, a miss at a coarser level: the outer shape is missed by D_0 in 0.7 % of campaigns. The detection probability of the staged search is thus bounded by the hit probabilities of each shape at the level where it must first be hit, which the earlier sections supply.
 
 ## Number found among n inclusions
 
@@ -332,7 +351,7 @@ The results rest on simulation with designs generated for this study, and severa
 
 - **Probe response.** The overlap response was tested for disc probes on disc inclusions in d = 2 with one family of response functions. Uneven footprints, other shapes and d ≥ 3 follow the same formulas and were not run. Beyond the exact regime the weighted forms are approximations whose error was measured only in these cases.
 
-- **Nested shapes.** One family of three-level hierarchies was run. The site counts for staged refinement are an order-of-magnitude argument and await simulation, including the case where a hit shows only part of the level found.
+- **Nested shapes and staged search.** One family of three-level hierarchies, one domain size and one hierarchical design were run, with a point probe, all selected sites measured and no false negatives. One inclusion per domain was assumed; several inclusions add their refinement costs.
 
 - **Higher moments.** The third and fourth binomial moments were read from simulated counts. Computing them from the design needs triple and quadruple overlaps of balls.
 

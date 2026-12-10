@@ -15,7 +15,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Eleven scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Twelve scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -30,6 +30,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | Finite probe = point probe on the inclusion dilated by the probe footprint | Any inclusion, footprint and dimension | Exact; tested with square probes on discs |
 | P_find = qλV_φ, with V_φ the overlap response integrated over probe positions | Overlap-dependent detection, dilated inclusion of diameter ≤ r_P | Exact; 81 cells within 1.4 standard errors |
 | Nested shapes: P(deepest level ≥ m) equals the hit probability of level m alone | Any hierarchy of nested inclusions, one design | Exact by nesting; three-level simulation |
+| Staged search at contact neighbours of hits on a hierarchical design | Three-level nested shapes, one inclusion per domain | Simulation: 34 times fewer sites for 99.3 % of the detection of the full finest level |
 | P(X ≥ x) ≥ binomial tail | Number found among n disjoint inclusions | Guarantee; conservative in all 24 cells tested |
 
 μ is the expected number of design sites in the inclusion, q the chance that a site inside it is measured and flags it, b₂ the expected number of site pairs inside it, r_P the minimum distance between sites, and G the pair correlation of the design averaged over the distances between two random points of the shape.
@@ -49,6 +50,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `09_overlap_response.py` | Detection probability as a monotone function of the overlapped share of the probe: effective radius, weighted one- and two-term forms, matched binomial | `overlap_response_effective_radius.csv`, `overlap_response_checks.csv` |
 | `10_overview_figure.py` | Overview figure of the report: design, probes and inclusions in three size classes | `design_overview.png`, `design_overview_miss_probabilities.csv` |
 | `11_nested_shapes.py` | Three-level nested shapes: per-level detection, deepest level reached, conditional reach, point and finite probe | `nested_shapes_levels.csv`, `nested_shapes_summary.csv` |
+| `12_staged_nested_search.py` | Staged tree search for nested shapes on a hierarchical Poisson-disk design: refinement at contact neighbours of hits, sites used, detection of the innermost shape | `staged_nested_search.csv` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 

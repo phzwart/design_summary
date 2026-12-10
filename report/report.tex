@@ -1023,7 +1023,7 @@ D = 0 when the outermost shape is missed.
 Simulation: 100 hierarchies of three levels on Poisson-disk designs in d
 = 2, 4000 placements each. Every level is a union of equal discs on
 random-walk centres kept inside the level above (14, 8 and 5 discs of
-radius 0.42, 0.18 and 0.07 r\textsubscript{P}). Areas are in units of r\_P², and the
+radius 0.42, 0.18 and 0.07 r\textsubscript{P}). Areas are in units of r\textsubscript{P}², and the
 prediction is the two-term form where the pair moment is below 0.25 and
 the matched binomial otherwise.
 
@@ -1069,17 +1069,82 @@ difference per hierarchy 0.006 and 0.003, at standard errors 0.007 and
 raises the innermost level from 0.029 to 0.068, predicted 0.068 by the
 one-term form.
 
-The second statement carries a design consequence. A single design that
-finds the innermost level needs a site density near
-1/\textbar S\textsubscript{M}\textbar{} over the whole domain of volume V, so of order
-V/\textbar S\textsubscript{M}\textbar{} sites. A staged campaign that refines only
-inside the level already found needs of order V/\textbar S\textsubscript{1}\textbar{}
-+ \textbar S\textsubscript{1}\textbar/\textbar S\textsubscript{2}\textbar{} + \ldots{} +
-\textbar S\textsubscript{M−1}\textbar/\textbar S\textsubscript{M}\textbar{} sites, a sum of ratios
-in place of their product. For the hierarchy above in a domain of 100
-\textbar S\textsubscript{1}\textbar{} the two counts are of order 7500 and 120. This
-estimate assumes that a hit reveals the extent of the level found; it
-was derived, and has not been simulated.
+\hypertarget{staged-search-on-a-hierarchical-design}{%
+\subsection{Staged search on a hierarchical
+design}\label{staged-search-on-a-hierarchical-design}}
+
+A budget is best spent where a hit has already shown something to be
+present. A hierarchical design D\textsubscript{0} \ensuremath{\subset} D\textsubscript{1} \ensuremath{\subset} D\textsubscript{2} \ensuremath{\subset} D\textsubscript{3}, with the
+minimum distance halved at each level, allows this as a tree search. All
+sites of D\textsubscript{0} are measured. At each finer level the sites interrogated
+are the contact neighbours, in the design of that level, of the hits so
+far, repeated within the level until no new hit appears. A hit at grid
+level l is a measured site that lies at least as deep in the hierarchy
+of shapes as the rule requires.
+
+The second statement above gives the expected saving. A single design
+that finds the innermost level needs of order V/\textbar S\textsubscript{M}\textbar{}
+sites in a domain of volume V; the staged search needs of order
+V/\textbar S\textsubscript{1}\textbar{} +
+\textbar S\textsubscript{1}\textbar/\textbar S\textsubscript{2}\textbar{} + \ldots{} +
+\textbar S\textsubscript{M−1}\textbar/\textbar S\textsubscript{M}\textbar, a sum of ratios in place
+of their product.
+
+Simulation: 2000 campaigns, one three-level hierarchy as above placed in
+a periodic domain of 144 r\textsubscript{P}² (about 98, 400, 1610 and 6450 sites at
+the four levels), on eight hierarchical Poisson-disk designs. The
+equal-budget column is the one-term value for a single design with the
+same number of sites.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.3237}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1079}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1223}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1295}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1007}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2014}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Strategy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Finest level
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sites measured
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Innermost found
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sites saved
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Single design, equal budget
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+All of level 2 measured & 2 & 1610 & 0.45 & & \\
+All of level 3 measured & 3 & 6446 & 0.990 & & \\
+Level l refined inside shape l & 2 & 126 ± 6 & 0.37 & 13 × & 0.037 \\
+As above, one level finer & 3 & 191 ± 14 & 0.983 & 34 × & 0.056 \\
+Outer shape refined at every level & 2 & 165 ± 13 & 0.45 & 10 × &
+0.048 \\
+Outer shape refined at every level & 3 & 313 ± 42 & 0.983 & 21 × &
+0.092 \\
+\end{longtable}
+
+Refining each shape one level finer than its own index finds the
+innermost shape in 98.3 \% of campaigns with 191 sites, against 99.0 \%
+with the 6446 sites of the full finest level: 34 times fewer sites for
+99.3 \% of the detection. A single design of 191 sites would find it in
+5.6 \% of campaigns, a gain of 18 in probability at equal budget. The
+number of sites varies by 7 \% between campaigns, so the budget is close
+to fixed in advance: the coarse level is its constant part, and the
+refinement scales with the size of what is found.
+
+The loss against the full design has one source, a miss at a coarser
+level: the outer shape is missed by D\textsubscript{0} in 0.7 \% of campaigns. The
+detection probability of the staged search is thus bounded by the hit
+probabilities of each shape at the level where it must first be hit,
+which the earlier sections supply.
 
 \hypertarget{number-found-among-n-inclusions}{%
 \section{Number found among n
@@ -1176,10 +1241,11 @@ and several statements await a primary source or a further test.
   formulas and were not run. Beyond the exact regime the weighted forms
   are approximations whose error was measured only in these cases.
 \item
-  \textbf{Nested shapes.} One family of three-level hierarchies was run.
-  The site counts for staged refinement are an order-of-magnitude
-  argument and await simulation, including the case where a hit shows
-  only part of the level found.
+  \textbf{Nested shapes and staged search.} One family of three-level
+  hierarchies, one domain size and one hierarchical design were run,
+  with a point probe, all selected sites measured and no false
+  negatives. One inclusion per domain was assumed; several inclusions
+  add their refinement costs.
 \item
   \textbf{Higher moments.} The third and fourth binomial moments were
   read from simulated counts. Computing them from the design needs
