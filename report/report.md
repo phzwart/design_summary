@@ -1,27 +1,40 @@
 # Hit rates of space-filling designs for inclusions of arbitrary shape
 
-Internal technical report · Petrus H. Zwart · Molecular Biophysics and Integrated Bioimaging Division, Lawrence Berkeley National Laboratory · 10 December 2026
+AI-assisted technical report · Petrus H. Zwart · Molecular Biophysics and Integrated Bioimaging Division, Lawrence Berkeley National Laboratory · 10 December 2026
 
 ## Summary
 
-The probability that a space-filling design places a site inside an inclusion follows from the mean count and one pair-correlation average, exactly for small inclusions and within 0.05 for all others tested. The statement holds for balls in one to six dimensions, for shapes assembled from overlapping discs, and for random-walk shapes, on Poisson-disk designs; lattices, jittered grids and scrambled nets have their own exact pieces.
+The probability that a space-filling design places a site inside an inclusion follows from the mean count and one pair-correlation average, exactly for small inclusions and within 0.05 for all others tested. The statement holds for balls in one to six dimensions, for shapes assembled from overlapping discs, and for random-walk shapes, on Poisson-disk designs; lattices, jittered grids and scrambled nets have their own exact pieces. A probe of finite width enters as a dilation of the inclusion by the probe footprint, so every result applies to probes of any width.
 
-| Result                          | Scope                                                   | Status                | Agreement with simulation                                                                            |
-|:--------------------------------|:--------------------------------------------------------|:----------------------|:-----------------------------------------------------------------------------------------------------|
-| P_find = qμ                     | Any shape of diameter ≤ r_P, any dimension              | Exact                 | Hit probability at r_P/2 equals the packing fraction in d = 1 to 6                                   |
-| P_find = qμ − q²b₂              | Balls to 0.577 r_P; shapes that cannot hold three sites | Exact                 | Largest deviation 2.9 standard errors over several hundred tests                                     |
-| Closed-form hit curve           | Saturated design, d = 1                                 | Exact                 | 13 radii, all within 1.9 standard errors                                                             |
-| Matched binomial from μ and b₂  | Everything else                                         | Approximate           | Error ≤ 0.054 for balls (0.023 at d = 6), ≤ 0.044 for 42 shapes, ≤ 0.017 for 16 random-walk families |
-| Shape enters through area and G | Any union of discs                                      | Exact at second order | b₂ counted in simulation matches the all-pairs value in every shape                                  |
-| P(X ≥ x) ≥ binomial tail        | Number found among n disjoint inclusions                | Guarantee             | Conservative in all 24 cells tested                                                                  |
+| Result                           | Scope                                                   | Status                | Agreement with simulation                                                                            |
+|:---------------------------------|:--------------------------------------------------------|:----------------------|:-----------------------------------------------------------------------------------------------------|
+| P_find = qμ                      | Any shape of diameter ≤ r_P, any dimension              | Exact                 | Hit probability at r_P/2 equals the packing fraction in d = 1 to 6                                   |
+| P_find = qμ − q²b₂               | Balls to 0.577 r_P; shapes that cannot hold three sites | Exact                 | Largest deviation 2.9 standard errors over several hundred tests                                     |
+| Closed-form hit curve            | Saturated design, d = 1                                 | Exact                 | 13 radii, all within 1.9 standard errors                                                             |
+| Matched binomial from μ and b₂   | Everything else                                         | Approximate           | Error ≤ 0.054 for balls (0.023 at d = 6), ≤ 0.044 for 42 shapes, ≤ 0.017 for 16 random-walk families |
+| Shape enters through area and G  | Any union of discs                                      | Exact at second order | b₂ counted in simulation matches the all-pairs value in every shape                                  |
+| Finite probe = dilated inclusion | Any inclusion and probe footprint, any dimension        | Exact                 | Square probes on discs: 5 one-term cases within 0.8 standard errors, b₂ matched                      |
+| P(X ≥ x) ≥ binomial tail         | Number found among n disjoint inclusions                | Guarantee             | Conservative in all 24 cells tested                                                                  |
 
 Symbols: μ is the expected number of design sites in the inclusion, q the chance that a site inside it is measured and flags it, b₂ the expected number of site pairs inside it, r_P the minimum distance between sites, and G the pair correlation of the design averaged over the distances between two random points of the shape.
+
+## Purpose and scope
+
+Probe-based methods measure at discrete sites: a beam, a tip, a core or a sampled well interrogates a small footprint, and the space between sites stays unseen. Planning such a campaign calls for the probability that a feature of given size and shape is detected by a given arrangement of sites.
+
+This report surveys those detection probabilities. It covers space-filling designs (Poisson-disk, lattice, jittered grid, scrambled net, uniform random) in one to six dimensions, inclusions from balls to arbitrary unions of discs, probes from a point to a footprint of finite width, incomplete measurement, false negatives, and the number found among several inclusions. Each statement is given with its range of validity and with the simulation that tests it.
+
+The intended use is the design of measurement campaigns, including campaigns that assemble datasets for foundation models, where the detection probability of a rare feature sets how well that feature is represented.
+
+**Preparation.** The report was prepared with the assistance of Claude (Anthropic). Derivations, simulation code, literature search and drafting were produced by the model under the direction of the author; each formula in the appendix marked as tested was checked by the simulations listed, and the Sources table states how far each reference was read.
 
 ## Problem and definitions
 
 A campaign that measures at the sites of a design needs to know, before the first measurement, which inclusions it can find. An inclusion is a bounded region that differs from its surroundings: a second phase, a defect, a rare feature of the sampled space.
 
 - **Design.** N sites at density λ in a d-dimensional domain. For a Poisson-disk design r_P is the smallest distance between two sites.
+
+- **Probe.** The region interrogated by one measurement, a footprint B centred on the site. A point probe is the case B = {0}; it is assumed until the section on probes of finite width.
 
 - **Count.** K is the number of design sites inside the inclusion, for an inclusion placed uniformly at random with uniform orientation.
 
@@ -188,6 +201,36 @@ A population of shapes is handled by the same two numbers, per shape or as popul
 
 Area fixes μ; self-overlap reduces it to between 0.31 and 0.87 of m·πρ². The radius of gyration of the walk relative to r_P largely sets G, which runs from 0 at 0.17 r_P through about 0.5 at 0.5 r_P to 0.8 at 1.3 r_P. The measured pair correlation of the design is needed for G: just beyond contact it is well above 1 (4.6 at 1.01 r_P and 2.2 at 1.1 r_P here), consistent with the contact singularity reported in Torquato 2006, so counting only the share of pairs beyond r_P understates G by a factor 1.3 to 2.
 
+## Probes of finite width
+
+A measurement interrogates a footprint of finite width, so an inclusion is detected when the footprint of a probe overlaps it, with the site itself possibly outside. One identity reduces this case to the point probe.
+
+A probe with footprint B centred on site x overlaps the inclusion S exactly when x lies in the dilation of S by the reflected footprint, the Minkowski sum S ⊕ (−B) ([Chiu et al. 2013](https://doi.org/10.1002/9781118658222)) (not read in full); the two-line argument is in the appendix. The count K, the hit event and the find probability of a finite probe on S therefore equal those of a point probe on the dilated inclusion, for every design, shape, footprint and dimension. All results of the preceding sections apply with S replaced by S ⊕ (−B).
+
+- **Ball and ball.** A ball of radius r probed with a ball of radius w acts as a ball of radius r + w. The find probability is qμ up to r + w = r_P/2 and qμ − q²b₂ up to r + w = 0.577 r_P, and the tables for balls are read at r + w.
+
+- **Unions of discs.** Discs of radius ρ probed with a disc of radius w give discs of radius ρ + w on the same centres. The dilated shape stays within the class treated above; the chain area formula holds with ρ + w and the overlap fraction recomputed at that radius.
+
+- **Convex inclusion and probe.** The dilated volume follows from the Steiner formula ([Schneider 2013](https://doi.org/10.1017/CBO9781139003858)) (not read in full). In two dimensions a disc probe of radius w adds w times the perimeter plus πw² to the area.
+
+- **Floor on detection.** An inclusion much smaller than the probe is detected with probability qλ\|B\|, the footprint volume times the site density, however small it is.
+
+- **Design consequence.** The radius at which a design reaches a set hit probability is lowered by w. A design chosen for point probes at radius r serves inclusions of radius r − w.
+
+The identity was tested with a probe that is no ball: squares of side a centred on the sites of Poisson-disk designs in d = 2, with disc inclusions of radius r and overlap decided by the distance from the disc centre to the square.
+
+| r    | a    | Dilated diameter | λ × dilated area | Hit probability | Deviation (standard errors) | Largest K |
+|:-----|:-----|:-----------------|:-----------------|:----------------|:----------------------------|:----------|
+| 0.10 | 0.10 | 0.34             | 0.0557           | 0.0556          | −0.7                        | 1         |
+| 0.20 | 0.20 | 0.68             | 0.2228           | 0.2227          | −0.2                        | 1         |
+| 0.15 | 0.40 | 0.87             | 0.3220           | 0.3218          | −0.4                        | 1         |
+| 0.30 | 0.10 | 0.74             | 0.2824           | 0.2822          | −0.4                        | 1         |
+| 0.05 | 0.50 | 0.81             | 0.2448           | 0.2447          | −0.3                        | 1         |
+
+Lengths are in units of r_P; 40 designs, 2·10<sup>5</sup> placements each. In three further cases with dilated diameter 1.02 to 1.27 r_P the pair moment counted in simulation matched the value computed from the pair distances of the design and the dilated shape (0.0017 against 0.0017, 0.0306 against 0.0307), and the two-term form held within 1.5 standard errors where K stayed at or below 2.
+
+The identity covers detection by any overlap. A probe that flags only above a minimum overlap, or whose false-negative rate depends on the overlapped share of the footprint, detects on a smaller set, for balls a concentric ball of radius between \|r − w\| and r + w. That case is left open.
+
 ## Number found among n inclusions
 
 A campaign needs a statement of the form: at least x of n inclusions are found with probability 1 − δ. Disjoint inclusions share no sites, so with each site measured independently their detections are independent given the design and the positions, and the number found X is a sum of independent indicators.
@@ -218,6 +261,8 @@ The results rest on simulation with designs generated for this study, and severa
 - **Periodic interior only.** Faces, edges and corners were not treated. At fixed N the number of sites per axis falls quickly with d, so boundary effects dominate in high dimension.
 
 - **Shapes.** Unions of equal discs in d = 2 only; mixed radii and d ≥ 3 follow from the same two numbers and were not run. The ordering between the Poisson value and the equal-area disc is an observation with no proof.
+
+- **Probe response.** Detection by any overlap is assumed. A minimum overlap, or a signal that scales with the overlapped share of the footprint, was not treated.
 
 - **Higher moments.** The third and fourth binomial moments were read from simulated counts. Computing them from the design needs triple and quadruple overlaps of balls.
 
@@ -345,6 +390,26 @@ $$
 |S| = \pi\rho^2\left[m - (m-1)\,\omega\right]
 $$
 
+Probe of footprint B centred on site x, inclusion S:
+
+$$
+(x + B) \cap S \neq \emptyset \iff x \in S \oplus (-B)
+$$
+
+If the two sets share a point, then x + b = s for some b in B and s in S, so x = s − b lies in S ⊕ (−B); the converse reads the same line backwards.
+
+Area of a convex S dilated by a disc of radius w, in two dimensions, with L(S) the perimeter:
+
+$$
+|S \oplus B_w| = |S| + w\,L(S) + \pi w^2
+$$
+
+Disc of radius r dilated by a square of side a:
+
+$$
+|S \oplus B| = \pi r^2 + 4ar + a^2
+$$
+
 Number found among n disjoint inclusions each holding at least k sites:
 
 $$
@@ -385,5 +450,7 @@ The one-dimensional hit curve, the lattice form, the jitter form, the chain area
 | [Hoeffding 1956](https://doi.org/10.1214/aoms/1177728178)                                                                      | Sums of unequal independent indicators                      | Record       |
 | [Hoeffding 1963](https://doi.org/10.1080/01621459.1963.10500830)                                                               | Tail bounds, sampling without replacement                   | Record       |
 | [Joag-Dev and Proschan 1983](https://doi.org/10.1214/aos/1176346079)                                                           | Negative association                                        | Record       |
+| [Chiu, Stoyan, Kendall, Mecke 2013](https://doi.org/10.1002/9781118658222)                                                     | Dilation and the Minkowski sum                              | Record       |
+| [Schneider 2013](https://doi.org/10.1017/CBO9781139003858)                                                                     | Steiner formula                                             | Record       |
 
 Three of the record-only sources decide what may be claimed as new: Niederreiter 1988 for the net guarantee, Torquato, Lu and Rubinstein 1990 for the terminating series, and ASTM D6982-22 for the scope of the hot-spot standard.

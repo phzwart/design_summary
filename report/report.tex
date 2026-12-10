@@ -73,7 +73,7 @@
 \renewcommand{\arraystretch}{1.15}
 \AtBeginEnvironment{longtable}{\small}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}\fancyhead[L]{\small Hit rates of space-filling designs}\fancyhead[R]{\small LBNL internal technical report}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}\fancyhead[L]{\small Hit rates of space-filling designs}\fancyhead[R]{\small AI-assisted technical report}
 \renewcommand{\headrulewidth}{0.3pt}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
@@ -99,7 +99,7 @@ shape}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Internal technical report}
+\subtitle{AI-assisted technical report}
 \author{Petrus H. Zwart \and Molecular Biophysics and Integrated
 Bioimaging Division, Lawrence Berkeley National Laboratory}
 \date{10 December 2026}
@@ -116,7 +116,9 @@ exactly for small inclusions and within 0.05 for all others tested. The
 statement holds for balls in one to six dimensions, for shapes assembled
 from overlapping discs, and for random-walk shapes, on Poisson-disk
 designs; lattices, jittered grids and scrambled nets have their own
-exact pieces.
+exact pieces. A probe of finite width enters as a dilation of the
+inclusion by the probe footprint, so every result applies to probes of
+any width.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1538}}
@@ -150,6 +152,9 @@ random-walk families \\
 Shape enters through area and G & Any union of discs & Exact at second
 order & b\textsubscript{2} counted in simulation matches the all-pairs value in every
 shape \\
+Finite probe = dilated inclusion & Any inclusion and probe footprint,
+any dimension & Exact & Square probes on discs: 5 one-term cases within
+0.8 standard errors, b\textsubscript{2} matched \\
 P(X ≥ x) ≥ binomial tail & Number found among n disjoint inclusions &
 Guarantee & Conservative in all 24 cells tested \\
 \end{longtable}
@@ -159,6 +164,35 @@ the chance that a site inside it is measured and flags it, b\textsubscript{2} th
 expected number of site pairs inside it, r\textsubscript{P} the minimum distance
 between sites, and G the pair correlation of the design averaged over
 the distances between two random points of the shape.
+
+\hypertarget{purpose-and-scope}{%
+\section{Purpose and scope}\label{purpose-and-scope}}
+
+Probe-based methods measure at discrete sites: a beam, a tip, a core or
+a sampled well interrogates a small footprint, and the space between
+sites stays unseen. Planning such a campaign calls for the probability
+that a feature of given size and shape is detected by a given
+arrangement of sites.
+
+This report surveys those detection probabilities. It covers
+space-filling designs (Poisson-disk, lattice, jittered grid, scrambled
+net, uniform random) in one to six dimensions, inclusions from balls to
+arbitrary unions of discs, probes from a point to a footprint of finite
+width, incomplete measurement, false negatives, and the number found
+among several inclusions. Each statement is given with its range of
+validity and with the simulation that tests it.
+
+The intended use is the design of measurement campaigns, including
+campaigns that assemble datasets for foundation models, where the
+detection probability of a rare feature sets how well that feature is
+represented.
+
+\textbf{Preparation.} The report was prepared with the assistance of
+Claude (Anthropic). Derivations, simulation code, literature search and
+drafting were produced by the model under the direction of the author;
+each formula in the appendix marked as tested was checked by the
+simulations listed, and the Sources table states how far each reference
+was read.
 
 \hypertarget{problem-and-definitions}{%
 \section{Problem and definitions}\label{problem-and-definitions}}
@@ -172,6 +206,10 @@ defect, a rare feature of the sampled space.
 \item
   \textbf{Design.} N sites at density λ in a d-dimensional domain. For a
   Poisson-disk design r\textsubscript{P} is the smallest distance between two sites.
+\item
+  \textbf{Probe.} The region interrogated by one measurement, a
+  footprint B centred on the site. A point probe is the case B = \{0\};
+  it is assumed until the section on probes of finite width.
 \item
   \textbf{Count.} K is the number of design sites inside the inclusion,
   for an inclusion placed uniformly at random with uniform orientation.
@@ -707,6 +745,104 @@ r\textsubscript{P} here), consistent with the contact singularity reported in To
 2006, so counting only the share of pairs beyond r\textsubscript{P} understates G by a
 factor 1.3 to 2.
 
+\hypertarget{probes-of-finite-width}{%
+\section{Probes of finite width}\label{probes-of-finite-width}}
+
+A measurement interrogates a footprint of finite width, so an inclusion
+is detected when the footprint of a probe overlaps it, with the site
+itself possibly outside. One identity reduces this case to the point
+probe.
+
+A probe with footprint B centred on site x overlaps the inclusion S
+exactly when x lies in the dilation of S by the reflected footprint, the
+Minkowski sum S \ensuremath{\oplus} (−B)
+(\href{https://doi.org/10.1002/9781118658222}{Chiu et al.~2013}) (not
+read in full); the two-line argument is in the appendix. The count K,
+the hit event and the find probability of a finite probe on S therefore
+equal those of a point probe on the dilated inclusion, for every design,
+shape, footprint and dimension. All results of the preceding sections
+apply with S replaced by S \ensuremath{\oplus} (−B).
+
+\begin{itemize}
+\item
+  \textbf{Ball and ball.} A ball of radius r probed with a ball of
+  radius w acts as a ball of radius r + w. The find probability is qμ up
+  to r + w = r\textsubscript{P}/2 and qμ − q²b\textsubscript{2} up to r + w = 0.577 r\textsubscript{P}, and the
+  tables for balls are read at r + w.
+\item
+  \textbf{Unions of discs.} Discs of radius ρ probed with a disc of
+  radius w give discs of radius ρ + w on the same centres. The dilated
+  shape stays within the class treated above; the chain area formula
+  holds with ρ + w and the overlap fraction recomputed at that radius.
+\item
+  \textbf{Convex inclusion and probe.} The dilated volume follows from
+  the Steiner formula
+  (\href{https://doi.org/10.1017/CBO9781139003858}{Schneider 2013}) (not
+  read in full). In two dimensions a disc probe of radius w adds w times
+  the perimeter plus πw² to the area.
+\item
+  \textbf{Floor on detection.} An inclusion much smaller than the probe
+  is detected with probability qλ\textbar B\textbar, the footprint
+  volume times the site density, however small it is.
+\item
+  \textbf{Design consequence.} The radius at which a design reaches a
+  set hit probability is lowered by w. A design chosen for point probes
+  at radius r serves inclusions of radius r − w.
+\end{itemize}
+
+The identity was tested with a probe that is no ball: squares of side a
+centred on the sites of Poisson-disk designs in d = 2, with disc
+inclusions of radius r and overlap decided by the distance from the disc
+centre to the square.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.0614}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.0614}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1579}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.2632}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1053}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+r
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+a
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dilated diameter
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+λ × dilated area
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hit probability
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Deviation (standard errors)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Largest K
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.10 & 0.10 & 0.34 & 0.0557 & 0.0556 & −0.7 & 1 \\
+0.20 & 0.20 & 0.68 & 0.2228 & 0.2227 & −0.2 & 1 \\
+0.15 & 0.40 & 0.87 & 0.3220 & 0.3218 & −0.4 & 1 \\
+0.30 & 0.10 & 0.74 & 0.2824 & 0.2822 & −0.4 & 1 \\
+0.05 & 0.50 & 0.81 & 0.2448 & 0.2447 & −0.3 & 1 \\
+\end{longtable}
+
+Lengths are in units of r\textsubscript{P}; 40 designs, 2·10\textsuperscript{5}
+placements each. In three further cases with dilated diameter 1.02 to
+1.27 r\textsubscript{P} the pair moment counted in simulation matched the value
+computed from the pair distances of the design and the dilated shape
+(0.0017 against 0.0017, 0.0306 against 0.0307), and the two-term form
+held within 1.5 standard errors where K stayed at or below 2.
+
+The identity covers detection by any overlap. A probe that flags only
+above a minimum overlap, or whose false-negative rate depends on the
+overlapped share of the footprint, detects on a smaller set, for balls a
+concentric ball of radius between \textbar r − w\textbar{} and r + w.
+That case is left open.
+
 \hypertarget{number-found-among-n-inclusions}{%
 \section{Number found among n
 inclusions}\label{number-found-among-n-inclusions}}
@@ -796,6 +932,10 @@ and several statements await a primary source or a further test.
   between the Poisson value and the equal-area disc is an observation
   with no proof.
 \item
+  \textbf{Probe response.} Detection by any overlap is assumed. A
+  minimum overlap, or a signal that scales with the overlapped share of
+  the footprint, was not treated.
+\item
   \textbf{Higher moments.} The third and fourth binomial moments were
   read from simulated counts. Computing them from the design needs
   triple and quadruple overlaps of balls.
@@ -879,6 +1019,23 @@ and the area of a straight chain of m discs:
 \[\omega = \frac{2}{\pi}\left[\arccos u - u\sqrt{1-u^2}\right], \qquad u = \frac{t}{2\rho}\]
 
 \[|S| = \pi\rho^2\left[m - (m-1)\,\omega\right]\]
+
+Probe of footprint B centred on site x, inclusion S:
+
+\[(x + B) \cap S \neq \emptyset \iff x \in S \oplus (-B)\]
+
+If the two sets share a point, then x + b = s for some b in B and s in
+S, so x = s − b lies in S \ensuremath{\oplus} (−B); the converse reads the same line
+backwards.
+
+Area of a convex S dilated by a disc of radius w, in two dimensions,
+with L(S) the perimeter:
+
+\[|S \oplus B_w| = |S| + w\,L(S) + \pi w^2\]
+
+Disc of radius r dilated by a square of side a:
+
+\[|S \oplus B| = \pi r^2 + 4ar + a^2\]
 
 Number found among n disjoint inclusions each holding at least k sites:
 
@@ -969,6 +1126,10 @@ unequal independent indicators & Record \\
 Tail bounds, sampling without replacement & Record \\
 \href{https://doi.org/10.1214/aos/1176346079}{Joag-Dev and Proschan
 1983} & Negative association & Record \\
+\href{https://doi.org/10.1002/9781118658222}{Chiu, Stoyan, Kendall,
+Mecke 2013} & Dilation and the Minkowski sum & Record \\
+\href{https://doi.org/10.1017/CBO9781139003858}{Schneider 2013} &
+Steiner formula & Record \\
 \end{longtable}
 
 Three of the record-only sources decide what may be claimed as new:

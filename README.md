@@ -2,16 +2,18 @@
 
 Hit rates of space-filling designs for inclusions of arbitrary shape: the report, the literature position, the simulation scripts and their result tables.
 
-A campaign that measures at the sites of a design needs to know, before the first measurement, which inclusions it can find. The material here gives the probability that a design places a site inside an inclusion, for balls in one to six dimensions and for shapes assembled from overlapping discs, and a guarantee on the number found among several inclusions.
+Purpose: a survey of detection probabilities for probe-based methods. A campaign that measures at discrete sites needs to know, before the first measurement, which inclusions it can find. The material here gives the probability that a design places a site inside an inclusion, for balls in one to six dimensions and for shapes assembled from overlapping discs, for probes from a point to a footprint of finite width, and a guarantee on the number found among several inclusions.
+
+The report is AI-assisted: derivations, simulation code, literature search and drafting were produced with Claude (Anthropic) under the direction of the author.
 
 ## Contents
 
 | Folder | Holds |
 | --- | --- |
-| `report/` | Internal technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
+| `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Seven scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Eight scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -23,6 +25,7 @@ A campaign that measures at the sites of a design needs to know, before the firs
 | Closed-form hit curve | Saturated design, d = 1 | Exact |
 | Binomial matched to μ and b₂ | All other cases tested | Within 0.054 (balls), 0.044 (42 disc unions), 0.017 (16 random-walk families) |
 | Shape enters through area and G | Any union of discs | Exact at second order |
+| Finite probe = point probe on the inclusion dilated by the probe footprint | Any inclusion, footprint and dimension | Exact; tested with square probes on discs |
 | P(X ≥ x) ≥ binomial tail | Number found among n disjoint inclusions | Guarantee; conservative in all 24 cells tested |
 
 μ is the expected number of design sites in the inclusion, q the chance that a site inside it is measured and flags it, b₂ the expected number of site pairs inside it, r_P the minimum distance between sites, and G the pair correlation of the design averaged over the distances between two random points of the shape.
@@ -38,6 +41,7 @@ A campaign that measures at the sites of a design needs to know, before the firs
 | `05_disc_union_shapes.py` | Chains and clusters of equal discs | `disc_union_shapes.csv` |
 | `06_pairs_vs_unbroken_chords.py` | All-pairs distances against unbroken chords as shape descriptor | `pairs_vs_unbroken_chords.csv` |
 | `07_random_walk_shapes.py` | Random-walk chains of discs | `random_walk_shapes.csv` |
+| `08_probe_width.py` | Square probes of finite width on disc inclusions: dilation identity, Steiner area, pair moment | `probe_width_checks.csv` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 

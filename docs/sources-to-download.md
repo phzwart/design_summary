@@ -35,6 +35,8 @@ DOIs of the sources cited in the report, for collecting the PDFs into `papers/`.
 | Hoeffding 1956 | [10.1214/aoms/1177728178](https://doi.org/10.1214/aoms/1177728178) | Sums of unequal independent indicators | Record |
 | Hoeffding 1963 | [10.1080/01621459.1963.10500830](https://doi.org/10.1080/01621459.1963.10500830) | Tail bounds, sampling without replacement | Record |
 | Joag-Dev and Proschan 1983 | [10.1214/aos/1176346079](https://doi.org/10.1214/aos/1176346079) | Negative association | Record |
+| Chiu, Stoyan, Kendall, Mecke 2013 (book) | [10.1002/9781118658222](https://doi.org/10.1002/9781118658222) | Dilation and the Minkowski sum | Record |
+| Schneider 2013 (book) | [10.1017/CBO9781139003858](https://doi.org/10.1017/CBO9781139003858) | Steiner formula | Record |
 
 ## No DOI
 
@@ -68,4 +70,6 @@ DOIs of the sources cited in the report, for collecting the PDFs into `papers/`.
 10.1214/aoms/1177728178
 10.1080/01621459.1963.10500830
 10.1214/aos/1176346079
+10.1002/9781118658222
+10.1017/CBO9781139003858
 ```
