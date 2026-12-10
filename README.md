@@ -46,7 +46,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `07_random_walk_shapes.py` | Random-walk chains of discs | `random_walk_shapes.csv` |
 | `08_probe_width.py` | Square probes of finite width on disc inclusions: dilation identity, Steiner area, pair moment | `probe_width_checks.csv` |
 | `09_overlap_response.py` | Detection probability as a monotone function of the overlapped share of the probe: effective radius, weighted one- and two-term forms, matched binomial | `overlap_response_effective_radius.csv`, `overlap_response_checks.csv` |
-| `10_overview_figure.py` | Overview figure of the report: design, probes and inclusions in three size classes | `design_overview.png` |
+| `10_overview_figure.py` | Overview figure of the report: design, probes and inclusions in three size classes | `design_overview.png`, `design_overview_miss_probabilities.csv` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 

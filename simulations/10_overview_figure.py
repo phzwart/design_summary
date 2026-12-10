@@ -1,6 +1,8 @@
 """Overview figure for the report: a Poisson-disk design with inclusions of three sizes (columns),
 for a point probe, a probe of finite width with a graded overlap response, and complex shapes (rows).
-Writes design_overview.png into the current folder.
+Each panel carries the probability that one inclusion of its kind goes undetected (all sites measured, no false
+negatives), estimated by simulation on separate designs.
+Writes design_overview.png and design_overview_miss_probabilities.csv into the current folder.
 """
 import numpy as np
 import matplotlib
@@ -11,6 +13,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from collections import defaultdict
 from scipy.spatial import cKDTree
 from scipy.signal import fftconvolve
+from scipy.ndimage import map_coordinates
 
 plt.rcParams.update({"font.size": 9, "axes.titlesize": 9, "axes.labelsize": 9, "legend.fontsize": 8,
                      "xtick.labelsize": 7, "ytick.labelsize": 7, "savefig.dpi": 400, "savefig.bbox": "tight",
@@ -56,6 +59,7 @@ def place(shapes_fn, n, clear, want_hits, tries=4000):
         out = []
         for _ in range(400):
             c = np.array([rng.uniform(clear/2 + 0.1, W - clear/2 - 0.1), rng.uniform(clear/2 + 0.1, H - clear/2 - 0.1)])
+            if c[0] > W - 2.75 - clear/2 and c[1] < 0.62 + clear/2: continue          # keep the corner of the inset free
             if all(np.hypot(*(c - o[0])) >= clear for o in out): out.append((c, shapes_fn(c)))
             if len(out) == n: break
         if len(out) < n: continue
@@ -76,6 +80,38 @@ LAYOUT = {  # (generator, number of inclusions, clearance, hits by a point probe
     (0, 0): (ball(1.0), 2, 2.9, 2), (0, 1): (ball(0.7), 3, 2.0, 2), (0, 2): (ball(0.3), 6, 1.3, 1),
     (1, 0): (ball(1.0), 2, 2.9, 2), (1, 1): (ball(0.7), 3, 2.0, 2), (1, 2): (ball(0.3), 6, 1.3, 1),
     (2, 0): (walk(14, 0.42, 0.42), 2, 3.0, 2), (2, 1): (walk(5, 0.30, 0.38), 3, 2.1, 2), (2, 2): (walk(3, 0.14, 0.16), 6, 1.3, 1)}
+ROWS_PLAIN = ["point probe", "finite probe, graded response", "complex shapes, same probe"]
+# ---- probability that one inclusion of each kind goes undetected, by simulation on separate designs
+def miss_probability(gen, finite, n_shapes, n_place, designs, rs):
+    h = 0.01 if not finite else 0.02; prod_all = []
+    kk_ = np.arange(-WPROBE, WPROBE + h/2, h); KX_, KY_ = np.meshgrid(kk_, kk_); kern_ = (KX_**2 + KY_**2 <= WPROBE**2).astype(float); kern_ /= kern_.sum()
+    for _ in range(n_shapes):
+        discs = np.array(gen(np.zeros(2))); reach = (np.hypot(discs[:, 0], discs[:, 1]) + discs[:, 2]).max() + (WPROBE if finite else 0) + 2*h
+        ax_ = np.arange(-reach, reach + h/2, h); X_, Y_ = np.meshgrid(ax_, ax_, indexing="ij"); m_ = np.zeros_like(X_, bool)
+        for (x, y, r) in discs: m_ |= (X_ - x)**2 + (Y_ - y)**2 <= r*r
+        field = phi(fftconvolve(m_.astype(float), kern_, mode="same")) if finite else m_.astype(float)
+        for pts_, tree_, L_ in designs:
+            c = rs.random((n_place, 2))*L_; th = rs.uniform(0, 2*np.pi, n_place)
+            nbr = tree_.query_ball_point(c, reach*np.sqrt(2)); cnt = np.array([len(v) for v in nbr]); row = np.repeat(np.arange(n_place), cnt)
+            if cnt.sum() == 0: prod_all.append(np.ones(n_place)); continue
+            dl = pts_[np.concatenate([np.asarray(v, int) for v in nbr])] - c[row]; dl -= L_*np.round(dl/L_)
+            u = np.cos(th[row])*dl[:, 0] + np.sin(th[row])*dl[:, 1]; v = -np.sin(th[row])*dl[:, 0] + np.cos(th[row])*dl[:, 1]
+            wv = map_coordinates(field, [(u + reach)/h, (v + reach)/h], order=1 if finite else 0, mode="constant", cval=0.0)
+            logq = np.zeros(n_place); np.add.at(logq, row, np.log1p(-np.clip(wv, 0, 1 - 1e-12))); prod_all.append(np.exp(logq))
+    pr = np.concatenate(prod_all); return pr.mean(), pr.std(ddof=1)/np.sqrt(len(pr))
+layout_state = rng.bit_generator.state   # the miss-probability runs must leave the layout unchanged
+rs = np.random.default_rng(20261220); DES = []
+for _ in range(10):
+    p_ = pd_maximal(30.0, rs); DES.append((p_, cKDTree(p_, boxsize=30.0), 30.0))
+MISS_P = {}
+for (i_, j_), (gen_, _, _, _) in LAYOUT.items():
+    MISS_P[(i_, j_)] = miss_probability(gen_, i_ > 0, 1 if i_ < 2 else 150, 20000 if i_ < 2 else 150, DES, rs)
+import csv
+with open("design_overview_miss_probabilities.csv", "w", newline="") as fh:
+    wr = csv.writer(fh); wr.writerow(["row", "column", "P_miss", "se"])
+    for (i_, j_), (m_, se_) in MISS_P.items(): wr.writerow([ROWS_PLAIN[i_], SIZES[j_][0], f"{m_:.5f}", f"{se_:.5f}"]); print(ROWS_PLAIN[i_], "|", SIZES[j_][0], f"| P_miss = {m_:.4f} ({se_:.4f})")
+rng.bit_generator.state = layout_state
+def fmt(m): return "P(miss) < 0.001" if m < 0.001 else f"P(miss) = {m:.2f}" if m >= 0.095 else f"P(miss) = {m:.3f}"
 INK, MISS, HIT = "#222222", "#B8B8B8", "#3B6FB6"
 cmap = LinearSegmentedColormap.from_list("resp", ["#FFF3E0", "#F4A259", "#B5400B"])
 
@@ -109,6 +145,7 @@ for i in range(3):
             ax.scatter(*sites.T, s=3, c=INK, lw=0, zorder=4)
         ax.set_xlim(0, W); ax.set_ylim(0, H); ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
         for s in ax.spines.values(): s.set_visible(True); s.set_linewidth(0.5); s.set_color("#888888")
+        ax.text(0.985, 0.03, fmt(MISS_P[(i, j)][0]), transform=ax.transAxes, ha="right", va="bottom", fontsize=7, zorder=8, bbox=dict(fc="white", ec="#888888", lw=0.4, pad=1.6, alpha=0.92))
         if i == 0: ax.set_title(SIZES[j][0], fontsize=9, loc="left")
         if j == 0: ax.set_ylabel(ROWS[i], fontsize=9)
 # scale bar: the minimum site distance
@@ -130,4 +167,5 @@ cb.ax.xaxis.set_label_position("top")
 # 3. Top row: a point probe; an inclusion is hit when a site lies inside it.
 # 4. Middle row: the same inclusions under a disc probe of radius 0.2 r_P; shading gives the detection probability of a probe centred at each position, from the overlapped share of the probe through the response fixed by 25 % at 10 % overlap and 90 % at 50 %.
 # 5. Bottom row: unions of equal discs on random-walk centres, under the same probe and response.
+# 6. The number in each panel is the probability that one inclusion of that kind is missed, from 200 000 random placements on ten further designs (1 500 on each of 150 shapes in the bottom row), with all sites measured and no false negatives.
 fig.savefig("design_overview.png")

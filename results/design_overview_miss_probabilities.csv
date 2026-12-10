@@ -1,0 +1,10 @@
+row,column,P_miss,se
+point probe,Large: always hit,0.00000,0.00000
+point probe,Middle: approximate,0.11681,0.00072
+point probe,Small: exact,0.80697,0.00088
+"finite probe, graded response",Large: always hit,0.00028,0.00000
+"finite probe, graded response",Middle: approximate,0.05006,0.00035
+"finite probe, graded response",Small: exact,0.69100,0.00087
+"complex shapes, same probe",Large: always hit,0.00176,0.00005
+"complex shapes, same probe",Middle: approximate,0.22812,0.00071
+"complex shapes, same probe",Small: exact,0.82283,0.00066
