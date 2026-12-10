@@ -316,8 +316,6 @@ Simulation: 2000 campaigns, one three-level hierarchy as above placed in a perio
 
 Refining each shape one level finer than its own index finds the innermost shape in 98.3 % of campaigns with 191 sites, against 99.0 % with the 6446 sites of the full finest level: 34 times fewer sites for 99.3 % of the detection. A single design of 191 sites would find it in 5.6 % of campaigns, a gain of 18 in probability at equal budget. The number of sites varies by 7 % between campaigns, so the budget is close to fixed in advance: the coarse level is its constant part, and the refinement scales with the size of what is found.
 
-The parts of this search are established. Measuring the neighbours of a unit that meets a condition is adaptive cluster sampling ([Thompson 1990](https://doi.org/10.1080/01621459.1990.10474975)) (not read in full), where the sites spent on the rim of a cluster are known as edge units ([Brown, Salehi, Moradi 2008](https://doi.org/10.1007/s10144-008-0089-1)) (not read in full). Gains of sequential refinement over any fixed sample are proven for sparse signals in noise ([Haupt, Castro, Nowak 2011](https://doi.org/10.1109/TIT.2011.2162269)) (not read in full), and tree searches over a hierarchy are analysed in [Davenport and Arias-Castro 2012](https://doi.org/10.1109/isit.2012.6283595), [Wang, Cohen, Zhao 2021](https://doi.org/10.1109/tit.2020.3041780) and [Meinshausen, Bickel, Rice 2009](https://doi.org/10.1214/08-AOAS180) (none read in full). Those studies aim at unbiased population estimates or at noise limits. The combination treated here, nested shapes as targets on a hierarchical space-filling design with the detection probability of each stage taken from geometry, was not found in a first search.
-
 Figure 3 follows one campaign level by level under the rule of the fourth row.
 
 <figure>
@@ -336,6 +334,8 @@ A probe of finite width fits the same rule. Each measurement reports the deepest
 | 0.20                        | 213 ± 14       | 0.999           | 1.000        | 30 ×        | 0.146                       |
 
 A wider probe raises the detection at every stage, so fewer campaigns are lost at the coarse level, at the cost of some further sites around the dilated shapes. The saving in sites stays near thirty. The gain over a single design of equal budget falls from 18 to 7, since the wider probe helps the single design as well.
+
+The parts of this search are established. Measuring the neighbours of a unit that meets a condition is adaptive cluster sampling ([Thompson 1990](https://doi.org/10.1080/01621459.1990.10474975)) (not read in full), where the sites spent on the rim of a cluster are known as edge units ([Brown, Salehi, Moradi 2008](https://doi.org/10.1007/s10144-008-0089-1)) (not read in full). Gains of sequential refinement over any fixed sample are proven for sparse signals in noise ([Haupt, Castro, Nowak 2011](https://doi.org/10.1109/TIT.2011.2162269)) (not read in full), and tree searches over a hierarchy are analysed in [Davenport and Arias-Castro 2012](https://doi.org/10.1109/isit.2012.6283595), [Wang, Cohen, Zhao 2021](https://doi.org/10.1109/tit.2020.3041780) and [Meinshausen, Bickel, Rice 2009](https://doi.org/10.1214/08-AOAS180) (none read in full). Those studies aim at unbiased population estimates or at noise limits. The combination treated here, nested shapes as targets on a hierarchical space-filling design with the detection probability of each stage taken from geometry, was not found in a first search.
 
 ## Number found among n inclusions
 

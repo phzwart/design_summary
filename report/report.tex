@@ -1140,26 +1140,6 @@ number of sites varies by 7 \% between campaigns, so the budget is close
 to fixed in advance: the coarse level is its constant part, and the
 refinement scales with the size of what is found.
 
-The parts of this search are established. Measuring the neighbours of a
-unit that meets a condition is adaptive cluster sampling
-(\href{https://doi.org/10.1080/01621459.1990.10474975}{Thompson 1990})
-(not read in full), where the sites spent on the rim of a cluster are
-known as edge units
-(\href{https://doi.org/10.1007/s10144-008-0089-1}{Brown, Salehi, Moradi
-2008}) (not read in full). Gains of sequential refinement over any fixed
-sample are proven for sparse signals in noise
-(\href{https://doi.org/10.1109/TIT.2011.2162269}{Haupt, Castro, Nowak
-2011}) (not read in full), and tree searches over a hierarchy are
-analysed in \href{https://doi.org/10.1109/isit.2012.6283595}{Davenport
-and Arias-Castro 2012},
-\href{https://doi.org/10.1109/tit.2020.3041780}{Wang, Cohen, Zhao 2021}
-and \href{https://doi.org/10.1214/08-AOAS180}{Meinshausen, Bickel, Rice
-2009} (none read in full). Those studies aim at unbiased population
-estimates or at noise limits. The combination treated here, nested
-shapes as targets on a hierarchical space-filling design with the
-detection probability of each stage taken from geometry, was not found
-in a first search.
-
 Figure 3 follows one campaign level by level under the rule of the
 fourth row.
 
@@ -1222,6 +1202,26 @@ are lost at the coarse level, at the cost of some further sites around
 the dilated shapes. The saving in sites stays near thirty. The gain over
 a single design of equal budget falls from 18 to 7, since the wider
 probe helps the single design as well.
+
+The parts of this search are established. Measuring the neighbours of a
+unit that meets a condition is adaptive cluster sampling
+(\href{https://doi.org/10.1080/01621459.1990.10474975}{Thompson 1990})
+(not read in full), where the sites spent on the rim of a cluster are
+known as edge units
+(\href{https://doi.org/10.1007/s10144-008-0089-1}{Brown, Salehi, Moradi
+2008}) (not read in full). Gains of sequential refinement over any fixed
+sample are proven for sparse signals in noise
+(\href{https://doi.org/10.1109/TIT.2011.2162269}{Haupt, Castro, Nowak
+2011}) (not read in full), and tree searches over a hierarchy are
+analysed in \href{https://doi.org/10.1109/isit.2012.6283595}{Davenport
+and Arias-Castro 2012},
+\href{https://doi.org/10.1109/tit.2020.3041780}{Wang, Cohen, Zhao 2021}
+and \href{https://doi.org/10.1214/08-AOAS180}{Meinshausen, Bickel, Rice
+2009} (none read in full). Those studies aim at unbiased population
+estimates or at noise limits. The combination treated here, nested
+shapes as targets on a hierarchical space-filling design with the
+detection probability of each stage taken from geometry, was not found
+in a first search.
 
 \hypertarget{number-found-among-n-inclusions}{%
 \section{Number found among n
