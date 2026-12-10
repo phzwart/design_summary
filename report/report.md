@@ -33,6 +33,10 @@ Figure 1 summarises what is treated. Its columns are the three regimes of inclus
 <figcaption aria-hidden="true">Detection on one Poisson-disk design for inclusions of radius 1.0, 0.7 and 0.3 r_P (columns). Top: point probe; an inclusion is hit when a site lies inside it. Middle: disc probe of radius 0.2 r_P; shading gives the detection probability of a probe centred at that position. Bottom: unions of discs under the same probe; column labels denote size class. Each panel gives the probability that one inclusion of its kind is missed, with all sites measured and no false negatives, from simulation on ten further designs; the shapes in the bottom row are smaller in area than the discs above them. The bar marks r_P.</figcaption>
 </figure>
 
+An accountable experiment states before the campaign what it will deliver, and holds itself to that statement. Two parts enter such a statement. The statistical part bounds the error of decisions taken on measured data, such as the share of sites skipped in error. The geometric part, treated here, concerns what the sites can reach at all. An inclusion that no probe touches leaves no trace in the data, so no model, classifier or analysis applied afterwards can recover it.
+
+The probabilities in this report are therefore limits of capability. Under the stated assumptions (sites fixed before measurement, inclusions placed independently of the sites, a known probe footprint) the hit probability of the dilated inclusion bounds from above the detection probability of any system that works from those measurements, whatever its steering model or analysis. The find probability is the value reached when the probe response is as stated. Both numbers are geometric, available before the first measurement, and can be reported per level of a staged design next to the statistical guarantees of the campaign.
+
 **Preparation.** The report was prepared with the assistance of Claude (Anthropic). Derivations, simulation code, literature search and drafting were produced by the model under the direction of the author; each formula in the appendix marked as tested was checked by the simulations listed, and the Sources table states how far each reference was read.
 
 ## Problem and definitions
@@ -273,6 +277,28 @@ For the example response at q = 1 and r = 0.6 r_P, where up to four probes overl
 
 The response was taken as a function of overlapped footprint share only, for disc probes and disc inclusions. A response that weights the footprint unevenly, such as a beam profile, enters the same formulas through its own weight function and was not run.
 
+## Nested shapes
+
+Many targets are hierarchical: a region of interest holds a smaller feature, which holds a smaller one again. Let S_1 ⊃ S_2 ⊃ … ⊃ S_M be such a hierarchy and D the deepest level that a design reaches, D = 0 when the outermost shape is missed.
+
+- **One design.** A site inside S_m lies inside every outer level, so hits are nested and P(D ≥ m) equals the hit probability of S_m alone. Each level is computed from its own area and G by the results above, and P(D = m) follows by subtraction. The hierarchy adds no term of its own.
+
+- **Conditional reach.** Given that level m is reached, the chance that the same design reaches level m + 1 is the ratio of the two hit probabilities, close to the area ratio \|S_m+1\|/\|S_m\| once S_m holds one site at most. With one design the innermost level is found with probability near λ\|S_M\|, as if the outer levels were absent.
+
+- **Finite probe.** Each level is treated with its own weight function, as in the section on probes.
+
+Simulation: 100 hierarchies of three levels on Poisson-disk designs in d = 2, 4000 placements each. Every level is a union of equal discs on random-walk centres kept inside the level above (14, 8 and 5 discs of radius 0.42, 0.18 and 0.07 r_P). Areas are in units of r_P², and the prediction is the two-term form where the pair moment is below 0.25 and the matched binomial otherwise.
+
+| Level | Area  | Hit probability | Prediction | P(D = level) | Reach of next level, given this one | Find, probe w = 0.2 r_P |
+|:------|:------|:----------------|:-----------|:-------------|:------------------------------------|:------------------------|
+| 1     | 3.15  | 0.991           | 0.974      | 0.740        | 0.25                                | 0.998                   |
+| 2     | 0.366 | 0.251           | 0.251      | 0.222        | 0.12                                | 0.392                   |
+| 3     | 0.042 | 0.029           | 0.029      | 0.029        |                                     | 0.068                   |
+
+The outermost shape is missed in 0.9 % of placements. Levels 2 and 3 agree with the prediction within simulation noise (root-mean-square difference per hierarchy 0.006 and 0.003, at standard errors 0.007 and 0.003); for level 1, near certain detection, the binomial is low by 0.02. The conditional reach 0.12 of level 3 compares with the area ratio 0.11. The finite probe with the graded response of the previous section raises the innermost level from 0.029 to 0.068, predicted 0.068 by the one-term form.
+
+The second statement carries a design consequence. A single design that finds the innermost level needs a site density near 1/\|S_M\| over the whole domain of volume V, so of order V/\|S_M\| sites. A staged campaign that refines only inside the level already found needs of order V/\|S_1\| + \|S_1\|/\|S_2\| + … + \|S_M−1\|/\|S_M\| sites, a sum of ratios in place of their product. For the hierarchy above in a domain of 100 \|S_1\| the two counts are of order 7500 and 120. This estimate assumes that a hit reveals the extent of the level found; it was derived, and has not been simulated.
+
 ## Number found among n inclusions
 
 A campaign needs a statement of the form: at least x of n inclusions are found with probability 1 − δ. Disjoint inclusions share no sites, so with each site measured independently their detections are independent given the design and the positions, and the number found X is a sum of independent indicators.
@@ -305,6 +331,8 @@ The results rest on simulation with designs generated for this study, and severa
 - **Shapes.** Unions of equal discs in d = 2 only; mixed radii and d ≥ 3 follow from the same two numbers and were not run. The ordering between the Poisson value and the equal-area disc is an observation with no proof.
 
 - **Probe response.** The overlap response was tested for disc probes on disc inclusions in d = 2 with one family of response functions. Uneven footprints, other shapes and d ≥ 3 follow the same formulas and were not run. Beyond the exact regime the weighted forms are approximations whose error was measured only in these cases.
+
+- **Nested shapes.** One family of three-level hierarchies was run. The site counts for staged refinement are an order-of-magnitude argument and await simulation, including the case where a hit shows only part of the level found.
 
 - **Higher moments.** The third and fourth binomial moments were read from simulated counts. Computing them from the design needs triple and quadruple overlaps of balls.
 
