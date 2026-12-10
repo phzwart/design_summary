@@ -1,0 +1,4 @@
+strategy,sites,P_find,rounds,sites_sd,sites_median,se,sites_saved_factor
+all of the finest level measured,6242.375,0.9895,1.0,,,,
+"deepest shape found is refined, stop on hit, ratio sqrt(2)",134.463,0.9895,5.3395,18.631188679088563,133.0,0.0022792268425937726,46.42448108401568
+"deepest shape found is refined, stop on hit, ratio 2",144.7005,0.9895,3.398,32.63829696789467,145.0,0.0022792268425937726,43.13996841752447
