@@ -331,7 +331,27 @@ def figure_hit_curves():
     num("figures/hit_curves_by_dimension.png", same and h.d.nunique() == 6 and (ROOT / "jsr-paper/figures/hit_curves_by_dimension.png").exists(),
         "text", note="six curves; the plotted values equal the simulated hit probabilities of scripts 01 and 04")
 
-@block("Section 3.8: share of scans without a hit against the binomial value", "simulations/19_null_scan_exclusion.py",
+@block("Figure 4 and Section 3.8: cost of the staged search against the area ratios", "simulations/21_staged_search_ratio_law.py",
+       r"staged_search_ratio_law\.csv")
+def ratio_law():
+    t = csv("staged_search_ratio_law.csv").set_index("config")
+    num("Eight", len(t) == 8, "text", note="combinations of ratios")
+    num("800", t.campaigns.iloc[0], "int", note="campaigns per combination")
+    num("found in every campaign", bool((t.found == 1).all()), "text", note="share of campaigns that found the innermost disc is 1 in every combination")
+    num("0.05", (t.ratio_to_law - 1).abs().max(), "le", note="largest relative distance of the measured sites from the law with rim")
+    rim = ((t.law_with_rim - t.law_leading) / (2 * np.pi * t.sum_sqrt_ratios)).mean()
+    num("0.80", rim, note="rim constant")
+    for shown, cfg in (("682", "1 stage"), ("155", "2 stages"), ("119", "3 stages"), ("113", "4 stages")):
+        num(shown, t.loc[cfg, "sites"], note=f"sites, {cfg}, overall ratio 256")
+    num("11\\,200", abs(t[t.overall_ratio.round() == 256].full_grid_sites.mean() - 11200) < 150, "text",
+        note=f"single design at the finest distance: {t[t.overall_ratio.round() == 256].full_grid_sites.mean():.0f} sites")
+    num("242", t.loc["4 then 64", "sites"], note="sites, ratios 4 then 64")
+    num("in either order", abs(t.loc["64 then 4", "sites"] - t.loc["4 then 64", "sites"]) < 2, "text", note=f"64 then 4: {t.loc['64 then 4', 'sites']:.0f} sites")
+    num("figures/staged_search_ratio_law.png", (ROOT / "jsr-paper/figures/staged_search_ratio_law.png").exists(), "text", note="figure file present")
+
+
+
+@block("Section 3.9: share of scans without a hit against the binomial value", "simulations/19_null_scan_exclusion.py",
        r"null_scan_check\.csv")
 def null_scan_check():
     c = csv("found_count_campaigns.csv")
@@ -348,7 +368,7 @@ def null_scan_check():
     num("null_scan_check", np.allclose(stored.excess_se.values, excess), "text", note="stored table equals the recomputation")
 
 
-@block("Figure 4 and Section 3.8: upper limits after a null scan", "simulations/19_null_scan_exclusion.py",
+@block("Figure 5 and Section 3.9: upper limits after a null scan", "simulations/19_null_scan_exclusion.py",
        r"null_scan_exclusion\.csv")
 def null_scan_exclusion():
     h = csv("hit_curves_by_dimension.csv")
@@ -364,7 +384,7 @@ def null_scan_exclusion():
         and (ROOT / "jsr-paper/figures/null_scan_exclusion.png").exists(), "text",
         note="the plotted limits equal the recomputation from the hit probabilities of Fig. 2")
 
-@block("Figure 5a and Section 3.9: bound for sites placed at any distance", "simulations/20_free_sampler_bound_and_levels.py",
+@block("Figure 6a and Section 3.10: bound for sites placed at any distance", "simulations/20_free_sampler_bound_and_levels.py",
        r"free_sampler_bound\.csv")
 def free_sampler_bound():
     a = csv("free_sampler_bound.csv")
@@ -381,7 +401,7 @@ def free_sampler_bound():
         note="figure file present")
 
 
-@block("Figure 5b and Section 3.8: null-scan limit level by level", "simulations/20_free_sampler_bound_and_levels.py",
+@block("Figure 6b and Section 3.9: null-scan limit level by level", "simulations/20_free_sampler_bound_and_levels.py",
        r"exclusion_by_level\.csv")
 def exclusion_by_level():
     b = csv("exclusion_by_level.csv")

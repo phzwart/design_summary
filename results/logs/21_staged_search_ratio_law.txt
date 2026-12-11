@@ -1,0 +1,20 @@
+done: 1 stage
+done: 2 stages
+done: 3 stages
+done: 4 stages
+done: 4 then 64
+done: 64 then 4
+done: overall 16
+done: overall 64
+site density rho = 0.687 per minimum distance squared; rim constant c = 0.801
+                                     sweep     config                   ratios   sites  sites_sd  found  full_grid_sites  speed_up  law_leading  law_with_rim  ratio_to_law
+       number of stages, overall ratio 256    1 stage                      256 681.630     6.900    1.0         11193.25    16.421      596.582       677.115         1.007
+       number of stages, overall ratio 256   2 stages                  16 x 16 155.375     3.846    1.0         11181.50    71.965      113.051       153.317         1.013
+       number of stages, overall ratio 256   3 stages 6.3496 x 6.3496 x 6.3496 118.600     3.687    1.0         11118.25    93.746       85.094       123.144         0.963
+       number of stages, overall ratio 256   4 stages            4 x 4 x 4 x 4 113.245     3.733    1.0         11449.50   101.104       78.513       118.779         0.953
+split of overall ratio 256 over two stages  4 then 64                   4 x 64 241.814     4.546    1.0         11176.25    46.218      190.761       241.094         1.003
+split of overall ratio 256 over two stages  64 then 4                   64 x 4 240.938     4.733    1.0         11433.25    47.453      190.761       241.094         0.999
+           overall ratio, two equal stages overall 16                    4 x 4  78.248     3.196    1.0           713.75     9.122       61.244        81.377         0.962
+           overall ratio, two equal stages overall 64                    8 x 8 106.424     3.195    1.0          2791.50    26.230       78.513       106.986         0.995
+measured sites over the law with rim: 0.953 to 1.013
+found in every campaign: True; lowest share found 1.0000
