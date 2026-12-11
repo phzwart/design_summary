@@ -358,6 +358,7 @@ def null_scan_exclusion():
     num("3", up(0.5), "int", note="largest number of discs of radius 0.5 r_P left at 95 %")
     num("0.8", min(r for r in h.index if all(up(q) == 0 for q in h.index if q >= r)), note="smallest tabulated radius from which a single disc is excluded at 95 %")
     num("3.0", -np.log(0.05), note="-ln(0.05), the limit on the covered share times N")
+    num("3.00", -np.log(0.05), note="-ln(0.05), to two decimals, in the appendix derivation")
     stored = csv("null_scan_exclusion.csv").set_index("radius")
     num("figures/null_scan_exclusion.png", all(stored.n_upper_95.loc[r] == up(r) for r in h.index)
         and (ROOT / "jsr-paper/figures/null_scan_exclusion.png").exists(), "text",

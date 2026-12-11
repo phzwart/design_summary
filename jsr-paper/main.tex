@@ -291,7 +291,7 @@ The same rule applies to nested inclusions: at each level the contact neighbours
 
 \subsection{A scan without a hit}
 
-A scan that finds nothing still has to be reported, and the detection probabilities turn that outcome into a limit on what the sample can hold. For $n$ disjoint inclusions that are each hit with probability $p$, the binomial comparison of Section~\ref{sec:found} bounds the chance of a scan without a hit by $(1-p)^n$. A null scan therefore excludes, at confidence $1-\alpha$, every $n$ with $(1-p)^n < \alpha$. The largest number that remains is $\ln\alpha/\ln(1-p)$, close to $3/p$ at 95\,\% confidence, which is the rule of three for a zero count \cite{hanley1983}. In the campaigns of Section~\ref{sec:found} the share of scans without a hit lay at or below $(1-p)^n$ in 21 of 24 combinations and exceeded it by at most 0.9 standard errors in the others\chk{null_scan_check}.
+A scan that finds nothing still has to be reported, and the detection probabilities turn that outcome into a limit on what the sample can hold. For $n$ disjoint inclusions that are each hit with probability $p$, the binomial comparison of Section~\ref{sec:found} bounds the chance of a scan without a hit by $(1-p)^n$. A null scan therefore excludes, at confidence $1-\alpha$, every $n$ with $(1-p)^n < \alpha$. The largest number that remains is $\ln\alpha/\ln(1-p)$, at most $3/p$ at 95\,\% confidence. This is the rule of three for a zero count \cite{hanley1983}; its derivation for the present setting is given in Appendix~\ref{app:formulas}. In the campaigns of Section~\ref{sec:found} the share of scans without a hit lay at or below $(1-p)^n$ in 21 of 24 combinations and exceeded it by at most 0.9 standard errors in the others\chk{null_scan_check}.
 
 \begin{figure}
 \includegraphics[width=\columnwidth]{figures/null_scan_exclusion.png}
@@ -355,6 +355,18 @@ b_{2,\varphi} = \frac{\lambda^2}{2}\iint g(x-y)\,\varphi(o(x))\,\varphi(o(y))\,d
 Number found among $n$ disjoint inclusions with single-inclusion find probability $p$:
 \begin{equation}
 P(X \ge x) \ge P\big(\mathrm{Bin}(n,p) \ge x\big) .
+\end{equation}
+Scan without a hit. With $x = 1$ the bound above reads
+\begin{equation}
+P(X = 0) \le (1-p)^n .
+\end{equation}
+A number $n$ of inclusions is excluded at confidence $1-\alpha$ when $(1-p)^n < \alpha$, so that the largest number left by a scan without a hit is
+\begin{equation}
+n_{\max} = \left\lfloor \frac{\ln\alpha}{\ln(1-p)} \right\rfloor \le \frac{-\ln\alpha}{p} ,
+\end{equation}
+where the inequality follows from $-\ln(1-p) \ge p$ for $0 \le p < 1$. At $\alpha = 0.05$, $-\ln\alpha = 3.00$\chk{null_scan_exclusion}, which gives the rule of three, $n_{\max} \le 3/p$ \cite{hanley1983}. In the exact range, $p = N|S|/V$, and the share of the domain covered by the inclusions that remain obeys
+\begin{equation}
+\frac{n_{\max}|S|}{V} \le \frac{-\ln\alpha}{N} .
 \end{equation}
 
 
