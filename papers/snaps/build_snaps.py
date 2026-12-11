@@ -70,6 +70,13 @@ SNAPS = {
           "jsr-paper/main.tex, Introduction",
           "The sentence continues with Poisson disk sampling as the coverage-based design meant, and the source defines its space-filling designs through a pair correlation function with an empty disc around each point.")],
     ),
+    "lisi2021": (
+        "https://arxiv.org/abs/2002.02289v1",
+        "Our experiments reveal large areas with homogeneous twist angle",
+        [("claim", "In photoemission, an area of uniform twist angle lies inside a twisted bilayer inside a stacked device: an instance of nested heterogeneity.",
+          "jsr-paper/main.tex, Introduction",
+          "The source maps twisted bilayer graphene devices (a van der Waals stack on hBN) with nano-ARPES and reports that the flat band is found in areas of homogeneous twist angle; it also states that open devices have not matched the twist-angle homogeneity of encapsulated ones, so such areas are sub-regions of the bilayer.")],
+    ),
 }
 
 

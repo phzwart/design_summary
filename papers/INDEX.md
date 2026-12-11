@@ -42,3 +42,5 @@ The open-copy column lists a free copy where OpenAlex or arXiv gives one (publis
 | `bleuet2008` | 2008 | https://doi.org/10.1038/nmat2168 | none found | `bleuet2008.pdf` | yes | not read in full |
 | `liebi2015` | 2015 | https://doi.org/10.1038/nature16056 | https://www.dora.lib4ri.ch/psi/dload/psi:7553/PDF2/view | `liebi2015.pdf` | yes | not read in full |
 | `kelly1956` | 1956 | https://doi.org/10.1002/j.1538-7305.1956.tb03809.x | none found | `kelly1956.pdf` | yes | not read in full |
+| `valdespino2018` | 2018 | https://doi.org/10.3389/fmicb.2018.00510 | https://www.frontiersin.org/articles/10.3389/fmicb.2018.00510/full | `valdespino2018.pdf` | yes | infrared section read through a fetch summary; no PDF here |
+| `lisi2021` | 2021 | https://doi.org/10.1038/s41567-020-01041-x | https://arxiv.org/abs/2002.02289 | `lisi2021.pdf` | yes | abstract and cited passage read; snap `snaps/lisi2021.jsonld` |

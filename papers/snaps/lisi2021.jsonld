@@ -1,0 +1,53 @@
+{
+  "@context": "context.jsonld",
+  "@graph": [
+    {
+      "@id": "plan:source-snaps",
+      "@type": "prov:Plan",
+      "name": "source snaps for the manuscript",
+      "prompt_digest": "53bd8ebed6a5d74684d6fce1f80f395b8c60b43c6dbf7ff27f268b570bea6758",
+      "schema_digest": "e1c54ac8a388c820f0e34131f5ab3613eb9d181751cc74c7919f02cece991769",
+      "agent": "claude-fable-5-2"
+    },
+    {
+      "@id": "evi:lisi2021-quote",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "quote",
+      "agent": "claude-fable-5-2",
+      "source": {
+        "uri": "https://arxiv.org/abs/2002.02289v1",
+        "sha256": "535444f37640c2debfcb93f17d8b7ee8754ef7dd10ec697fa331ee3be66fa855"
+      },
+      "target": {
+        "hasSource": "https://arxiv.org/abs/2002.02289v1",
+        "selector": {
+          "@type": "oa:TextQuoteSelector",
+          "exact": "Our experiments reveal large areas with homogeneous twist angle",
+          "prefix": "rge neutrality. ",
+          "suffix": " that support a "
+        }
+      }
+    },
+    {
+      "@id": "ent:lisi2021-claim",
+      "@type": "prov:Entity",
+      "plan": "plan:source-snaps",
+      "how": "derived",
+      "agent": "claude-fable-5-2",
+      "summary": "In photoemission, an area of uniform twist angle lies inside a twisted bilayer inside a stacked device: an instance of nested heterogeneity. (Stated in jsr-paper/main.tex, Introduction.)",
+      "rationale": "The source maps twisted bilayer graphene devices (a van der Waals stack on hBN) with nano-ARPES and reports that the flat band is found in areas of homogeneous twist angle; it also states that open devices have not matched the twist-angle homogeneity of encapsulated ones, so such areas are sub-regions of the bilayer."
+    },
+    {
+      "@id": "act:lisi2021-claim-support",
+      "@type": "prov:Activity",
+      "plan": "plan:source-snaps",
+      "kind": "support",
+      "performed_by": "claude-fable-5-2",
+      "used": [
+        "evi:lisi2021-quote",
+        "ent:lisi2021-claim"
+      ]
+    }
+  ]
+}
