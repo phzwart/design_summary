@@ -180,6 +180,7 @@ $r$ & $r/w$ & Any overlap & Example response & Threshold near $o = 0.5$ \\
 In simulation the weighted one-term form held in all 81 cases in which the dilated inclusion had diameter at most $\rP$, with a largest deviation of 1.4 standard errors\chk{overlap_response_checks}. Beyond that range the weighted two-term form stayed within 0.01 of the simulated value for the example response.
 
 \subsection{Number found among several inclusions}
+\label{sec:found}
 
 A campaign usually faces more than one feature, and a statement on the number found is required. For $n$ disjoint inclusions the number found is at least as large, in distribution, as a binomial count with $n$ trials and the single-inclusion find probability, following the comparison of sums of independent indicators with the binomial distribution \cite{hoeffding1956}\nr\ and negative association under sampling without replacement \cite{joagdev1983}\nr. In simulation over 24 combinations of design size, inclusion size and measured share, the observed lower tail lay below the binomial tail in 17 and exceeded it by at most 0.9 standard errors in the others\chk{number_found}.
 
@@ -287,6 +288,18 @@ Ratio $\sqrt{2}$ per level & $134 \pm 19$ & 0.990 & 5.3 & 46$\times$ \\
 
 The same rule applies to nested inclusions: at each level the contact neighbours of the sites of the deepest shape found so far are measured, a level at which nothing has been found is measured in full, and the search stops when the innermost shape is hit. No threshold has to be chosen. In 2000 campaigns on the domain of Table~\ref{tab:staged} this search found the innermost shape as often as the full finest level, in 99.0\,\% of campaigns, with 134 sites for the $\sqrt{2}$ ladder and 145 for halving, against 6242 for the full level (Table~\ref{tab:stoponhit}b). The paired difference between the two ladders was $10.2 \pm 0.5$ sites, and the spread between campaigns was smaller for $\sqrt{2}$. The finer ladder needed 5.3 rounds on average against 3.4.
 
+
+\subsection{A scan without a hit}
+
+A scan that finds nothing still has to be reported, and the detection probabilities turn that outcome into a limit on what the sample can hold. For $n$ disjoint inclusions that are each hit with probability $p$, the binomial comparison of Section~\ref{sec:found} bounds the chance of a scan without a hit by $(1-p)^n$. A null scan therefore excludes, at confidence $1-\alpha$, every $n$ with $(1-p)^n < \alpha$. The largest number that remains is $\ln\alpha/\ln(1-p)$, close to $3/p$ at 95\,\% confidence, which is the rule of three for a zero count \cite{hanley1983}. In the campaigns of Section~\ref{sec:found} the share of scans without a hit lay at or below $(1-p)^n$ in 21 of 24 combinations and exceeded it by at most 0.9 standard errors in the others\chk{null_scan_check}.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/null_scan_exclusion.png}
+\caption{Largest number of disjoint discs that a scan without a hit leaves possible, against the disc radius in units of the minimum site distance $\rP$, for a maximal Poisson-disk design in two dimensions at three confidence levels. Computed from the simulated hit probabilities of Fig.~\ref{fig:curves}.\protect\chk{null_scan_exclusion}}
+\label{fig:exclusion}
+\end{figure}
+
+For discs on a maximal Poisson-disk design in two dimensions the limit depends on the radius in units of $\rP$ alone (Fig.~\ref{fig:exclusion}). At 95\,\% confidence a null scan leaves at most 20 discs of radius $0.25\,\rP$ and at most 3 of radius $0.5\,\rP$, and from $0.8\,\rP$ upward it excludes a single disc\chk{null_scan_exclusion}. Inside the exact range, where $p = N|S|/V$, the limit takes a form free of the inclusion size: the inclusions that remain cover a share of the domain below $-\ln\alpha/N$, or $3.0/N$ at 95\,\% confidence\chk{null_scan_exclusion}. The limit rests on inclusions placed independently of the sites and on detection of every inclusion that is touched; for a graded response the find probability takes the place of $p$. Each finer level of a hierarchical design raises $p$ at a given size and lowers the curve, so that a staged campaign can state after every level what it has ruled out.
 
 \section{Discussion}
 

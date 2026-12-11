@@ -331,6 +331,39 @@ def figure_hit_curves():
     num("figures/hit_curves_by_dimension.png", same and h.d.nunique() == 6 and (ROOT / "jsr-paper/figures/hit_curves_by_dimension.png").exists(),
         "text", note="six curves; the plotted values equal the simulated hit probabilities of scripts 01 and 04")
 
+@block("Section 3.8: share of scans without a hit against the binomial value", "simulations/19_null_scan_exclusion.py",
+       r"null_scan_check\.csv")
+def null_scan_check():
+    c = csv("found_count_campaigns.csv")
+    rows = []
+    for (n, f, mode, r), g in c.groupby(["n", "f", "mode", "r"]):
+        p = g.X_disjoint.mean() / n
+        p0 = (1 - p) ** n
+        rows.append(((g.X_disjoint == 0).mean() - p0) / np.sqrt(p0 * (1 - p0) / len(g)))
+    excess = np.array(rows)
+    stored = csv("null_scan_check.csv")
+    num("24", len(excess), "int", note="combinations")
+    num("21", (excess <= 0).sum(), "int", note="combinations with the null share at or below (1 - p)^n")
+    num("0.9", excess.max(), "le", note="largest excess of the null share, in standard errors")
+    num("null_scan_check", np.allclose(stored.excess_se.values, excess), "text", note="stored table equals the recomputation")
+
+
+@block("Figure 4 and Section 3.8: upper limits after a null scan", "simulations/19_null_scan_exclusion.py",
+       r"null_scan_exclusion\.csv")
+def null_scan_exclusion():
+    h = csv("hit_curves_by_dimension.csv")
+    h = h[h.d == 2].set_index("r").hit_probability
+    up = lambda r, a=0.05: int(np.floor(np.log(a) / np.log(1 - h.loc[r]) + 1e-9)) if h.loc[r] < 1 else 0
+    num("20", up(0.25), "int", note="largest number of discs of radius 0.25 r_P left at 95 %")
+    num("3", up(0.5), "int", note="largest number of discs of radius 0.5 r_P left at 95 %")
+    num("0.8", min(r for r in h.index if all(up(q) == 0 for q in h.index if q >= r)), note="smallest tabulated radius from which a single disc is excluded at 95 %")
+    num("3.0", -np.log(0.05), note="-ln(0.05), the limit on the covered share times N")
+    stored = csv("null_scan_exclusion.csv").set_index("radius")
+    num("figures/null_scan_exclusion.png", all(stored.n_upper_95.loc[r] == up(r) for r in h.index)
+        and (ROOT / "jsr-paper/figures/null_scan_exclusion.png").exists(), "text",
+        note="the plotted limits equal the recomputation from the hit probabilities of Fig. 2")
+
+
 
 @block("Discussion: share of last-level sites on the rim, campaign of Fig. 3", "simulations/14_staged_search_figure.py",
        r"staged_search_example_counts\.csv")
