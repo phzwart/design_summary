@@ -364,6 +364,36 @@ def null_scan_exclusion():
         and (ROOT / "jsr-paper/figures/null_scan_exclusion.png").exists(), "text",
         note="the plotted limits equal the recomputation from the hit probabilities of Fig. 2")
 
+@block("Figure 5a and Section 3.9: bound for sites placed at any distance", "simulations/20_free_sampler_bound_and_levels.py",
+       r"free_sampler_bound\.csv")
+def free_sampler_bound():
+    a = csv("free_sampler_bound.csv")
+    num("700", a.n.max(), "int", note="sites per sequence")
+    num("3.9", a.largest_excess_se.max(), "le", note="largest excess over the bound, in standard errors of the sampled disc positions")
+    lad = a[(a.strategy == "Poisson-disk ladder") & (a.n <= 150)]
+    num("0.015", (lad.hit_mean / lad.bound - 1).abs().max(), "le", note="largest relative distance of the ladder from the bound, N up to 150")
+    last = a[a.n == 700].set_index("strategy")
+    ratio = last.hit_mean / last.bound
+    num("0.95", ratio["farthest point"], note="farthest point, share of the bound at 700 sites")
+    num("0.75", ratio["uniform random"], note="uniform random, share of the bound at 700 sites")
+    num("0.23", ratio["random walk"], note="random walk, share of the bound at 700 sites")
+    num("figures/free_sampler_bound_and_levels.png", (ROOT / "jsr-paper/figures/free_sampler_bound_and_levels.png").exists(), "text",
+        note="figure file present")
+
+
+@block("Figure 5b and Section 3.8: null-scan limit level by level", "simulations/20_free_sampler_bound_and_levels.py",
+       r"exclusion_by_level\.csv")
+def exclusion_by_level():
+    b = csv("exclusion_by_level.csv")
+    num("five", b.level.nunique() == 5, "text", note="levels")
+    piv = b.pivot(index="radius", columns="level", values="n_upper_95")
+    first = lambda k: min(r for r in piv.index if all(piv.loc[q, k] == 0 for q in piv.index if q >= r))
+    num("0.78", first(0), note="coarsest level: smallest radius from which a single disc is excluded")
+    num("0.20", first(4), note="finest level: smallest radius from which a single disc is excluded")
+    hp = b.pivot(index="radius", columns="level", values="hit_probability")
+    num("rose from each level to the next", bool((np.diff(hp.values, axis=1) >= 0).all()), "text",
+        note="mean hit probability does not fall from a level to the next at any radius; the per-design statement is in the run log")
+
 
 
 @block("Discussion: share of last-level sites on the rim, campaign of Fig. 3", "simulations/14_staged_search_figure.py",

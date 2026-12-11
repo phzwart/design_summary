@@ -1,0 +1,23 @@
+uniform random: sites per sequence 700-700
+farthest point: sites per sequence 700-700
+Poisson-disk ladder: sites per sequence 700-700
+random walk: sites per sequence 700-700
+disc radius 0.3, box area 144, bound reaches 1 at N = 509
+uniform random | largest excess over the bound: 2.82 se | hit/bound at N = {10: 0.997, 700: 0.747}
+farthest point | largest excess over the bound: 2.99 se | hit/bound at N = {10: 1.003, 700: 0.947}
+Poisson-disk ladder | largest excess over the bound: 3.87 se | hit/bound at N = {10: 0.998, 700: 0.942}
+random walk | largest excess over the bound: 1.90 se | hit/bound at N = {10: 0.461, 700: 0.231}
+ladder, N <= 150 (minimum distance at least two disc radii): hit/bound between 0.9857 and 1.0018
+sites per level: [99.0, 189.0, 388.0, 779.0, 1560.0]
+hit probability never falls from one level to the next, in every design: True
+largest difference between a level curve and the rescaled single-design curve: 0.029 (level 1, radius 0.42)
+level     0   1   2   3  4
+radius                    
+0.1     137  71  33  16  7
+0.2      32  16   7   2  0
+0.3      13   6   2   0  0
+0.4       7   2   0   0  0
+0.5       3   1   0   0  0
+0.6       2   0   0   0  0
+0.8       0   0   0   0  0
+smallest radius at which a null scan excludes a single disc, by level: {0: 0.78, 1: 0.56, 2: 0.4, 3: 0.28, 4: 0.2}

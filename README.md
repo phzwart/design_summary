@@ -16,7 +16,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Nineteen scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Twenty scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -59,6 +59,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `17_hit_curves_figure.py` | Figure 2 of the manuscript: hit probability of a ball against its radius for d = 1 to 6, drawn from the tables of scripts 01 and 04 |
 | `18_gp_max_variance_sites.py` | Gaussian-process campaigns in one dimension that always measure the point of largest uncertainty: distance of each new site to its nearest earlier site, structure factor and gap variation as sites accumulate (not used in the manuscript) | `gp_maxvar_runs.npz`, `gp_maxvar_mean_distance.csv`, `gp_maxvar_structure_factor.csv`, `gp_maxvar_transition_summary.csv`, `gp_maxvar_mean_distance.png`, `gp_maxvar_transition.png` |
 | `19_null_scan_exclusion.py` | What a scan without a hit excludes: share of null campaigns against the binomial value (campaigns of script 03) and upper limits on the number of discs after a null scan (hit probabilities of script 01) | `null_scan_check.csv`, `null_scan_exclusion.csv`, `null_scan_exclusion.png` |
+| `20_free_sampler_bound_and_levels.py` | Bound for sites placed at any distance (uniform random, farthest point, nested Poisson-disk ladder, random walk against N times the area share) and the null-scan limit level by level on a nested ladder | `free_sampler_bound.csv`, `exclusion_by_level.csv`, `free_sampler_bound_and_levels.png` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 
