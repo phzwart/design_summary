@@ -330,6 +330,36 @@ UNTRACED = [
 ]
 
 
+def write_appendix():
+    """Number the blocks by the first appearance of their check mark in the manuscript and write
+    trace/zmap.tex (mark numbers) and trace/appendix_z.tex (Appendix Z of the paper)."""
+    marks = re.findall(r"\\chk\{([a-z_0-9]+)\}", TEX)
+    order = list(dict.fromkeys(marks))
+    names = [fn.__name__ for fn, *_ in BLOCKS]
+    assert set(order) == set(names), (set(names) - set(order), set(order) - set(names))
+    info = {fn.__name__: (fn, where, script) for fn, where, script, _ in BLOCKS}
+    tt = lambda s: "\\texttt{" + s.replace("_", "\\_\\allowbreak ").replace("/", "/\\allowbreak ") + "}"
+    zmap = ["\\@namedef{zn@%s}{%d}" % (n, i) for i, n in enumerate(order, 1)]
+    (ROOT / "jsr-paper/trace/zmap.tex").write_text("% written by trace_numbers.py\n" + "\n".join(zmap) + "\n")
+    ap = ["% written by trace_numbers.py; do not edit", "\\setcounter{section}{25}", "\\section{Computational checks}", "\\label{app:checks}", "",
+          "A mark [Z$n$] in the text or in a caption points to entry Z$n$ below. Each entry names the code block that recomputes the "
+          "marked numbers from the stored results and compares them with the printed values, the files it reads, and the script that "
+          "produced those files. All paths are relative to the repository \\texttt{github.com/\\allowbreak phzwart/\\allowbreak design\\_summary}; "
+          "the check blocks are functions in " + tt("jsr-paper/trace/trace_numbers.py") + ", and running that file repeats every check.", ""]
+    for i, n in enumerate(order, 1):
+        fn, where, script = info[n]
+        src = inspect.getsource(fn)
+        files = list(dict.fromkeys(re.findall(r'csv\("([^"]+)"\)', src) + ["logs/" + f for f in re.findall(r'log\("([^"]+)"\)', src)]))
+        count = sum(r["block_name"] == n for r in ROWS)
+        w = where.replace("&", "\\&")
+        reads = (" Reads " + ", ".join(tt("results/" + f) for f in files) + ".") if files else ""
+        ap.append("\\noindent\\textbf{Z%d.} %s. %d value%s checked by %s.%s Produced by %s.\\par\\smallskip" % (
+            i, w, count, "" if count == 1 else "s", tt(n), reads, tt(script)))
+        ap.append("")
+    (ROOT / "jsr-paper/trace/appendix_z.tex").write_text("\n".join(ap))
+
+
+
 def main():
     head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     base = f"https://github.com/phzwart/design_summary/blob/{head}/"
@@ -343,7 +373,7 @@ def main():
         hit = next((i + 1 for i, l in enumerate(lines) if re.search(anchor, l)), None)
         assert hit, f"anchor not found in {script}: {anchor}"
         _current.clear()
-        _current.update(where=where, block=f"[`{fn.__name__}`]({base}{me}#L{start - 1}-L{start + len(src) - 1})",
+        _current.update(block_name=fn.__name__, where=where, block=f"[`{fn.__name__}`]({base}{me}#L{start - 1}-L{start + len(src) - 1})",
                         made=f"[`{script}` line {hit}]({base}{script}#L{hit})")
         fn()
     bad = 0
@@ -353,6 +383,7 @@ def main():
         flag = "ok" if r["ok"] else ("NOT IN TEXT" if not r["in_tex"] else "MISMATCH")
         bad += not r["ok"]
         out.append(f"| {r['where']} | {r['shown'][:60]} | {cs} | {flag} | {r['block']} | {r['made']} | {r['note']} |")
+    write_appendix()
     out += ["", "## Not yet traced", ""] + [f"- {a}: {b}." for a, b in UNTRACED]
     out += ["", f"{len(ROWS)} numbers in {len(BLOCKS)} code blocks; {bad} failed."]
     (ROOT / "jsr-paper/trace/TRACE.md").write_text("\n".join(out) + "\n")
