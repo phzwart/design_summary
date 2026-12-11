@@ -1,0 +1,44 @@
+done: ladder ratio 2, 6 levels, sites inside the large disc at the finest level 2246
+done: ladder ratio sqrt(2), 11 levels, sites inside the large disc at the finest level 2182
+done: ladder ratio 2^(1/4), 21 levels, sites inside the large disc at the finest level 2117
+campaigns per combination: 4000; site density rho = 0.684
+at least 1: simulated minus binomial between -0.047 and +0.035
+at least 2: simulated minus binomial between -0.069 and +0.040
+at least 3: simulated minus binomial between -0.063 and +0.024
+mean sites to the first level with at least one disc found:
+ladder   ratio 2  ratio sqrt(2)  ratio 2^(1/4)
+r    m                                        
+0.02 1    1869.7         1545.5         1376.9
+     2    1516.9         1158.8          975.0
+     4    1056.0          738.3          593.3
+     8     602.8          402.1          339.1
+     16    311.7          214.2          172.5
+     32    165.9          108.5           88.6
+0.04 1     765.3          503.5          417.9
+     2     442.6          306.3          259.9
+     4     278.8          184.5          147.9
+     8     153.1          100.3           82.1
+     16     78.3           53.1           45.1
+     32     41.1           26.3           23.1
+0.08 1     193.5          125.7          104.9
+     2     113.4           77.5           63.6
+     4      68.3           45.9           37.0
+     8      37.6           24.4           21.1
+     16     18.9           12.9           11.2
+     32      9.4            6.5            6.0
+sites relative to the ladder with ratio 2^(1/4), mean over the sweep, by k:
+ladder  ratio 2  ratio sqrt(2)  ratio 2^(1/4)
+k                                            
+1          1.75           1.19            1.0
+2          1.75           1.20            1.0
+3          1.74           1.20            1.0
+ladder 2^(1/4), k = 1: mean sites times the area share of the small discs (m r^2):
+r   0.02  0.04  0.08
+m                   
+1   0.55  0.67  0.67
+2   0.78  0.83  0.81
+4   0.95  0.95  0.95
+8   1.09  1.05  1.08
+16  1.10  1.15  1.14
+32  1.13  1.18  1.22
+share of campaigns that reached k by the finest level, lowest value: 0.615

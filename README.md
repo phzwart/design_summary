@@ -16,7 +16,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Twenty-two scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Twenty-three scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -62,6 +62,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `20_free_sampler_bound_and_levels.py` | Bound for sites placed at any distance (uniform random, farthest point, nested Poisson-disk ladder, random walk against N times the area share) and the null-scan limit level by level on a nested ladder | `free_sampler_bound.csv`, `exclusion_by_level.csv`, `free_sampler_bound_and_levels.png` |
 | `21_staged_search_ratio_law.py` | Cost of the staged search against the area ratios of nested discs: number of stages, split of the overall ratio, overall ratio; comparison with the ratio law and with a single design at the finest distance | `staged_search_ratio_law.csv`, `staged_search_ratio_law.png` |
 | `22_null_scan_by_number_present.py` | Share of scans without a hit against the number of small discs present, compared with (1 - p)^n; read by script 10 for part (b) of the overview figure | `null_scan_by_number_present.csv` |
+| `23_small_discs_in_large_disc.py` | Small discs inside a large disc that has been found: distribution of the number found per level and sites to the first one, two or three hits, for level ratios 2, sqrt(2) and 2^(1/4), over the number and size of the small discs (not used in the manuscript) | `small_discs_levels.csv`, `small_discs_pmf.csv`, `small_discs_stopping.csv`, `small_discs_in_large_disc.png` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 
