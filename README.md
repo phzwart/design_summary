@@ -16,7 +16,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Sixteen scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Seventeen scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -56,6 +56,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `14_staged_search_figure.py` | Figure of one staged search, level by level | `staged_search_example.png` |
 | `15_stop_on_hit.py` | Refinement on a miss: stop-on-hit search for a disc under three level ratios, and nested shapes with refinement at the deepest shape found | `stop_on_hit_disc.csv`, `stop_on_hit_nested.csv` |
 | `16_ladder_ratio_limits.py` | Nested Poisson-disk ladders with level ratios from 2 down to 2^(1/8): density, share of sites added per level and hit probability at a common finest level | `ladder_ratio_limits.csv` |
+| `17_hit_curves_figure.py` | Figure 2 of the manuscript: hit probability of a ball against its radius for d = 1 to 6, drawn from the tables of scripts 01 and 04 |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 

@@ -4,17 +4,17 @@ AI-assisted technical report · Petrus H. Zwart · Molecular Biophysics and Inte
 
 ## Summary
 
-The probability that a space-filling design places a site inside an inclusion follows from the mean count and one pair-correlation average, exactly for small inclusions and within 0.05 for all others tested. The statement holds for balls in one to six dimensions, for shapes assembled from overlapping discs, and for random-walk shapes, on Poisson-disk designs; lattices, jittered grids and scrambled nets have their own exact pieces. A probe of finite width enters as a dilation of the inclusion by the probe footprint, so every result applies to probes of any width.
+The probability that a space-filling design places a site inside an inclusion follows from the mean count and one pair-correlation average, exactly for small inclusions and within 0.055 for all others tested. The statement holds for balls in one to six dimensions, for shapes assembled from overlapping discs, and for random-walk shapes, on Poisson-disk designs; lattices, jittered grids and scrambled nets have their own exact pieces. A probe of finite width enters as a dilation of the inclusion by the probe footprint, so every result applies to probes of any width.
 
 | Result                           | Scope                                                   | Status                | Agreement with simulation                                                                            |
 |:---------------------------------|:--------------------------------------------------------|:----------------------|:-----------------------------------------------------------------------------------------------------|
 | P_find = qμ                      | Any shape of diameter ≤ r_P, any dimension              | Exact                 | Hit probability at r_P/2 equals the packing fraction in d = 1 to 6                                   |
 | P_find = qμ − q²b₂               | Balls to 0.577 r_P; shapes that cannot hold three sites | Exact                 | Largest deviation 2.9 standard errors over several hundred tests                                     |
 | Closed-form hit curve            | Saturated design, d = 1                                 | Exact                 | 13 radii, all within 1.9 standard errors                                                             |
-| Matched binomial from μ and b₂   | Everything else                                         | Approximate           | Error ≤ 0.054 for balls (0.023 at d = 6), ≤ 0.044 for 42 shapes, ≤ 0.017 for 16 random-walk families |
+| Matched binomial from μ and b₂   | Everything else                                         | Approximate           | Error ≤ 0.054 for balls (0.023 at d = 6), ≤ 0.045 for 42 shapes, ≤ 0.018 for 16 random-walk families |
 | Shape enters through area and G  | Any union of discs                                      | Exact at second order | b₂ counted in simulation matches the all-pairs value in every shape                                  |
 | Finite probe = dilated inclusion | Any inclusion and probe footprint, any dimension        | Exact                 | Square probes on discs within 0.8 standard errors; overlap response within 1.4                       |
-| P(X ≥ x) ≥ binomial tail         | Number found among n disjoint inclusions                | Guarantee             | Conservative in all 24 cells tested                                                                  |
+| P(X ≥ x) ≥ binomial tail         | Number found among n disjoint inclusions                | Guarantee             | Observed tail below the binomial tail in 17 of 24 cells; above it by at most 0.9 standard errors in the other 7                                                                  |
 
 Symbols: μ is the expected number of design sites in the inclusion, q the chance that a site inside it is measured and flags it, b₂ the expected number of site pairs inside it, r_P the minimum distance between sites, and G the pair correlation of the design averaged over the distances between two random points of the shape.
 
@@ -134,7 +134,7 @@ A binomial law matched to the mean and variance of K reproduces the find probabi
 |:---------------------------|:-------|:-------|:-------|:-------|:------|:------|
 | Poisson                    | 0.279  | 0.233  | 0.198  | 0.167  | 0.143 | 0.121 |
 | Second-order cumulant form | 0.158  | 0.124  | 0.100  | 0.076  | 0.064 | 0.048 |
-| Matched binomial           | 0.054  | 0.048  | 0.040  | 0.032  | 0.027 | 0.023 |
+| Matched binomial           | 0.054  | 0.048  | 0.040  | 0.031  | 0.027 | 0.023 |
 | Matched binomial, f ≤ 0.2  | 0.0003 | 0.0004 | 0.0006 | 0.0002 | 0.001 | 0.002 |
 
 The largest errors sit at f = 1 and radii between 0.7 and 0.85 r_P, where the third moment of K matters. Adding the third and fourth binomial moments, taken here from the simulated counts, brings the error at f = 1 below 0.0005 up to 0.85 r_P and below 0.0003 up to r_P in d = 2. Counts at r_P stay strongly under-dispersed in every dimension (variance over mean 0.17 to 0.43), so the Poisson law remains a poor model there.
@@ -255,10 +255,10 @@ Effective radius of a disc inclusion of radius r under a disc probe of radius w 
 | r    | r / w | Any overlap (r + w) | Example response | Threshold near o = 0.5 | Example response at full centring |
 |:-----|:------|:--------------------|:-----------------|:-----------------------|-----------------------------------|
 | 0.05 | 0.25  | 0.25                | 0.074            | 0.000                  | 0.15                              |
-| 0.10 | 0.5   | 0.30                | 0.157            | 0.007                  | 0.61                              |
+| 0.10 | 0.5   | 0.30                | 0.156            | 0.007                  | 0.61                              |
 | 0.20 | 1     | 0.40                | 0.276            | 0.166                  | 1.00                              |
 | 0.40 | 2     | 0.60                | 0.482            | 0.386                  | 1.00                              |
-| 0.80 | 4     | 1.00                | 0.885            | 0.794                  | 1.00                              |
+| 0.80 | 4     | 1.00                | 0.884            | 0.794                  | 1.00                              |
 
 The last column is φ at the largest overlap the inclusion can reach, (r/w)² when r \< w.
 
@@ -292,7 +292,7 @@ Simulation: 100 hierarchies of three levels on Poisson-disk designs in d = 2, 40
 | Level | Area  | Hit probability | Prediction | P(D = level) | Reach of next level, given this one | Find, probe w = 0.2 r_P |
 |:------|:------|:----------------|:-----------|:-------------|:------------------------------------|:------------------------|
 | 1     | 3.15  | 0.991           | 0.974      | 0.740        | 0.25                                | 0.998                   |
-| 2     | 0.366 | 0.251           | 0.251      | 0.222        | 0.12                                | 0.392                   |
+| 2     | 0.366 | 0.251           | 0.250      | 0.222        | 0.12                                | 0.392                   |
 | 3     | 0.042 | 0.029           | 0.029      | 0.029        |                                     | 0.068                   |
 
 The outermost shape is missed in 0.9 % of placements. Levels 2 and 3 agree with the prediction within simulation noise (root-mean-square difference per hierarchy 0.006 and 0.003, at standard errors 0.007 and 0.003); for level 1, near certain detection, the binomial is low by 0.02. The conditional reach 0.12 of level 3 compares with the area ratio 0.11. The finite probe with the graded response of the previous section raises the innermost level from 0.029 to 0.068, predicted 0.068 by the one-term form.
@@ -356,7 +356,7 @@ Simulation on Poisson-disk designs with about 134 and 526 sites, radii 0.4, 0.6 
 | Overlap allowed | Independent, share f              | 1.02 to 1.13                       | 3 of 12                         |
 | Overlap allowed | Fixed number, without replacement | 0.97 to 1.00                       | 0 of 12                         |
 
-The binomial tail is conservative for disjoint inclusions. Overlapping inclusions share sites; at 134 sites their count was over-dispersed by up to 23 % in variance, and the binomial tail was then too optimistic.
+For disjoint inclusions the observed tail lay below the binomial tail in 17 of 24 cells and above it by at most 0.9 standard errors in the other 7. Overlapping inclusions share sites; at 134 sites their count was over-dispersed by up to 23 % in variance, and the binomial tail was then too optimistic.
 
 ## Limits and open items
 

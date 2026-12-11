@@ -109,6 +109,13 @@ h = [mk(marker="o", ms=5, mfc=NEW, mec=INK, mew=0.3, label="measured at this lev
      mk(marker="o", ms=4, mfc=OLD, mec="none", label="measured earlier"), mk(marker="s", ms=7, mfc=SHAPE[1], mec="none", label="middle shape"),
      mk(marker="o", ms=3.5, mfc=SKIP, mec="none", label="site of this level, left unmeasured"), mk(marker="s", ms=7, mfc=SHAPE[2], mec="none", label="innermost shape")]
 fig.legend(handles=h, loc="lower center", ncol=3, fontsize=8, handletextpad=0.3, columnspacing=1.4, bbox_to_anchor=(0.5, 0.0))
+# Sites of each level in this campaign: measured, hits (inside the shape that triggers refinement) and rim (measured, no hit).
+import csv
+with open("staged_search_example_counts.csv", "w", newline="") as fh:
+    w = csv.writer(fh); w.writerow(["level", "sites_in_level", "measured", "hits", "rim", "rim_share"])
+    for l in range(4):
+        m = meas_at == l; t = thr(l) if l else 1; hits = int((m & (depth >= t)).sum()); n = int(m.sum())
+        w.writerow([l, nlev[l] - (nlev[l - 1] if l else 0), n, hits, n - hits, round((n - hits) / n, 4)])
 print("sites measured per level:", [int((meas_at == l).sum()) for l in range(4)], "of", nlev, "| whole domain; innermost found:", bool((depth[meas_at >= 0] == M).any()))
 
 # Methods:

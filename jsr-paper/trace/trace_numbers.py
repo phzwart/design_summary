@@ -240,7 +240,7 @@ def staged_setup():
             ROWS[-1]["ok"] = abs(v - 6450) < 5 and ROWS[-1]["in_tex"]
 
 
-@block("Table 4 and Section 3.6: staged search, point probe", "simulations/12_staged_nested_search.py",
+@block("Table 4a and Section 3.6: staged search, point probe", "simulations/12_staged_nested_search.py",
        r"staged_nested_search\.csv")
 def table_staged():
     s = csv("staged_nested_search.csv")
@@ -260,7 +260,7 @@ def table_staged():
     num("0.7", 100 * (1 - r.P_find_level2), note="campaigns in which the coarsest level missed the outer shape, per cent")
 
 
-@block("Table 5 and Section 3.6: staged search with a finite probe", "simulations/13_staged_search_finite_probe.py",
+@block("Table 4b and Section 3.6: staged search with a finite probe", "simulations/13_staged_search_finite_probe.py",
        r"staged_search_finite_probe\.csv")
 def table_staged_probe():
     p = csv("staged_search_finite_probe.csv")
@@ -279,7 +279,7 @@ def table_staged_probe():
 
 # ---------------------------------------------------------------- Results 3.7, refinement on a miss
 
-@block("Table 6 and Section 3.7: one disc, stop on the first hit", "simulations/15_stop_on_hit.py", r"stop_on_hit_disc\.csv")
+@block("Table 5a and Section 3.7: one disc, stop on the first hit", "simulations/15_stop_on_hit.py", r"stop_on_hit_disc\.csv")
 def table_stop_on_hit():
     d = csv("stop_on_hit_disc.csv").groupby("ladder").mean(numeric_only=True)
     shown = {"ratio 2": ("2.29", "2.5", "6.9"), "ratio sqrt(2)": ("1.55", "3.9", "5.8"), "ratio 2^(1/4)": ("1.28", "6.8", "4.8")}
@@ -290,7 +290,7 @@ def table_stop_on_hit():
         note=f"text gives 1.5 for {d.sites_stop_on_hit['ratio sqrt(2)']:.3f} (table: 1.55)")
 
 
-@block("Table 7, Section 3.7, abstract and conclusions: nested shapes, refinement on a miss",
+@block("Table 5b, Section 3.7, abstract and conclusions: nested shapes, refinement on a miss",
        "simulations/15_stop_on_hit.py", r"stop_on_hit_nested\.csv")
 def table_retry():
     b = csv("stop_on_hit_nested.csv").set_index("strategy")
@@ -322,12 +322,27 @@ def figure_staged():
         note="site counts in the panels are computed in the same script")
 
 
+@block("Figure 2: hit probability of a ball against its radius", "simulations/17_hit_curves_figure.py", r"hit_curves_by_dimension\.csv")
+def figure_hit_curves():
+    h = csv("hit_curves_by_dimension.csv")
+    lo, hi = csv("pfind_approximations_hardcore.csv"), csv("highdim_pfind_approximations.csv")
+    src = pd.concat([lo[np.isclose(lo.f, 1.0)][["d", "r", "truth"]], hi[np.isclose(hi.q, 1.0)][["d", "r", "truth"]]]).sort_values(["d", "r"])
+    same = len(h) == len(src) and np.allclose(h.hit_probability.values, src.truth.values)
+    num("figures/hit_curves_by_dimension.png", same and h.d.nunique() == 6 and (ROOT / "jsr-paper/figures/hit_curves_by_dimension.png").exists(),
+        "text", note="six curves; the plotted values equal the simulated hit probabilities of scripts 01 and 04")
+
+
+@block("Discussion: share of last-level sites on the rim, campaign of Fig. 3", "simulations/14_staged_search_figure.py",
+       r"staged_search_example_counts\.csv")
+def rim_share():
+    r = csv("staged_search_example_counts.csv").set_index("level").loc[3]
+    num("about half of the sites of the last level lie on the rim", 0.4 <= r.rim / r.measured <= 0.6, "text",
+        note=f"{int(r.rim)} of {int(r.measured)} sites measured at the last level are not hits ({r.rim / r.measured:.2f})")
+
+
 # ---------------------------------------------------------------- report
 
-UNTRACED = [
-    ("Figure 2 (hit curves by dimension)", "drawn in the session notebook from the tables of scripts 01 and 04; no stand-alone script yet"),
-    ("Discussion: 'about half of the sites of the last level lie on the rim'", "read off the campaign of Fig. 3; no code block computes it yet"),
-]
+UNTRACED = []
 
 
 def write_appendix():

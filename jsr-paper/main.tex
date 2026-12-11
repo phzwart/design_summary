@@ -45,8 +45,8 @@
 \emergencystretch=2em
 \raggedbottom\raggedcolumns
 
-\title{Detection limits and staged search for nested features in probe-based imaging}
-\shorttitle{Detection limits and staged search}
+\title{Geometric detection limits in probe-based imaging}
+\shorttitle{Geometric detection limits}
 
 \cauthor{Petrus H.}{Zwart}{phzwart@lbl.gov}{}
 \aff{Molecular Biophysics and Integrated Bioimaging Division, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, \country{USA}}
@@ -68,11 +68,11 @@ Probe-based imaging assembles a map from measurements at discrete sites, and the
 
 Probe-based imaging at synchrotron sources builds a map one measurement at a time. A focused beam visits a set of positions on the sample and records a spectrum or a pattern at each: an infrared spectrum in synchrotron infrared spectromicroscopy \cite{holman2020}\nr, an energy and momentum distribution in spatially resolved angle-resolved photoemission \cite{agustsson2024}\nr, a diffraction pattern in scanning X-ray diffraction and ptychography \cite{lin2024}\nr. Scattering tomography adds rotation: a diffraction or small-angle scattering pattern is recorded for each beam position and each sample orientation \cite{bleuet2008,liebi2015}\nr, so that the measurement sites lie in the space of ray position and angle. Each measurement costs time and often dose, and the number of sites on a regular raster grows with the mapped area, with the inverse square of the step and, in tomography, with the number of orientations.
 
-The samples brought to these instruments are commonly heterogeneous over several length scales, and the heterogeneity is often nested: a region of interest holds a smaller feature, which holds a smaller one again, as with lipid-rich sites and calcite inside a carbohydrate layer inside a microbialite in infrared spectromicroscopy \cite{valdespino2018}, or an area of uniform twist angle inside a twisted bilayer inside a stacked device in photoemission \cite{lisi2021}. The feature that carries the scientific question is then small against the mapped area, and reaching it is the first task of a scan.
+The samples brought to these instruments are commonly heterogeneous over several length scales, and the heterogeneity is often nested: a region of interest holds a smaller feature, which holds a smaller one again, as with calcite at lipid- and protein-rich sites inside a carbohydrate layer of a microbialite in infrared spectromicroscopy \cite{valdespino2018}, or an area of uniform twist angle inside a twisted bilayer inside a stacked device in photoemission \cite{lisi2021}. The feature that carries the scientific question is then small against the mapped area, and reaching it is the first task of a scan.
 
 Tools that decide where to measure are becoming mainstream in synchrotron science, many of them steered by statistical models or by agents built on artificial intelligence. Grid-less adaptive sampling in infrared imaging \cite{holman2020}\nr, autonomous search in photoemission \cite{agustsson2024}\nr, Gaussian-process steering at synchrotron and neutron instruments \cite{noack2021,koepp2025}\nr, and boundary-guided and learned scan strategies in ptychography and dark-field X-ray microscopy \cite{lin2024,schloz2023,kandel2023} all choose the next sites as they go, many by continuous optimisation over the sample coordinates in place of a fixed raster, and reconstruct or steer from the sites measured so far. When the goal is a map, a nearest-neighbour constraint is often built in, so that no two sites fall closer than a set distance. A feature that no probe touches leaves no trace in the data, whatever model or agent reads those data afterwards. The first question for any such campaign is therefore whether its sites reach the feature of interest, and that question is one of geometry.
 
-In its simplest form the question has a one-line answer. A scan places $N$ measurement sites in a domain of volume $V$ that holds a feature of volume $|S|$ at an unknown position. For sites that keep a minimum distance from each other and a feature smaller than that distance, at most one site fits inside, and the chance that the feature is reached is $N|S|/V$. Larger features, irregular shapes, a probe of finite width and a response that grows with the overlap of probe and feature each change this number in a way that can be computed. A search for the innermost of several nested features passes through one such chance per level; the ratios of the nested volumes make that feature rare for a single set of sites, and the same ratios are what a search in stages can exploit. These numbers follow from geometry alone and are available before the first measurement. They act as hard limits for a given set of measurements, and they are often the limiting factor of an advanced approach.
+In its simplest form the question has a one-line answer. A scan places $N$ measurement sites in a domain of volume $V$ that holds a feature of volume $|S|$ at an unknown position. For sites that keep a minimum distance from each other and a feature smaller than that distance, at most one site fits inside, and the chance that the feature is reached is $N|S|/V$. Larger features, irregular shapes, a probe of finite width and a response that grows with the overlap of probe and feature each change this number in a way that can be computed. A search for the innermost of several nested features passes through one such chance per level; the ratios of the nested volumes make that feature rare for a single set of sites, and the same ratios are what a search in stages can exploit. These numbers follow from geometry alone and are available before the first measurement. They act as hard limits for a given set of measurements, and they are often the limiting factor of an advanced approach. The limit is sharpest for sites placed under a minimum distance: a feature that fits between such sites can go unseen however the sites were chosen, with a probability that is known in advance. A sampler free to place sites at any distance has no such blind size, and for it the bound is the product of the number of measurements and the volume share of the feature.
 
 The principles behind these chances are established, in separate fields. Environmental sampling gives the probability that a regular grid hits a circular or elliptical hot spot, including false negatives \cite{sego2007,astm2022}\nr. Search theory treats detection under repeated looks \cite{koopman1956}\nr. Statistical physics describes the pair correlation and the void statistics of hard-core point patterns \cite{torquato1990,torquato2006}\nr, and sample-design studies treat Poisson-disk patterns and their variants as space-filling designs \cite{ebeida2012} \cite{kailkhura2018}. Integral and stochastic geometry supply the volume of a set dilated by another \cite{schneider2013,chiu2013}\nr. Survey statistics provides adaptive cluster sampling, in which the neighbours of a unit that meets a condition are added to the sample \cite{thompson1990}\nr, the gain of sequential refinement over any fixed sample is established for sparse signals in noise \cite{haupt2011}\nr, and the sizing of a stake from known odds dates from the theory of information rate \cite{kelly1956}\nr.
 
@@ -126,7 +126,7 @@ A design is characterised first by the size of feature that it finds with a give
 
 \begin{figure}
 \includegraphics[width=\columnwidth]{figures/hit_curves_by_dimension.png}
-\caption{Hit probability of a ball against its radius, in units of the minimum site distance $\rP$, for maximal Poisson-disk designs in $d = 1$ to 6. Simulation.}
+\caption{Hit probability of a ball against its radius, in units of the minimum site distance $\rP$, for maximal Poisson-disk designs in $d = 1$ to 6. Simulation.\protect\chk{figure_hit_curves}}
 \label{fig:curves}
 \end{figure}
 
@@ -206,7 +206,7 @@ Level & Area & Hit probability & Prediction & Deepest level reached & Reach of n
 
 The nesting becomes useful when each level found directs the measurements for the next. A single design that finds the innermost shape needs of order $V/|S_M|$ sites in a domain of volume $V$. A search that refines only inside the level already found needs of order $V/|S_1| + |S_1|/|S_2| + \dots + |S_{M-1}|/|S_M|$ sites, a sum of ratios in place of their product, with a further term for the sites on the rim of each shape.
 
-Figure~\ref{fig:staged} follows one campaign through the four levels of the hierarchical design, and Table~\ref{tab:staged} gives the outcome of 2000 campaigns for four choices of the threshold $t(l)$. Refining each shape one level finer than its index found the innermost shape in 98.3\,\% of campaigns with 191 sites, against 99.0\,\% with all 6446 sites of the finest level. A single design of 191 sites would find it in 5.6\,\% of campaigns. The number of sites varied by 7\,\% between campaigns: the coarse level is a constant, and the refinement scales with the size of what is found.
+Figure~\ref{fig:staged} follows one campaign through the four levels of the hierarchical design, and Table~\ref{tab:staged}a gives the outcome of 2000 campaigns for four choices of the threshold $t(l)$. Refining each shape one level finer than its index found the innermost shape in 98.3\,\% of campaigns with 191 sites, against 99.0\,\% with all 6446 sites of the finest level. A single design of 191 sites would find it in 5.6\,\% of campaigns. The number of sites varied by 7\,\% between campaigns: the coarse level is a constant, and the refinement scales with the size of what is found.
 
 \begin{widefigure}
 \includegraphics[width=0.78\textwidth]{figures/staged_search_example.png}
@@ -216,8 +216,10 @@ Figure~\ref{fig:staged} follows one campaign through the four levels of the hier
 
 \begin{widetable}
 \centering
-\caption{Staged search for the innermost of three nested shapes, point probe, 2000 campaigns. The last column is the one-term detection probability of a single design with the same number of sites.\protect\chk{table_staged}}
+\caption{Staged search for the innermost of three nested shapes. (a) Point probe, 2000 campaigns. (b) Disc probe with the example response, strategy of the fourth row of (a), 1020 campaigns per probe; probe radius in units of the coarsest $\rP$. The last column is the one-term detection probability of a single design with the same number of sites.\protect\chk{table_staged}\protect\chk{table_staged_probe}}
 \label{tab:staged}
+
+{\raggedright (a)\par}\vskip 2pt
 \begin{tabular}{lccccc}
 \toprule
 Strategy & Finest & Sites & Innermost & Sites & Single design, \\
@@ -231,16 +233,8 @@ Outer shape refined at every level & 2 & $165 \pm 13$ & 0.45 & 10$\times$ & 0.04
 Outer shape refined at every level & 3 & $313 \pm 42$ & 0.983 & 21$\times$ & 0.092 \\
 \bottomrule
 \end{tabular}
-\end{widetable}
 
-The loss against the full grid has one source, a miss at a coarser level: the outer shape was missed by $D_0$ in 0.7\,\% of campaigns. The detection probability of the staged search is thus bounded by the hit probability of each shape at the level where it must first be hit, which the preceding sections supply.
-
-A probe of finite width fits the same rule (Table~\ref{tab:stagedprobe}). A wider probe raised the detection at every stage at the cost of some further sites around the dilated shapes, and the saving in sites stayed near thirty. The gain in probability over a single design of equal budget fell from 18 to 7, since the wider probe helps the single design as well.
-
-\begin{widetable}
-\centering
-\caption{Staged search with a disc probe and the example response, strategy of the fourth row of Table~\ref{tab:staged}, 1020 campaigns per probe. Probe radius in units of the coarsest $\rP$.\protect\chk{table_staged_probe}}
-\label{tab:stagedprobe}
+\vskip 8pt{\raggedright (b)\par}\vskip 2pt
 \begin{tabular}{lccccc}
 \toprule
 Probe radius & Sites & Innermost & Full & Sites & Single design, \\
@@ -253,14 +247,21 @@ Point probe & $191 \pm 14$ & 0.980 & 0.988 & 34$\times$ & 0.056 \\
 \end{tabular}
 \end{widetable}
 
+The loss against the full grid has one source, a miss at a coarser level: the outer shape was missed by $D_0$ in 0.7\,\% of campaigns. The detection probability of the staged search is thus bounded by the hit probability of each shape at the level where it must first be hit, which the preceding sections supply.
+
+A probe of finite width fits the same rule (Table~\ref{tab:staged}b). A wider probe raised the detection at every stage at the cost of some further sites around the dilated shapes, and the saving in sites stayed near thirty. The gain in probability over a single design of equal budget fell from 18 to 7, since the wider probe helps the single design as well.
+
+
 \subsection{Refinement on a miss}
 
-A nested design allows the resolution to be raised only when a level has found nothing, since the sites of a level that missed remain part of the next. The cost of such a search depends on the ratio between successive levels. For a single disc the expected number of sites until the first hit was measured for three ratios of the minimum distance, with the search stopped at the first level that hits (Table~\ref{tab:stoponhit}). In units of the sites of a design whose minimum distance equals the disc diameter, a design that guarantees the hit needs 4.0. Stopping on the first hit needs 2.3 with halving and 1.5 with a ratio of $\sqrt{2}$, which doubles the number of sites per level. A smaller ratio lowers the cost further and raises the number of rounds.
+A nested design allows the resolution to be raised only when a level has found nothing, since the sites of a level that missed remain part of the next. The cost of such a search depends on the ratio between successive levels. For a single disc the expected number of sites until the first hit was measured for three ratios of the minimum distance, with the search stopped at the first level that hits (Table~\ref{tab:stoponhit}a). In units of the sites of a design whose minimum distance equals the disc diameter, a design that guarantees the hit needs 4.0. Stopping on the first hit needs 2.3 with halving and 1.5 with a ratio of $\sqrt{2}$, which doubles the number of sites per level. A smaller ratio lowers the cost further and raises the number of rounds.
 
 \begin{widetable}
 \centering
-\caption{Search for one disc on nested Poisson-disk designs, stopped at the first level that hits, for three ratios of the minimum distance between levels. Sites in units of a design whose minimum distance equals the disc diameter; disc radius drawn over one octave; rounds counted from a level eight times coarser than the smallest disc.\protect\chk{table_stop_on_hit}}
+\caption{Refinement on a miss. (a) Search for one disc on nested Poisson-disk designs, stopped at the first level that hits, for three ratios of the minimum distance between levels. Sites in units of a design whose minimum distance equals the disc diameter; disc radius drawn over one octave; rounds counted from a level eight times coarser than the smallest disc. (b) Search for the innermost of three nested shapes with refinement at the deepest shape found and a stop on the first hit, point probe, 2000 campaigns. Both ladders use the same hierarchical design and end at a minimum distance of $\rP/8$.\protect\chk{table_stop_on_hit}\protect\chk{table_retry}}
 \label{tab:stoponhit}
+
+{\raggedright (a)\par}\vskip 2pt
 \begin{tabular}{lccc}
 \toprule
 Ratio per level & Sites until the hit & Rounds & Sites, first level that guarantees a hit \\
@@ -271,14 +272,8 @@ $2^{1/4}$ & 1.28 & 6.8 & 4.8 \\
 Design matched to the disc & & 1 & 4.0 \\
 \bottomrule
 \end{tabular}
-\end{widetable}
 
-The same rule applies to nested inclusions: at each level the contact neighbours of the sites of the deepest shape found so far are measured, a level at which nothing has been found is measured in full, and the search stops when the innermost shape is hit. No threshold has to be chosen. In 2000 campaigns on the domain of Table~\ref{tab:staged} this search found the innermost shape as often as the full finest level, in 99.0\,\% of campaigns, with 134 sites for the $\sqrt{2}$ ladder and 145 for halving, against 6242 for the full level (Table~\ref{tab:retry}). The paired difference between the two ladders was $10.2 \pm 0.5$ sites, and the spread between campaigns was smaller for $\sqrt{2}$. The finer ladder needed 5.3 rounds on average against 3.4.
-
-\begin{widetable}
-\centering
-\caption{Search for the innermost of three nested shapes with refinement at the deepest shape found and a stop on the first hit, point probe, 2000 campaigns. Both ladders use the same hierarchical design and end at a minimum distance of $\rP/8$.\protect\chk{table_retry}}
-\label{tab:retry}
+\vskip 8pt{\raggedright (b)\par}\vskip 2pt
 \begin{tabular}{lcccc}
 \toprule
 Strategy & Sites measured & Innermost found & Rounds & Sites saved \\
@@ -290,6 +285,9 @@ Ratio $\sqrt{2}$ per level & $134 \pm 19$ & 0.990 & 5.3 & 46$\times$ \\
 \end{tabular}
 \end{widetable}
 
+The same rule applies to nested inclusions: at each level the contact neighbours of the sites of the deepest shape found so far are measured, a level at which nothing has been found is measured in full, and the search stops when the innermost shape is hit. No threshold has to be chosen. In 2000 campaigns on the domain of Table~\ref{tab:staged} this search found the innermost shape as often as the full finest level, in 99.0\,\% of campaigns, with 134 sites for the $\sqrt{2}$ ladder and 145 for halving, against 6242 for the full level (Table~\ref{tab:stoponhit}b). The paired difference between the two ladders was $10.2 \pm 0.5$ sites, and the spread between campaigns was smaller for $\sqrt{2}$. The finer ladder needed 5.3 rounds on average against 3.4.
+
+
 \section{Discussion}
 
 The detection probabilities are limits of capability. Under the stated assumptions, sites fixed before measurement, inclusions placed independently of the sites and a known probe footprint, the hit probability of the dilated inclusion bounds from above the detection probability of any system that works from those measurements, whatever its steering model or analysis. The find probability is the value reached when the probe response is as stated. Both numbers are available before the first measurement, per level of a staged design, and can be reported next to the statistical guarantees of a campaign.
@@ -298,7 +296,7 @@ The parts of the staged search are established. Measuring the neighbours of a un
 
 A staged campaign is a sequence of bets whose terms can be computed in advance. The stake at a level is the number of sites measured there. The odds are the detection probabilities given above for the feature sizes of interest at the site distance of that level. The consequence of a miss follows from the refinement rule: where a level is refined in full, the earlier sites remain part of the next level and the stake is recovered; where only positions with a hit are refined, a feature missed elsewhere is lost, which is the setting of proportional betting \cite{kelly1956}\nr. The present results supply these three quantities for each level, so that the bet of a given campaign can be calculated and stated before it is placed. The sizing of the stake is left to the campaign.
 
-The saving of the staged search depends on the nesting. Its leading term is set by the ratios of the areas of successive shapes, and equal ratios minimise the sum for a given overall ratio. The rim of each shape adds a term that scales with its perimeter divided by the site distance of the level; in the campaign of Fig.~\ref{fig:staged} about half of the sites of the last level lie on the rim. Compact shapes therefore approach the saving given by the area ratios, and thin or ragged shapes fall short of it. The cost of the coarsest level, $V/|S_1|$, is a floor that refinement cannot lower.
+The saving of the staged search depends on the nesting. Its leading term is set by the ratios of the areas of successive shapes, and equal ratios minimise the sum for a given overall ratio. The rim of each shape adds a term that scales with its perimeter divided by the site distance of the level; in the campaign of Fig.~\ref{fig:staged} about half of the sites of the last level lie on the rim\chk{rim_share}. Compact shapes therefore approach the saving given by the area ratios, and thin or ragged shapes fall short of it. The cost of the coarsest level, $V/|S_1|$, is a floor that refinement cannot lower.
 
 Several limits apply. All results are simulated, on synthetic inclusions; a replay on measured maps remains to be done. The pair correlation was taken from the simulated designs, and a closed form for $G$ is available only in limiting cases. The graded response was tested for disc probes on disc inclusions in two dimensions, and a probe that weights its footprint unevenly, such as a beam profile, enters through its own weight function. In scattering tomography a feature of the sample appears in the space of ray position and angle as a band, which the treatment of arbitrary shapes covers in principle and which was not simulated. Refinement on a miss needs a decision after every level, so its saving in sites is paid for in rounds. In that search a level at which nothing had been found was measured in full, which presumes one feature known to be present; with an unknown number of features, positions without a hit are abandoned and a miss there is final. The staged search was run for one family of hierarchies, one domain size and one inclusion per domain, with every selected site measured. The dependence of the saving on area ratio, on shape compactness and on the number of levels is derived and awaits a systematic simulation.
 
