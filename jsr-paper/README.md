@@ -25,4 +25,4 @@ Working directory for the manuscript "Detection limits and staged search for nes
 4. Rework the prose in the author's voice.
 
 
-- Template: `main.tex` uses the IUCr class `iucr.cls` (option `s` for JSR), without the `preprint` option, so `main.pdf` is in the two-column journal layout. The class, `harvard.sty` and the preamble fixes (full-width tables and figures, section spacing) follow the Selling-closure manuscript in phzwart/agentsg (`manuscript/submission/`). For the referee format, add the `preprint` option. The earlier single-column version in `iucrjournals.cls` is in the git history (commit d7822c3 and before).
+- Template: `main.tex` uses the IUCr class `iucr.cls` (option `s` for JSR), with the `preprint` option and line numbers, so `main.pdf` is in the single-column referee format; remove the option and the `\linenumbers` line for the two-column journal layout. The class, `harvard.sty` and the preamble fixes (full-width tables and figures, section spacing) follow the Selling-closure manuscript in phzwart/agentsg (`manuscript/submission/`). The earlier single-column version in `iucrjournals.cls` is in the git history (commit d7822c3 and before).

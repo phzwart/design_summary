@@ -1,10 +1,10 @@
 %------------------------------------------------------------------------------
 % Manuscript for Journal of Synchrotron Radiation, prepared with the IUCr
 % LaTeX macro package (iucr.cls).  Compile with pdflatex (see Makefile).
-% Two-column journal layout; for the referee format use
-% \documentclass[preprint,s,pdf]{iucr} and add \linenumbers after \begin{document}.
+% Preprint (referee) format; for the two-column journal layout remove the preprint option
+% and the \linenumbers line after \begin{document}.
 %------------------------------------------------------------------------------
-\documentclass[s,pdf]{iucr}          % DO NOT DELETE THIS LINE
+\documentclass[preprint,s,pdf]{iucr}          % DO NOT DELETE THIS LINE
 \journalcode{S}
 
 \usepackage[utf8]{inputenc}
@@ -13,6 +13,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{graphicx}
+\usepackage{lineno}
 \renewcommand{\arraystretch}{1.15}
 \newcommand{\nr}{}
 \newcommand{\rP}{r_{\mathrm{P}}}
@@ -36,6 +37,7 @@
 \setcounter{dbltopnumber}{2}
 
 \begin{document}                  % DO NOT DELETE THIS LINE
+\linenumbers
 \emergencystretch=2em
 \raggedbottom\raggedcolumns
 
