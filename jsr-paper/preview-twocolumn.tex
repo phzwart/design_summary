@@ -1,0 +1,13 @@
+% Two-column preview of main.tex. The IUCr class is a single-column submission format with line
+% numbers and wide spacing; the journal typesets the final layout. This wrapper switches those off
+% and sets two columns on A4, so it only approximates the printed look.
+\PassOptionsToClass{twocolumn,a4paper}{article}
+\AtBeginDocument{%
+  \expandafter\let\expandafter\table\csname table*\endcsname
+  \expandafter\let\expandafter\endtable\csname endtable*\endcsname
+  \expandafter\let\expandafter\figure\csname figure*\endcsname
+  \expandafter\let\expandafter\endfigure\csname endfigure*\endcsname
+  \nolinenumbers\singlespacing
+  \newgeometry{top=20mm,bottom=22mm,left=17mm,right=17mm,columnsep=7mm}%
+  \setlength{\parskip}{0pt}\setlength{\parindent}{1em}\small\sloppy}
+\input{main}

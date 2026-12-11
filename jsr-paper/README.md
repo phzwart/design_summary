@@ -24,3 +24,5 @@ Working directory for the manuscript "Detection limits and staged search for nes
 2. Read the marked sources in full; first Thompson (1990), Torquato, Lu and Rubinstein (1990), ASTM D6982-22 and Niederreiter (1988).
 3. Add a demonstration on measured data.
 4. Rework the prose in the author's voice.
+
+- `preview-twocolumn.tex`: wrapper that sets `main.tex` in two columns on A4 without line numbers, to preview the printed look (`pdflatex`, `bibtex`, `pdflatex` twice). The IUCr class itself is a single-column submission format.
