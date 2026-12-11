@@ -30,6 +30,10 @@
 \let\iucr@section\section
 \renewcommand{\section}[1]{\iucr@section{#1}\par\vspace{0.9\baselineskip}}
 \makeatother
+% Let a full-width float share its page with two-column text below it.
+\renewcommand{\dbltopfraction}{0.9}\renewcommand{\dblfloatpagefraction}{0.9}
+\renewcommand{\textfraction}{0.05}\renewcommand{\topfraction}{0.9}\renewcommand{\floatpagefraction}{0.9}
+\setcounter{dbltopnumber}{2}
 
 \begin{document}                  % DO NOT DELETE THIS LINE
 \emergencystretch=2em
