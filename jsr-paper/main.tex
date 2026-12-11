@@ -1,22 +1,50 @@
-\documentclass{iucrjournals}
+%------------------------------------------------------------------------------
+% Manuscript for Journal of Synchrotron Radiation, prepared with the IUCr
+% LaTeX macro package (iucr.cls).  Compile with pdflatex (see Makefile).
+% Two-column journal layout; for the referee format use
+% \documentclass[preprint,s,pdf]{iucr} and add \linenumbers after \begin{document}.
+%------------------------------------------------------------------------------
+\documentclass[s,pdf]{iucr}          % DO NOT DELETE THIS LINE
+\journalcode{S}
+
 \usepackage[utf8]{inputenc}
 \DeclareUnicodeCharacter{2010}{-}
-\usepackage{amsmath}
-\floatplacement{table}{H}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
 \renewcommand{\arraystretch}{1.15}
-% Draft marker: a dagger after a citation means the source was cited from its record or abstract
-% and still has to be read in full before submission. The marks are switched off (\nr is empty);
-% the reading status is tracked in papers/INDEX.md.
 \newcommand{\nr}{}
 \newcommand{\rP}{r_{\mathrm{P}}}
 
+% Full-width tables that float to the top of a page; numbered and captioned as the class's own tables.
+\makeatletter
+\newenvironment{widetable}{\begin{table*}[tp]\refstepcounter{table}\TABtrue
+  \begin{minipage}{\textwidth}\begin{small}}{\end{small}\hrule height .1pt
+  \vskip 6pt plus 2pt minus 2pt\end{minipage}\TABfalse\end{table*}}
+% The two-column style sets a section heading so that the first line overprints it; restore the space.
+\newenvironment{widefigure}{\begin{figure*}[tp]\refstepcounter{figure}\FIGtrue
+  \begin{minipage}{\textwidth}\centering}{\par\vskip 6pt\captionbox\end{minipage}\FIGfalse\end{figure*}}
+% Placeholder dates for the first-page footer of the journal style.
+\def\recd@te{0 XXXXXXX 0000}\def\accd@te{0 XXXXXXX 0000}
+\let\iucr@section\section
+\renewcommand{\section}[1]{\iucr@section{#1}\par\vspace{0.9\baselineskip}}
+\makeatother
+
+\begin{document}                  % DO NOT DELETE THIS LINE
+\emergencystretch=2em
+\raggedbottom\raggedcolumns
+
 \title{Detection limits and staged search for nested features in probe-based imaging}
+\shorttitle{Detection limits and staged search}
 
-\author[a]{Petrus H. Zwart\IUCrCemaillink{phzwart@lbl.gov}}
-\affil[a]{Molecular Biophysics and Integrated Bioimaging Division, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, USA}
+\cauthor{Petrus H.}{Zwart}{phzwart@lbl.gov}{}
+\aff{Molecular Biophysics and Integrated Bioimaging Division, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, \country{USA}}
+\shortauthor{Zwart}
 
-\begin{document}
-\maketitle
+\keyword{scanning probe imaging}\keyword{experimental design}\keyword{Poisson-disk sampling}\keyword{adaptive sampling}\keyword{scattering tomography}
+
+\maketitle                        % DO NOT DELETE THIS LINE
 
 \begin{synopsis}
 The probability that a set of measurement sites detects a feature of given size and shape is given for scanning-probe experiments, including probes of finite width, and a staged search for nested features is shown to keep that probability at about one forty-sixth of the sites.
@@ -25,8 +53,6 @@ The probability that a set of measurement sites detects a feature of given size 
 \begin{abstract}
 Probe-based imaging assembles a map from measurements at discrete sites, and the choice of sites fixes which features can be found. The geometric principles behind this limit are known in separate fields and are gathered here as a reference for the planning of scanning and autonomous experiments at synchrotron sources. The probability that a set of sites detects a feature of given size and shape is given for space-filling designs in one to six dimensions and tested by simulation. For Poisson-disk designs the detection probability is exact for features up to 0.577 of the minimum site distance, and a binomial form matched to two moments of the site count stays within 0.055 beyond that range. A feature of arbitrary shape enters through its volume and one further number, the pair correlation of the design averaged over the distances within the shape. A probe of finite width acts as a point probe on the feature dilated by the probe footprint, and a detection probability that rises with probe overlap is handled by a weight function. For nested features a staged search on a hierarchical design, in which each finer level is measured only at the contact neighbours of earlier hits, found the innermost of three nested shapes as often as the full grid, in 99\,\% of simulated campaigns, with 134 sites against 6242 when the resolution was raised by $\sqrt{2}$ per level and only after a miss. The results give the geometric limit on what a measurement campaign can detect, available before the first measurement.
 \end{abstract}
-
-\keywords{scanning probe imaging; experimental design; Poisson-disk sampling; adaptive sampling; scattering tomography}
 
 \section{Introduction}
 
@@ -44,13 +70,11 @@ The reliance on established results is deliberate. Each of them carries a proof 
 
 Four topics are covered (Fig.~\ref{fig:overview}). First, detection probabilities are given for space-filling designs in one to six dimensions, with the ranges in which they are exact and a two-moment approximation elsewhere. Second, features of arbitrary shape are reduced to two numbers. Third, a probe of finite width and a detection probability that depends on probe overlap are included. Fourth, nested features are treated with a staged search on a hierarchical design, in which each level is a bet with a stake and odds that can be calculated in advance.
 
-\begin{figure}[tbp]
-\begin{center}
-\includegraphics[width=0.8\textwidth]{figures/design_overview.png}
-\end{center}
+\begin{widefigure}
+\includegraphics[width=0.78\textwidth]{figures/design_overview.png}
 \caption{Detection on one Poisson-disk design for features of radius 1.0, 0.7 and 0.3 $\rP$ (columns). Top: point probe; a feature is hit when a site lies inside it. Middle: disc probe of radius 0.2 $\rP$; shading gives the detection probability of a probe centred at that position. Bottom: unions of discs under the same probe; column labels denote size class. Each panel gives the probability that one feature of its kind is missed, with all sites measured. The shapes in the bottom row are smaller in area than the discs above them. The bar marks $\rP$.}
 \label{fig:overview}
-\end{figure}
+\end{widefigure}
 
 The results serve as the geometric part of an accountable experiment, one that states before the campaign what it will deliver. Statistical guarantees bound the error of decisions taken on measured data. The probabilities given here bound what the data can contain.
 
@@ -90,17 +114,15 @@ All statements were tested on simulated designs in periodic boxes, with inclusio
 
 A design is characterised first by the size of feature that it finds with a given probability. Figure~\ref{fig:curves} shows the hit probability of a ball against its radius for Poisson-disk designs. The one-term form held for radii up to $\rP/2$ and the two-term form up to $0.577\,\rP$ in every dimension tested; in $d = 1$ to 3 the largest deviation from the two-term identity was 2.9 standard errors over all radii in the range. A ball of radius $\rP$ always holds a site of a maximal design.
 
-\begin{figure}[tbp]
-\begin{center}
-\includegraphics[width=0.72\textwidth]{figures/hit_curves_by_dimension.png}
-\end{center}
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/hit_curves_by_dimension.png}
 \caption{Hit probability of a ball against its radius, in units of the minimum site distance $\rP$, for maximal Poisson-disk designs in $d = 1$ to 6. Simulation.}
 \label{fig:curves}
 \end{figure}
 
 Between $0.577\,\rP$ and $\rP$ the matched binomial applies (Table~\ref{tab:balls}). Its largest error over all radii and measured shares was 0.054, against 0.28 for the Poisson form that ignores the hard core. For measured shares up to 0.2 the error stayed below 0.002. In one dimension the hit curve of the saturated design has a closed form, which the simulation reproduced within 1.9 standard errors at 13 radii.
 
-\begin{table}
+\begin{widetable}
 \centering
 \caption{Largest absolute error of two approximations to the find probability of a ball on Poisson-disk designs, over all radii up to $\rP$ and all measured shares.}
 \label{tab:balls}
@@ -112,7 +134,7 @@ Poisson form & 0.279 & 0.233 & 0.198 & 0.167 & 0.143 & 0.121 \\
 Matched binomial & 0.054 & 0.048 & 0.040 & 0.031 & 0.027 & 0.023 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{widetable}
 
 At equal site density the radius found with probability 0.9 is smallest for a lattice, followed by the Poisson-disk design, the scrambled net, the jittered grid and uniform random sites. The advantage of the Poisson-disk design over uniform sites narrows with dimension: the ratio of the two radii falls from 2.4 in one dimension to 1.07 in six.
 
@@ -155,7 +177,7 @@ A campaign usually faces more than one feature, and a statement on the number fo
 
 For nested inclusions measured with one design the hierarchy adds no term of its own. A site inside $S_m$ lies inside every outer level, so the probability of reaching level $m$ or deeper equals the hit probability of $S_m$ alone. Table~\ref{tab:nested} gives the simulated values for 100 three-level hierarchies. Levels 2 and 3 agreed with the prediction from their own area and $G$ within simulation noise. Given that a level is reached, the chance that the same design reaches the next one is close to the ratio of the two areas once the outer of the two holds one site at most (0.12 simulated against an area ratio of 0.11). With a single design the innermost level is found as if the outer levels were absent.
 
-\begin{table}
+\begin{widetable}
 \centering
 \caption{Three-level nested inclusions on Poisson-disk designs, point probe. Areas in units of $\rP^2$.}
 \label{tab:nested}
@@ -168,7 +190,7 @@ Level & Area & Hit probability & Prediction & Deepest level reached & Reach of n
 3 & 0.042 & 0.029 & 0.029 & 0.029 & \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{widetable}
 
 \subsection{Staged search on a hierarchical design}
 
@@ -176,15 +198,13 @@ The nesting becomes useful when each level found directs the measurements for th
 
 Figure~\ref{fig:staged} follows one campaign through the four levels of the hierarchical design, and Table~\ref{tab:staged} gives the outcome of 2000 campaigns for four choices of the threshold $t(l)$. Refining each shape one level finer than its index found the innermost shape in 98.3\,\% of campaigns with 191 sites, against 99.0\,\% with all 6446 sites of the finest level. A single design of 191 sites would find it in 5.6\,\% of campaigns. The number of sites varied by 7\,\% between campaigns: the coarse level is a constant, and the refinement scales with the size of what is found.
 
-\begin{figure}[tbp]
-\begin{center}
-\includegraphics[width=0.9\textwidth]{figures/staged_search_example.png}
-\end{center}
+\begin{widefigure}
+\includegraphics[width=0.78\textwidth]{figures/staged_search_example.png}
 \caption{One staged search on a hierarchical Poisson-disk design, point probe. Each panel shows one design level in a window around a three-level nested inclusion. Level 0 is measured in full; at each finer level only the contact neighbours of the hits are measured. Hits are sites inside the outer shape at levels 1 and 2 and inside the middle shape at level 3. Counts refer to the whole domain.}
 \label{fig:staged}
-\end{figure}
+\end{widefigure}
 
-\begin{table}
+\begin{widetable}
 \centering
 \caption{Staged search for the innermost of three nested shapes, point probe, 2000 campaigns. The last column is the one-term detection probability of a single design with the same number of sites.}
 \label{tab:staged}
@@ -201,13 +221,13 @@ Outer shape refined at every level & 2 & $165 \pm 13$ & 0.45 & 10$\times$ & 0.04
 Outer shape refined at every level & 3 & $313 \pm 42$ & 0.983 & 21$\times$ & 0.092 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{widetable}
 
 The loss against the full grid has one source, a miss at a coarser level: the outer shape was missed by $D_0$ in 0.7\,\% of campaigns. The detection probability of the staged search is thus bounded by the hit probability of each shape at the level where it must first be hit, which the preceding sections supply.
 
 A probe of finite width fits the same rule (Table~\ref{tab:stagedprobe}). A wider probe raised the detection at every stage at the cost of some further sites around the dilated shapes, and the saving in sites stayed near thirty. The gain in probability over a single design of equal budget fell from 18 to 7, since the wider probe helps the single design as well.
 
-\begin{table}
+\begin{widetable}
 \centering
 \caption{Staged search with a disc probe and the example response, strategy of the fourth row of Table~\ref{tab:staged}, 1020 campaigns per probe. Probe radius in units of the coarsest $\rP$.}
 \label{tab:stagedprobe}
@@ -221,13 +241,13 @@ Point probe & $191 \pm 14$ & 0.980 & 0.988 & 34$\times$ & 0.056 \\
 0.20 & $213 \pm 14$ & 0.999 & 1.000 & 30$\times$ & 0.146 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{widetable}
 
 \subsection{Refinement on a miss}
 
 A nested design allows the resolution to be raised only when a level has found nothing, since the sites of a level that missed remain part of the next. The cost of such a search depends on the ratio between successive levels. For a single disc the expected number of sites until the first hit was measured for three ratios of the minimum distance, with the search stopped at the first level that hits (Table~\ref{tab:stoponhit}). In units of the sites of a design whose minimum distance equals the disc diameter, a design that guarantees the hit needs 4.0. Stopping on the first hit needs 2.3 with halving and 1.5 with a ratio of $\sqrt{2}$, which doubles the number of sites per level. A smaller ratio lowers the cost further and raises the number of rounds.
 
-\begin{table}
+\begin{widetable}
 \centering
 \caption{Search for one disc on nested Poisson-disk designs, stopped at the first level that hits, for three ratios of the minimum distance between levels. Sites in units of a design whose minimum distance equals the disc diameter; disc radius drawn over one octave; rounds counted from a level eight times coarser than the smallest disc.}
 \label{tab:stoponhit}
@@ -241,11 +261,11 @@ $2^{1/4}$ & 1.28 & 6.8 & 4.8 \\
 Design matched to the disc & & 1 & 4.0 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{widetable}
 
 The same rule applies to nested inclusions: at each level the contact neighbours of the sites of the deepest shape found so far are measured, a level at which nothing has been found is measured in full, and the search stops when the innermost shape is hit. No threshold has to be chosen. In 2000 campaigns on the domain of Table~\ref{tab:staged} this search found the innermost shape as often as the full finest level, in 99.0\,\% of campaigns, with 134 sites for the $\sqrt{2}$ ladder and 145 for halving, against 6242 for the full level (Table~\ref{tab:retry}). The paired difference between the two ladders was $10.2 \pm 0.5$ sites, and the spread between campaigns was smaller for $\sqrt{2}$. The finer ladder needed 5.3 rounds on average against 3.4.
 
-\begin{table}
+\begin{widetable}
 \centering
 \caption{Search for the innermost of three nested shapes with refinement at the deepest shape found and a stop on the first hit, point probe, 2000 campaigns. Both ladders use the same hierarchical design and end at a minimum distance of $\rP/8$.}
 \label{tab:retry}
@@ -258,7 +278,7 @@ Ratio $2$ per level & $145 \pm 33$ & 0.990 & 3.4 & 43$\times$ \\
 Ratio $\sqrt{2}$ per level & $134 \pm 19$ & 0.990 & 5.3 & 46$\times$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{widetable}
 
 \section{Discussion}
 
@@ -277,6 +297,7 @@ Several limits apply. All results are simulated, on synthetic inclusions; a repl
 The probability that a set of measurement sites detects a feature can be stated before the measurement, from the site density, the minimum site distance, and two numbers for the feature. A finite probe enters as a dilation of the feature, and a graded probe response as a weight. For nested features a staged search at the contact neighbours of hits on a hierarchical design keeps the detection probability of the full grid at about one forty-sixth of the sites in the case studied, when the resolution is raised in small steps and only after a miss. These numbers bound what any acquisition and analysis scheme can find, and they allow a campaign to state its geometric reach in advance.
 
 \appendix
+\setcounter{table}{0}
 \section{Formulas}
 \label{app:formulas}
 
@@ -316,18 +337,13 @@ P(X \ge x) \ge P\big(\mathrm{Bin}(n,p) \ge x\big) .
 \end{equation}
 
 
-\begin{acknowledgements}
-This work was prepared with the assistance of Claude (Anthropic). Derivations, simulation code, literature search and drafting were produced by the model under the direction of the author, who is responsible for the content.
-\end{acknowledgements}
 
-% \begin{funding}
-% To be supplied by the author.
-% \end{funding}
+\ack{This work was prepared with the assistance of Claude (Anthropic). Derivations, simulation code, literature search and drafting were produced by the model under the direction of the author, who is responsible for the content.}
 
-\ConflictsOfInterest{To be confirmed by the author before submission.}
+\paragraph{Conflicts of interest.} To be confirmed by the author before submission.
 
-\DataAvailability{The supporting information lists, for each study, the simulation procedure, its random seeds and the result table. The repository provides: generation of maximal and hierarchical Poisson-disk designs; counting of sites in balls, disc unions and nested shapes; computation of pair moments from design pair distances; overlap responses for finite probes; the staged search; and the scripts that draw the figures. A rerun reproduces the result tables.}
+\paragraph{Data availability.}\sloppy The supporting information lists, for each study, the simulation procedure, its random seeds and the result table. The repository provides: generation of maximal and hierarchical Poisson-disk designs; counting of sites in balls, disc unions and nested shapes; computation of pair moments from design pair distances; overlap responses for finite probes; the staged search; and the scripts that draw the figures. A rerun reproduces the result tables.
 
-\bibliography{references}
+\referencelist[references]
 
 \end{document}

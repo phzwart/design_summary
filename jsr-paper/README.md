@@ -8,12 +8,11 @@ Working directory for the manuscript "Detection limits and staged search for nes
 | `references.bib` | Bibliography, built from Crossref records |
 | `supplement.tex` | Supporting information: studies S1 to S14 and the reading status of the references |
 | `figures/` | The three figures |
-| `iucrjournals.cls`, `iucr.bst`, `harvard.sty` | IUCr journals template files |
+| `iucr.cls`, `iucr.bst`, `harvard.sty` | IUCr class and bibliography style files |
 | `Makefile` | `make` builds both PDFs |
 
 ## Status
 
-- The source uses the IUCr journals class (`iucrjournals.cls`, with `iucr.bst` and `harvard.sty`, from the template package of IUCr Journals), which sets line numbers, spacing, the synopsis and the reference style.
 - Funding, the conflict-of-interest statement and the ORCID are placeholders for the author to fill in.
 - Dagger marks are switched off (`\nr` is empty in the preamble). Which sources have been read in full is tracked in `papers/INDEX.md`.
 - All results are simulated. A replay on measured beamline data and a sinogram-space simulation for scattering tomography are open.
@@ -25,4 +24,5 @@ Working directory for the manuscript "Detection limits and staged search for nes
 3. Add a demonstration on measured data.
 4. Rework the prose in the author's voice.
 
-- `main-twocolumn.tex` and `main-twocolumn.pdf`: the same text in the older IUCr class (`iucr.cls`, option `s` for JSR, no `preprint` option), which gives the two-column journal layout. Generated from `main.tex` by `make_twocolumn.py`; edit `main.tex` only and regenerate. The class and the preamble fixes come from the Selling-closure manuscript in phzwart/agentsg.
+
+- Template: `main.tex` uses the IUCr class `iucr.cls` (option `s` for JSR), without the `preprint` option, so `main.pdf` is in the two-column journal layout. The class, `harvard.sty` and the preamble fixes (full-width tables and figures, section spacing) follow the Selling-closure manuscript in phzwart/agentsg (`manuscript/submission/`). For the referee format, add the `preprint` option. The earlier single-column version in `iucrjournals.cls` is in the git history (commit d7822c3 and before).
