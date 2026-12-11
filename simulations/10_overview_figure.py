@@ -1,10 +1,17 @@
-"""Overview figure for the report: a Poisson-disk design with inclusions of three sizes (columns),
-for a point probe, a probe of finite width with a graded overlap response, and complex shapes (rows).
-Each panel carries the probability that one inclusion of its kind goes undetected (all sites measured, no false
-negatives), estimated by simulation on separate designs.
+"""Overview figure: (a) a Poisson-disk design with inclusions of three sizes (columns), for a point probe, a probe of
+finite width with a graded overlap response, and complex shapes (rows); each panel carries the probability that one
+inclusion of its kind goes undetected (all sites measured, no false negatives), estimated by simulation on separate
+designs. (b) Share of scans without a hit against the number of small inclusions present, read from
+results/null_scan_by_number_present.csv (script 22). (c) Four ways of placing sites with the area each covers for a
+disc of radius 0.3, labelled with the share of the bound N|S|/V read from results/free_sampler_bound.csv (script 20).
 Writes design_overview.png and design_overview_miss_probabilities.csv into the current folder.
+
+Usage: python simulations/10_overview_figure.py [results_dir]
 """
+import pathlib
+import sys
 import numpy as np
+import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -19,6 +26,7 @@ plt.rcParams.update({"font.size": 9, "axes.titlesize": 9, "axes.labelsize": 9, "
                      "xtick.labelsize": 7, "ytick.labelsize": 7, "savefig.dpi": 400, "savefig.bbox": "tight",
                      "legend.frameon": False, "axes.titleweight": "regular", "axes.titlelocation": "left"})
 rng = np.random.default_rng(20261219)
+RES = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parents[1] / "results"
 
 def pd_maximal(L, rng, nbatch=40, gpd=16):
     bs = int(20*L*L); pts = np.empty((0, 2))
@@ -115,7 +123,9 @@ def fmt(m): return "P(miss) < 0.001" if m < 0.001 else f"P(miss) = {m:.2f}" if m
 INK, MISS, HIT = "#222222", "#B8B8B8", "#3B6FB6"
 cmap = LinearSegmentedColormap.from_list("resp", ["#FFF3E0", "#F4A259", "#B5400B"])
 
-fig, axes = plt.subplots(3, 3, figsize=(5.2, 3.95), gridspec_kw=dict(wspace=0.05, hspace=0.05, left=0.10, right=0.99, top=0.95, bottom=0.15))
+HF, HTOP = 7.1, 3.95                                   # figure height; height of the block that holds part (a) and its keys
+fig = plt.figure(figsize=(5.2, HF))
+axes = fig.add_gridspec(3, 3, wspace=0.05, hspace=0.05, left=0.10, right=0.99, top=1 - 0.05*HTOP/HF, bottom=1 - 0.85*HTOP/HF).subplots()
 ROWS = ["Point probe", "Finite probe,\ngraded response", "Complex shapes,\nsame probe"]
 im = None
 for i in range(3):
@@ -156,10 +166,100 @@ h1 = plt.Line2D([], [], marker="o", ls="", ms=5.5, mfc=HIT, mec=INK, mew=0.6, la
 h2 = plt.Line2D([], [], marker="s", ls="", ms=7, mfc=HIT, mec="none", alpha=0.45, label="inclusion hit")
 h3 = plt.Line2D([], [], marker="s", ls="", ms=7, mfc=MISS, mec="none", alpha=0.55, label="inclusion missed")
 h4 = plt.Line2D([], [], marker="o", ls="", ms=7, mfc="none", mec=INK, mew=0.9, label="probe overlapping inclusion")
-fig.legend(handles=[h1, h2, h3, h4], loc="lower left", bbox_to_anchor=(0.06, 0.012), ncol=2, fontsize=8, handletextpad=0.4, columnspacing=0.8, borderaxespad=0)
-cax = fig.add_axes([0.74, 0.04, 0.22, 0.02]); cb = fig.colorbar(im, cax=cax, orientation="horizontal"); cb.set_ticks([0, 0.5, 1]); cb.outline.set_linewidth(0.4)
+fig.legend(handles=[h1, h2, h3, h4], loc="lower left", bbox_to_anchor=(0.06, (HF - HTOP + 0.012*HTOP)/HF), ncol=2, fontsize=8, handletextpad=0.4, columnspacing=0.8, borderaxespad=0)
+cax = fig.add_axes([0.74, (HF - HTOP + 0.04*HTOP)/HF, 0.22, 0.02*HTOP/HF]); cb = fig.colorbar(im, cax=cax, orientation="horizontal"); cb.set_ticks([0, 0.5, 1]); cb.outline.set_linewidth(0.4)
 cb.ax.tick_params(labelsize=7, length=2); cb.set_label("detection probability,\nprobe centred here", fontsize=8, labelpad=5)
 cb.ax.xaxis.set_label_position("top")
+
+# ---- part (b): share of scans without a hit against the number of small inclusions present (script 22)
+YB0, YB1 = 0.45, 2.66                                   # bottom and top of the lower panels, in inches
+ns = pd.read_csv(RES / "null_scan_by_number_present.csv")
+p_hit = ns.p_hit.iloc[0]; n_left = int(ns[ns.null_share >= 0.05].n_present.max())
+axb = fig.add_axes([0.125, YB0/HF, 0.35, (YB1 - YB0)/HF])
+axb.axvspan(n_left + 0.5, ns.n_present.max() + 0.8, color=MISS, alpha=0.35, lw=0, zorder=0)
+axb.axhline(0.05, color="#888888", lw=0.7, ls="--", zorder=1)
+axb.plot(ns.n_present, (1 - p_hit)**ns.n_present, color=HIT, lw=1.2, zorder=2, label="$(1-p)^n$")
+axb.plot(ns.n_present, ns.null_share, "o", ms=2.6, mfc=INK, mec="none", zorder=3, label="simulation")
+axb.set_yscale("log"); axb.set_ylim(0.004, 1.3); axb.set_xlim(0.2, ns.n_present.max() + 0.8)
+axb.set_yticks([0.01, 0.1, 1]); axb.set_yticklabels(["0.01", "0.1", "1"]); axb.minorticks_off()
+axb.set_xticks([1, 5, 10, 15, 20]); axb.tick_params(length=2.5, width=0.5)
+axb.set_xlabel("small features present, n", fontsize=8, labelpad=2); axb.set_ylabel("share of scans without a hit", fontsize=8, labelpad=2)
+for sp in ("top", "right"): axb.spines[sp].set_visible(False)
+for sp in ("left", "bottom"): axb.spines[sp].set_linewidth(0.5); axb.spines[sp].set_color("#888888")
+axb.text(1.0, 0.056, "5 %", fontsize=7, color="#555555", va="bottom")
+axb.text(n_left + 5.9, 0.45, "ruled out\nat 95 %", fontsize=7, color="#444444", ha="center", va="center")
+axb.text(n_left + 0.2, 0.0048, f"at most {n_left} remain", fontsize=7, color=INK, ha="right", va="bottom")
+axb.legend(loc="lower left", bbox_to_anchor=(0.0, 0.12), fontsize=7, handlelength=1.2, handletextpad=0.4, labelspacing=0.2, borderaxespad=0.2)
+fig.text(0.125, (YB1 + 0.14)/HF, "A scan without a hit", fontsize=9, ha="left", va="bottom")
+
+# ---- part (c): four ways of placing sites and the area they cover (shares from script 20)
+def pd_add(pts, L, r, rng_, nbatch=25, gpd=16):
+    n = L/r; bs = int(20*n*n)
+    for b in range(nbatch):
+        c = rng_.random((bs, 2))*L
+        if len(pts):
+            dist, _ = cKDTree(pts, boxsize=L).query(c, k=1, distance_upper_bound=r); c = c[np.isinf(dist)]
+        if len(c) > 1:
+            pairs = cKDTree(c, boxsize=L).query_pairs(r, output_type='ndarray'); nb = defaultdict(list)
+            for i, j in pairs: nb[max(i, j)].append(min(i, j))
+            acc = np.ones(len(c), bool)
+            for j in sorted(nb):
+                if any(acc[i] for i in nb[j]): acc[j] = False
+            c = c[acc]
+        pts = np.vstack([pts, c]) if len(pts) else c
+        if len(c) == 0 and b > 3: break
+    m = int(np.ceil(n*gpd)); ax_ = (np.arange(m)+0.5)*L/m
+    Gd = np.stack(np.meshgrid(ax_, ax_, indexing='ij'), -1).reshape(-1, 2)
+    dist, _ = cKDTree(pts, boxsize=L).query(Gd, k=1, distance_upper_bound=r)
+    U = Gd[np.isinf(dist)]; add = []
+    while len(U):
+        u = U[rng_.integers(len(U))]; add.append(u)
+        dl = np.abs(U-u); dl = np.minimum(dl, L-dl); U = U[(dl**2).sum(1) > r*r]
+    return np.vstack([pts, np.array(add)]) if add else pts
+
+fs = pd.read_csv(RES / "free_sampler_bound.csv")
+NSHOW = int(fs.n.unique()[np.argmin(np.abs(fs.n.unique() - 150))]); LB, RD = 12.0, 0.3
+rc = np.random.default_rng(20261221)
+def seq_ladder():
+    pts = np.empty((0, 2)); out = []
+    for jlev in range(6):
+        new = pd_add(pts, LB, 4.0*2**(-jlev/2), rc); fresh = new[len(pts):]; out.append(fresh[rc.permutation(len(fresh))]); pts = new
+    return np.vstack(out)[:NSHOW]
+def seq_farthest(mg=120):
+    g = (np.arange(mg) + 0.5)*LB/mg; G = np.stack(np.meshgrid(g, g, indexing="ij"), -1).reshape(-1, 2)
+    near = np.full(len(G), np.inf); out = np.empty((NSHOW, 2)); j = rc.integers(len(G))
+    for i in range(NSHOW):
+        out[i] = G[j]; d = np.abs(G - G[j]); d = np.minimum(d, LB - d); near = np.minimum(near, np.hypot(d[:, 0], d[:, 1]))
+        top = np.flatnonzero(near >= near.max() - 1e-12); j = top[rc.integers(len(top))]
+    return out
+def seq_uniform(): return rc.random((NSHOW, 2))*LB
+def seq_walk():
+    ang = rc.random(NSHOW)*2*np.pi
+    return (np.array([LB/2, LB/2]) + np.cumsum(RD*np.c_[np.cos(ang), np.sin(ang)], 0)) % LB
+PANELS_C = [("Poisson-disk ladder", "Poisson disk", seq_ladder), ("farthest point", "Farthest point", seq_farthest),
+            ("uniform random", "Uniform random", seq_uniform), ("random walk", "Random walk", seq_walk)]
+XC0, XC1, GAPX, GAPY = 0.565, 0.99, 0.02, 0.2           # horizontal extent of part (c) in figure fraction; gaps
+wm = (XC1 - XC0 - GAPX)/2; hm_in = wm*5.2; SHARE_C = {}
+for k, (key, title, fn) in enumerate(PANELS_C):
+    row, col = divmod(k, 2)
+    y0 = YB1 - hm_in - 0.02 - row*(hm_in + GAPY)
+    axc = fig.add_axes([XC0 + col*(wm + GAPX), y0/HF, wm, hm_in/HF])
+    pts_c = fn()
+    for (x, y) in pts_c:
+        for dx in (-LB, 0, LB):
+            for dy in (-LB, 0, LB):
+                if -RD < x + dx < LB + RD and -RD < y + dy < LB + RD:
+                    axc.add_patch(Circle((x + dx, y + dy), RD, fc=HIT, ec="none", alpha=0.45, zorder=1))
+    axc.scatter(*pts_c.T, s=1.2, c=INK, lw=0, zorder=3)
+    axc.set_xlim(0, LB); axc.set_ylim(0, LB); axc.set_aspect("equal"); axc.set_xticks([]); axc.set_yticks([])
+    for sp in axc.spines.values(): sp.set_visible(True); sp.set_linewidth(0.5); sp.set_color("#888888")
+    g_ = fs[(fs.strategy == key) & (fs.n == NSHOW)].iloc[0]; SHARE_C[key] = g_.hit_mean/g_.bound
+    axc.set_title(f"{title}: {SHARE_C[key]:.2f}", fontsize=7.5, loc="left", pad=2)
+fig.text(XC0, (YB1 + 0.14)/HF + 0.021, f"Share of the bound $N|S|/V$ covered", fontsize=9, ha="left", va="bottom")
+fig.text(XC0, (YB1 + 0.14)/HF, f"by {NSHOW} sites, four placements", fontsize=9, ha="left", va="bottom")
+for xl, yl, letter in ((0.012, 1 - 0.03*HTOP/HF, "a"), (0.012, (YB1 + 0.14)/HF, "b"), (XC0 - 0.045, (YB1 + 0.14)/HF, "c")):
+    fig.text(xl, yl, letter, fontsize=10, fontweight="bold", ha="left", va="bottom")
+print(f"part (b): hit probability {p_hit:.4f}, at most {n_left} remain; part (c): {NSHOW} sites, shares", {k_: round(v_, 3) for k_, v_ in SHARE_C.items()})
 
 # Methods:
 # 1. One maximal Poisson-disk design (minimum site distance r_P) is generated by dart throwing with gap filling; a 6.4 by 4.4 r_P window is shown in all panels.
@@ -167,5 +267,8 @@ cb.ax.xaxis.set_label_position("top")
 # 3. Top row: a point probe; an inclusion is hit when a site lies inside it.
 # 4. Middle row: the same inclusions under a disc probe of radius 0.2 r_P; shading gives the detection probability of a probe centred at each position, from the overlapped share of the probe through the response fixed by 25 % at 10 % overlap and 90 % at 50 %.
 # 5. Bottom row: unions of equal discs on random-walk centres, under the same probe and response.
-# 6. The number in each panel is the probability that one inclusion of that kind is missed, from 200 000 random placements on ten further designs (1 500 on each of 150 shapes in the bottom row), with all sites measured and no false negatives.
+# 6. The number in each panel of part (a) is the probability that one inclusion of that kind is missed, from 200 000 random placements on ten further designs (1 500 on each of 150 shapes in the bottom row), with all sites measured and no false negatives.
+# 7. Part (b): on six further designs, up to 24 disjoint discs of radius 0.3 r_P are placed at random in each of 30 000 campaigns; the points give the share of campaigns in which none of the first n discs is hit, the line (1 - p)^n with p the hit probability of one disc, and the shaded range the numbers whose share lies below 5 %.
+# 8. Part (c): one sequence of sites in a periodic box of area 144 for each of four placements (nested Poisson-disk levels in order, farthest point, uniform random, random walk with steps of 0.3), with a disc of radius 0.3 drawn around every site.
+# 9. The number after each placement in part (c) is the covered share of the box divided by N times the disc area over the box area, as a mean over 30 sequences with 100 000 disc positions each.
 fig.savefig("design_overview.png")

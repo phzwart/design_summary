@@ -367,6 +367,20 @@ def null_scan_check():
     num("0.9", excess.max(), "le", note="largest excess of the null share, in standard errors")
     num("null_scan_check", np.allclose(stored.excess_se.values, excess), "text", note="stored table equals the recomputation")
 
+@block("Figure 1b, c and Section 3.9: null share against the number present; placements in the overview figure",
+       "simulations/22_null_scan_by_number_present.py", r"null_scan_by_number_present\.csv")
+def null_scan_by_number():
+    t = csv("null_scan_by_number_present.csv")
+    num("24", t.n_present.max(), "int", note="largest number of discs present")
+    num("2.0", max(t.excess_se.abs().max(), t.excess_per_design_se.abs().max()), "le",
+        note="largest distance of the simulated null share from (1 - p)^n, in standard errors, with p pooled or exact per design")
+    num("13", t[t.null_share >= 0.05].n_present.max(), "int", note="largest number present with a null share of at least 5 %")
+    num("13", np.floor(np.log(0.05) / np.log(1 - t.p_hit.iloc[0])), "int", note="the same from (1 - p)^n")
+    a = csv("free_sampler_bound.csv")
+    nshow = int(a.n.unique()[np.argmin(np.abs(a.n.unique() - 150))])
+    num("148", nshow, "int", note="sites drawn in part (c): the tabulated N nearest to 150")
+
+
 
 @block("Figure 5 and Section 3.9: upper limits after a null scan", "simulations/19_null_scan_exclusion.py",
        r"null_scan_exclusion\.csv")

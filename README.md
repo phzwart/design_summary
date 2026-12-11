@@ -16,7 +16,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Twenty-one scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Twenty-two scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -61,6 +61,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `19_null_scan_exclusion.py` | What a scan without a hit excludes: share of null campaigns against the binomial value (campaigns of script 03) and upper limits on the number of discs after a null scan (hit probabilities of script 01) | `null_scan_check.csv`, `null_scan_exclusion.csv`, `null_scan_exclusion.png` |
 | `20_free_sampler_bound_and_levels.py` | Bound for sites placed at any distance (uniform random, farthest point, nested Poisson-disk ladder, random walk against N times the area share) and the null-scan limit level by level on a nested ladder | `free_sampler_bound.csv`, `exclusion_by_level.csv`, `free_sampler_bound_and_levels.png` |
 | `21_staged_search_ratio_law.py` | Cost of the staged search against the area ratios of nested discs: number of stages, split of the overall ratio, overall ratio; comparison with the ratio law and with a single design at the finest distance | `staged_search_ratio_law.csv`, `staged_search_ratio_law.png` |
+| `22_null_scan_by_number_present.py` | Share of scans without a hit against the number of small discs present, compared with (1 - p)^n; read by script 10 for part (b) of the overview figure | `null_scan_by_number_present.csv` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 
