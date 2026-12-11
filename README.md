@@ -16,7 +16,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Seventeen scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Eighteen scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -57,6 +57,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `15_stop_on_hit.py` | Refinement on a miss: stop-on-hit search for a disc under three level ratios, and nested shapes with refinement at the deepest shape found | `stop_on_hit_disc.csv`, `stop_on_hit_nested.csv` |
 | `16_ladder_ratio_limits.py` | Nested Poisson-disk ladders with level ratios from 2 down to 2^(1/8): density, share of sites added per level and hit probability at a common finest level | `ladder_ratio_limits.csv` |
 | `17_hit_curves_figure.py` | Figure 2 of the manuscript: hit probability of a ball against its radius for d = 1 to 6, drawn from the tables of scripts 01 and 04 |
+| `18_gp_max_variance_sites.py` | Gaussian-process campaigns in one dimension that always measure the point of largest uncertainty: distance of each new site to its nearest earlier site, structure factor and gap variation as sites accumulate (not used in the manuscript) | `gp_maxvar_runs.npz`, `gp_maxvar_mean_distance.csv`, `gp_maxvar_structure_factor.csv`, `gp_maxvar_transition_summary.csv`, `gp_maxvar_mean_distance.png`, `gp_maxvar_transition.png` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 
