@@ -25,4 +25,4 @@ Working directory for the manuscript "Detection limits and staged search for nes
 3. Add a demonstration on measured data.
 4. Rework the prose in the author's voice.
 
-- `preview-twocolumn.tex`: wrapper that sets `main.tex` in two columns on A4 without line numbers, to preview the printed look (`pdflatex`, `bibtex`, `pdflatex` twice). The IUCr class itself is a single-column submission format.
+- `main-twocolumn.tex` and `main-twocolumn.pdf`: the same text in the older IUCr class (`iucr.cls`, option `s` for JSR, no `preprint` option), which gives the two-column journal layout. Generated from `main.tex` by `make_twocolumn.py`; edit `main.tex` only and regenerate. The class and the preamble fixes come from the Selling-closure manuscript in phzwart/agentsg.
