@@ -367,6 +367,16 @@ def null_scan_check():
     num("0.9", excess.max(), "le", note="largest excess of the null share, in standard errors")
     num("null_scan_check", np.allclose(stored.excess_se.values, excess), "text", note="stored table equals the recomputation")
 
+@block("Discussion: planning procedure", "simulations/17_hit_curves_figure.py", r"hit_curves_by_dimension\.csv")
+def recipe():
+    h = csv("hit_curves_by_dimension.csv")
+    h = h[h.d == 2].set_index("r").hit_probability
+    num("0.93", h.loc[0.75], note="hit probability of a disc of radius 0.75 r_P, d = 2")
+    num("0.82", h.loc[0.65], note="hit probability of a disc of radius 0.65 r_P, d = 2")
+    num("0.42", 0.65 ** 2, note="sites at a minimum distance of R / 0.65 over sites at a minimum distance of R: 0.65 squared")
+    num("always hit", h.loc[1.0] >= 0.9999, "text", note="a disc of radius r_P is always hit (tabulated value %.4f)" % h.loc[1.0])
+
+
 @block("Figure 5 and Section 3.3: rim sites along a sine boundary", "simulations/25_rim_sine_benchmark.py", r"rim_sine_levels\.csv")
 def rim_sine():
     g = csv("rim_sine_levels.csv")
@@ -434,7 +444,7 @@ def ir_replay():
     num("2.6-fold", abs(q.rim_predicted / q.rim_sites - 2.6) <= 0.05, "text", note="rim predicted with c = 0.80 over rim measured: %.2f" % (q.rim_predicted / q.rim_sites))
 
 
-@block("Figure 1b, c and Section 3.4.1: null share against the number present; placements in the overview figure",
+@block("Figure 1c, d and Section 3.4.1: null share against the number present; placements in the overview figure",
        "simulations/22_null_scan_by_number_present.py", r"null_scan_by_number_present\.csv")
 def null_scan_by_number():
     t = csv("null_scan_by_number_present.csv")

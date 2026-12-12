@@ -1,8 +1,9 @@
 """Overview figure: (a) a Poisson-disk design with inclusions of three sizes (columns), for a point probe, a probe of
 finite width with a graded overlap response, and complex shapes (rows); each panel carries the probability that one
 inclusion of its kind goes undetected (all sites measured, no false negatives), estimated by simulation on separate
-designs. (b) Share of scans without a hit against the number of small inclusions present, read from
-results/null_scan_by_number_present.csv (script 22). (c) Four ways of placing sites with the area each covers for a
+designs. (b) The rim of a staged search: one nested design, a foreground of three discs, sites measured inside and on the rim.
+(c) Share of scans without a hit against the number of small inclusions present, read from
+results/null_scan_by_number_present.csv (script 22). (d) Four ways of placing sites with the area each covers for a
 disc of radius 0.3, labelled with the share of the bound N|S|/V read from results/free_sampler_bound.csv (script 20).
 Writes design_overview.png and design_overview_miss_probabilities.csv into the current folder.
 
@@ -175,22 +176,23 @@ cb.ax.xaxis.set_label_position("top")
 YB0, YB1 = 0.45, 2.66                                   # bottom and top of the lower panels, in inches
 ns = pd.read_csv(RES / "null_scan_by_number_present.csv")
 p_hit = ns.p_hit.iloc[0]; n_left = int(ns[ns.null_share >= 0.05].n_present.max())
-axb = fig.add_axes([0.125, YB0/HF, 0.35, (YB1 - YB0)/HF])
+axb = fig.add_axes([0.435, YB0/HF, 0.235, (YB1 - YB0)/HF])
 axb.axvspan(n_left + 0.5, ns.n_present.max() + 0.8, color=MISS, alpha=0.35, lw=0, zorder=0)
 axb.axhline(0.05, color="#888888", lw=0.7, ls="--", zorder=1)
 axb.plot(ns.n_present, (1 - p_hit)**ns.n_present, color=HIT, lw=1.2, zorder=2, label="$(1-p)^n$")
 axb.plot(ns.n_present, ns.null_share, "o", ms=2.6, mfc=INK, mec="none", zorder=3, label="simulation")
 axb.set_yscale("log"); axb.set_ylim(0.004, 1.3); axb.set_xlim(0.2, ns.n_present.max() + 0.8)
 axb.set_yticks([0.01, 0.1, 1]); axb.set_yticklabels(["0.01", "0.1", "1"]); axb.minorticks_off()
-axb.set_xticks([1, 5, 10, 15, 20]); axb.tick_params(length=2.5, width=0.5)
-axb.set_xlabel("small features present, n", fontsize=8, labelpad=2); axb.set_ylabel("share of scans without a hit", fontsize=8, labelpad=2)
+axb.set_xticks([1, 10, 20]); axb.tick_params(length=2.5, width=0.5)
+axb.set_xlabel("features present, n", fontsize=8, labelpad=2); axb.set_ylabel("share of scans without a hit", fontsize=8, labelpad=2)
 for sp in ("top", "right"): axb.spines[sp].set_visible(False)
 for sp in ("left", "bottom"): axb.spines[sp].set_linewidth(0.5); axb.spines[sp].set_color("#888888")
 axb.text(1.0, 0.056, "5 %", fontsize=7, color="#555555", va="bottom")
-axb.text(n_left + 5.9, 0.45, "ruled out\nat 95 %", fontsize=7, color="#444444", ha="center", va="center")
-axb.text(n_left + 0.2, 0.0048, f"at most {n_left} remain", fontsize=7, color=INK, ha="right", va="bottom")
-axb.legend(loc="lower left", bbox_to_anchor=(0.0, 0.12), fontsize=7, handlelength=1.2, handletextpad=0.4, labelspacing=0.2, borderaxespad=0.2)
-fig.text(0.125, (YB1 + 0.14)/HF, "A scan without a hit", fontsize=9, ha="left", va="bottom")
+axb.text(n_left + 5.9, 0.45, "ruled out\nat 95 %", fontsize=6.5, color="#444444", ha="center", va="center")
+axb.text(n_left + 0.2, 0.0048, f"at most\n{n_left} remain", fontsize=6.5, color=INK, ha="right", va="bottom")
+axb.legend(loc="lower left", bbox_to_anchor=(0.0, 0.2), fontsize=7, handlelength=1.2, handletextpad=0.4, labelspacing=0.2, borderaxespad=0.2)
+fig.text(0.355, (YB1 + 0.14)/HF + 0.021, "Outside: a scan without a hit", fontsize=9, ha="left", va="bottom")
+fig.text(0.355, (YB1 + 0.14)/HF, "bounds what remains", fontsize=9, ha="left", va="bottom")
 
 # ---- part (c): four ways of placing sites and the area they cover (shares from script 20)
 def pd_add(pts, L, r, rng_, nbatch=25, gpd=16):
@@ -236,13 +238,13 @@ def seq_uniform(): return rc.random((NSHOW, 2))*LB
 def seq_walk():
     ang = rc.random(NSHOW)*2*np.pi
     return (np.array([LB/2, LB/2]) + np.cumsum(RD*np.c_[np.cos(ang), np.sin(ang)], 0)) % LB
-PANELS_C = [("Poisson-disk ladder", "Poisson disk", seq_ladder), ("farthest point", "Farthest point", seq_farthest),
-            ("uniform random", "Uniform random", seq_uniform), ("random walk", "Random walk", seq_walk)]
-XC0, XC1, GAPX, GAPY = 0.565, 0.99, 0.02, 0.2           # horizontal extent of part (c) in figure fraction; gaps
+PANELS_C = [("Poisson-disk ladder", "Poisson disk", seq_ladder), ("farthest point", "Farthest pt.", seq_farthest),
+            ("uniform random", "Random", seq_uniform), ("random walk", "Walk", seq_walk)]
+XC0, XC1, GAPX, GAPY = 0.735, 0.995, 0.015, 0.3           # horizontal extent of part (c) in figure fraction; gaps
 wm = (XC1 - XC0 - GAPX)/2; hm_in = wm*5.2; SHARE_C = {}
 for k, (key, title, fn) in enumerate(PANELS_C):
     row, col = divmod(k, 2)
-    y0 = YB1 - hm_in - 0.02 - row*(hm_in + GAPY)
+    y0 = YB1 - hm_in - 0.24 - row*(hm_in + GAPY)
     axc = fig.add_axes([XC0 + col*(wm + GAPX), y0/HF, wm, hm_in/HF])
     pts_c = fn()
     for (x, y) in pts_c:
@@ -250,16 +252,47 @@ for k, (key, title, fn) in enumerate(PANELS_C):
             for dy in (-LB, 0, LB):
                 if -RD < x + dx < LB + RD and -RD < y + dy < LB + RD:
                     axc.add_patch(Circle((x + dx, y + dy), RD, fc=HIT, ec="none", alpha=0.45, zorder=1))
-    axc.scatter(*pts_c.T, s=1.2, c=INK, lw=0, zorder=3)
+    axc.scatter(*pts_c.T, s=0.5, c=INK, lw=0, zorder=3)
     axc.set_xlim(0, LB); axc.set_ylim(0, LB); axc.set_aspect("equal"); axc.set_xticks([]); axc.set_yticks([])
     for sp in axc.spines.values(): sp.set_visible(True); sp.set_linewidth(0.5); sp.set_color("#888888")
     g_ = fs[(fs.strategy == key) & (fs.n == NSHOW)].iloc[0]; SHARE_C[key] = g_.hit_mean/g_.bound
-    axc.set_title(f"{title}: {SHARE_C[key]:.2f}", fontsize=7.5, loc="left", pad=2)
-fig.text(XC0, (YB1 + 0.14)/HF + 0.021, f"Share of the bound $N|S|/V$ covered", fontsize=9, ha="left", va="bottom")
-fig.text(XC0, (YB1 + 0.14)/HF, f"by {NSHOW} sites, four placements", fontsize=9, ha="left", va="bottom")
-for xl, yl, letter in ((0.012, 1 - 0.03*HTOP/HF, "a"), (0.012, (YB1 + 0.14)/HF, "b"), (XC0 - 0.045, (YB1 + 0.14)/HF, "c")):
+    axc.set_title(f"{title}\n{SHARE_C[key]:.2f}", fontsize=6.5, loc="left", pad=2, linespacing=1.0)
+fig.text(XC0, (YB1 + 0.14)/HF + 0.021, "Share of the bound", fontsize=9, ha="left", va="bottom")
+fig.text(XC0, (YB1 + 0.14)/HF, f"reached, {NSHOW} sites", fontsize=9, ha="left", va="bottom")
+# ---- part (b): the rim of a staged search: one coarse level measured in full, then the contact neighbours of hits at half the distance
+from scipy.spatial import Delaunay
+re_ = np.random.default_rng(20261223)
+LE, WIN0, WIN1 = 10.0, 2.0, 8.0
+pe = pd_add(np.empty((0, 2)), LE, 1.0, re_); n0 = len(pe); pe = pd_add(pe, LE, 0.5, re_)
+cen = np.array([[4.3, 5.4], [5.6, 4.4], [5.2, 5.9]]); rad = np.array([1.55, 1.35, 1.0])
+inside = lambda X: (np.hypot(X[:, None, 0] - cen[None, :, 0], X[:, None, 1] - cen[None, :, 1]) < rad[None]).any(1)
+fg_e = inside(pe); ip, ind = Delaunay(pe).vertex_neighbor_vertices
+meas = np.zeros(len(pe), bool); meas[:n0] = True; front = np.flatnonzero(meas & fg_e)
+while len(front):
+    cand = np.unique(np.concatenate([ind[ip[i]:ip[i + 1]] for i in front])); newm = cand[~meas[cand]]; meas[newm] = True; front = newm[fg_e[newm]]
+XE0, WE = 0.035, 0.235; he_in = WE*5.2
+axe = fig.add_axes([XE0, (YB1 - he_in - 0.02)/HF, WE, he_in/HF])
+gxe = np.linspace(WIN0, WIN1, 500); GE = np.stack(np.meshgrid(gxe, gxe), -1).reshape(-1, 2)
+axe.contourf(gxe, gxe, inside(GE).reshape(500, 500).astype(float), levels=[0.5, 1.5], colors=[HIT], alpha=0.3, zorder=1)
+RIM = "#B2182B"
+fine = np.arange(len(pe)) >= n0
+axe.scatter(*pe[fine & ~meas].T, s=2.5, c="#BDBDBD", lw=0, zorder=2)
+axe.scatter(*pe[~fine & ~fg_e].T, s=7, c=INK, lw=0, zorder=3)
+axe.scatter(*pe[meas & fg_e].T, s=7, c=HIT, lw=0, zorder=4)
+axe.scatter(*pe[fine & meas & ~fg_e].T, s=7, c=RIM, lw=0, zorder=5)
+axe.set_xlim(WIN0, WIN1); axe.set_ylim(WIN0, WIN1); axe.set_aspect("equal"); axe.set_xticks([]); axe.set_yticks([])
+for sp in axe.spines.values(): sp.set_visible(True); sp.set_linewidth(0.5); sp.set_color("#888888")
+hk = [plt.Line2D([], [], marker="o", ls="", ms=3.2, mfc=c_, mec="none", label=l_) for c_, l_ in
+      ((HIT, "measured, inside"), (RIM, "measured, rim"), (INK, "coarse level, outside"), ("#BDBDBD", "fine level, skipped"))]
+axe.legend(handles=hk, loc="upper left", bbox_to_anchor=(-0.03, -0.04), fontsize=6.5, handletextpad=0.2, labelspacing=0.25, borderaxespad=0)
+fig.text(XE0, (YB1 + 0.14)/HF + 0.021, "Edge: sites spent", fontsize=9, ha="left", va="bottom")
+fig.text(XE0, (YB1 + 0.14)/HF, "on the rim", fontsize=9, ha="left", va="bottom")
+fig.text(0.105, 1 + 0.004, "Inside: reaching a feature", fontsize=9, ha="left", va="bottom")
+win = ((pe > WIN0) & (pe < WIN1)).all(1)
+print(f"part (b): fine sites in the window {int((fine & win).sum())}, measured inside {int((fine & meas & fg_e & win).sum())}, rim {int((fine & meas & ~fg_e & win).sum())}")
+for xl, yl, letter in ((0.012, 1 + 0.004, "a"), (0.0, (YB1 + 0.14)/HF + 0.021, "b"), (0.32, (YB1 + 0.14)/HF + 0.021, "c"), (XC0 - 0.035, (YB1 + 0.14)/HF + 0.021, "d")):
     fig.text(xl, yl, letter, fontsize=10, fontweight="bold", ha="left", va="bottom")
-print(f"part (b): hit probability {p_hit:.4f}, at most {n_left} remain; part (c): {NSHOW} sites, shares", {k_: round(v_, 3) for k_, v_ in SHARE_C.items()})
+print(f"part (c): hit probability {p_hit:.4f}, at most {n_left} remain; part (d): {NSHOW} sites, shares", {k_: round(v_, 3) for k_, v_ in SHARE_C.items()})
 
 # Methods:
 # 1. One maximal Poisson-disk design (minimum site distance r_P) is generated by dart throwing with gap filling; a 6.4 by 4.4 r_P window is shown in all panels.
@@ -268,7 +301,8 @@ print(f"part (b): hit probability {p_hit:.4f}, at most {n_left} remain; part (c)
 # 4. Middle row: the same inclusions under a disc probe of radius 0.2 r_P; shading gives the detection probability of a probe centred at each position, from the overlapped share of the probe through the response fixed by 25 % at 10 % overlap and 90 % at 50 %.
 # 5. Bottom row: unions of equal discs on random-walk centres, under the same probe and response.
 # 6. The number in each panel of part (a) is the probability that one inclusion of that kind is missed, from 200 000 random placements on ten further designs (1 500 on each of 150 shapes in the bottom row), with all sites measured and no false negatives.
-# 7. Part (b): on six further designs, up to 24 disjoint discs of radius 0.3 r_P are placed at random in each of 30 000 campaigns; the points give the share of campaigns in which none of the first n discs is hit, the line (1 - p)^n with p the hit probability of one disc, and the shaded range the numbers whose share lies below 5 %.
-# 8. Part (c): one sequence of sites in a periodic box of area 144 for each of four placements (nested Poisson-disk levels in order, farthest point, uniform random, random walk with steps of 0.3), with a disc of radius 0.3 drawn around every site.
-# 9. The number after each placement in part (c) is the covered share of the box divided by N times the disc area over the box area, as a mean over 30 sequences with 100 000 disc positions each.
+# 7. Part (c): on six further designs, up to 24 disjoint discs of radius 0.3 r_P are placed at random in each of 30 000 campaigns; the points give the share of campaigns in which none of the first n discs is hit, the line (1 - p)^n with p the hit probability of one disc, and the shaded range the numbers whose share lies below 5 %.
+# 8. Part (d): one sequence of sites in a periodic box of area 144 for each of four placements (nested Poisson-disk levels in order, farthest point, uniform random, random walk with steps of 0.3), with a disc of radius 0.3 drawn around every site.
+# 9. The number after each placement in part (d) is the covered share of the box divided by N times the disc area over the box area, as a mean over 30 sequences with 100 000 disc positions each.
+# 10. Part (b): one nested Poisson-disk design with minimum distances r_P and r_P/2 and a foreground of three overlapping discs; the coarse level is measured in full, then fine sites that are contact (Delaunay) neighbours of a measured site inside the foreground, repeated until no new one appears; fine sites measured outside the foreground are the rim.
 fig.savefig("design_overview.png")
