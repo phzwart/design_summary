@@ -59,14 +59,14 @@ def num(shown, computed, kind="round", note=""):
 
 # ---------------------------------------------------------------- Results 3.1, balls
 
-@block("Abstract; Methods; Section 3.1: exact ranges", "simulations/01_balls_d1_to_3.py", r"K<=2-regime identity")
+@block("Abstract; Methods; Section 3.1.1: exact ranges", "simulations/01_balls_d1_to_3.py", r"K<=2-regime identity")
 def exact_ranges():
     num("0.577", 1 / np.sqrt(3), note="radius of a ball that cannot hold three sites at mutual distance r_P: 1/sqrt(3)")
     z = [float(v) for v in re.findall(r"identity max\|z\|=([0-9.]+)", log("01_balls_d1_to_3.txt"))]
     num("2.9", max(z), note="largest |z| of the two-term identity, d = 1 to 3 (printed log)")
 
 
-@block("Table 1 and Section 3.1: error of the Poisson form and of the matched binomial",
+@block("Table 1 and Section 3.1.1: error of the Poisson form and of the matched binomial",
        "simulations/01_balls_d1_to_3.py", r"pfind_approximations_hardcore\.csv")
 def table_balls():
     lo, hi = csv("pfind_approximations_hardcore.csv"), csv("highdim_pfind_approximations.csv")
@@ -86,7 +86,7 @@ def table_balls():
     num("0.002", max(small), "le", note="matched binomial, measured shares up to 0.2, d = 1 to 6")
 
 
-@block("Section 3.1: closed form in one dimension", "simulations/01_balls_d1_to_3.py", r"formula_checks\.csv")
+@block("Section 3.1.1: closed form in one dimension", "simulations/01_balls_d1_to_3.py", r"formula_checks\.csv")
 def one_dimensional_closed_form():
     f = csv("formula_checks.csv")
     f = f[f.check == "1D RSA exact hit curve"]
@@ -94,7 +94,7 @@ def one_dimensional_closed_form():
     num("1.9", ((f.formula - f.sim) / f.se).abs().max(), note="largest |z|")
 
 
-@block("Section 3.1: radius found with probability 0.9, by design", "simulations/01_balls_d1_to_3.py",
+@block("Section 3.1.1: radius found with probability 0.9, by design", "simulations/01_balls_d1_to_3.py",
        r"detection_sizes_by_design\.csv")
 def detection_radius_by_design():
     s, h = csv("detection_sizes_by_design.csv"), csv("highdim_design_summary.csv")
@@ -109,7 +109,7 @@ def detection_radius_by_design():
 
 # ---------------------------------------------------------------- Results 3.2, shapes
 
-@block("Section 3.2: unions of discs", "simulations/05_disc_union_shapes.py", r"disc_union_shapes\.csv")
+@block("Section 3.1.2: unions of discs", "simulations/05_disc_union_shapes.py", r"disc_union_shapes\.csv")
 def disc_union_shapes():
     u = csv("disc_union_shapes.csv")
     num("42", u.groupby(["kind", "m", "rho", "om", "t"]).ngroups, "int", note="shapes")
@@ -122,7 +122,7 @@ def disc_union_shapes():
         note=f"largest |z| of P_hit = mu over {len(small)} cases: {small.z_identity.abs().max():.2f}")
 
 
-@block("Section 3.2: unbroken chords", "simulations/06_pairs_vs_unbroken_chords.py", r"pairs_vs_unbroken_chords\.csv")
+@block("Section 3.1.2: unbroken chords", "simulations/06_pairs_vs_unbroken_chords.py", r"pairs_vs_unbroken_chords\.csv")
 def unbroken_chords():
     c = csv("pairs_vs_unbroken_chords.csv")
     ring = c[(c["shape"] == "ring 12 discs r=0.20 on R=0.60") & (c.q == 1.0)].iloc[0]
@@ -130,7 +130,7 @@ def unbroken_chords():
     num("0.63", ring.truth, note="simulation")
 
 
-@block("Section 3.2: random-walk chains", "simulations/07_random_walk_shapes.py", r"random_walk_shapes\.csv")
+@block("Section 3.1.2: random-walk chains", "simulations/07_random_walk_shapes.py", r"random_walk_shapes\.csv")
 def random_walk_chains():
     w = csv("random_walk_shapes.csv")
     num("16", w.groupby(["m", "step", "law"]).ngroups, "int", note="families")
@@ -140,7 +140,7 @@ def random_walk_chains():
 
 # ---------------------------------------------------------------- Results 3.3, probes
 
-@block("Section 3.3: square probes on disc inclusions", "simulations/08_probe_width.py", r"probe_width_checks\.csv")
+@block("Section 3.1.3: square probes on disc inclusions", "simulations/08_probe_width.py", r"probe_width_checks\.csv")
 def probe_width():
     p = csv("probe_width_checks.csv")
     exact = p[p.maxK == 1]
@@ -148,7 +148,7 @@ def probe_width():
     num("0.8", exact.z_one_term.abs().max(), "le", note="largest |z| against lambda times the dilated area")
 
 
-@block("Table 2 and Section 3.3: effective radius", "simulations/09_overlap_response.py",
+@block("Table 2 and Section 3.1.3: effective radius", "simulations/09_overlap_response.py",
        r"overlap_response_effective_radius\.csv")
 def table_effective_radius():
     e = csv("overlap_response_effective_radius.csv")
@@ -165,7 +165,7 @@ def table_effective_radius():
     num("0.15", ex[np.isclose(ex.r, 0.05)].phi_at_centre.iloc[0], note="best-centred probe, r = w/4")
 
 
-@block("Section 3.3: weighted one-term and two-term forms", "simulations/09_overlap_response.py",
+@block("Section 3.1.3: weighted one-term and two-term forms", "simulations/09_overlap_response.py",
        r"overlap_response_checks\.csv")
 def overlap_response_checks():
     o = csv("overlap_response_checks.csv")
@@ -193,7 +193,7 @@ def figure_overview_parameters():
 
 # ---------------------------------------------------------------- Results 3.4 and 3.5
 
-@block("Section 3.4: number found among several inclusions", "simulations/03_number_found_among_n.py", r"_tail_binom")
+@block("Section 3.1.4: number found among several inclusions", "simulations/03_number_found_among_n.py", r"_tail_binom")
 def number_found():
     f = csv("found_count_vs_binomial.csv")
     se = np.sqrt(f.X_disjoint_tail_binom * (1 - f.X_disjoint_tail_binom) / f.campaigns)
@@ -203,7 +203,7 @@ def number_found():
     num("0.9", excess.max(), "le", note="largest excess of the observed tail, in standard errors")
 
 
-@block("Table 3 and Section 3.5: nested inclusions on one design", "simulations/11_nested_shapes.py",
+@block("Table 3 and Section 3.2.1: nested inclusions on one design", "simulations/11_nested_shapes.py",
        r"nested_shapes_summary\.csv")
 def table_nested():
     n = csv("nested_shapes_summary.csv")
@@ -240,7 +240,7 @@ def staged_setup():
             ROWS[-1]["ok"] = abs(v - 6450) < 5 and ROWS[-1]["in_tex"]
 
 
-@block("Table 4a and Section 3.6: staged search, point probe", "simulations/12_staged_nested_search.py",
+@block("Table 4a and Section 3.2.2: staged search, point probe", "simulations/12_staged_nested_search.py",
        r"staged_nested_search\.csv")
 def table_staged():
     s = csv("staged_nested_search.csv")
@@ -260,7 +260,7 @@ def table_staged():
     num("0.7", 100 * (1 - r.P_find_level2), note="campaigns in which the coarsest level missed the outer shape, per cent")
 
 
-@block("Table 4b and Section 3.6: staged search with a finite probe", "simulations/13_staged_search_finite_probe.py",
+@block("Table 4b and Section 3.2.2: staged search with a finite probe", "simulations/13_staged_search_finite_probe.py",
        r"staged_search_finite_probe\.csv")
 def table_staged_probe():
     p = csv("staged_search_finite_probe.csv")
@@ -279,7 +279,7 @@ def table_staged_probe():
 
 # ---------------------------------------------------------------- Results 3.7, refinement on a miss
 
-@block("Table 5a and Section 3.7: one disc, stop on the first hit", "simulations/15_stop_on_hit.py", r"stop_on_hit_disc\.csv")
+@block("Table 5a and Section 3.2.3: one disc, stop on the first hit", "simulations/15_stop_on_hit.py", r"stop_on_hit_disc\.csv")
 def table_stop_on_hit():
     d = csv("stop_on_hit_disc.csv").groupby("ladder").mean(numeric_only=True)
     shown = {"ratio 2": ("2.29", "2.5", "6.9"), "ratio sqrt(2)": ("1.55", "3.9", "5.8"), "ratio 2^(1/4)": ("1.28", "6.8", "4.8")}
@@ -290,7 +290,7 @@ def table_stop_on_hit():
         note=f"text gives 1.5 for {d.sites_stop_on_hit['ratio sqrt(2)']:.3f} (table: 1.55)")
 
 
-@block("Table 5b, Section 3.7, abstract and conclusions: nested shapes, refinement on a miss",
+@block("Table 5b, Section 3.2.3, abstract and conclusions: nested shapes, refinement on a miss",
        "simulations/15_stop_on_hit.py", r"stop_on_hit_nested\.csv")
 def table_retry():
     b = csv("stop_on_hit_nested.csv").set_index("strategy")
@@ -331,7 +331,7 @@ def figure_hit_curves():
     num("figures/hit_curves_by_dimension.png", same and h.d.nunique() == 6 and (ROOT / "jsr-paper/figures/hit_curves_by_dimension.png").exists(),
         "text", note="six curves; the plotted values equal the simulated hit probabilities of scripts 01 and 04")
 
-@block("Figure 4 and Section 3.8: cost of the staged search against the area ratios", "simulations/21_staged_search_ratio_law.py",
+@block("Figure 4 and Section 3.2.4: cost of the staged search against the area ratios", "simulations/21_staged_search_ratio_law.py",
        r"staged_search_ratio_law\.csv")
 def ratio_law():
     t = csv("staged_search_ratio_law.csv").set_index("config")
@@ -351,7 +351,7 @@ def ratio_law():
 
 
 
-@block("Section 3.9: share of scans without a hit against the binomial value", "simulations/19_null_scan_exclusion.py",
+@block("Section 3.4.1: share of scans without a hit against the binomial value", "simulations/19_null_scan_exclusion.py",
        r"null_scan_check\.csv")
 def null_scan_check():
     c = csv("found_count_campaigns.csv")
@@ -367,7 +367,7 @@ def null_scan_check():
     num("0.9", excess.max(), "le", note="largest excess of the null share, in standard errors")
     num("null_scan_check", np.allclose(stored.excess_se.values, excess), "text", note="stored table equals the recomputation")
 
-@block("Figure 5 and Section 3.9: rim sites along a sine boundary", "simulations/25_rim_sine_benchmark.py", r"rim_sine_levels\.csv")
+@block("Figure 5 and Section 3.3: rim sites along a sine boundary", "simulations/25_rim_sine_benchmark.py", r"rim_sine_levels\.csv")
 def rim_sine():
     g = csv("rim_sine_levels.csv")
     s = csv("rim_sine_summary.csv")
@@ -380,9 +380,6 @@ def rim_sine():
     num("0.04", cs.std(), note="the same, ratio sqrt(2)")
     num("0.64", cs.mean() / c2.mean(), note="ratio of the two rim constants")
     num("0.67", 0.5 / 0.75, note="ratio of the shares of new sites, (1 - 1/2) / (1 - 1/4)")
-    w = (r.rim_constant / r.rim_expected).groupby(r.ladder).mean()
-    num("1.3", w.min(), note="band width in minimum distances, smaller of the two ladders")
-    num("1.4", w.max(), note="the same, larger of the two")
     lo = g[g.wavelength_over_distance < 1]
     num("0.08", lo[lo.ladder == "ratio 2"].rim_constant.mean(), note="rim constant below one minimum distance per period, ratio 2")
     num("0.06", lo[lo.ladder == "ratio sqrt(2)"].rim_constant.mean(), note="the same, ratio sqrt(2)")
@@ -393,7 +390,25 @@ def rim_sine():
     num("0.58", a.share_measured[32], note="share of sites measured, 32 periods")
 
 
-@block("Figure 6 and Section 3.10: staged search replayed on a measured infrared map", "simulations/24_ir_map_staged_replay.py",
+@block("Appendix A and Section 3.3: rim constant from the contact distances of the design", "simulations/26_rim_constant_from_edge_length.py",
+       r"rim_constant_from_edge_length\.csv")
+def rim_edge():
+    e = csv("rim_constant_from_edge_length.csv").groupby("ladder").mean(numeric_only=True)
+    g = csv("rim_sine_levels.csv")
+    r = g[g.wavelength_over_distance >= 8].groupby("ladder").rim_constant.mean()
+    a, b = "ratio 2", "ratio sqrt(2)"
+    num("1.33", e.mean_edge_over_r[a], note="mean Delaunay edge length over the minimum distance, ratio 2")
+    num("1.35", e.mean_edge_over_r[b], note="the same, ratio sqrt(2)")
+    num("1.27", e.band_width_formula[a], note="band width (3/pi) e / r, ratio 2")
+    num("1.28", e.band_width_formula[b], note="the same, ratio sqrt(2)")
+    num("0.01", (e.outside_sites_times_r / e.outside_sites_predicted - 1).abs().max(), "le", note="largest relative difference of the direct count from the formula")
+    num("0.79", r[a] / e.outside_sites_times_r[a], note="share of the band sites that are rim sites of a level: sine plateau over the direct count, ratio 2")
+    num("0.52", r[b] / e.outside_sites_times_r[b], note="the same, ratio sqrt(2)")
+    num("0.75", 1 - 1 / 4, note="share of new sites, ratio 2")
+    num("0.50", 1 - 1 / 2, note="share of new sites, ratio sqrt(2)")
+
+
+@block("Figure 8 and Section 3.5: staged search replayed on a measured infrared map", "simulations/24_ir_map_staged_replay.py",
        r"ir_map_staged_replay_summary\.csv")
 def ir_replay():
     L = csv("ir_map_levels.csv")
@@ -419,7 +434,7 @@ def ir_replay():
     num("2.6-fold", abs(q.rim_predicted / q.rim_sites - 2.6) <= 0.05, "text", note="rim predicted with c = 0.80 over rim measured: %.2f" % (q.rim_predicted / q.rim_sites))
 
 
-@block("Figure 1b, c and Section 3.11: null share against the number present; placements in the overview figure",
+@block("Figure 1b, c and Section 3.4.1: null share against the number present; placements in the overview figure",
        "simulations/22_null_scan_by_number_present.py", r"null_scan_by_number_present\.csv")
 def null_scan_by_number():
     t = csv("null_scan_by_number_present.csv")
@@ -434,7 +449,7 @@ def null_scan_by_number():
 
 
 
-@block("Figure 7 and Section 3.11: upper limits after a null scan", "simulations/19_null_scan_exclusion.py",
+@block("Figure 6 and Section 3.4.1: upper limits after a null scan", "simulations/19_null_scan_exclusion.py",
        r"null_scan_exclusion\.csv")
 def null_scan_exclusion():
     h = csv("hit_curves_by_dimension.csv")
@@ -450,7 +465,7 @@ def null_scan_exclusion():
         and (ROOT / "jsr-paper/figures/null_scan_exclusion.png").exists(), "text",
         note="the plotted limits equal the recomputation from the hit probabilities of Fig. 2")
 
-@block("Figure 8a and Section 3.12: bound for sites placed at any distance", "simulations/20_free_sampler_bound_and_levels.py",
+@block("Figure 7a and Section 3.4.2: bound for sites placed at any distance", "simulations/20_free_sampler_bound_and_levels.py",
        r"free_sampler_bound\.csv")
 def free_sampler_bound():
     a = csv("free_sampler_bound.csv")
@@ -467,7 +482,7 @@ def free_sampler_bound():
         note="figure file present")
 
 
-@block("Figure 8b and Section 3.11: null-scan limit level by level", "simulations/20_free_sampler_bound_and_levels.py",
+@block("Figure 7b and Section 3.4.1: null-scan limit level by level", "simulations/20_free_sampler_bound_and_levels.py",
        r"exclusion_by_level\.csv")
 def exclusion_by_level():
     b = csv("exclusion_by_level.csv")

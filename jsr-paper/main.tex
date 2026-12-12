@@ -79,7 +79,7 @@ The principles behind these chances are established, in separate fields. Environ
 
 The reliance on established results is deliberate. Each of them carries a proof or a long record of use in its own field, so that the limits stated here rest on settled ground and the additions of this work can be told apart from what is borrowed. The results are written in the vocabulary of their fields, for hot spots in contaminated soil, for targets of a search, for packings of hard particles and for surveys of rare populations, and a plan for a beamline campaign would have to collect them from five literatures and translate each. That translation is offered here: one notation, a test of every formula by simulation in the setting of a scanned probe, and the extensions that this setting calls for. The purpose is that the field has the numbers at hand as a guide to what is possible, to what success looks like, and to what can be computed before an experiment.
 
-Six topics are covered (Fig.~\ref{fig:overview}). First, detection probabilities are given for space-filling designs in one to six dimensions, with the ranges in which they are exact and a two-moment approximation elsewhere. Second, features of arbitrary shape are reduced to two numbers. Third, a probe of finite width and a detection probability that depends on probe overlap are included. Fourth, nested features are treated with a staged search on a hierarchical design, in which each level is a bet with a stake and odds that can be calculated in advance. Fifth, a scan without a hit is converted into an upper limit on the number of features that remain and on the share of the domain that they cover. Sixth, the bound for sites placed at any distance is compared with four ways of placing sites.
+The results follow the course of a campaign (Fig.~\ref{fig:overview}). Section~\ref{sec:inside} gives the probability of reaching a feature: for space-filling designs in one to six dimensions, with the ranges in which it is exact and a two-moment approximation elsewhere; for features of arbitrary shape, reduced to two numbers; and for a probe of finite width with a detection probability that depends on probe overlap. Section~\ref{sec:nested} treats nested features with a staged search on a hierarchical design, in which each level is a bet with a stake and odds that can be calculated in advance, and gives its cost from the area ratios of the nesting. Section~\ref{sec:rim} gives the sites spent along the boundary of a feature. Section~\ref{sec:outside} converts a scan without a hit into an upper limit on the number of features that remain and on the share of the domain that they cover, and compares four ways of placing sites with the bound for sites placed at any distance. Section~\ref{sec:irmap} replays the staged search on a measured map.
 
 \begin{widefigure}
 \includegraphics[width=0.7\textwidth]{figures/design_overview.png}
@@ -121,7 +121,10 @@ All statements were tested on simulated designs in periodic boxes, with inclusio
 
 \section{Results}
 
-\subsection{Balls in one to six dimensions}
+\subsection{Reaching a feature}
+\label{sec:inside}
+
+\subsubsection{Balls in one to six dimensions}
 
 A design is characterised first by the size of feature that it finds with a given probability. Figure~\ref{fig:curves} shows the hit probability of a ball against its radius for Poisson-disk designs. The one-term form held for radii up to $\rP/2$ and the two-term form up to $0.577\,\rP$ in every dimension tested; in $d = 1$ to 3 the largest deviation from the two-term identity was 2.9 standard errors over all radii in the range\chk{exact_ranges}. A ball of radius $\rP$ always holds a site of a maximal design.
 
@@ -149,13 +152,13 @@ Matched binomial & 0.054 & 0.048 & 0.040 & 0.031 & 0.027 & 0.023 \\
 
 At equal site density the radius found with probability 0.9 is smallest for a lattice, followed by the Poisson-disk design, the scrambled net, the jittered grid and uniform random sites. The advantage of the Poisson-disk design over uniform sites narrows with dimension: the ratio of the two radii falls from 2.4 in one dimension to 1.07 in six\chk{detection_radius_by_design}.
 
-\subsection{Inclusions of arbitrary shape}
+\subsubsection{Inclusions of arbitrary shape}
 
 Features in real samples are seldom round, and a description by a small number of quantities is needed. For 42 unions of equal discs, chains and clusters with a range of overlap, the matched binomial with the area and $G$ of each shape stayed within 0.045 of the simulated find probability\chk{disc_union_shapes}. Replacing a shape by a disc of equal area overestimated the hit probability by up to 0.16 for chains, and the Poisson form underestimated it by up to 0.23. All shapes of diameter at most $\rP$ obeyed $P_{\mathrm{hit}} = \mu$.
 
 The average $G$ runs over all pairs of points of the shape, whether or not the segment between them stays inside it. A description by unbroken chords was tested and fails for non-convex shapes: for a ring it predicted a hit probability of 0.87 where the simulation gave 0.63\chk{unbroken_chords}. For 16 families of random-walk chains the binomial stayed within 0.018, also when the area and $G$ of a family were replaced by their means\chk{random_walk_chains}.
 
-\subsection{Probes of finite width}
+\subsubsection{Probes of finite width}
 
 A probe has a width, and its effect on detection has to be stated in the same terms as the size of the feature. Under detection by any overlap, a ball of radius $r$ probed with a ball of radius $w$ acts as a ball of radius $r+w$, and a union of discs of radius $\rho$ acts as the union of discs of radius $\rho + w$ on the same centres. The identity was tested with square probes on disc inclusions, for which the dilated shape is a rounded square. In five cases within the exact range the simulated hit probability matched $\lambda$ times the dilated area within 0.8 standard errors\chk{probe_width}.
 
@@ -180,12 +183,15 @@ $r$ & $r/w$ & Any overlap & Example response & Threshold near $o = 0.5$ \\
 
 In simulation the weighted one-term form held in all 81 cases in which the dilated inclusion had diameter at most $\rP$, with a largest deviation of 1.4 standard errors\chk{overlap_response_checks}. Beyond that range the weighted two-term form stayed within 0.01 of the simulated value for the example response.
 
-\subsection{Number found among several inclusions}
+\subsubsection{Number found among several inclusions}
 \label{sec:found}
 
 A campaign usually faces more than one feature, and a statement on the number found is required. For $n$ disjoint inclusions the number found is at least as large, in distribution, as a binomial count with $n$ trials and the single-inclusion find probability, following the comparison of sums of independent indicators with the binomial distribution \cite{hoeffding1956}\nr\ and negative association under sampling without replacement \cite{joagdev1983}\nr. In simulation over 24 combinations of design size, inclusion size and measured share, the observed lower tail lay below the binomial tail in 17 and exceeded it by at most 0.9 standard errors in the others\chk{number_found}.
 
-\subsection{Nested inclusions on a single design}
+\subsection{Nested features and staged search}
+\label{sec:nested}
+
+\subsubsection{Nested inclusions on a single design}
 
 For nested inclusions measured with one design the hierarchy adds no term of its own. A site inside $S_m$ lies inside every outer level, so the probability of reaching level $m$ or deeper equals the hit probability of $S_m$ alone. Table~\ref{tab:nested} gives the simulated values for 100 three-level hierarchies. Levels 2 and 3 agreed with the prediction from their own area and $G$ within simulation noise. Given that a level is reached, the chance that the same design reaches the next one is close to the ratio of the two areas once the outer of the two holds one site at most (0.12 simulated against an area ratio of 0.11). With a single design the innermost level is found as if the outer levels were absent.
 
@@ -204,7 +210,7 @@ Level & Area & Hit probability & Prediction & Deepest level reached & Reach of n
 \end{tabular}
 \end{widetable}
 
-\subsection{Staged search on a hierarchical design}
+\subsubsection{Staged search on a hierarchical design}
 
 The nesting becomes useful when each level found directs the measurements for the next. A single design that finds the innermost shape needs of order $V/|S_M|$ sites in a domain of volume $V$. A search that refines only inside the level already found needs of order $V/|S_1| + |S_1|/|S_2| + \dots + |S_{M-1}|/|S_M|$ sites, a sum of ratios in place of their product, with a further term for the sites on the rim of each shape.
 
@@ -254,7 +260,7 @@ The loss against the full grid has one source, a miss at a coarser level: the ou
 A probe of finite width fits the same rule (Table~\ref{tab:staged}b). A wider probe raised the detection at every stage at the cost of some further sites around the dilated shapes, and the saving in sites stayed near thirty. The gain in probability over a single design of equal budget fell from 18 to 7, since the wider probe helps the single design as well.
 
 
-\subsection{Refinement on a miss}
+\subsubsection{Refinement on a miss}
 
 A nested design allows the resolution to be raised only when a level has found nothing, since the sites of a level that missed remain part of the next. The cost of such a search depends on the ratio between successive levels. For a single disc the expected number of sites until the first hit was measured for three ratios of the minimum distance, with the search stopped at the first level that hits (Table~\ref{tab:stoponhit}a). In units of the sites of a design whose minimum distance equals the disc diameter, a design that guarantees the hit needs 4.0. Stopping on the first hit needs 2.3 with halving and 1.5 with a ratio of $\sqrt{2}$, which doubles the number of sites per level. A smaller ratio lowers the cost further and raises the number of rounds.
 
@@ -290,7 +296,7 @@ Ratio $\sqrt{2}$ per level & $134 \pm 19$ & 0.990 & 5.3 & 46$\times$ \\
 The same rule applies to nested inclusions: at each level the contact neighbours of the sites of the deepest shape found so far are measured, a level at which nothing has been found is measured in full, and the search stops when the innermost shape is hit. No threshold has to be chosen. In 2000 campaigns on the domain of Table~\ref{tab:staged} this search found the innermost shape as often as the full finest level, in 99.0\,\% of campaigns, with 134 sites for the $\sqrt{2}$ ladder and 145 for halving, against 6242 for the full level (Table~\ref{tab:stoponhit}b). The paired difference between the two ladders was $10.2 \pm 0.5$ sites, and the spread between campaigns was smaller for $\sqrt{2}$. The finer ladder needed 5.3 rounds on average against 3.4.
 
 
-\subsection{Cost of the staged search and the area ratios}
+\subsubsection{Cost of the staged search and the area ratios}
 \label{sec:ratiolaw}
 
 The saving of a staged search has to be known when a campaign is planned, and it follows from the area ratios of the nested shapes. For nested discs and a design whose minimum distance at each level equals the radius of the next disc, every stage holds at least one site in its target. The number of sites is then the sum of three terms: the coarsest level; the sites of each level inside the shape found so far, proportional to the area ratio $a_l$ of successive shapes; and a rim term proportional to $\sqrt{a_l}$ (Appendix~\ref{app:formulas}). Eight combinations of ratios were simulated with 800 campaigns each (Fig.~\ref{fig:ratiolaw}). The innermost disc was found in every campaign, and the measured number of sites lay within 0.05 of the law in relative terms, with one rim constant, 0.80, for all combinations. For an overall area ratio of 256 the search used 682 sites in one stage, 155 in two, 119 in three and 113 in four, against about 11\,200 for a single design at the finest distance. A split of the same overall ratio into 4 and 64 cost 242 sites in either order\chk{ratio_law}.
@@ -301,10 +307,10 @@ The saving of a staged search has to be known when a campaign is planned, and it
 \label{fig:ratiolaw}
 \end{widefigure}
 
-\subsection{Rim sites along a boundary}
+\subsection{The rim}
 \label{sec:rim}
 
-A plan for a staged search needs the rim term for boundaries other than a circle. A benchmark with a controlled boundary supplies it: the foreground is the part of a unit square below a sine curve with 1 to 64 periods and an amplitude of 0.05, 0.1 or 0.2, searched on nested designs with a level ratio of 2 or $\sqrt{2}$ over a sixteen-fold range of the minimum distance. Rim sites are the measured sites outside the foreground. Their number at a level, times the minimum distance and divided by the length of the boundary, defines the rim constant (Fig.~\ref{fig:rimsine}). Where one period spans at least eight minimum distances the constant is level, at 0.70 for the ratio 2 and 0.45 for $\sqrt{2}$, with a standard deviation of 0.04 over curves and levels. The two values stand in the ratio 0.64, close to the 0.67 that follows from the share $1 - 1/k^2$ of sites that are new at a level of ratio $k$. Both describe a band of 1.3 to 1.4 minimum distances along the boundary in which the new sites of a level are measured (Appendix~\ref{app:formulas}). For shorter periods the boundary is no longer resolved. The constant falls to 0.08 and 0.06 below one minimum distance per period, and foreground is left unmeasured: 166 sites of the finest level on average at 64 periods and amplitude 0.1 for the ratio 2. Over 1 to 32 periods at that amplitude the boundary grew 12-fold in length and the share of sites measured rose from 0.52 to 0.58\chk{rim_sine}. The constant 0.80 of the nested discs lies above the level value for the ratio 2. A closed shape adds to the band a term per shape that stems from its curvature, as in the Steiner formula \cite{schneider2013}\nr; this term was not separated here.
+A plan for a staged search needs the rim term for boundaries other than a circle. A benchmark with a controlled boundary supplies it: the foreground is the part of a unit square below a sine curve with 1 to 64 periods and an amplitude of 0.05, 0.1 or 0.2, searched on nested designs with a level ratio of 2 or $\sqrt{2}$ over a sixteen-fold range of the minimum distance. Rim sites are the measured sites outside the foreground. Their number at a level, times the minimum distance and divided by the length of the boundary, defines the rim constant (Fig.~\ref{fig:rimsine}). Where one period spans at least eight minimum distances the constant is level, at 0.70 for the ratio 2 and 0.45 for $\sqrt{2}$, with a standard deviation of 0.04 over curves and levels. The two values stand in the ratio 0.64, close to the 0.67 that follows from the share $1 - 1/k^2$ of sites that are new at a level of ratio $k$. The constant follows from the mean distance between contact neighbours of the design: the sites outside a boundary that have a neighbour inside fill a band of 1.27 to 1.28 minimum distances, and the rim sites of a level are those among them not measured before, a share of 0.79 and 0.52 (Appendix~\ref{app:formulas}). For shorter periods the boundary is no longer resolved. The constant falls to 0.08 and 0.06 below one minimum distance per period, and foreground is left unmeasured: 166 sites of the finest level on average at 64 periods and amplitude 0.1 for the ratio 2. Over 1 to 32 periods at that amplitude the boundary grew 12-fold in length and the share of sites measured rose from 0.52 to 0.58\chk{rim_sine}. The constant 0.80 of the nested discs lies above the level value for the ratio 2. A closed shape adds to the band a term per shape that stems from its curvature, as in the Steiner formula \cite{schneider2013}\nr; this term was not separated here.
 
 \begin{widefigure}
 \includegraphics[width=0.85\textwidth]{figures/rim_sine_benchmark.png}
@@ -312,20 +318,10 @@ A plan for a staged search needs the rim term for boundaries other than a circle
 \label{fig:rimsine}
 \end{widefigure}
 
-\subsection{Replay on a measured map}
-\label{sec:irmap}
-
-A replay on measured data tests whether these laws carry to shapes that were not constructed. An infrared absorbance map of a microbialite sample, 29 by 42 pixels of 1~\textmu m\todo{reference and acknowledgement for the infrared map}, was divided into three nested levels by thresholds on two bands. Level 1 holds the upper 60\,\% of the map in absorbance integrated from 900 to 1850~cm$^{-1}$. Levels 2 and 3 hold the upper 40\,\% of level 1 and the upper 30\,\% of level 2 in the height of the amide II band, a marker of protein. The thresholds serve the present purpose; a nearest-neighbour classifier with a conformally calibrated threshold assigns the levels of the same map in work on accountable mapping\todo{reference to the accountable-experiments manuscript}. The levels hold 731, 293 and 88 pixels in 7, 7 and 5 pieces, with area ratios of 1.7, 2.5 and 3.3. The staged search was replayed on 200 nested designs of seven levels, with minimum distances from 6.8 to 0.85~\textmu m in steps of $\sqrt{2}$ and the level of the pixel under each site as the measurement (Fig.~\ref{fig:irmap}).
-
-The search measured 287 of the 1140 sites of the finest level, a share of 0.25, with a standard deviation of 10 sites over designs. It reached 0.99 of the sites that lie in level 3, and 0.95 or more in every design; the coarsest level alone hit level 3 in 0.86 of the designs. Sites inside the levels numbered 160, against 163 from the area terms of the site law. Rim sites numbered 127, a share of 0.44. They correspond to a rim constant of 0.31, below the 0.45 of a resolved boundary on the same ladder (Section~\ref{sec:rim}), and the constant 0.80 of the nested discs overstates them 2.6-fold\chk{ir_replay}. The level boundaries of the map are ragged at the scale of a pixel, the regime in which the sine benchmark shows a lower constant.
-
-\begin{widefigure}
-\includegraphics[width=0.85\textwidth]{figures/ir_map_staged_replay.png}
-\caption{Staged search replayed on a measured infrared map with three nested levels. Left: all sites of the finest design level. Right: the sites measured by the staged search in the same design. Levels from thresholds on integrated absorbance (level 1) and amide II height (levels 2 and 3).\protect\chk{ir_replay}}
-\label{fig:irmap}
-\end{widefigure}
-
 \subsection{A scan without a hit}
+\label{sec:outside}
+
+\subsubsection{Limit on the number of features}
 
 A scan that finds nothing still has to be reported, and the detection probabilities turn that outcome into a limit on what the sample can hold. For $n$ disjoint inclusions that are each hit with probability $p$, the binomial comparison of Section~\ref{sec:found} bounds the chance of a scan without a hit by $(1-p)^n$. A null scan therefore excludes, at confidence $1-\alpha$, every $n$ with $(1-p)^n < \alpha$. The largest number that remains is $\ln\alpha/\ln(1-p)$, at most $3/p$ at 95\,\% confidence. This is the rule of three for a zero count \cite{hanley1983}; its derivation for the present setting is given in Appendix~\ref{app:formulas}. In the campaigns of Section~\ref{sec:found} the share of scans without a hit lay at or below $(1-p)^n$ in 21 of 24 combinations and exceeded it by at most 0.9 standard errors in the others\chk{null_scan_check}. With every site measured and up to 24 discs of radius $0.3\,\rP$ present, the simulated share stayed within 2.0 standard errors of $(1-p)^n$ and fell below 5\,\% beyond 13 discs (Fig.~\ref{fig:overview}b)\chk{null_scan_by_number}.
 
@@ -343,9 +339,22 @@ For discs on a maximal Poisson-disk design in two dimensions the limit depends o
 \label{fig:free}
 \end{widefigure}
 
-\subsection{Sites placed without a minimum distance}
+\subsubsection{Sites placed without a minimum distance}
 
 A sampler that is free to place its sites at any distance needs a limit as well, and the product of the number of measurements and the volume share of the feature supplies it. Until the first hit every measurement returns nothing, so that a strategy which reacts to its measurements follows one fixed sequence of sites up to that point, and the covered share of the domain cannot exceed $N|S|/V$. Four ways of placing 700 sites were compared for a disc of radius 0.3 in a domain of area 144 (Fig.~\ref{fig:free}a). No sequence exceeded the bound by more than 3.9 standard errors of the sampled disc positions. A nested Poisson-disk design measured level by level stayed within 0.015 of the bound, in relative terms, while its minimum distance exceeded two disc radii. At 700 sites farthest-point placement reached 0.95 of the bound, uniform random sites 0.75 and a random walk with steps of one disc radius 0.23\chk{free_sampler_bound}.
+
+\subsection{A measured map}
+\label{sec:irmap}
+
+A replay on measured data tests whether these laws carry to shapes that were not constructed. An infrared absorbance map of a microbialite sample, 29 by 42 pixels of 1~\textmu m\todo{reference and acknowledgement for the infrared map}, was divided into three nested levels by thresholds on two bands. Level 1 holds the upper 60\,\% of the map in absorbance integrated from 900 to 1850~cm$^{-1}$. Levels 2 and 3 hold the upper 40\,\% of level 1 and the upper 30\,\% of level 2 in the height of the amide II band, a marker of protein. The thresholds serve the present purpose; a nearest-neighbour classifier with a conformally calibrated threshold assigns the levels of the same map in work on accountable mapping\todo{reference to the accountable-experiments manuscript}. The levels hold 731, 293 and 88 pixels in 7, 7 and 5 pieces, with area ratios of 1.7, 2.5 and 3.3. The staged search was replayed on 200 nested designs of seven levels, with minimum distances from 6.8 to 0.85~\textmu m in steps of $\sqrt{2}$ and the level of the pixel under each site as the measurement (Fig.~\ref{fig:irmap}).
+
+The search measured 287 of the 1140 sites of the finest level, a share of 0.25, with a standard deviation of 10 sites over designs. It reached 0.99 of the sites that lie in level 3, and 0.95 or more in every design; the coarsest level alone hit level 3 in 0.86 of the designs. Sites inside the levels numbered 160, against 163 from the area terms of the site law. Rim sites numbered 127, a share of 0.44. They correspond to a rim constant of 0.31, below the 0.45 of a resolved boundary on the same ladder (Section~\ref{sec:rim}), and the constant 0.80 of the nested discs overstates them 2.6-fold\chk{ir_replay}. The level boundaries of the map are ragged at the scale of a pixel, the regime in which the sine benchmark shows a lower constant.
+
+\begin{widefigure}
+\includegraphics[width=0.85\textwidth]{figures/ir_map_staged_replay.png}
+\caption{Staged search replayed on a measured infrared map with three nested levels. Left: all sites of the finest design level. Right: the sites measured by the staged search in the same design. Levels from thresholds on integrated absorbance (level 1) and amide II height (levels 2 and 3).\protect\chk{ir_replay}}
+\label{fig:irmap}
+\end{widefigure}
 
 \section{Discussion}
 
@@ -355,7 +364,7 @@ The parts of the staged search are established. Measuring the neighbours of a un
 
 A staged campaign is a sequence of bets whose terms can be computed in advance. The stake at a level is the number of sites measured there. The odds are the detection probabilities given above for the feature sizes of interest at the site distance of that level. The consequence of a miss follows from the refinement rule: where a level is refined in full, the earlier sites remain part of the next level and the stake is recovered; where only positions with a hit are refined, a feature missed elsewhere is lost, which is the setting of proportional betting \cite{kelly1956}\nr. The present results supply these three quantities for each level, so that the bet of a given campaign can be calculated and stated before it is placed. The sizing of the stake is left to the campaign.
 
-The saving of the staged search depends on the nesting. Its leading term is set by the ratios of the areas of successive shapes, and equal ratios minimise the sum for a given overall ratio. The rim of each shape adds a term that scales with its perimeter divided by the site distance of the level; in the campaign of Fig.~\ref{fig:staged} about half of the sites of the last level lie on the rim\chk{rim_share}. Compact shapes therefore approach the saving given by the area ratios, and thin shapes fall short of it. Along a resolved boundary the rim amounts to the new sites of a level in a band of 1.3 to 1.4 minimum distances (Section~\ref{sec:rim}), and on the measured map of Section~\ref{sec:irmap} it took 0.44 of the sites. The cost of the coarsest level, $V/|S_1|$, is a floor that refinement cannot lower.
+The saving of the staged search depends on the nesting. Its leading term is set by the ratios of the areas of successive shapes, and equal ratios minimise the sum for a given overall ratio. The rim of each shape adds a term that scales with its perimeter divided by the site distance of the level; in the campaign of Fig.~\ref{fig:staged} about half of the sites of the last level lie on the rim\chk{rim_share}. Compact shapes therefore approach the saving given by the area ratios, and thin shapes fall short of it. Along a resolved boundary the rim amounts to the sites of a level not measured before in a band of about 1.3 minimum distances (Section~\ref{sec:rim}), and on the measured map of Section~\ref{sec:irmap} it took 0.44 of the sites. The cost of the coarsest level, $V/|S_1|$, is a floor that refinement cannot lower.
 
 The rim links detection to the mapping of a continuous signal. In the present setting a site is a hit or a miss, and the rim of a shape is the band of sites next to its boundary, about one site distance wide. When a signal is mapped and the sites left unmeasured are filled by interpolation, the matching region is the part of the sample in which interpolation between neighbouring sites exceeds a stated error budget, to first order where the local gradient times the site distance is larger than that budget. A sharp boundary gives the band counted here, and a soft gradient widens it. The same geometry then counts the sites that such a campaign has to measure, a case taken up in work on accountable mapping\todo{reference to the accountable-experiments manuscript}.
 
@@ -410,10 +419,16 @@ Sites of a staged search for nested discs of radii $R_1 > \dots > R_M$ on a desi
 \begin{equation}
 N_{\mathrm{staged}} \approx \frac{\rho V}{R_1^2} + \sum_{l=1}^{M-1}\left[\rho\pi a_l + 2\pi c\sqrt{a_l}\right], \qquad N_{\mathrm{single}} = \frac{\rho V}{R_M^2} .
 \end{equation}
-Rim sites at a level of minimum distance $r_l$ and level ratio $k$, along a resolved boundary of length $L$, with $w$ the width of the rim band in units of $r_l$:
+Rim sites along a resolved boundary. A rim site lies outside the foreground and has a contact (Delaunay) neighbour inside it. The triangles cut by a straight boundary form a strip in which every further triangle adds one cut edge and one site, so that the sites of the strip equal the cut edges in number and half of them lie on either side. A line cuts $2/\pi$ edges of an isotropic planar network per unit length for each unit of edge length per area \cite{chiu2013}\nr, and a triangulation has three edges per site. With $\bar e$ the mean edge length and $\rho/r^2$ the site density, the sites outside with a neighbour inside number, per unit length of boundary,
 \begin{equation}
-N_{\mathrm{rim},l} \approx c\,\frac{L}{r_l}, \qquad c \approx w\,\rho\left(1 - \frac{1}{k^2}\right) .
+n_{\mathrm{out}} = \frac{3}{\pi}\,\frac{\rho\,\bar e}{r^2} ,
 \end{equation}
+the content of a band of width $w = (3/\pi)\,\bar e$. On the nested designs $\bar e = 1.33\,r$ and $1.35\,r$ for level ratios of 2 and $\sqrt{2}$, which gives $w = 1.27\,r$ and $1.28\,r$; a count along straight lines agreed with $n_{\mathrm{out}}$ within 0.01 in relative terms\chk{rim_edge}. The rim sites of level $l$ are the part of these sites not measured at a coarser level, a share $s$ near the share $1 - 1/k^2$ of sites new at a level of ratio $k$:
+\begin{equation}
+N_{\mathrm{rim},l} \approx c\,\frac{L}{r_l}, \qquad c = \frac{3}{\pi}\,\rho\,\frac{\bar e}{r}\,s .
+\end{equation}
+The sine benchmark gives $s = 0.79$ and $0.52$, against 0.75 and 0.50 for the new sites\chk{rim_edge}. For a closed convex shape the band gains an area of $\pi w^2$ by the Steiner formula \cite{schneider2013}\nr, a term per shape that was not tested.
+
 Scan without a hit. With $x = 1$ the bound above reads
 \begin{equation}
 P(X = 0) \le (1-p)^n .
@@ -434,7 +449,7 @@ where the inequality follows from $-\ln(1-p) \ge p$ for $0 \le p < 1$. At $\alph
 
 \paragraph{Conflicts of interest.} To be confirmed by the author before submission.
 
-\paragraph{Data availability.}\sloppy The supporting information lists, for each study, the simulation procedure, its random seeds and the result table. The repository provides: generation of maximal and hierarchical Poisson-disk designs; counting of sites in balls, disc unions and nested shapes; computation of pair moments from design pair distances; overlap responses for finite probes; the staged search; the rim benchmark; the replay of the staged search on a measured map, with the two band maps derived from the spectra; limits after a scan without a hit; comparison of site placements against the bound for free placement; and the scripts that draw the figures. A rerun reproduces the result tables.
+\paragraph{Data availability.}\sloppy The supporting information lists, for each study, the simulation procedure, its random seeds and the result table. The repository provides: generation of maximal and hierarchical Poisson-disk designs; counting of sites in balls, disc unions and nested shapes; computation of pair moments from design pair distances; overlap responses for finite probes; the staged search; the rim benchmark and the rim constant from the contact distances of the design; the replay of the staged search on a measured map, with the two band maps derived from the spectra; limits after a scan without a hit; comparison of site placements against the bound for free placement; and the scripts that draw the figures. A rerun reproduces the result tables.
 
 \referencelist[references]
 

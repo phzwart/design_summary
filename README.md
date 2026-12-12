@@ -16,7 +16,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Twenty-five scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Twenty-six scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -65,6 +65,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `23_small_discs_in_large_disc.py` | Small discs inside a large disc that has been found: distribution of the number found per level and sites to the first one, two or three hits, for level ratios 2, sqrt(2) and 2^(1/4), over the number and size of the small discs (not used in the manuscript) | `small_discs_levels.csv`, `small_discs_pmf.csv`, `small_discs_stopping.csv`, `small_discs_in_large_disc.png` |
 | `24_ir_map_staged_replay.py` | Replay of the staged search on a measured infrared map (29 x 42 pixels of 1 um): three nested levels from thresholds on total integrated absorbance and amide II height, 200 designs; sites measured, recall per level, rim sites against the site law | `ir_map_band_maps.npz` (the two band maps per pixel, derived from the spectra), `ir_map_levels.csv`, `ir_map_staged_replay.csv`, `ir_map_staged_replay_summary.csv`, `ir_map_staged_replay.png` |
 | `25_rim_sine_benchmark.py` | Rim benchmark: foreground below a sine curve in the unit square, frequency 1 to 64 and three amplitudes, level ratios 2 and sqrt(2); rim sites per boundary length and site distance against the wavelength | `rim_sine_levels.csv`, `rim_sine_summary.csv`, `rim_sine_benchmark.png` |
+| `26_rim_constant_from_edge_length.py` | Rim constant from the mean Delaunay edge length of the design (Cauchy-Crofton count of cut edges), against a direct count of sites outside a straight boundary with a neighbour inside, on the nested designs of script 25 | `rim_constant_from_edge_length.csv` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 

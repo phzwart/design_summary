@@ -1,0 +1,29 @@
+done: ratio 2
+done: ratio sqrt(2)
+ladder                   ratio 2  ratio sqrt(2)
+density_rho                0.693          0.675
+mean_edge_over_r           1.328          1.346
+edges_per_site             3.000          2.998
+cut_edges_times_r          1.762          1.737
+cut_edges_crofton          1.762          1.738
+outside_sites_times_r      0.882          0.867
+outside_sites_predicted    0.881          0.869
+band_width_direct          1.272          1.285
+band_width_formula         1.268          1.285
+share_new_among_rim        0.755          0.475
+share_new_all              0.752          0.501
+rim_constant_direct        0.666          0.412
+rim_constant_formula       0.659          0.434
+standard deviation over designs and levels:
+               mean_edge_over_r  band_width_direct  rim_constant_direct
+ladder                                                                 
+ratio 2                   0.007              0.012                0.013
+ratio sqrt(2)             0.009              0.015                0.020
+by level, ratio 2:
+       mean_edge_over_r  band_width_direct  share_new_among_rim  share_new_all  rim_constant_direct
+level                                                                                              
+1                 1.332              1.283                0.760          0.756                0.672
+2                 1.329              1.276                0.755          0.752                0.665
+3                 1.327              1.268                0.750          0.751                0.661
+4                 1.324              1.263                0.757          0.751                0.668
+3/pi = 0.9549
