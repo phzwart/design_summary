@@ -1,0 +1,35 @@
+done: ratio 2, levels 5, sites at the finest level 17885
+done: ratio sqrt(2), levels 9, sites at the finest level 17340
+rim constant where the wavelength is at least 8 minimum distances (mean, sd over curves and levels), against rho (1 - 1/k^2):
+               rim_constant     sd  expected  cases
+ladder                                             
+ratio 2               0.696  0.044     0.513     42
+ratio sqrt(2)         0.448  0.039     0.342     72
+ratio of the two rim constants, sqrt(2) ladder over ratio-2 ladder: 0.643; expected from the share of new sites 0.667
+band width implied, in minimum distances: {'ratio 2': 1.36, 'ratio sqrt(2)': 1.31}
+rim constant by wavelength over minimum distance:
+ladder  ratio 2  ratio sqrt(2)
+wl_bin                        
+<1        0.080          0.058
+1-2       0.156          0.136
+2-4       0.319          0.264
+4-8       0.582          0.395
+8-16      0.679          0.435
+>16       0.703          0.454
+totals at amplitude 0.1:
+       ladder  amplitude  frequency      rim  measured      full  missed  perimeter  share_measured  rim_share_of_measured
+      ratio 2        0.1          1  232.667  9217.667 17891.333   0.000      1.092           0.515                  0.025
+      ratio 2        0.1          2  278.333  9260.167 17891.333   0.000      1.321           0.518                  0.030
+      ratio 2        0.1          4  389.500  9368.500 17891.333   0.000      1.952           0.524                  0.042
+      ratio 2        0.1          8  644.833  9627.333 17891.333   0.000      3.421           0.538                  0.067
+      ratio 2        0.1         16 1046.000 10025.667 17891.333   0.500      6.533           0.560                  0.104
+      ratio 2        0.1         32 1463.333 10429.000 17891.333  18.000     12.877           0.583                  0.140
+      ratio 2        0.1         64 1338.333 10150.833 17891.333 165.833     25.644           0.567                  0.132
+ratio sqrt(2)        0.1          1  256.333  8968.500 17343.333   0.000      1.092           0.517                  0.029
+ratio sqrt(2)        0.1          2  301.500  9014.000 17343.333   0.000      1.321           0.520                  0.033
+ratio sqrt(2)        0.1          4  428.667  9137.000 17343.333   0.000      1.952           0.527                  0.047
+ratio sqrt(2)        0.1          8  692.333  9401.000 17343.333   0.000      3.421           0.542                  0.074
+ratio sqrt(2)        0.1         16 1114.667  9832.000 17343.333   0.167      6.533           0.567                  0.113
+ratio sqrt(2)        0.1         32 1476.333 10172.167 17343.333  16.333     12.877           0.587                  0.145
+ratio sqrt(2)        0.1         64 1375.833  9976.667 17343.333 122.667     25.644           0.575                  0.138
+foreground sites of the finest level left unmeasured, largest mean over all cases: 346.50
