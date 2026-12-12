@@ -387,6 +387,29 @@ def pair_miss():
     num("0.04", pdk.correction_n24_V900[0.5], note="the same, R = 0.5")
 
 
+@block("Appendix A and Section 3.3: rim of closed discs and ellipses", "simulations/28_rim_closed_shapes.py", r"rim_closed_shapes\.csv")
+def rim_closed():
+    S = csv("rim_closed_shapes.csv")
+    d = S[S["shape"] == "disc"].set_index("a")
+    e = S[S["shape"] == "ellipse 3:1"].set_index("a")
+    big = d.loc[[1.5, 2.0, 3.0, 4.0, 6.0]]
+    num("0.93", big.ratio_steiner.min(), note="smallest ratio of measured to Steiner count, discs of radius 1.5 to 6")
+    num("0.98", big.ratio_steiner.max(), note="largest ratio, same discs")
+    num("2.7", big.excess_over_perimeter.min(), note="sites beyond the perimeter term, smallest over discs of radius 1.5 to 6")
+    num("2.8", big.excess_over_perimeter.max(), note="the same, largest")
+    num("3.5", big.pi_w2_rho.mean(), note="rho pi w^2 in sites")
+    num("2.8", big.excess_over_perimeter.mean(), note="mean per-shape term quoted in Section 3.3")
+    num("0.97", e.ratio_steiner[6.0], note="ellipse 6 x 2: ratio to the Steiner count")
+    num("0.67", e.min_curv_radius[6.0], note="its smallest radius of curvature")
+    num("0.80", e.ratio_steiner[1.5], note="ellipse 1.5 x 0.5: ratio to the Steiner count")
+    num("0.17", e.min_curv_radius[1.5], note="its smallest radius of curvature")
+    small = d.loc[[0.1, 0.2, 0.3, 0.5]]
+    num("single site", bool((small.inside == 1.0).all()), "text", note="discs up to 0.5 hold exactly one site when hit: %s" % list(small.inside))
+    num("5.9", small.outside.min(), note="rim of a one-site shape, smallest")
+    num("6.1", small.outside.max(), note="rim of a one-site shape, largest")
+    num("six", bool(abs(small.outside.mean() - 6) < 0.1), "text", note="mean rim of a one-site shape %.3f" % small.outside.mean())
+
+
 @block("Discussion: planning procedure", "simulations/17_hit_curves_figure.py", r"hit_curves_by_dimension\.csv")
 def recipe():
     h = csv("hit_curves_by_dimension.csv")
