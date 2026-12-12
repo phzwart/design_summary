@@ -440,6 +440,29 @@ def ir_colony():
     num("127", m.rim_sites, note="rim sites measured, microbialite map")
 
 
+@block("Section 3.2.2 and Appendix A: staged search with capped detection", "simulations/31_staged_search_capped_detection.py",
+       r"capped_detection_formula_check\.csv")
+def capped_detection():
+    F = csv("capped_detection_formula_check.csv").set_index("cap")
+    S = csv("staged_search_capped_detection.csv")
+    st = S[(S.probe_radius == 0) & (S.strategy == "each shape refined one level finer than its index")].set_index("cap")
+    lg = log("31_staged_search_capped_detection.txt")
+    for c, v in ((1.0, "0.99"), (0.5, "0.70"), (0.25, "0.41")):
+        num(v, F.simulated[c], note="full finest level, innermost shape found, c = %s" % c)
+    num("0.9", (F.formula_minus_sim_in_se.abs()).max(), "le", note="largest |formula - simulation| in standard errors")
+    for c, v in ((1.0, "0.98"), (0.5, "0.36"), (0.25, "0.06")):
+        num(v, st.P_find[c], note="staged search, innermost found, c = %s" % c)
+    for c, v in ((1.0, "191"), (0.5, "142"), (0.25, "110")):
+        num(v, st.sites[c], note="staged search, sites, c = %s" % c)
+    import re
+    m = re.search(r"K: mean ([0-9.]+), pair moment ([0-9.]+), matched p ([0-9.]+), n ([0-9.]+); share K = 0: ([0-9.]+)", lg)
+    num("1.86", float(m.group(1)), note="mean sites inside the innermost shape")
+    num("0.012", float(m.group(5)), note="share of campaigns with none")
+    num("0.401", F.formula[0.25], note="formula, c = 0.25"); num("0.687", F.formula[0.5], note="formula, c = 0.5")
+    num("0.415", F.simulated[0.25], note="simulated, c = 0.25"); num("0.697", F.simulated[0.5], note="simulated, c = 0.5")
+    num("0.400", F.matched_binomial[0.25], note="matched binomial, c = 0.25"); num("0.682", F.matched_binomial[0.5], note="matched binomial, c = 0.5")
+
+
 @block("Discussion: planning procedure", "simulations/17_hit_curves_figure.py", r"hit_curves_by_dimension\.csv")
 def recipe():
     h = csv("hit_curves_by_dimension.csv")
