@@ -382,6 +382,12 @@ def pair_miss():
     u = P[(P.design == "uniform random") & (P.s >= 2 * P.R)]
     num("no excess", bool((u.excess_rel / u.excess_rel_se).max() < 3), "text",
         note="uniform random designs: largest excess in standard errors %.2f" % (u.excess_rel / u.excess_rel_se).max())
+    uni = S[S.design == "uniform random"].set_index("R")
+    num("every radius tested", bool((pdk.p_hit > uni.p_hit).all()), "text", note="Poisson-disk hit probability above uniform at R = %s" % list(pdk.index))
+    num("0.19", pdk.p_hit[0.3], note="single-disc hit probability, Poisson disk, R = 0.3")
+    num("0.18", uni.p_hit[0.3], note="the same, uniform random")
+    num("0.54", pdk.p_hit[0.5], note="single-disc hit probability, Poisson disk, R = 0.5")
+    num("0.41", uni.p_hit[0.5], note="the same, uniform random")
     num("-0.005", pdk.correction_n24_V900[0.3], note="relative change of (1 - p)^n for 24 random discs in an area of 900, R = 0.3")
     num("0.008", pdk.correction_n24_V900[0.4], note="the same, R = 0.4")
     num("0.04", pdk.correction_n24_V900[0.5], note="the same, R = 0.5")
