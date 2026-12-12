@@ -416,6 +416,30 @@ def rim_closed():
     num("six", bool(abs(small.outside.mean() - 6) < 0.1), "text", note="mean rim of a one-site shape %.3f" % small.outside.mean())
 
 
+@block("Section 3.5: staged search replayed on the colony map", "simulations/30_ir_colony_staged_replay.py",
+       r"ir_colony_staged_replay_summary\.csv")
+def ir_colony():
+    L = csv("ir_colony_levels.csv")
+    q = csv("ir_colony_staged_replay_summary.csv").iloc[0]
+    m = csv("ir_map_staged_replay_summary.csv").iloc[0]
+    for i, v in enumerate(["705", "282", "85"]):
+        num(v, L.pixels[i], "int", note="colony map, pixels in level %d" % (i + 1))
+    num("1, 5 and 7", list(L.components) == [1, 5, 7], "text", note="pieces per level: %s" % list(L.components))
+    num("297", q.sites_measured, note="sites measured, mean over 200 designs")
+    num("1099", q.sites_finest_level, note="sites of the finest level, mean")
+    num("0.27", q.share_of_finest, note="share measured")
+    num("0.97", q.level3_recall, note="share of level-3 sites measured")
+    num("0.85", q.level3_recall_min, note="the same, smallest over designs")
+    num("0.75", q.level0_hits_level3, note="designs in which the coarsest level hit level 3")
+    num("155", q.inside_sites, note="sites inside the levels")
+    num("157", q.law_leading, note="area terms of the site law")
+    num("142", q.rim_sites, note="rim sites measured, colony map")
+    num("0.48", q.rim_share, note="rim share")
+    num("138", q.rim_predicted_new_sites, note="rim predicted with rho (1 - 1/k^2), colony map")
+    num("141", m.rim_predicted_new_sites, note="the same, microbialite map")
+    num("127", m.rim_sites, note="rim sites measured, microbialite map")
+
+
 @block("Discussion: planning procedure", "simulations/17_hit_curves_figure.py", r"hit_curves_by_dimension\.csv")
 def recipe():
     h = csv("hit_curves_by_dimension.csv")

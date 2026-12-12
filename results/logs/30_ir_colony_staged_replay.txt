@@ -1,0 +1,26 @@
+ level                                               rule  threshold  pixels  share_of_map  area_ratio_to_parent  perimeter_px  components  largest_component
+     1 total integrated absorbance, upper 60 % of the map    113.615     705         0.600                 1.667       133.518           1                705
+     2             amide II height, upper 40 % of level 1      0.061     282         0.240                 2.500       163.363           5                108
+     3             amide II height, upper 30 % of level 2      0.088      85         0.072                 3.318        86.394           7                 31
+designs                      200
+sites_finest_level           1098.875
+sites_measured               297.125
+sites_measured_sd            11.360
+share_of_finest              0.270
+speed_up                     3.704
+level3_recall                0.972
+level3_recall_min            0.854
+level2_recall_upto4          0.996
+level0_hits_level3           0.750
+law_leading                  157.068
+law_with_rim                 480.742
+measured_over_leading        1.892
+measured_over_law_with_rim   0.618
+rim_sites                    142.105
+rim_share                    0.478
+rim_predicted                323.675
+rim_predicted_new_sites      138.371
+inside_sites                 155.020
+inside_over_leading          0.987
+sites added per design level (mean): [np.float64(17.4), np.float64(13.9), np.float64(28.3), np.float64(37.2), np.float64(65.9), np.float64(51.2), np.float64(83.2)]
+of which inside the triggering level: [np.float64(10.3), np.float64(9.9), np.float64(20.9), np.float64(16.6), np.float64(32.8), np.float64(19.4), np.float64(38.2)]
