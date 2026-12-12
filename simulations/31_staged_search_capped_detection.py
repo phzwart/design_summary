@@ -8,7 +8,11 @@ uniform U per site, shared across ceilings, so the runs differ only in the ceili
 Recorded per probe, ceiling and strategy: sites measured, find probability of the innermost shape, probability that
 the outer shape is reported, and the same for the full finest level.
 
-Writes staged_search_capped_detection.csv in the current directory.
+For the point probe the number K of finest-level sites inside the innermost shape is recorded per campaign, and the
+find probability of the full finest level is compared with the formula of Appendix A, 1 - E[(1 - c)^K], and with the
+matched binomial built from the first two factorial moments of K.
+
+Writes staged_search_capped_detection.csv and capped_detection_formula_check.csv in the current directory.
 
 Usage: python simulations/31_staged_search_capped_detection.py
 """
@@ -103,15 +107,16 @@ for ides in range(NDES):
         near = np.array(tree.query_ball_point(c, reach + max(PROBES) + 0.05), int); dl = pts[near] - c; dl -= L*np.round(dl/L); dl = dl @ R
         U = rng.random(len(near))
         for w, cap in [(w_, c_) for w_ in PROBES for c_ in CAPS]:
-            depth = np.zeros(len(pts), int); p_prev = np.ones(len(near)); veff3 = np.nan
+            depth = np.zeros(len(pts), int); p_prev = np.ones(len(near)); veff3 = np.nan; K3 = np.nan
             for m, discs in enumerate(lev):
                 if w == 0:
                     p_m = ((dl[:, None, 0] - discs[None, :, 0])**2 + (dl[:, None, 1] - discs[None, :, 1])**2 <= discs[None, :, 2]**2).any(1).astype(float)
+                    if m == M - 1: K3 = int(p_m[near < nlev[3]].sum())
                 else:
                     o, _, vphi = overlap_share(discs, w, dl, 0.02 if m == 0 else 0.01); p_m = phi(o)
                     if m == M - 1: veff3 = vphi
                 p_m = np.minimum(cap * p_m, p_prev); p_prev = p_m; depth[near[U < p_m]] = m + 1
-            rec = dict(design=ides, w=w, cap=cap, V_eff_innermost=veff3, N_full=nlev[3], full_finds=bool((depth[:nlev[3]] == M).any()))
+            rec = dict(design=ides, w=w, cap=cap, K3=K3, V_eff_innermost=veff3, N_full=nlev[3], full_finds=bool((depth[:nlev[3]] == M).any()))
             for name, (lmax, thr) in STRATEGIES.items():
                 meas = np.zeros(len(pts), bool); meas[:nlev[0]] = True
                 for l in range(1, lmax + 1):
@@ -132,3 +137,17 @@ for (w, cap), g in C.groupby(["w", "cap"]):
                          sites_saved_factor=g.N_full.mean()/n, P_relative_to_full=p/pf, V_eff_innermost=v3, P_single_design_equal_budget=min(1.0, n/V*v3), gain_at_equal_budget=p/min(1.0, n/V*v3)))
 S = pd.DataFrame(rows); S.to_csv("staged_search_capped_detection.csv", index=False)
 pd.set_option("display.width", 250); print(f"{len(C)//(len(PROBES)*len(CAPS))} campaigns per probe and ceiling"); print(S.round(3).to_string(index=False))
+
+# ---------------------------------------------------------------- formula check, point probe, full finest level
+K = C[(C.w == 0) & (C.cap == 1.0)].K3.to_numpy(float)
+mu, b2 = K.mean(), (K * (K - 1) / 2).mean()
+p_mb = mu - 2 * b2 / mu; n_mb = mu / p_mb
+chk = []
+for cap, g in C[C.w == 0].groupby("cap"):
+    sim = g.full_finds.mean()
+    chk.append(dict(cap=cap, simulated=sim, se=np.sqrt(sim * (1 - sim) / len(g)), formula=np.mean(1 - (1 - cap) ** K),
+                    matched_binomial=1 - (1 - cap * p_mb) ** n_mb, poisson=1 - np.exp(-cap * mu)))
+F = pd.DataFrame(chk); F["formula_minus_sim_in_se"] = (F.formula - F.simulated) / F.se
+F.to_csv("capped_detection_formula_check.csv", index=False)
+print(f"K: mean {mu:.3f}, pair moment {b2:.3f}, matched p {p_mb:.3f}, n {n_mb:.3f}; share K = 0: {(K == 0).mean():.4f}")
+print(F.round(4).to_string(index=False))
