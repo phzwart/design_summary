@@ -186,7 +186,7 @@ In simulation the weighted one-term form held in all 81 cases in which the dilat
 \subsubsection{Number found among several inclusions}
 \label{sec:found}
 
-A campaign usually faces more than one feature, and a statement on the number found is required. For $n$ disjoint inclusions the number found is at least as large, in distribution, as a binomial count with $n$ trials and the single-inclusion find probability, following the comparison of sums of independent indicators with the binomial distribution \cite{hoeffding1956}\nr\ and negative association under sampling without replacement \cite{joagdev1983}\nr. In simulation over 24 combinations of design size, inclusion size and measured share, the observed lower tail lay below the binomial tail in 17 and exceeded it by at most 0.9 standard errors in the others\chk{number_found}.
+A campaign usually faces more than one feature, and a statement on the number found is required. For sites drawn independently and uniformly the counts in disjoint inclusions are negatively associated \cite{joagdev1983}\nr, and the number found among $n$ disjoint inclusions is then at least as large, in distribution, as a binomial count with $n$ trials and the single-inclusion find probability \cite{hoeffding1956}\nr. A Poisson-disk design lies outside that theorem, and the comparison was therefore measured. On 24 designs, two discs 1.2 to 1.3 $\rP$ apart were missed together more often than independent discs, by 0.02, 0.04 and 0.09 of the product $(1-p)^2$ for radii of 0.3, 0.4 and 0.5 $\rP$; discs nearer to each other were missed together less often, by up to 0.08. On uniform random designs no excess was found. For 24 discs placed at random in an area of 900 $\rP^2$ these pair terms change $(1-p)^n$ by $-0.005$, $0.008$ and $0.04$ in relative terms for the three radii\chk{pair_miss}. The binomial comparison thus holds on Poisson-disk designs to within a few per cent, with features spaced near 1.2 $\rP$ as the unfavourable arrangement. In simulation over 24 combinations of design size, inclusion size and measured share, the observed lower tail lay below the binomial tail in 17 and exceeded it by at most 0.9 standard errors in the others\chk{number_found}.
 
 \subsection{Nested features and staged search}
 \label{sec:nested}
@@ -323,7 +323,7 @@ A plan for a staged search needs the rim term for boundaries other than a circle
 
 \subsubsection{Limit on the number of features}
 
-A scan that finds nothing still has to be reported, and the detection probabilities turn that outcome into a limit on what the sample can hold. For $n$ disjoint inclusions that are each hit with probability $p$, the binomial comparison of Section~\ref{sec:found} bounds the chance of a scan without a hit by $(1-p)^n$. A null scan therefore excludes, at confidence $1-\alpha$, every $n$ with $(1-p)^n < \alpha$. The largest number that remains is $\ln\alpha/\ln(1-p)$, at most $3/p$ at 95\,\% confidence. This is the rule of three for a zero count \cite{hanley1983}; its derivation for the present setting is given in Appendix~\ref{app:formulas}. In the campaigns of Section~\ref{sec:found} the share of scans without a hit lay at or below $(1-p)^n$ in 21 of 24 combinations and exceeded it by at most 0.9 standard errors in the others\chk{null_scan_check}. With every site measured and up to 24 discs of radius $0.3\,\rP$ present, the simulated share stayed within 2.0 standard errors of $(1-p)^n$ and fell below 5\,\% beyond 13 discs (Fig.~\ref{fig:overview}c)\chk{null_scan_by_number}.
+A scan that finds nothing still has to be reported, and the detection probabilities turn that outcome into a limit on what the sample can hold. For $n$ disjoint inclusions that are each hit with probability $p$, the binomial comparison of Section~\ref{sec:found} gives $(1-p)^n$ for the chance of a scan without a hit, as a bound for independent uniform sites and to within a few per cent for Poisson-disk designs. A null scan therefore excludes, at confidence $1-\alpha$, every $n$ with $(1-p)^n < \alpha$. The largest number that remains is $\ln\alpha/\ln(1-p)$, at most $3/p$ at 95\,\% confidence. This is the rule of three for a zero count \cite{hanley1983}; its derivation for the present setting is given in Appendix~\ref{app:formulas}. In the campaigns of Section~\ref{sec:found} the share of scans without a hit lay at or below $(1-p)^n$ in 21 of 24 combinations and exceeded it by at most 0.9 standard errors in the others\chk{null_scan_check}. With every site measured and up to 24 discs of radius $0.3\,\rP$ present, the simulated share stayed within 2.0 standard errors of $(1-p)^n$ and fell below 5\,\% beyond 13 discs (Fig.~\ref{fig:overview}c)\chk{null_scan_by_number}.
 
 \begin{figure}
 \includegraphics[width=\columnwidth]{figures/null_scan_exclusion.png}
@@ -385,21 +385,21 @@ The probability that a set of measurement sites detects a feature can be stated 
 \section{Formulas}
 \label{app:formulas}
 
-Find probability and its expansion, with $b_j = E\binom{K}{j}$:
+Find probability and its expansion in the factorial moments $b_j = E\binom{K}{j}$ of the count \cite{chiu2013}\nr:
 \begin{equation}
 P_{\mathrm{find}} = 1 - E\left[(1-q)^K\right] = \sum_{j\ge 1} (-1)^{j+1} q^j b_j .
 \end{equation}
-Mean and pair moment for an inclusion $S$ with set covariogram $\gamma_S$ and pair correlation $g$ of the design:
+Mean and pair moment for an inclusion $S$ with set covariogram $\gamma_S$ and pair correlation $g$ of the design \cite{torquato1990,chiu2013}\nr:
 \begin{equation}
 \mu = \lambda |S|, \qquad b_2 = \frac{\lambda^2}{2}\int g(t)\,\gamma_S(t)\,dt = \frac{\mu^2}{2}\,G .
 \end{equation}
-Matched binomial:
+Matched binomial, an approximation introduced here and tested in Table~\ref{tab:balls}:
 \begin{equation}
 p = \mu - \frac{2 b_2}{\mu}, \qquad n = \frac{\mu}{p}, \qquad P_{\mathrm{find}} \approx 1 - (1 - qp)^n .
 \end{equation}
-Number of sites of a hard-core design that a ball of radius $r$ can hold: at most $k-1$ when $r < \rP\sqrt{(k-1)/(2k)}$, for $k \le d+1$.
+Number of sites of a hard-core design that a ball of radius $r$ can hold: at most $k-1$ when $r < \rP\sqrt{(k-1)/(2k)}$, for $k \le d+1$ \cite{rankin1955}\nr.
 
-Probe of footprint $B$ centred on site $x$:
+Probe of footprint $B$ centred on site $x$, the standard identity for a dilation \cite{chiu2013}\nr:
 \begin{equation}
 (x + B) \cap S \neq \emptyset \iff x \in S \oplus (-B) .
 \end{equation}
@@ -415,11 +415,11 @@ V_\varphi = \int \varphi(o(x))\,dx, \qquad \mu_\varphi = \lambda V_\varphi .
 \begin{equation}
 b_{2,\varphi} = \frac{\lambda^2}{2}\iint g(x-y)\,\varphi(o(x))\,\varphi(o(y))\,dx\,dy .
 \end{equation}
-Number found among $n$ disjoint inclusions with single-inclusion find probability $p$:
+Number found among $n$ disjoint inclusions with single-inclusion find probability $p$, a theorem for independent uniform sites \cite{joagdev1983,hoeffding1956}\nr\ and an approximation within a few per cent for Poisson-disk designs (Section~\ref{sec:found}):
 \begin{equation}
 P(X \ge x) \ge P\big(\mathrm{Bin}(n,p) \ge x\big) .
 \end{equation}
-Sites of a staged search for nested discs of radii $R_1 > \dots > R_M$ on a design whose level $l$ has minimum distance $R_{l+1}$, with $\rho$ the site density of a maximal design in units of its minimum distance, $a_l = |S_l|/|S_{l+1}|$ and one rim constant $c$:
+Sites of a staged search, an empirical form with the rim constant $c$ fitted to simulation (Section~\ref{sec:ratiolaw}), for nested discs of radii $R_1 > \dots > R_M$ on a design whose level $l$ has minimum distance $R_{l+1}$, with $\rho$ the site density of a maximal design in units of its minimum distance, $a_l = |S_l|/|S_{l+1}|$ and one rim constant $c$:
 \begin{equation}
 N_{\mathrm{staged}} \approx \frac{\rho V}{R_1^2} + \sum_{l=1}^{M-1}\left[\rho\pi a_l + 2\pi c\sqrt{a_l}\right], \qquad N_{\mathrm{single}} = \frac{\rho V}{R_M^2} .
 \end{equation}
@@ -453,7 +453,7 @@ where the inequality follows from $-\ln(1-p) \ge p$ for $0 \le p < 1$. At $\alph
 
 \paragraph{Conflicts of interest.} To be confirmed by the author before submission.
 
-\paragraph{Data availability.}\sloppy The supporting information lists, for each study, the simulation procedure, its random seeds and the result table. The repository provides: generation of maximal and hierarchical Poisson-disk designs; counting of sites in balls, disc unions and nested shapes; computation of pair moments from design pair distances; overlap responses for finite probes; the staged search; the rim benchmark and the rim constant from the contact distances of the design; the replay of the staged search on a measured map, with the two band maps derived from the spectra; limits after a scan without a hit; comparison of site placements against the bound for free placement; and the scripts that draw the figures. A rerun reproduces the result tables.
+\paragraph{Data availability.}\sloppy The supporting information lists, for each study, the simulation procedure, its random seeds and the result table. The repository provides: generation of maximal and hierarchical Poisson-disk designs; counting of sites in balls, disc unions and nested shapes; computation of pair moments from design pair distances; overlap responses for finite probes; the staged search; the rim benchmark and the rim constant from the contact distances of the design; the replay of the staged search on a measured map, with the two band maps derived from the spectra; the joint miss probability of two features against their separation; limits after a scan without a hit; comparison of site placements against the bound for free placement; and the scripts that draw the figures. A rerun reproduces the result tables.
 
 \referencelist[references]
 

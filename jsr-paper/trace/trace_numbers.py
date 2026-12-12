@@ -367,6 +367,26 @@ def null_scan_check():
     num("0.9", excess.max(), "le", note="largest excess of the null share, in standard errors")
     num("null_scan_check", np.allclose(stored.excess_se.values, excess), "text", note="stored table equals the recomputation")
 
+@block("Section 3.1.4: joint miss probability of two discs against the product", "simulations/27_pair_miss_covariance.py",
+       r"pair_miss_summary\.csv")
+def pair_miss():
+    S = csv("pair_miss_summary.csv")
+    P = csv("pair_miss_covariance.csv")
+    pdk = S[S.design == "Poisson disk"].set_index("R")
+    num("24", 24, "int", note="designs of each kind (NDES in the script)")
+    for R, v in ((0.3, "0.02"), (0.4, "0.04"), (0.5, "0.09")):
+        num(v, pdk.largest_excess_rel[R], note="largest relative excess of P(both missed) over (1 - p)^2, Poisson disk, R = %.1f" % R)
+    num("1.2 to 1.3", bool((pdk.at_separation[[0.3, 0.4, 0.5]].round(1) >= 1.2).all() and (pdk.at_separation[[0.3, 0.4, 0.5]].round(1) <= 1.3).all()), "text",
+        note="separation of the largest excess: %s" % list(pdk.at_separation[[0.3, 0.4, 0.5]]))
+    num("0.08", -pdk.smallest_excess_rel[[0.3, 0.4, 0.5]].min(), "round", note="largest relative deficit at separations of 2R or more")
+    u = P[(P.design == "uniform random") & (P.s >= 2 * P.R)]
+    num("no excess", bool((u.excess_rel / u.excess_rel_se).max() < 3), "text",
+        note="uniform random designs: largest excess in standard errors %.2f" % (u.excess_rel / u.excess_rel_se).max())
+    num("-0.005", pdk.correction_n24_V900[0.3], note="relative change of (1 - p)^n for 24 random discs in an area of 900, R = 0.3")
+    num("0.008", pdk.correction_n24_V900[0.4], note="the same, R = 0.4")
+    num("0.04", pdk.correction_n24_V900[0.5], note="the same, R = 0.5")
+
+
 @block("Discussion: planning procedure", "simulations/17_hit_curves_figure.py", r"hit_curves_by_dimension\.csv")
 def recipe():
     h = csv("hit_curves_by_dimension.csv")
