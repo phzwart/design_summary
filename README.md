@@ -12,7 +12,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 
 | Folder | Holds |
 | --- | --- |
-| `jsr-paper/` | Working directory for the manuscript aimed at Journal of Synchrotron Radiation: LaTeX source, bibliography, supporting information, PDFs |
+| `jsr-paper/` | Working directory for the manuscript aimed at Journal of Applied Crystallography (directory name kept from the earlier target): LaTeX source, bibliography, supporting information, PDFs |
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
