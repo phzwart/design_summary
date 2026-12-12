@@ -16,7 +16,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Thirty-one scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Thirty-three scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -71,6 +71,8 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `29_ir_colony_band_maps.py` | Second measured infrared map (microbial colonies, 47 x 25 pixels; pixel size not recorded in the file): band maps and three nested levels by the rules of script 24, ahead of a staged-search replay; the spectral cube stays private | `ir_colony_band_maps.npz` (the two band maps per pixel, derived from the spectra), `ir_colony_levels.csv`, `ir_colony_levels.png` |
 | `30_ir_colony_staged_replay.py` | Staged search replayed on the colony map (levels from script 29), design ladder of script 24 read in pixels, 200 designs; sites measured, recall per level, rim sites against the site law | `ir_colony_staged_replay.csv`, `ir_colony_staged_replay_summary.csv`, `ir_colony_staged_replay.png` |
 | `31_staged_search_capped_detection.py` | Staged search of script 13 with the detection probability capped at 1, 0.5 and 0.25 (graded response times a ceiling), point probe and probes of radius 0.05 and 0.2; find probability and sites against the full finest level | `staged_search_capped_detection.csv`, `capped_detection_formula_check.csv` |
+| `32_ir_tra0001029_band_maps.py` | Third measured infrared map (TRA0001029 area 2, 75 x 156 pixels of 5 um): band maps (total integrated absorbance, amide II height) and nested levels with the rules of scripts 24 and 29; the spectral cube stays private | `ir_tra0001029_band_maps.npz`, `ir_tra0001029_levels.csv`, `ir_tra0001029_levels.png` |
+| `33_ir_tra0001029_staged_replay.py` | Staged search replayed on that map, design ladder of scripts 24 and 30 read in pixels, 50 designs | `ir_tra0001029_staged_replay.csv`, `ir_tra0001029_staged_replay_summary.csv`, `ir_tra0001029_staged_replay.png` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 

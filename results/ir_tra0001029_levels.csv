@@ -1,0 +1,4 @@
+level,rule,threshold,pixels,share_of_map,area_ratio_to_parent,perimeter_px,components,largest_component
+1,"total integrated absorbance, upper 60 % of the map",179.72658572474677,7020,0.6,1.6666666666666667,1372.8759896187396,14,3467
+2,"amide II height, upper 40 % of level 1",0.6575364223948403,2808,0.24,2.5,1022.5884087434777,43,1373
+3,"amide II height, upper 30 % of level 2",0.8893647931341258,843,0.07205128205128206,3.3309608540925266,394.26987802551906,16,361

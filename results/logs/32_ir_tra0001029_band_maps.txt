@@ -1,0 +1,4 @@
+ level  threshold  pixels  share_of_map  area_ratio_to_parent  perimeter_px  components  largest_component
+     1 179.726586    7020      0.600000              1.666667   1372.875990          14               3467
+     2   0.657536    2808      0.240000              2.500000   1022.588409          43               1373
+     3   0.889365     843      0.072051              3.330961    394.269878          16                361
