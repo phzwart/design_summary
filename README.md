@@ -16,7 +16,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Twenty-eight scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Twenty-nine scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -68,6 +68,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `26_rim_constant_from_edge_length.py` | Rim constant from the mean Delaunay edge length of the design (Cauchy-Crofton count of cut edges), against a direct count of sites outside a straight boundary with a neighbour inside, on the nested designs of script 25 | `rim_constant_from_edge_length.csv` |
 | `27_pair_miss_covariance.py` | Joint miss probability of two discs against the product (1 - p)^2 as a function of their separation, from the autocovariance of the miss field on 24 Poisson-disk and 24 uniform random designs; first-order correction to (1 - p)^n for random placement | `pair_miss_covariance.csv`, `pair_miss_summary.csv` |
 | `28_rim_closed_shapes.py` | Rim of closed discs (radius 0.1 to 6 minimum distances) and 3:1 ellipses on maximal Poisson-disk designs: outside sites with a contact neighbour inside, against the perimeter term and the Steiner count with the per-shape curvature term | `rim_closed_shapes.csv` |
+| `29_ir_colony_band_maps.py` | Second measured infrared map (microbial colonies, 47 x 25 pixels; pixel size not recorded in the file): band maps and three nested levels by the rules of script 24, ahead of a staged-search replay; the spectral cube stays private | `ir_colony_band_maps.npz` (the two band maps per pixel, derived from the spectra), `ir_colony_levels.csv`, `ir_colony_levels.png` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 
