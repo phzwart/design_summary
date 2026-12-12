@@ -463,6 +463,29 @@ def capped_detection():
     num("0.400", F.matched_binomial[0.25], note="matched binomial, c = 0.25"); num("0.682", F.matched_binomial[0.5], note="matched binomial, c = 0.5")
 
 
+@block("Discussion: sites placed by Gaussian-process variance alone, one dimension", "simulations/18_gp_max_variance_sites.py",
+       r"gp_maxvar_transition_summary\.csv")
+def gp_maxvar():
+    T = csv("gp_maxvar_transition_summary.csv")
+    z = np.load(RES / "gp_maxvar_runs.npz")
+    D = z["D"]
+    first = np.array([np.argmax(r == 0) + 1 for r in D])
+    early = T[T.n <= 29]
+    num("1/16", 1 / 16, "text", note="kernel length scale (ELL in the script)")
+    num("100", D.shape[0], "int", note="campaigns")
+    num("29", early.n.max(), "int", note="largest n with low-wavenumber S below 0.25 and no repeats")
+    num("0.17", early.low_k_power.min(), note="low-wavenumber structure factor, smallest for n <= 29")
+    num("0.24", early.low_k_power.max(), note="the same, largest")
+    num("0.20", early.gap_cv.min(), note="gap sd over mean, smallest for n <= 29")
+    num("0.28", T[T.n <= 33].gap_cv.max(), "le", note="gap sd over mean, largest up to the first repeats")
+    num("41", np.median(first), "int", note="median step of the first repeated site")
+    num("32", first.min(), "int", note="earliest first repeat"); num("48", first.max(), "int", note="latest first repeat")
+    num("0.4", (1 / np.median(first)) / (1 / 16), note="site spacing at the first repeat in length scales")
+    cross = T[T.low_k_power > 1].n.min(); before = T[T.n < cross].n.max()
+    num("94", before, "int", note="last n with low-wavenumber S below one")
+    num("108", cross, "int", note="first n with low-wavenumber S above one")
+
+
 @block("Discussion: planning procedure", "simulations/17_hit_curves_figure.py", r"hit_curves_by_dimension\.csv")
 def recipe():
     h = csv("hit_curves_by_dimension.csv")
