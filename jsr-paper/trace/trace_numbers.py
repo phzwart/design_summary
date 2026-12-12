@@ -367,7 +367,59 @@ def null_scan_check():
     num("0.9", excess.max(), "le", note="largest excess of the null share, in standard errors")
     num("null_scan_check", np.allclose(stored.excess_se.values, excess), "text", note="stored table equals the recomputation")
 
-@block("Figure 1b, c and Section 3.9: null share against the number present; placements in the overview figure",
+@block("Figure 5 and Section 3.9: rim sites along a sine boundary", "simulations/25_rim_sine_benchmark.py", r"rim_sine_levels\.csv")
+def rim_sine():
+    g = csv("rim_sine_levels.csv")
+    s = csv("rim_sine_summary.csv")
+    num("64", g.frequency.max(), "int", note="largest number of periods")
+    r = g[g.wavelength_over_distance >= 8]
+    c2, cs = r[r.ladder == "ratio 2"].rim_constant, r[r.ladder == "ratio sqrt(2)"].rim_constant
+    num("0.70", c2.mean(), note="rim constant, level ratio 2, period of at least 8 minimum distances")
+    num("0.45", cs.mean(), note="the same, level ratio sqrt(2)")
+    num("0.04", c2.std(), note="standard deviation over curves and levels, ratio 2")
+    num("0.04", cs.std(), note="the same, ratio sqrt(2)")
+    num("0.64", cs.mean() / c2.mean(), note="ratio of the two rim constants")
+    num("0.67", 0.5 / 0.75, note="ratio of the shares of new sites, (1 - 1/2) / (1 - 1/4)")
+    w = (r.rim_constant / r.rim_expected).groupby(r.ladder).mean()
+    num("1.3", w.min(), note="band width in minimum distances, smaller of the two ladders")
+    num("1.4", w.max(), note="the same, larger of the two")
+    lo = g[g.wavelength_over_distance < 1]
+    num("0.08", lo[lo.ladder == "ratio 2"].rim_constant.mean(), note="rim constant below one minimum distance per period, ratio 2")
+    num("0.06", lo[lo.ladder == "ratio sqrt(2)"].rim_constant.mean(), note="the same, ratio sqrt(2)")
+    a = s[(s.ladder == "ratio 2") & (s.amplitude == 0.1)].set_index("frequency")
+    num("166", a.missed[64], note="foreground sites of the finest level left unmeasured, 64 periods, amplitude 0.1, ratio 2")
+    num("12-fold", round(a.perimeter[32] / a.perimeter[1]) == 12, "text", note="boundary length at 32 periods over 1 period: %.2f" % (a.perimeter[32] / a.perimeter[1]))
+    num("0.52", a.share_measured[1], note="share of sites measured, 1 period")
+    num("0.58", a.share_measured[32], note="share of sites measured, 32 periods")
+
+
+@block("Figure 6 and Section 3.10: staged search replayed on a measured infrared map", "simulations/24_ir_map_staged_replay.py",
+       r"ir_map_staged_replay_summary\.csv")
+def ir_replay():
+    L = csv("ir_map_levels.csv")
+    q = csv("ir_map_staged_replay_summary.csv").iloc[0]
+    for i, v in enumerate(["731", "293", "88"]):
+        num(v, L.pixels[i], "int", note="pixels in level %d" % (i + 1))
+    for i, v in enumerate(["1.7", "2.5", "3.3"]):
+        num(v, L.area_ratio_to_parent[i], note="area ratio of level %d to its parent" % (i + 1))
+    num("7, 7 and 5", list(L.components) == [7, 7, 5], "text", note="pieces per level: %s" % list(L.components))
+    num("200", q.designs, "int", note="designs")
+    num("287", q.sites_measured, note="sites measured, mean")
+    num("1140", q.sites_finest_level, note="sites of the finest level, mean")
+    num("0.25", q.share_of_finest, note="share measured")
+    num("10", q.sites_measured_sd, note="standard deviation of the sites measured")
+    num("0.99", q.level3_recall, note="share of level-3 sites of the finest level that were measured")
+    num("0.95", q.level3_recall_min, note="the same, smallest over designs")
+    num("0.86", q.level0_hits_level3, note="designs in which the coarsest level hit level 3")
+    num("160", q.inside_sites, note="sites inside the levels")
+    num("163", q.law_leading, note="area terms of the site law")
+    num("127", q.rim_sites, note="rim sites")
+    num("0.44", q.rim_share, note="rim share of the sites measured")
+    num("0.31", 0.80 * q.rim_sites / q.rim_predicted, note="rim constant that matches the rim sites")
+    num("2.6-fold", abs(q.rim_predicted / q.rim_sites - 2.6) <= 0.05, "text", note="rim predicted with c = 0.80 over rim measured: %.2f" % (q.rim_predicted / q.rim_sites))
+
+
+@block("Figure 1b, c and Section 3.11: null share against the number present; placements in the overview figure",
        "simulations/22_null_scan_by_number_present.py", r"null_scan_by_number_present\.csv")
 def null_scan_by_number():
     t = csv("null_scan_by_number_present.csv")
@@ -382,7 +434,7 @@ def null_scan_by_number():
 
 
 
-@block("Figure 5 and Section 3.9: upper limits after a null scan", "simulations/19_null_scan_exclusion.py",
+@block("Figure 7 and Section 3.11: upper limits after a null scan", "simulations/19_null_scan_exclusion.py",
        r"null_scan_exclusion\.csv")
 def null_scan_exclusion():
     h = csv("hit_curves_by_dimension.csv")
@@ -398,7 +450,7 @@ def null_scan_exclusion():
         and (ROOT / "jsr-paper/figures/null_scan_exclusion.png").exists(), "text",
         note="the plotted limits equal the recomputation from the hit probabilities of Fig. 2")
 
-@block("Figure 6a and Section 3.10: bound for sites placed at any distance", "simulations/20_free_sampler_bound_and_levels.py",
+@block("Figure 8a and Section 3.12: bound for sites placed at any distance", "simulations/20_free_sampler_bound_and_levels.py",
        r"free_sampler_bound\.csv")
 def free_sampler_bound():
     a = csv("free_sampler_bound.csv")
@@ -415,7 +467,7 @@ def free_sampler_bound():
         note="figure file present")
 
 
-@block("Figure 6b and Section 3.9: null-scan limit level by level", "simulations/20_free_sampler_bound_and_levels.py",
+@block("Figure 8b and Section 3.11: null-scan limit level by level", "simulations/20_free_sampler_bound_and_levels.py",
        r"exclusion_by_level\.csv")
 def exclusion_by_level():
     b = csv("exclusion_by_level.csv")

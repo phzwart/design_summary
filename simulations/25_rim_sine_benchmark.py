@@ -154,7 +154,7 @@ plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "
                      "ytick.labelsize": 7, "axes.spines.top": False, "axes.spines.right": False, "xtick.direction": "out",
                      "ytick.direction": "out", "legend.frameon": False, "axes.titlelocation": "left", "savefig.dpi": 400,
                      "savefig.bbox": "tight", "font.family": "DejaVu Sans"})
-fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.2, 2.6), gridspec_kw=dict(wspace=0.45, width_ratios=[1, 1.15, 1.15]))
+fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.2, 2.6), gridspec_kw=dict(wspace=0.55, width_ratios=[1, 1.15, 1.15]))
 pts, meas, fg = example
 xx = np.linspace(0, 1, 800)
 a.fill_between(xx, 0, 0.5 + 0.1 * np.sin(2 * np.pi * 4 * xx), color="#c6dbef", lw=0)
@@ -162,25 +162,27 @@ a.scatter(pts[meas & fg, 0], pts[meas & fg, 1], s=0.5, c="#08306b", lw=0)
 a.scatter(pts[meas & ~fg, 0], pts[meas & ~fg, 1], s=0.5, c="#b2182b", lw=0)
 a.set_xlim(0, 1); a.set_ylim(0, 1); a.set_aspect("equal"); a.set_xticks([]); a.set_yticks([])
 for s in a.spines.values(): s.set_visible(True); s.set_linewidth(0.5); s.set_color("#888888")
-a.set_title("Measured sites; rim in red")
+a.set_title("Sites measured")
+a.text(0.04, 0.96, "rim sites", color="#b2182b", fontsize=8, va="top", transform=a.transAxes, bbox=dict(fc="white", ec="none", pad=1.0))
 cols = {"ratio 2": "0.45", "ratio sqrt(2)": "#08306b"}
-labs = {"ratio 2": "ratio 2", "ratio sqrt(2)": "ratio √2"}
+labs = {"ratio 2": "2", "ratio sqrt(2)": "√2"}
 for lname in LADDERS:
     g = G[G.ladder == lname]
     b.plot(g.wavelength_over_distance, g.rim_constant, "o", ms=2.6, color=cols[lname], alpha=0.75, mec="none", label=labs[lname])
     b.axhline(g.rim_expected.iloc[0], color=cols[lname], lw=0.8, ls="--")
 b.set_xscale("log"); b.set_xticks([1, 10, 100]); b.set_xticklabels(["1", "10", "100"]); b.minorticks_off()
-b.set_xlabel("wavelength / minimum distance"); b.set_ylabel("rim sites × distance / boundary length")
-b.set_title("Rim constant"); b.legend(loc="upper right", title="ladder; dashes: ρ(1 − 1/k²)", title_fontsize=7)
+b.set_xlabel("wavelength / minimum distance"); b.set_ylabel("rim constant")
+b.set_ylim(0, 0.9); b.set_title("Rim constant")
+b.legend(loc="upper left", title="level ratio", title_fontsize=8, handletextpad=0.2, borderaxespad=0.1)
 for lname in LADDERS:
     s = S[(S.ladder == lname) & (S.amplitude == 0.1)]
     c.plot(s.perimeter, s.share_measured, "-o", ms=3, color=cols[lname], label=labs[lname])
-c.axhline(0.5, color="0.6", lw=0.7, ls=":"); c.text(1.05, 0.515, "area share of the foreground", fontsize=7, color="0.4")
+c.axhline(0.5, color="0.6", lw=0.7, ls=":"); c.text(27, 0.503, "foreground area", fontsize=7, color="0.4", ha="right")
 c.set_xscale("log"); c.set_xticks([1, 3, 10, 30]); c.set_xticklabels(["1", "3", "10", "30"]); c.minorticks_off()
-c.set_ylim(0.45, 1.02)
-c.set_xlabel("boundary length (amplitude 0.1)"); c.set_ylabel("share of finest-level sites measured")
-c.set_title("Cost against boundary length"); c.legend(loc="lower right")
-for ax_, letter, dx in ((a, "a", -0.08), (b, "b", -0.28), (c, "c", -0.28)):
+c.set_ylim(0.48, 0.62)
+c.set_xlabel("boundary length"); c.set_ylabel("share of sites measured")
+c.set_title("Cost of the search"); c.legend(loc="upper left", title="level ratio", title_fontsize=8, borderaxespad=0.1)
+for ax_, letter, dx in ((a, "a", -0.08), (b, "b", -0.3), (c, "c", -0.34)):
     ax_.text(dx, 1.05, letter, transform=ax_.transAxes, fontweight="bold", fontsize=10, va="bottom")
 fig.savefig("rim_sine_benchmark.png")
 plt.close(fig)
