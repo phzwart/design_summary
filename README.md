@@ -16,7 +16,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Forty-one scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Forty-two scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -81,6 +81,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `39_ir_pistachio_hiposa_components.py` | Detection limits fixed by the design, and predicted against observed find rates of connected pieces over 50 shifted replicates | `ir_pistachio_hiposa_components.csv`, `ir_pistachio_hiposa_components_bins.csv`, `ir_pistachio_hiposa_components_summary.csv`, `ir_pistachio_hiposa_components.png` |
 | `40_shape_series_hit_curves.py` | Hit probability against expected sites for a disc, ellipses of aspect 1:4 to 1:64 and thin tubes bent as C, S and random walk: matched-binomial prediction against simulation, and the closed-form detection limit mu_P(G) against simulated crossings | `shape_series_hit_curves.csv`, `shape_series_detection_limits.csv`, `shape_series_hit_curves.png` |
 | `41_pistachio_moment_plane.py` | Pistachio pieces placed on the detection-limit plane (pair term G, expected sites) and coloured by their find rate | `pistachio_moment_plane.csv`, `pistachio_moment_plane.png` |
+| `42_detection_size_shape_figure.py` | Size and shape against the chance of being found: blob and streak on a design, hit curves, and the pistachio pieces on the same axes | `detection_size_shape.png` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 

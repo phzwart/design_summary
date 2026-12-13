@@ -1,0 +1,93 @@
+"""An intuitive view of the detection limit: size and shape against the chance of being found.
+
+a  A patch of a Poisson-disk design (spacing r) with a disc and a thin bent tube of the same area (1.5 r^2).
+b  Chance of being found against area in units of r^2 for compact (disc) and thin (random-walk tube) shapes, from
+   script 40 (simulation points, matched-binomial lines); the 90 % line and the areas at which each crosses it.
+c  The pistachio strong-aromatic pieces (scripts 37 and 39) on the same axes: area expressed in units of the effective
+   spacing of the stage that searches them, r_eff = sqrt(0.684 / lam_S), split into compact (G < 0.3) and elongated
+   (G > 0.6) pieces, binned by area; share of 50 shifted replicates in which a piece was found.
+
+Reads results/shape_series_hit_curves.csv, results/shape_series_detection_limits.csv,
+results/ir_pistachio_hiposa_components.csv and results/ir_pistachio_hiposa_components_summary.csv.
+Writes detection_size_shape.png in the current directory.
+
+Usage: python simulations/42_detection_size_shape_figure.py
+"""
+import pathlib
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.patches import Circle
+from scipy.spatial import cKDTree
+
+RES = pathlib.Path(__file__).resolve().parents[1] / "results"
+S = pd.read_csv(RES / "shape_series_hit_curves.csv"); D = pd.read_csv(RES / "shape_series_detection_limits.csv")
+C = pd.read_csv(RES / "ir_pistachio_hiposa_components.csv"); Q = pd.read_csv(RES / "ir_pistachio_hiposa_components_summary.csv").iloc[0]
+RHO = 0.6836                                         # sites per r^2 of the maximal design (script 40)
+rng = np.random.default_rng(3)
+
+# a: a small maximal Poisson-disk patch by dart throwing
+pts = np.empty((0, 2))
+for _ in range(60):
+    c = rng.random((4000, 2)) * 9
+    for p in c:
+        if not len(pts) or cKDTree(pts).query(p)[0] >= 1.0: pts = np.vstack([pts, p])
+area = 1.5; rd = np.sqrt(area / np.pi)
+n = int(round((area - np.pi * 0.06 ** 2) / (2 * 0.06 * 0.06))) + 1
+ang = np.cumsum(rng.normal(0, 0.25, n - 1)) + 0.3
+tube = np.vstack([[0, 0], np.cumsum(0.06 * np.stack([np.cos(ang), np.sin(ang)], 1), 0)]); tube = tube - tube.mean(0)
+
+plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "legend.fontsize": 8, "xtick.labelsize": 7,
+                     "ytick.labelsize": 7, "axes.titlelocation": "left", "legend.frameon": False, "savefig.dpi": 300,
+                     "savefig.bbox": "tight", "axes.spines.top": False, "axes.spines.right": False})
+# Methods:
+# 1. a: maximal Poisson-disk patch (minimum distance r = 1) with a disc and a thin bent tube of equal area 1.5 r^2.
+# 2. b: simulated chance of at least one site in a disc or a thin random-walk tube against area/r^2 (script 40),
+#    with matched-binomial lines and the areas at which each reaches 0.9.
+# 3. c: pistachio strong-aromatic pieces, area in units of the effective spacing of their search stage,
+#    split by the pair term G (compact < 0.3, elongated > 0.6), binned by area; share found over 50 replicates.
+fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.2, 2.7), gridspec_kw=dict(width_ratios=[0.85, 1, 1], wspace=0.35))
+a.scatter(pts[:, 0], pts[:, 1], s=7, c="#444444", lw=0)
+a.add_patch(Circle((2.6, 6.4), rd, color="#4c78a8", alpha=0.85, lw=0))
+a.plot(tube[:, 0] + 6.2, tube[:, 1] + 2.6, color="#e45756", lw=2.2, solid_capstyle="round")
+a.plot([0.6, 1.6], [0.35, 0.35], color="k", lw=1); a.text(1.1, 0.5, "r", ha="center", va="bottom", fontsize=8)
+a.set_xlim(0, 9); a.set_ylim(0, 9); a.set_aspect("equal"); a.set_xticks([]); a.set_yticks([])
+for sp in a.spines.values(): sp.set_visible(True); sp.set_color("#bbbbbb")
+a.set_title("Sites at spacing r; blob and\nstreak of equal area", fontsize=8.5)
+
+col = {"disc": "#4c78a8", "spaghetti": "#e45756"}; lab = {"disc": "round blob", "spaghetti": "thin streak"}
+for fam in ("disc", "spaghetti"):
+    g = S[S.family == fam]; x = g.area
+    b.plot(x, g.predicted, "-", color=col[fam], lw=1.3, label=lab[fam])
+    b.plot(x, g.simulated, "o", color=col[fam], ms=3, mfc="white", mew=0.9)
+    lim = D[(D.family == fam) & (D.P == 0.9)].iloc[0].mu_sim / RHO
+    b.plot([lim, lim], [0, 0.9], ":", color=col[fam], lw=1)
+    b.text(lim, 0.03, f"{lim:.1f}", color=col[fam], ha="center", fontsize=7.5,
+           bbox=dict(fc="white", ec="none", pad=0.5))
+b.axhline(0.9, color="#888888", lw=0.7, ls="--"); b.text(0.11, 0.915, "90 %", fontsize=7, color="#666666")
+b.set_xscale("log"); b.set_xlim(0.1, 20); b.set_ylim(0, 1.02)
+b.set_xlabel("area of the feature (in r²)"); b.set_ylabel("chance of being found")
+b.set_title("A streak needs more area", fontsize=8.5); b.legend(loc="upper left", bbox_to_anchor=(0.0, 0.85))
+
+r_eff2 = RHO / Q.lam_strong                       # effective spacing squared, pixels
+g3 = C[C.level == 3].assign(ar=lambda d: d.area / r_eff2)
+edges = np.geomspace(g3.ar.min() * 0.99, g3.ar.max() * 1.01, 10)
+for name, sel, cc in (("compact pieces", g3.shape_G < 0.3, "#4c78a8"), ("elongated pieces", g3.shape_G > 0.6, "#e45756")):
+    h = g3[sel]; idx = np.digitize(h.ar, edges)
+    xs, ys, ns = [], [], []
+    for k in np.unique(idx):
+        m = h[idx == k]
+        if len(m) >= 3: xs.append(np.exp(np.log(m.ar).mean())); ys.append(m.observed.mean()); ns.append(len(m))
+    c.plot(xs, ys, "o-", color=cc, ms=3.5, lw=0.8, label=name)
+for fam in ("disc", "spaghetti"):
+    g = S[S.family == fam]; c.plot(g.area, g.predicted, "-", color=col[fam], lw=0.8, alpha=0.35)
+c.axhline(0.9, color="#888888", lw=0.7, ls="--")
+c.set_xscale("log"); c.set_xlim(0.1, 20); c.set_ylim(0, 1.02)
+c.set_xlabel(f"area of the piece (in r², r = {np.sqrt(r_eff2) * 10:.0f} µm)")
+c.set_title("Pistachio lignin pieces: found share", fontsize=8.5); c.legend(loc="lower right")
+fig.savefig("detection_size_shape.png"); plt.close(fig)
+print("effective spacing of the strong-aromatic stage:", round(np.sqrt(r_eff2), 2), "px;",
+      "pieces compact/elongated:", int((g3.shape_G < 0.3).sum()), int((g3.shape_G > 0.6).sum()))
