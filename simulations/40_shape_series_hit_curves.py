@@ -2,14 +2,19 @@
 direct simulation on maximal Poisson-disk designs (minimum distance r_P = 1).
 
 Families, each over areas a = 0.1 to 16 (units of r_P squared):
-  disc; ellipses of aspect ratio 4, 16 and 64; spaghetti, a persistent random walk thickened to a tube of width 0.2
-  (union of discs of radius 0.1 every 0.1 along the walk, turning angle drawn from a normal of 0.35 rad).
+  disc; ellipses of aspect ratio 4, 16 and 64; and tubes of width 0.2 (union of discs of radius 0.1 every 0.1 along a
+  centre line) bent as a C (circular arc of 270 degrees), as an S (two opposite half circles) and as spaghetti (a
+  persistent random walk, turning angle drawn from a normal of 0.35 rad).
 Each placement draws a uniform position and orientation (and a fresh walk for spaghetti); a hit is a design site
 inside the shape. 4000 placements per family and area, on each of three designs of a periodic 60 by 60 box.
 
 Prediction (Section 3.1.2): P = 1 - (1 - mu (1 - G))^(1/(1 - G)), mu = lam a, G the mean of the design pair
 correlation g(|u - v|) over pairs of points u, v uniform in the shape; g measured on the same designs. G is averaged
 over 200 sampled walks for spaghetti.
+
+The moment plane: every shape enters the prediction through mu and G alone, so the predicted find probability is a
+surface over (mu, G); each family traces a path across it as its area grows. Two panels: the surface with the paths and
+the simulated values, and the hit curves against mu.
 
 Writes shape_series_hit_curves.csv and shape_series_hit_curves.png in the current directory.
 
@@ -73,8 +78,19 @@ def walk(area):
     return c - c.mean(0)
 
 
+def arc_line(area, kind):
+    """Centre line of a C (270 degree arc) or S (two opposite half circles) whose tube has about `area`."""
+    n = max(2, int(round((area - np.pi * TUBE ** 2) / (2 * TUBE * STEP))) + 1); length = (n - 1) * STEP
+    if kind == "C":
+        R = length / (1.5 * np.pi); t = np.linspace(0, 1.5 * np.pi, n); c = R * np.stack([np.cos(t), np.sin(t)], 1)
+    else:
+        R = length / (2 * np.pi); h = n // 2; t1 = np.linspace(np.pi, 0, h); t2 = np.linspace(np.pi, 2 * np.pi, n - h)
+        c = np.vstack([R * np.stack([np.cos(t1) + 1, np.sin(t1)], 1), R * np.stack([np.cos(t2) + 3, np.sin(t2)], 1)])
+    return c - c.mean(0)
+
+
 def inside(fam, par, xy):
-    if fam == "spaghetti":
+    if fam in ("spaghetti", "C", "S"):
         return cKDTree(par).query(xy, k=1, distance_upper_bound=TUBE)[0] <= TUBE
     A, B = par
     return (xy[:, 0] / A) ** 2 + (xy[:, 1] / B) ** 2 <= 1.0
@@ -83,6 +99,8 @@ def inside(fam, par, xy):
 def make(fam, k, area):
     if fam == "spaghetti":
         c = walk(area); return c, np.sqrt((c ** 2).sum(1)).max() + TUBE
+    if fam in ("C", "S"):
+        c = arc_line(area, fam); return c, np.sqrt((c ** 2).sum(1)).max() + TUBE
     A, B = np.sqrt(area * k / np.pi), np.sqrt(area / (np.pi * k)); return (A, B), A
 
 
@@ -95,11 +113,12 @@ def binom(mu, G):
     G = min(G, 0.999999); return 1 - max(1 - mu * (1 - G), 0) ** (1 / (1 - G))
 
 
-FAMS = [("disc", 1), ("ellipse", 4), ("ellipse", 16), ("ellipse", 64), ("spaghetti", None)]
+FAMS = [("disc", 1), ("ellipse", 4), ("ellipse", 16), ("ellipse", 64), ("C", None), ("S", None), ("spaghetti", None)]
+NAME = lambda fam, k: "disc" if fam == "disc" else (f"ellipse 1:{k}" if fam == "ellipse" else (f"{fam}-curve" if fam in ("C", "S") else "spaghetti"))
 AREAS = np.geomspace(0.1, 16, 12)
 rows = []
 for fam, k in FAMS:
-    name = "disc" if fam == "disc" else (f"ellipse 1:{k}" if fam == "ellipse" else "spaghetti")
+    name = NAME(fam, k)
     for area in AREAS:
         # prediction (shape descriptors from sampled shapes)
         nsh = 200 if fam == "spaghetti" else 1; A_, G_ = [], []
@@ -129,32 +148,48 @@ print("largest |predicted - simulated|:", round((R.predicted - R.simulated).abs(
 
 # Methods:
 # 1. Three maximal Poisson-disk designs (minimum distance 1) on a periodic 60 x 60 box; pair correlation g from them.
-# 2. Shapes of given area: disc, ellipses 1:4, 1:16, 1:64, and a tube of width 0.2 along a persistent random walk.
+# 2. Shapes of given area: disc, ellipses 1:4, 1:16, 1:64, and tubes of width 0.2 bent as C, S and random walk.
 # 3. Simulated: share of 12,000 random placements (position, orientation) holding at least one site.
-# 4. Predicted: matched binomial with mu = lam a and G = mean g over pairs of points in the shape.
+# 4. Predicted: matched binomial with mu = lam a and G = mean g over pairs of points in the shape; the left panel
+#    shades that prediction over (mu, G) with contours at 0.5, 0.9 and 0.99 and traces each family as area grows.
 plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "legend.fontsize": 8, "xtick.labelsize": 7,
                      "ytick.labelsize": 7, "axes.titlelocation": "left", "legend.frameon": False, "savefig.dpi": 300,
                      "savefig.bbox": "tight", "axes.spines.top": False, "axes.spines.right": False})
-cols = ["#1b1b1b", "#4c78a8", "#72b7b2", "#f58518", "#e45756"]
-fig = plt.figure(figsize=(7.2, 4.6)); gs = fig.add_gridspec(2, 1, height_ratios=[0.9, 3], hspace=0.15)
-ai = fig.add_subplot(gs[0]); ax = fig.add_subplot(gs[1])
-W = 2.8; S = 0.19
-ai.set_xlim(0, W * len(FAMS)); ai.set_ylim(-0.6, 0.6); ai.set_aspect("equal"); ai.axis("off")
+cols = ["#1b1b1b", "#4c78a8", "#72b7b2", "#54a24b", "#b279a2", "#f58518", "#e45756"]
+fig = plt.figure(figsize=(7.2, 5.6)); gs = fig.add_gridspec(2, 2, height_ratios=[0.55, 3], hspace=0.12, wspace=0.28)
+ai = fig.add_subplot(gs[0, :]); am = fig.add_subplot(gs[1, 0]); ax = fig.add_subplot(gs[1, 1])
+W = 2.0; S = 0.13
+ai.set_xlim(0, W * len(FAMS)); ai.set_ylim(-0.45, 0.45); ai.set_aspect("equal"); ai.axis("off")
 for i, ((fam, k), col) in enumerate(zip(FAMS, cols)):
     x0 = W * (i + 0.5)
-    if fam == "spaghetti":
-        c = walk(2.0) * S; ai.plot(c[:, 0] + x0, c[:, 1], color=col, lw=1.0, solid_capstyle="round")
+    if fam in ("spaghetti", "C", "S"):
+        c = (walk(2.0) if fam == "spaghetti" else arc_line(2.0, fam)) * S
+        ai.plot(c[:, 0] + x0, c[:, 1], color=col, lw=1.0, solid_capstyle="round")
     else:
         A, B = np.sqrt(2.0 * k / np.pi), np.sqrt(2.0 / (np.pi * k))
         ai.add_patch(Ellipse((x0, 0), 2 * A * S, 2 * B * S, color=col, lw=0))
-ai.set_title("Equal area, from disc to spaghetti (area 2 r_P²)")
+    ai.text(x0, -0.42, NAME(fam, k), ha="center", va="top", fontsize=7)
+ai.set_title("Equal area (2 r_P²), from disc to spaghetti", pad=2)
+# moment plane: predicted surface over (mu, G)
+mus = np.geomspace(0.05, 12, 300); Gs = np.linspace(0, 0.99, 200)
+Z = np.array([[binom(m, g) for m in mus] for g in Gs])
+cf = am.contourf(mus, Gs, Z, levels=np.linspace(0, 1, 11), cmap="Greys", alpha=0.55)
+cs = am.contour(mus, Gs, Z, levels=[0.5, 0.9, 0.99], colors="#555555", linewidths=0.6)
+am.clabel(cs, fmt="%.2f", fontsize=7)
 for (fam, k), col in zip(FAMS, cols):
-    name = "disc" if fam == "disc" else (f"ellipse 1:{k}" if fam == "ellipse" else "spaghetti")
-    g = R[R.family == name]
-    ax.plot(g.lam_a, g.predicted, "-", color=col, lw=1.2, label=name)
-    ax.plot(g.lam_a, g.simulated, "o", color=col, ms=3.5, mfc="white", mew=1)
-ax.plot(R[R.family == "disc"].lam_a, R[R.family == "disc"].area_only, ":", color="#888888", lw=1, label="area only, min(1, λa)")
-ax.set_xscale("log"); ax.set_ylim(0, 1.03)
-ax.set_xlabel("expected sites in the shape, λa"); ax.set_ylabel("hit probability")
-ax.legend(loc="upper left", ncol=1, title="lines: prediction; circles: simulation", title_fontsize=8)
+    g = R[R.family == NAME(fam, k)]
+    am.plot(g.lam_a, g.G, "-", color=col, lw=1.2)
+    am.scatter(g.lam_a, g.G, s=12, c=col, edgecolors="white", linewidths=0.4, zorder=3)
+am.set_xscale("log"); am.set_xlim(0.05, 12); am.set_ylim(0, 1)
+am.set_xlabel("mean sites in the shape, μ = λa"); am.set_ylabel("pair term G")
+am.set_title("Predicted find probability over (μ, G)")
+for (fam, k), col in zip(FAMS, cols):
+    g = R[R.family == NAME(fam, k)]
+    ax.plot(g.lam_a, g.predicted, "-", color=col, lw=1.2, label=NAME(fam, k))
+    ax.plot(g.lam_a, g.simulated, "o", color=col, ms=3.2, mfc="white", mew=0.9)
+ax.plot(R[R.family == "disc"].lam_a, R[R.family == "disc"].area_only, ":", color="#888888", lw=1, label="area only")
+ax.set_xscale("log"); ax.set_ylim(0, 1.03); ax.set_xlim(0.05, 12)
+ax.set_xlabel("mean sites in the shape, μ = λa"); ax.set_ylabel("hit probability")
+ax.set_title("Lines: prediction; circles: simulation")
+ax.legend(loc="lower right", fontsize=7, handlelength=1.4)
 fig.savefig("shape_series_hit_curves.png"); plt.close(fig)
