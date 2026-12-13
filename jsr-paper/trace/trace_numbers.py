@@ -440,7 +440,7 @@ def ir_colony():
     num("127", m.rim_sites, note="rim sites measured, microbialite map")
 
 
-@block("Section 3.5: the pistachio map and its staged search", "simulations/39_ir_pistachio_hiposa_components.py",
+@block("Section 3.5: the pistachio map and its staged search", "simulations/35_ir_pistachio_hiposa_components.py",
        r"ir_pistachio_hiposa_components_summary\.csv")
 def ir_pistachio():
     import numpy as _np
@@ -452,7 +452,7 @@ def ir_pistachio():
     num("29", z.effective_spacing_px * 10, "int", note="effective spacing of the level-3 stage, micrometres: sqrt(0.684/lam_S) x 10")
 
 
-@block("Section 3.5 and Fig. sizeshape: size, shape and neighbours", "simulations/42_detection_size_shape_figure.py",
+@block("Section 3.5 and Fig. sizeshape: size, shape and neighbours", "simulations/38_detection_size_shape_figure.py",
        r"detection_size_shape\.csv")
 def size_shape():
     z = csv("detection_size_shape.csv").iloc[0]

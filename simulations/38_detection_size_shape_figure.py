@@ -2,8 +2,8 @@
 
 a  A patch of a Poisson-disk design (spacing r) with a disc and a thin bent tube of the same area (1.5 r^2).
 b  Chance of being found against area in units of r^2 for compact (disc) and thin (random-walk tube) shapes, from
-   script 40 (simulation points, matched-binomial lines); the 90 % line and the areas at which each crosses it.
-c  The pistachio strong-aromatic pieces (scripts 37 and 39) on the same axes: area expressed in units of the effective
+   script 36 (simulation points, matched-binomial lines); the 90 % line and the areas at which each crosses it.
+c  The pistachio strong-aromatic pieces (scripts 33 and 35) on the same axes: area expressed in units of the effective
    spacing of the stage that searches them, r_eff = sqrt(0.684 / lam_S), binned by area; share of 50 shifted
    replicates in which a piece was found. Pieces are split by the gap to the nearest other strong-aromatic pixel:
    isolated (6 pixels, about two spacings, or more) against crowded (under 3 pixels), since the search densifies
@@ -15,7 +15,7 @@ results/ir_pistachio_hiposa_components.csv and results/ir_pistachio_hiposa_compo
 Writes detection_size_shape.csv (the numbers quoted with the figure) and detection_size_shape.png in the current
 directory.
 
-Usage: python simulations/42_detection_size_shape_figure.py
+Usage: python simulations/38_detection_size_shape_figure.py
 """
 import pathlib
 
@@ -30,7 +30,7 @@ from scipy.spatial import cKDTree
 RES = pathlib.Path(__file__).resolve().parents[1] / "results"
 S = pd.read_csv(RES / "shape_series_hit_curves.csv"); D = pd.read_csv(RES / "shape_series_detection_limits.csv")
 C = pd.read_csv(RES / "ir_pistachio_hiposa_components.csv"); Q = pd.read_csv(RES / "ir_pistachio_hiposa_components_summary.csv").iloc[0]
-RHO = 0.6836                                         # sites per r^2 of the maximal design (script 40)
+RHO = 0.6836                                         # sites per r^2 of the maximal design (script 36)
 rng = np.random.default_rng(3)
 
 # a: a small maximal Poisson-disk patch by dart throwing
@@ -49,7 +49,7 @@ plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "
                      "savefig.bbox": "tight", "axes.spines.top": False, "axes.spines.right": False})
 # Methods:
 # 1. a: maximal Poisson-disk patch (minimum distance r = 1) with a disc and a thin bent tube of equal area 1.5 r^2.
-# 2. b: simulated chance of at least one site in a disc or a thin random-walk tube against area/r^2 (script 40),
+# 2. b: simulated chance of at least one site in a disc or a thin random-walk tube against area/r^2 (script 36),
 #    with matched-binomial lines and the areas at which each reaches 0.9.
 # 3. c: pistachio strong-aromatic pieces, area in units of the effective spacing of their search stage, split by
 #    the gap to the nearest other piece (isolated >= 6 px, crowded < 3 px), binned by area; share found over 50

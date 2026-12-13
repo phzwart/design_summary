@@ -5,7 +5,7 @@ Design: one HiPoSa tile (PoissonTiler, periodic, 92 by 92 pixels of 10 micrometr
 to 1 pixel by 1/sqrt(2), eleven levels. The tile is built once (cached in hiposa_tile_32px.npz); each replicate shifts
 it by a uniform random offset and repeats it over the 274 by 276 pixel map, which makes the design stationary.
 
-Levels of the sample (script 37): 1 tissue, 2 aromatic, 3 strong aromatic, each read from its own pixel. Components are
+Levels of the sample (script 33): 1 tissue, 2 aromatic, 3 strong aromatic, each read from its own pixel. Components are
 4-connected pieces of each level.
 
 Search: all coarsest-level sites measured; at each finer design level, Delaunay neighbours of measured sites at or
@@ -35,7 +35,7 @@ Writes ir_pistachio_hiposa_components.csv (one row per piece: level, area, predi
 ir_pistachio_hiposa_components_bins.csv, ir_pistachio_hiposa_components_summary.csv and
 ir_pistachio_hiposa_components.png in the current directory.
 
-Usage: python simulations/39_ir_pistachio_hiposa_components.py <folder holding the hiposa package> [replicates]
+Usage: python simulations/35_ir_pistachio_hiposa_components.py <folder holding the hiposa package> [replicates]
 """
 import pathlib
 import sys
@@ -189,9 +189,9 @@ pd.DataFrame([S]).to_csv("ir_pistachio_hiposa_components_summary.csv", index=Fal
 for k, v in S.items(): print(f"{k:34s} {v:.3f}" if isinstance(v, float) else f"{k:34s} {v}")
 
 # Methods:
-# 1. Aromatic and strong-aromatic pieces: 4-connected components of levels 2 and 3 (script 37), areas in pixels.
+# 1. Aromatic and strong-aromatic pieces: 4-connected components of levels 2 and 3 (script 33), areas in pixels.
 # 2. One periodic HiPoSa tile (92 px, spacings 32 to 1 px), shifted at random and repeated over the map; 50 replicates.
-# 3. Staged search as in script 38; a piece is found when a measured site falls in it.
+# 3. Staged search as in script 34; a piece is found when a measured site falls in it.
 # 4. Prediction from the design densities alone: min(1, lam*area), times the parent's probability for strong pieces;
 #    dotted: area only; solid: matched binomial with the piece's own pair-distance term G and the design's g(r).
 # 5. Map: measured sites of one replicate coloured and sized by stage (the level that triggered them).

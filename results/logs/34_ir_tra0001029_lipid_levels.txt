@@ -1,5 +1,0 @@
- level  threshold  pixels  share_of_map  area_ratio_to_parent  perimeter_px  components  largest_component
-     1 179.726586    7020      0.600000              1.666667   1372.875990          14               3467
-     2   0.564968    2808      0.240000              2.500000    977.035315          54               1499
-     3   0.988339     843      0.072051              3.330961    485.376065          19                446
-correlation CH2 stretch vs ester carbonyl over level 1: 0.986

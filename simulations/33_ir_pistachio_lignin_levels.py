@@ -1,17 +1,17 @@
 """Aromatic-ring (lignin) levels on the pistachio stem infrared map, every label read from its own pixel.
 
-Input: results/ir_pistachio_band_maps.npz from script 36 (band areas on the raw absorbance, each above a straight
+Input: results/ir_pistachio_band_maps.npz from script 32 (band areas on the raw absorbance, each above a straight
 local baseline; tissue mask L1).
 
 Levels:
-  L1 tissue            carbohydrate area above 8, holes filled, largest piece (as script 36)
+  L1 tissue            carbohydrate area above 8, holes filled, largest piece (as script 32)
   L2 aromatic          aromatic-ring band 1500-1520 per cm (baseline 1480/1545), upper 40 % of L1
   L3 strong aromatic   upper 30 % of L2
 
 Writes ir_pistachio_lignin_levels.npz (L1, L2, L3), ir_pistachio_lignin_levels.csv and ir_pistachio_lignin_levels.png
 in the current directory.
 
-Usage: python simulations/37_ir_pistachio_lignin_levels.py
+Usage: python simulations/33_ir_pistachio_lignin_levels.py
 """
 import pathlib
 

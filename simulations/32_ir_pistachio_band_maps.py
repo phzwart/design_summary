@@ -21,7 +21,7 @@ Steps:
 
 Writes ir_pistachio_band_maps.npz, ir_pistachio_levels.csv and ir_pistachio_levels.png in the current directory.
 
-Usage: python simulations/36_ir_pistachio_band_maps.py <HDF5 file>
+Usage: python simulations/32_ir_pistachio_band_maps.py <HDF5 file>
 """
 import sys
 

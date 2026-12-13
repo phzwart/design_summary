@@ -1,6 +1,6 @@
-"""The pistachio pieces on the detection-limit plane of script 40.
+"""The pistachio pieces on the detection-limit plane of script 36.
 
-Every piece of the aromatic (level 2) and strong-aromatic (level 3) sets of the pistachio map (scripts 37 and 39) is
+Every piece of the aromatic (level 2) and strong-aromatic (level 3) sets of the pistachio map (scripts 33 and 35) is
 placed at its pair term G and its mean number of sites mu = lam a, with lam the density of the design levels that
 search it (lam_A for level 2, lam_S for level 3). The closed-form limits mu_P(G) = (1 - (1 - P)^(1 - G)) / (1 - G)
 for P = 0.5, 0.9 and 0.99 divide the plane: a piece above the curve for P is found with probability at least P when
@@ -10,7 +10,7 @@ shifted replicates in which the piece was found.
 Reads results/ir_pistachio_hiposa_components.csv and results/ir_pistachio_hiposa_components_summary.csv.
 Writes pistachio_moment_plane.csv (counts per region) and pistachio_moment_plane.png in the current directory.
 
-Usage: python simulations/41_pistachio_moment_plane.py
+Usage: python simulations/37_pistachio_moment_plane.py
 """
 import pathlib
 
@@ -44,8 +44,8 @@ print(T.round(3).to_string(index=False))
 # Methods:
 # 1. Pieces: 4-connected components of the aromatic and strong-aromatic levels of the pistachio map.
 # 2. mu = lam * area with lam the density of the design levels that search the piece; G = mean design pair
-#    correlation over pairs of points in the piece (script 39).
-# 3. Curves: closed-form sites needed for find probability P = 0.5, 0.9, 0.99 (script 40).
+#    correlation over pairs of points in the piece (script 35).
+# 3. Curves: closed-form sites needed for find probability P = 0.5, 0.9, 0.99 (script 36).
 # 4. Colour: share of 50 shifted replicates of the staged search in which the piece was found.
 plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "legend.fontsize": 8, "xtick.labelsize": 7,
                      "ytick.labelsize": 7, "axes.titlelocation": "left", "legend.frameon": False, "savefig.dpi": 300,

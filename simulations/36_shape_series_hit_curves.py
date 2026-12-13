@@ -23,7 +23,7 @@ hit probability reaches P (log-linear interpolation), plotted against that famil
 Writes shape_series_hit_curves.csv, shape_series_detection_limits.csv and shape_series_hit_curves.png in the current
 directory.
 
-Usage: python simulations/40_shape_series_hit_curves.py
+Usage: python simulations/36_shape_series_hit_curves.py
 """
 from collections import defaultdict
 

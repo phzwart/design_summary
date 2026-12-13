@@ -4,7 +4,7 @@ Design: hierarchical Poisson-disk sampling (HiPoSa, PoissonTiler) on a periodic 
 micrometres), repeated three by three over the 274 by 276 pixel map. Minimum distances 22.6 pixels (226 micrometres) down to 1 pixel by 1/sqrt(2): ten levels.
 The coarsest level is set so that at least 40 of its sites fall on the map (a 32 pixel start gave 36).
 
-Levels of the sample come from script 37 (results/ir_pistachio_lignin_levels.npz): 1 tissue, 2 aromatic, 3 strong
+Levels of the sample come from script 33 (results/ir_pistachio_lignin_levels.npz): 1 tissue, 2 aromatic, 3 strong
 aromatic; every label is read from the pixel a site falls in.
 
 Search: all coarsest-level sites are measured. At each finer design level the newly available sites that are Delaunay
@@ -15,7 +15,7 @@ for 4-6 (5.7-2.8), strong aromatic for 7-9 (2-1).
 Writes ir_pistachio_hiposa_single.csv (per design level), ir_pistachio_hiposa_single_summary.csv and
 ir_pistachio_hiposa_single.png in the current directory.
 
-Usage: python simulations/38_ir_pistachio_hiposa_single.py <folder holding the hiposa package> [seed]
+Usage: python simulations/34_ir_pistachio_hiposa_single.py <folder holding the hiposa package> [seed]
 """
 import pathlib
 import sys
