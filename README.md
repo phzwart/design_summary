@@ -16,7 +16,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Thirty-five scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Thirty-nine scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -75,6 +75,10 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `33_ir_tra0001029_staged_replay.py` | Staged search replayed on that map, design ladder of scripts 24 and 30 read in pixels, 50 designs | `ir_tra0001029_staged_replay.csv`, `ir_tra0001029_staged_replay_summary.csv`, `ir_tra0001029_staged_replay.png` |
 | `34_ir_tra0001029_lipid_levels.py` | Lipid-rich nested levels of the same map (mouse ear): tissue, then CH2 stretch height (2915-2930 cm-1), then ester carbonyl height (1730-1750 cm-1) | `ir_tra0001029_lipid_band_maps.npz`, `ir_tra0001029_lipid_levels.csv`, `ir_tra0001029_lipid_levels.png` |
 | `35_ir_tra0001029_lipid_staged_replay.py` | Staged search replayed on the lipid-rich levels, as script 33 | `ir_tra0001029_lipid_staged_replay.csv`, `ir_tra0001029_lipid_staged_replay_summary.csv`, `ir_tra0001029_lipid_staged_replay.png` |
+| `36_ir_pistachio_band_maps.py` | Band maps of a pistachio stem infrared map (raw absorbance, straight local baselines) and a clean-cell level set | `ir_pistachio_band_maps.npz`, `ir_pistachio_levels.csv`, `ir_pistachio_levels.png` |
+| `37_ir_pistachio_lignin_levels.py` | Tissue, aromatic and strong-aromatic levels, each read from its own pixel | `ir_pistachio_lignin_levels.npz`, `ir_pistachio_lignin_levels.csv`, `ir_pistachio_lignin_levels.png` |
+| `38_ir_pistachio_hiposa_single.py` | One staged search with a periodic HiPoSa design on those levels | `ir_pistachio_hiposa_single.csv`, `ir_pistachio_hiposa_single_summary.csv`, `ir_pistachio_hiposa_single.png` |
+| `39_ir_pistachio_hiposa_components.py` | Detection limits fixed by the design, and predicted against observed find rates of connected pieces over 50 shifted replicates | `ir_pistachio_hiposa_components.csv`, `ir_pistachio_hiposa_components_bins.csv`, `ir_pistachio_hiposa_components_summary.csv`, `ir_pistachio_hiposa_components.png` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 
