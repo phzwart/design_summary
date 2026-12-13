@@ -16,7 +16,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Thirty-nine scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Forty scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -79,6 +79,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `37_ir_pistachio_lignin_levels.py` | Tissue, aromatic and strong-aromatic levels, each read from its own pixel | `ir_pistachio_lignin_levels.npz`, `ir_pistachio_lignin_levels.csv`, `ir_pistachio_lignin_levels.png` |
 | `38_ir_pistachio_hiposa_single.py` | One staged search with a periodic HiPoSa design on those levels | `ir_pistachio_hiposa_single.csv`, `ir_pistachio_hiposa_single_summary.csv`, `ir_pistachio_hiposa_single.png` |
 | `39_ir_pistachio_hiposa_components.py` | Detection limits fixed by the design, and predicted against observed find rates of connected pieces over 50 shifted replicates | `ir_pistachio_hiposa_components.csv`, `ir_pistachio_hiposa_components_bins.csv`, `ir_pistachio_hiposa_components_summary.csv`, `ir_pistachio_hiposa_components.png` |
+| `40_shape_series_hit_curves.py` | Hit probability against expected sites for a disc, ellipses of aspect 1:4 to 1:64 and a thin random-walk tube: matched-binomial prediction against simulation | `shape_series_hit_curves.csv`, `shape_series_hit_curves.png` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 
