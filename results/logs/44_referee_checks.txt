@@ -1,0 +1,80 @@
+muP_rel_P0.5_C-curve                              0.0320  mu_P / simulated - 1
+muP_rel_P0.5_S-curve                             -0.0224  mu_P / simulated - 1
+muP_rel_P0.5_disc                                 0.0229  mu_P / simulated - 1
+muP_rel_P0.5_ellipse 1:16                         0.0007  mu_P / simulated - 1
+muP_rel_P0.5_ellipse 1:4                          0.0147  mu_P / simulated - 1
+muP_rel_P0.5_ellipse 1:64                         0.0193  mu_P / simulated - 1
+muP_rel_P0.5_spaghetti                            0.0079  mu_P / simulated - 1
+muP_rel_P0.9_C-curve                             -0.0699  mu_P / simulated - 1
+muP_rel_P0.9_S-curve                             -0.0189  mu_P / simulated - 1
+muP_rel_P0.9_disc                                 0.0499  mu_P / simulated - 1
+muP_rel_P0.9_ellipse 1:16                        -0.0654  mu_P / simulated - 1
+muP_rel_P0.9_ellipse 1:4                         -0.0013  mu_P / simulated - 1
+muP_rel_P0.9_ellipse 1:64                        -0.0529  mu_P / simulated - 1
+muP_rel_P0.9_spaghetti                           -0.0373  mu_P / simulated - 1
+muP_rel_P0.99_C-curve                             0.0101  mu_P / simulated - 1
+muP_rel_P0.99_S-curve                            -0.0162  mu_P / simulated - 1
+muP_rel_P0.99_disc                                0.1805  mu_P / simulated - 1
+muP_rel_P0.99_ellipse 1:16                       -0.0787  mu_P / simulated - 1
+muP_rel_P0.99_ellipse 1:4                         0.0108  mu_P / simulated - 1
+muP_rel_P0.99_ellipse 1:64                       -0.0849  mu_P / simulated - 1
+muP_rel_P0.99_spaghetti                          -0.0039  mu_P / simulated - 1
+muP_rel_min_P0.5                                 -0.0224  
+muP_rel_max_P0.5                                  0.0320  
+muP_rel_min_P0.9                                 -0.0699  
+muP_rel_max_P0.9                                  0.0499  
+muP_rel_min_P0.99                                -0.0849  
+muP_rel_max_P0.99                                 0.1805  
+hybrid_err_d1                                     0.0005  exact part 0.0005, binomial part 0.0000
+hybrid_err_d2                                     0.0482  exact part 0.0007, binomial part 0.0482
+hybrid_err_d3                                     0.0401  exact part 0.0005, binomial part 0.0401
+hybrid_err_d4                                     0.0315  exact part 0.0006, binomial part 0.0315
+hybrid_err_d5                                     0.0270  exact part 0.0005, binomial part 0.0270
+hybrid_err_d6                                     0.0228  exact part 0.0007, binomial part 0.0228
+optimal_area_ratio_kappa0.45                      3.5242  
+optimal_area_ratio_kappa0.7                       3.8308  
+optimal_area_ratio_kappa0.8                       3.9394  
+hit_0.8rP_d2                                      0.9650  
+hit_0.75rP_d2                                     0.9323  
+pist_limit_area_px                               12.3202  
+pist_pieces_above_limit                          28.0000  
+pist_recall_above_limit                           0.9336  
+pist_recall_above_limit_pred                      0.8583  
+pist_area_share_above_limit                       0.7565  
+pist_piece_recall_all                             0.3196  
+pist_isolated_n                                  41.0000  
+pist_middle_n                                   115.0000  
+pist_crowded_n                                  387.0000  
+pist_middle_found                                 0.1910  
+pist_middle_pred                                  0.1479  
+pist_isolated_found                               0.1132  
+pist_isolated_found_se                            0.0156  
+pist_isolated_pred                                0.0749  
+pist_isolated_pred_given_parent                   0.1194  
+pist_crowded_found                                0.3796  
+pist_crowded_pred                                 0.2076  
+pist_crowded_pred_given_parent                    0.2288  
+pist_isolated_parent_found                        0.6776  
+pist_isolated_parent_pred                         0.4259  
+pist_isolated_1-1px_n                            20.0000  
+pist_isolated_1-1px_found                         0.0490  
+pist_isolated_1-1px_pred                          0.0357  
+pist_isolated_1-1px_pred_given_parent             0.0530  
+pist_isolated_2-3px_n                            16.0000  
+pist_isolated_2-3px_found                         0.1350  
+pist_isolated_2-3px_pred                          0.0793  
+pist_isolated_2-3px_pred_given_parent             0.1357  
+pist_isolated_4-uppx_n                            5.0000  
+pist_isolated_4-uppx_found                        0.3000  
+pist_isolated_4-uppx_pred                         0.2173  
+pist_isolated_4-uppx_pred_given_parent            0.3333  
+mb_coarse_sites                                  17.7700  
+mb_finest_sites                                1139.5800  
+mb_area_terms                                   162.7861  
+mb_rim_sites                                    127.1950  
+mb_measured                                     286.7600  
+mb_saving                                         3.9786  
+mb_saving_without_rim                             7.0005  
+mb_level1_share                                   0.6002  
+mb_level2_share                                   0.2406  
+mb_level3_share                                   0.0722  

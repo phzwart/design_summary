@@ -1,0 +1,13 @@
+response,design,sites,spacing,hit
+any overlap,"Poisson-disk, 0.75 r_P",61559.99999999999,3.3333333333333335,0.9323195
+any overlap,"square lattice, same sites",61559.99999999999,4.030423611722287,0.9682611111111111
+any overlap,"square lattice, hit certain",79999.99999999999,3.5355339059327378,1.0
+any overlap,"hexagonal lattice, same sites",61559.99999999999,4.330972025668412,1.0
+any overlap,"hexagonal lattice, hit certain",61584.02871356009,4.330127018922193,1.0
+any overlap,"Poisson-disk, r_P = R (hit certain)",109440.0,2.5,1.0
+example response,"Poisson-disk, 0.75 r_P",78776.02833684813,2.9466666666666668,0.9323195
+example response,"square lattice, same sites",78776.02833684813,3.562894472762502,0.9682611111111111
+example response,"square lattice, hit certain",102373.00628570259,3.12541197284454,1.0
+example response,"hexagonal lattice, same sites",78776.02833684813,3.828579270690876,1.0
+example response,"hexagonal lattice, hit certain",78806.7769824022,3.8278322847272186,1.0
+example response,"Poisson-disk, r_P = R (hit certain)",140046.27259884114,2.21,1.0

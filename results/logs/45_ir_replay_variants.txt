@@ -1,0 +1,26 @@
+         map  variant  sites_finest  measured  saving  recall_sites  pieces  piece_recall
+microbialite baseline       1139.02    287.57   3.967         0.988       5         0.780
+microbialite spot 2.4        141.54     68.64   2.068         0.962       5         0.446
+         map  variant  sites_finest  measured  saving  recall_sites  pieces  piece_recall
+microbialite baseline       1139.02    287.57   3.967         0.988       5         0.780
+microbialite spot 2.4        141.54     68.64   2.068         0.962       5         0.446
+    colonies baseline       1099.70    295.74   3.725         0.969       7         0.814
+    colonies spot 2.4        136.68     67.45   2.043         0.828       7         0.501
+{'map': 'microbialite', 'variant': 'quantile 1 x 0.9', 'sites_finest': np.float64(1139.37), 'measured': np.float64(298.55), 'saving': np.float64(3.8206831634178666), 'recall_sites': np.float64(0.9825872216628991), 'pieces': 5, 'piece_recall': np.float64(0.6879999999999998)}
+{'map': 'microbialite', 'variant': 'quantile 1 x 1.1', 'sites_finest': np.float64(1139.35), 'measured': np.float64(277.17), 'saving': np.float64(4.1157504690086055), 'recall_sites': np.float64(0.9900373509804791), 'pieces': 5, 'piece_recall': np.float64(0.8140000000000001)}
+{'map': 'microbialite', 'variant': 'quantile 2 x 0.9', 'sites_finest': np.float64(1138.63), 'measured': np.float64(308.11), 'saving': np.float64(3.6984348447433297), 'recall_sites': np.float64(0.9922723544302676), 'pieces': 3, 'piece_recall': np.float64(0.7633333333333334)}
+{'map': 'microbialite', 'variant': 'quantile 2 x 1.1', 'sites_finest': np.float64(1139.87), 'measured': np.float64(262.52), 'saving': np.float64(4.346152490156761), 'recall_sites': np.float64(0.9878961962991167), 'pieces': 5, 'piece_recall': np.float64(0.8019999999999999)}
+{'map': 'microbialite', 'variant': 'quantile 3 x 0.9', 'sites_finest': np.float64(1138.68), 'measured': np.float64(304.35), 'saving': np.float64(3.7445532464638807), 'recall_sites': np.float64(0.9927474631234429), 'pieces': 3, 'piece_recall': np.float64(0.7466666666666668)}
+{'map': 'microbialite', 'variant': 'quantile 3 x 1.1', 'sites_finest': np.float64(1141.21), 'measured': np.float64(268.64), 'saving': np.float64(4.253878866970134), 'recall_sites': np.float64(0.9864385081493795), 'pieces': 6, 'piece_recall': np.float64(0.7916666666666667)}
+         map          variant  sites_finest  measured  saving  recall_sites  pieces  piece_recall
+microbialite         baseline       1139.02    287.57   3.967         0.988       5         0.780
+microbialite         spot 2.4        141.54     68.64   2.068         0.962       5         0.446
+    colonies         baseline       1099.70    295.74   3.725         0.969       7         0.814
+    colonies         spot 2.4        136.68     67.45   2.043         0.828       7         0.501
+microbialite quantile 1 x 0.9       1139.37    298.55   3.821         0.983       5         0.688
+microbialite quantile 1 x 1.1       1139.35    277.17   4.116         0.990       5         0.814
+microbialite quantile 2 x 0.9       1138.63    308.11   3.698         0.992       3         0.763
+microbialite quantile 2 x 1.1       1139.87    262.52   4.346         0.988       5         0.802
+microbialite quantile 3 x 0.9       1138.68    304.35   3.745         0.993       3         0.747
+microbialite quantile 3 x 1.1       1141.21    268.64   4.254         0.986       6         0.792
+quantile variants: saving 3.70 to 4.35; site recall 0.983 to 0.993

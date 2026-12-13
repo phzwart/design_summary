@@ -1,0 +1,15 @@
+{'d': 4, 'side': 8.3, 'design': 0, 'sites': 3334, 'density': 0.702511157105621, 'largest_empty': np.float64(1.0097752975946224), 'hit_0.5': np.float64(0.21532), 'hit_0.75': np.float64(0.833), 'hit_1.0': np.float64(0.99996)}
+{'d': 4, 'side': 8.3, 'design': 1, 'sites': 3344, 'density': 0.7046182691545281, 'largest_empty': np.float64(1.0006805695086751), 'hit_0.5': np.float64(0.22024), 'hit_0.75': np.float64(0.83412), 'hit_1.0': np.float64(0.99996)}
+{'d': 4, 'side': 11.0, 'design': 0, 'sites': 10321, 'density': 0.7049381872822894, 'largest_empty': np.float64(1.0150037971167323), 'hit_0.5': np.float64(0.21834), 'hit_0.75': np.float64(0.8348), 'hit_1.0': np.float64(0.99994)}
+{'d': 4, 'side': 11.0, 'design': 1, 'sites': 10366, 'density': 0.7080117478314323, 'largest_empty': np.float64(1.0292000464890765), 'hit_0.5': np.float64(0.21972), 'hit_0.75': np.float64(0.8378), 'hit_1.0': np.float64(0.99996)}
+{'d': 6, 'side': 4.6, 'design': 0, 'sites': 8057, 'density': 0.8504061133445826, 'largest_empty': np.float64(1.0613498119426337), 'hit_0.5': np.float64(0.06826), 'hit_0.75': np.float64(0.64136), 'hit_1.0': np.float64(0.99988)}
+{'d': 6, 'side': 4.6, 'design': 1, 'sites': 8014, 'density': 0.845867517977347, 'largest_empty': np.float64(1.0154349452930587), 'hit_0.5': np.float64(0.06652), 'hit_0.75': np.float64(0.6417), 'hit_1.0': np.float64(0.99992)}
+{'d': 6, 'side': 5.8, 'design': 0, 'sites': 32288, 'density': 0.8481510091968976, 'largest_empty': np.float64(1.0485363914648156), 'hit_0.5': np.float64(0.06708), 'hit_0.75': np.float64(0.6412), 'hit_1.0': np.float64(0.99986)}
+{'d': 6, 'side': 5.8, 'design': 1, 'sites': 32237, 'density': 0.846811325677663, 'largest_empty': np.float64(1.0250026835994637), 'hit_0.5': np.float64(0.06796), 'hit_0.75': np.float64(0.64234), 'hit_1.0': np.float64(0.99988)}
+ d  side  design   sites  density  largest_empty  hit_0.5  hit_0.75  hit_1.0
+ 4   8.3     0.5  3339.0   0.7036         1.0052   0.2178    0.8336   1.0000
+ 4  11.0     0.5 10343.5   0.7065         1.0221   0.2190    0.8363   1.0000
+ 6   4.6     0.5  8035.5   0.8481         1.0384   0.0674    0.6415   0.9999
+ 6   5.8     0.5 32262.5   0.8475         1.0368   0.0675    0.6418   0.9999
+d = 4: density 0.7036 vs 0.7065; largest change in hit probability 0.0027
+d = 6: density 0.8481 vs 0.8475; largest change in hit probability 0.0002

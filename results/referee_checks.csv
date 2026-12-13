@@ -1,0 +1,81 @@
+key,value,note
+muP_rel_P0.5_C-curve,0.03203380758133001,mu_P / simulated - 1
+muP_rel_P0.5_S-curve,-0.022445256474315056,mu_P / simulated - 1
+muP_rel_P0.5_disc,0.022921777031412294,mu_P / simulated - 1
+muP_rel_P0.5_ellipse 1:16,0.0007224144942596933,mu_P / simulated - 1
+muP_rel_P0.5_ellipse 1:4,0.014733115333266156,mu_P / simulated - 1
+muP_rel_P0.5_ellipse 1:64,0.019281524403975903,mu_P / simulated - 1
+muP_rel_P0.5_spaghetti,0.007893588643433258,mu_P / simulated - 1
+muP_rel_P0.9_C-curve,-0.0698550129494151,mu_P / simulated - 1
+muP_rel_P0.9_S-curve,-0.018915192072985754,mu_P / simulated - 1
+muP_rel_P0.9_disc,0.04990052584986038,mu_P / simulated - 1
+muP_rel_P0.9_ellipse 1:16,-0.06543653155812901,mu_P / simulated - 1
+muP_rel_P0.9_ellipse 1:4,-0.0012672827344902826,mu_P / simulated - 1
+muP_rel_P0.9_ellipse 1:64,-0.05285545222263022,mu_P / simulated - 1
+muP_rel_P0.9_spaghetti,-0.03725364333533765,mu_P / simulated - 1
+muP_rel_P0.99_C-curve,0.010099359752198112,mu_P / simulated - 1
+muP_rel_P0.99_S-curve,-0.016174554703140887,mu_P / simulated - 1
+muP_rel_P0.99_disc,0.18045863079445001,mu_P / simulated - 1
+muP_rel_P0.99_ellipse 1:16,-0.07869760931126912,mu_P / simulated - 1
+muP_rel_P0.99_ellipse 1:4,0.010778528828433886,mu_P / simulated - 1
+muP_rel_P0.99_ellipse 1:64,-0.08488157005026631,mu_P / simulated - 1
+muP_rel_P0.99_spaghetti,-0.0038838731554680095,mu_P / simulated - 1
+muP_rel_min_P0.5,-0.022445256474315056,
+muP_rel_max_P0.5,0.03203380758133001,
+muP_rel_min_P0.9,-0.0698550129494151,
+muP_rel_max_P0.9,0.04990052584986038,
+muP_rel_min_P0.99,-0.08488157005026631,
+muP_rel_max_P0.99,0.18045863079445001,
+hybrid_err_d1,0.000543750000000065,"exact part 0.0005, binomial part 0.0000"
+hybrid_err_d2,0.0481717845465206,"exact part 0.0007, binomial part 0.0482"
+hybrid_err_d3,0.04006471142867096,"exact part 0.0005, binomial part 0.0401"
+hybrid_err_d4,0.03147032533220251,"exact part 0.0006, binomial part 0.0315"
+hybrid_err_d5,0.02700933553139162,"exact part 0.0005, binomial part 0.0270"
+hybrid_err_d6,0.022792958717174572,"exact part 0.0007, binomial part 0.0228"
+optimal_area_ratio_kappa0.45,3.5242362118105905,
+optimal_area_ratio_kappa0.7,3.8307715385769283,
+optimal_area_ratio_kappa0.8,3.9394169708485425,
+hit_0.8rP_d2,0.9649615,
+hit_0.75rP_d2,0.9323195,
+pist_limit_area_px,12.320232896652112,
+pist_pieces_above_limit,28.0,
+pist_recall_above_limit,0.9335714285714286,
+pist_recall_above_limit_pred,0.8582679003722756,
+pist_area_share_above_limit,0.7565485362095532,
+pist_piece_recall_all,0.31955801104972376,
+pist_isolated_n,41.0,
+pist_middle_n,115.0,
+pist_crowded_n,387.0,
+pist_middle_found,0.19095652173913047,
+pist_middle_pred,0.1479389113506351,
+pist_isolated_found,0.11317073170731706,
+pist_isolated_found_se,0.015595649113361807,
+pist_isolated_pred,0.07486282623290469,
+pist_isolated_pred_given_parent,0.11944295596579046,
+pist_crowded_found,0.3796382428940569,
+pist_crowded_pred,0.20755637491648915,
+pist_crowded_pred_given_parent,0.2288316600797191,
+pist_isolated_parent_found,0.6775609756097561,
+pist_isolated_parent_pred,0.4259447763763174,
+pist_isolated_1-1px_n,20.0,
+pist_isolated_1-1px_found,0.04900000000000001,
+pist_isolated_1-1px_pred,0.03571921794739073,
+pist_isolated_1-1px_pred_given_parent,0.05300224480151231,
+pist_isolated_2-3px_n,16.0,
+pist_isolated_2-3px_found,0.135,
+pist_isolated_2-3px_pred,0.07927970248780408,
+pist_isolated_2-3px_pred_given_parent,0.13567731172922537,
+pist_isolated_4-uppx_n,5.0,
+pist_isolated_4-uppx_found,0.3,
+pist_isolated_4-uppx_pred,0.2173032553592824,
+pist_isolated_4-uppx_pred_given_parent,0.3332558621799112,
+mb_coarse_sites,17.77,
+mb_finest_sites,1139.58,
+mb_area_terms,162.78610837438424,
+mb_rim_sites,127.195,
+mb_measured,286.76,
+mb_saving,3.9785900841215023,
+mb_saving_without_rim,7.000474496135337,
+mb_level1_share,0.6001642036124795,
+mb_level2_share,0.2405582922824302,
+mb_level3_share,0.0722495894909688,

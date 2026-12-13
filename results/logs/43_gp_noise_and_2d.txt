@@ -1,0 +1,16 @@
+   noise  first_repeat_median  first_repeat_min  first_repeat_max  spacing_over_ell
+0.000001                 45.5                41                53          0.359596
+0.000010                 43.0                37                50          0.380952
+0.000100                 40.0                31                45          0.410256
+0.001000                 34.0                28                40          0.484848
+0.010000                 29.0                25                36          0.571429
+  n      placement  mindist_over_cover  nn_cv
+ 25   Poisson-disk               0.989  0.073
+ 25   max variance               0.964  0.120
+ 25 uniform random               0.103  0.522
+ 50   Poisson-disk               0.969  0.078
+ 50   max variance               0.888  0.126
+ 50 uniform random               0.054  0.563
+100   Poisson-disk               0.969  0.079
+100   max variance               0.803  0.118
+100 uniform random               0.047  0.543

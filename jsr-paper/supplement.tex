@@ -3,45 +3,129 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
 \renewcommand{\ttdefault}{pcr}
 \usepackage{booktabs,longtable,array}
-\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\usepackage{graphicx}
+\usepackage{xr}
+\externaldocument[M-]{main}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
 \renewcommand{\arraystretch}{1.2}
-\title{Supporting information\\[4pt]\large Detection limits and staged search for nested features in probe-based imaging}
+\newcommand{\nr}{}
+\newcommand{\todo}[1]{\textbf{[TODO: #1]}}
+\newcommand{\rP}{r_{\mathrm{P}}}
+\makeatletter
+\newif\iftracemarks \tracemarkstrue
+\newcommand{\chk}[1]{\iftracemarks\textsuperscript{[Z\@nameuse{zn@#1}]}\fi}
+\input{trace/zmap}
+\makeatother
+\title{Supporting information\\[4pt]\large The geometry of mapping and search in probe-based imaging}
 \author{Petrus H. Zwart}
-\date{Draft, 10 December 2026}
+\date{}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
 \begin{document}
 \maketitle
-\renewcommand{\thesection}{S\arabic{section}}
 
-\noindent Each section describes one study, the script that runs it and the table it writes. Scripts are in the folder \texttt{simulations} and tables in the folder \texttt{results} of the repository. All designs are generated in periodic boxes in units of the minimum site distance; inclusions are placed uniformly at random with uniform orientation. A rerun of the scripts reproduces the tables.
+\section{Studies and scripts}
+\label{si:studies}
 
-{\small\begin{longtable}{p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}}
+Each row names one study, the script that runs it, its random seed and the tables it writes. Scripts are in the folder \texttt{simulations} and tables in the folder \texttt{results} of the repository \texttt{github.com/phzwart/design\_summary}. All designs are generated in periodic boxes in units of the minimum site distance; inclusions are placed uniformly at random with uniform orientation. Sample sizes are given in each script's description and in its printed log. A rerun of the scripts reproduces the tables.
+
+\input{si/study_table}
+
+\section{Pairs of inclusions on Poisson-disk designs}
+\label{si:pairs}
+
+On 24 designs, two discs 1.2 to 1.3 $\rP$ apart were missed together more often than independent discs, by 0.02, 0.04 and 0.09 of the product $(1-p)^2$ for radii of 0.3, 0.4 and 0.5 $\rP$; discs nearer to each other were missed together less often, by up to 0.08. On uniform random designs no excess was found. For 24 discs placed at random in an area of 900 $\rP^2$ these pair terms change $(1-p)^n$ by $-0.005$, $0.008$ and $0.04$ in relative terms for the three radii\chk{pair_miss}. 
+
+\section{Rim along a resolved boundary}
+\label{si:rim}
+
+A rim site lies outside the foreground and has a contact (Delaunay) neighbour inside it; $r_l$ is the minimum distance of the level. The triangles cut by a straight boundary form a strip in which every further triangle adds one cut edge and one site, so that the sites of the strip equal the cut edges in number and half of them lie on either side. A line cuts $2/\pi$ edges of an isotropic planar network per unit length for each unit of edge length per area (Chiu \emph{et al.}, 2013), and a triangulation has three edges per site. With $\bar e$ the mean edge length and $\rho/r_l^2$ the site density, the sites outside with a neighbour inside number, per unit length of boundary,
+\begin{equation}
+n_{\mathrm{out}} = \frac{3}{\pi}\,\frac{\rho\,\bar e}{r_l^2} ,
+\end{equation}
+the content of a band of width $w = (3/\pi)\,\bar e$. On the nested designs $\bar e = 1.33\,r_l$ and $1.35\,r_l$ for level ratios of 2 and $\sqrt{2}$, which gives $w = 1.27\,r_l$ and $1.28\,r_l$; a count along straight lines agreed with $n_{\mathrm{out}}$ within 0.01 in relative terms\chk{rim_edge}. The rim sites of level $l$ are the part of these sites not measured at a coarser level, a share $s$ near the share $1 - 1/k^2$ of sites new at a level of ratio $k$:
+\begin{equation}
+N_{\mathrm{rim},l} \approx \kappa\,\frac{L}{r_l}, \qquad \kappa = \frac{3}{\pi}\,\rho\,\frac{\bar e}{r_l}\,s .
+\end{equation}
+The share $s$ is taken from the sine benchmark, 0.79 and $0.52$, against 0.75 and 0.50 for the new sites, so that $\kappa$ is semi-empirical\chk{rim_edge}. For a closed convex shape of perimeter $L$ the band gains an area of $\pi w^2$ by the Steiner formula (Schneider, 2013), so that
+\begin{equation}
+N_{\mathrm{out}} \approx \frac{\rho}{r_l^2}\left(w L + \pi w^2\right)
+\end{equation}
+while the smallest radius of curvature exceeds the band width. On maximal designs, discs of radius 1.5 to 6 $r_l$ reached 0.93 to 0.98 of this count, and the sites beyond the perimeter term numbered 2.7 to 2.8 per shape, against $\rho\pi w^2/r_l^2 = 3.5$. Ellipses with an axis ratio of 3 reached 0.97 of the count where the smallest radius of curvature was 0.67 $r_l$, and 0.80 where it was 0.17 $r_l$. A shape that holds a single site, as every disc up to 0.5 $r_l$ did, has a rim of 5.9 to 6.1 sites, the contact neighbours of that site; the finest level thus fixes both the sharpest curvature that the search follows and the least rim that a found shape costs\chk{rim_closed}.
+
+
+\section{Refinement on a miss}
+\label{si:stop}
+
+A nested design allows the resolution to be raised only when a level has found nothing, since the sites of a level that missed remain part of the next. The cost of such a search depends on the ratio between successive levels. For a single disc the expected number of sites until the first hit was measured for three ratios of the minimum distance, with the search stopped at the first level that hits (Table~\ref{tab:stoponhit}a). In units of the sites of a design whose minimum distance equals the disc diameter, a design that guarantees the hit needs 4.0. Stopping on the first hit needs 2.3 with halving and 1.55 with a ratio of $\sqrt{2}$, which doubles the site density per level. A smaller ratio lowers the cost further and raises the number of rounds.
+
+\begin{table}[tp]
+\centering
+\caption{Refinement on a miss. (a) Search for one disc on nested Poisson-disk designs, stopped at the first level that hits, for three ratios of the minimum distance between levels. Sites in units of a design whose minimum distance equals the disc diameter; disc radius drawn over one octave; rounds counted from a level eight times coarser than the smallest disc. (b) Search for the innermost of three nested shapes with refinement at the deepest shape found and a stop on the first hit, point probe, 2000 campaigns. The two ladders are separate hierarchical designs that end at a minimum distance of $\rP/8$; the finest level holds 6242 sites on the $\sqrt{2}$ ladder and 6446 on the ladder of ratio 2, and the saving of each is counted against its own finest level.\protect\chk{table_stop_on_hit}\protect\chk{table_retry}}
+\label{tab:stoponhit}
+
+{\raggedright (a)\par}\vskip 2pt
+\begin{tabular}{lccc}
 \toprule
-Section & Study & Script & Tables \\
+Ratio per level & Sites until the hit & Rounds & Sites of the first level that always hits \\
 \midrule
-\endhead
-S1 & Balls on maximal Poisson-disk designs, $d=1$ to 3; lattice, jitter, Sobol and uniform designs; exact regimes, one-dimensional closed form, approximations. Seed 20261210. & \texttt{01\_\allowbreak balls\_\allowbreak d1\_\allowbreak to\_\allowbreak 3.py} & \texttt{formula\_\allowbreak checks}, \texttt{detection\_\allowbreak sizes\_\allowbreak by\_\allowbreak design}, \texttt{pfind\_\allowbreak approximations\_\allowbreak hardcore} \\
-S2 & Third- and fourth-moment terms between 0.577 and 1 minimum distance. & \texttt{02\_\allowbreak third\_\allowbreak and\_\allowbreak fourth\_\allowbreak moment\_\allowbreak terms.py} & printed \\
-S3 & Number found among $n$ disjoint inclusions against the binomial law, $d=2$. Seed 20261212. & \texttt{03\_\allowbreak number\_\allowbreak found\_\allowbreak among\_\allowbreak n.py} & \texttt{found\_\allowbreak count\_\allowbreak campaigns}, \texttt{found\_\allowbreak count\_\allowbreak vs\_\allowbreak binomial} \\
-S4 & Balls on hard-core designs, $d=4$ to 6. Seed 20261213. & \texttt{04\_\allowbreak balls\_\allowbreak d4\_\allowbreak to\_\allowbreak 6.py} & \texttt{highdim\_\allowbreak design\_\allowbreak summary}, \texttt{highdim\_\allowbreak pfind\_\allowbreak approximations} \\
-S5 & 42 unions of equal discs, chains and clusters. Seed 20261214. & \texttt{05\_\allowbreak disc\_\allowbreak union\_\allowbreak shapes.py} & \texttt{disc\_\allowbreak union\_\allowbreak shapes} \\
-S6 & All-pairs distances against unbroken chords as shape descriptor. Seed 20261215. & \texttt{06\_\allowbreak pairs\_\allowbreak vs\_\allowbreak unbroken\_\allowbreak chords.py} & \texttt{pairs\_\allowbreak vs\_\allowbreak unbroken\_\allowbreak chords} \\
-S7 & 16 families of random-walk chains. Seed 20261216. & \texttt{07\_\allowbreak random\_\allowbreak walk\_\allowbreak shapes.py} & \texttt{random\_\allowbreak walk\_\allowbreak shapes} \\
-S8 & Square probes on disc inclusions: dilation identity, Steiner area, pair moment. Seed 20261217; 40 designs, $2\times10^5$ placements each. & \texttt{08\_\allowbreak probe\_\allowbreak width.py} & \texttt{probe\_\allowbreak width\_\allowbreak checks} \\
-S9 & Graded overlap response for disc probes on disc inclusions: effective radius, weighted one- and two-term forms, matched binomial. Seed 20261218; 30 designs, $2\times10^5$ placements each. & \texttt{09\_\allowbreak overlap\_\allowbreak response.py} & \texttt{overlap\_\allowbreak response\_\allowbreak effective\_\allowbreak radius}, \texttt{overlap\_\allowbreak response\_\allowbreak checks} \\
-S10 & Overview figure (Fig.~1) and the miss probabilities shown in its panels. Seeds 20261219 and 20261220. & \texttt{10\_\allowbreak overview\_\allowbreak figure.py} & \texttt{design\_\allowbreak overview\_\allowbreak miss\_\allowbreak probabilities} \\
-S11 & Three-level nested inclusions on a single design, point and finite probe. Seed 20261221; 100 hierarchies, 4000 placements each. & \texttt{11\_\allowbreak nested\_\allowbreak shapes.py} & \texttt{nested\_\allowbreak shapes\_\allowbreak levels}, \texttt{nested\_\allowbreak shapes\_\allowbreak summary} \\
-S12 & Staged search on a hierarchical design, point probe, four strategies. Seed 20261222; 8 designs, 2000 campaigns. & \texttt{12\_\allowbreak staged\_\allowbreak nested\_\allowbreak search.py} & \texttt{staged\_\allowbreak nested\_\allowbreak search} \\
-S13 & Staged search with disc probes and graded response. Seed 20261223; 6 designs, 1020 campaigns per probe. & \texttt{13\_\allowbreak staged\_\allowbreak search\_\allowbreak finite\_\allowbreak probe.py} & \texttt{staged\_\allowbreak search\_\allowbreak finite\_\allowbreak probe} \\
-S14 & Figure of one staged search (Fig.~3). Seed 20261224. & \texttt{14\_\allowbreak staged\_\allowbreak search\_\allowbreak figure.py} & figure only \\
-S15 & Refinement on a miss: expected sites until the first hit for one disc under three level ratios, and nested inclusions with refinement at the deepest shape found. Seed 20261225; 10 designs with 3000 placements each, and 8 designs with 2000 campaigns. & \texttt{15\_\allowbreak stop\_\allowbreak on\_\allowbreak hit.py} & \texttt{stop\_\allowbreak on\_\allowbreak hit\_\allowbreak disc}, \texttt{stop\_\allowbreak on\_\allowbreak hit\_\allowbreak nested} \\
-S16 & Nested ladders with level ratios 2, $\sqrt{2}$, $2^{1/4}$ and $2^{1/8}$ compared at a common finest level with a design generated directly. Seed 20261226; 6 designs per ladder. & \texttt{16\_\allowbreak ladder\_\allowbreak ratio\_\allowbreak limits.py} & \texttt{ladder\_\allowbreak ratio\_\allowbreak limits} \\
+$2$ & 2.29 & 2.5 & 6.9 \\
+$\sqrt{2}$ & 1.55 & 3.9 & 5.8 \\
+$2^{1/4}$ & 1.28 & 6.8 & 4.8 \\
+Design matched to the disc & & 1 & 4.0 \\
 \bottomrule
-\end{longtable}}
+\end{tabular}
+
+\vskip 8pt{\raggedright (b)\par}\vskip 2pt
+\begin{tabular}{lcccc}
+\toprule
+Strategy & Sites measured & Innermost found & Rounds & Sites saved \\
+\midrule
+All of the finest level measured & 6242 or 6446 & 0.990 & 1 & \\
+Ratio $2$ per level & $145 \pm 33$ & 0.990 & 3.4 & 45$\times$ \\
+Ratio $\sqrt{2}$ per level & $134 \pm 19$ & 0.990 & 5.3 & 46$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The same rule applies to nested inclusions: at each level the contact neighbours of the sites of the deepest shape found so far are measured, a level at which nothing has been found is measured in full, and the search stops when the innermost shape is hit. The rule presumes one feature known to be present. No threshold has to be chosen. In 2000 campaigns on the domain of Table~\ref{M-tab:staged} of the paper, with designs built in steps of $\sqrt{2}$ whose finest level holds 6242 sites against 6446 for the designs built in steps of 2, this search found the innermost shape as often as the full finest level, in 99.0\,\% of campaigns, with 134 sites for the $\sqrt{2}$ ladder and 145 for halving, against 6242 and 6446 for the full finest levels, a saving of 46-fold (6242.4 against 134.5 sites in the mean) and 45-fold (Table~\ref{tab:stoponhit}b). The paired difference between the two ladders was $10.2 \pm 0.5$ sites, and the spread between campaigns was smaller for $\sqrt{2}$. The finer ladder needed 5.3 rounds on average against 3.4.
+
+
+
+\section{Replay on the colony map}
+\label{si:colony}
+
+A second map, of microbial colonies, 47 by 25 pixels with no recorded pixel size\todo{reference and acknowledgement for the colony map}, was divided by the same rules into levels of 705, 282 and 85 pixels in 1, 5 and 7 pieces, and replayed on the same ladder read in pixels; the geometry is free of scale, so the counts hold for any pixel size. The search measured 297 of the 1099 sites of the finest level, a share of 0.27, and reached 0.97 of the sites in level 3, at least 0.85 in every design; the coarsest level hit level 3 in 0.75 of the designs. Sites inside the levels numbered 155, against 157 from the area terms, and rim sites 142, a share of 0.48.\chk{ir_colony}
+
+
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/si/ir_colony_staged_replay.png}
+\caption{Staged search replayed on the colony map, one of the 200 designs. Left: all sites of the finest design level. Right: the sites measured by the staged search.}
+\end{figure}
+
+\section{Replay on the pistachio map}
+\label{si:pistachio}
+
+Figure~\ref{fig:pistachio} shows one of the 50 shifted designs on the pistachio map and the share of pieces found against their area for the aromatic (level 2) and strong-aromatic (level 3) pieces, with the prediction from area alone and from area and shape. The vertical lines mark $1/\lambda$, the area at which a compact piece holds one site of the stage on average.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/si/ir_pistachio_hiposa_components.png}
+\caption{Staged search on the pistachio map. Top: one replicate, with the sites of each stage. Bottom: share of pieces found over 50 shifts against piece area, observed and predicted.}
+\label{fig:pistachio}
+\end{figure}
+
+\input{trace/appendix_z}
 
 \section*{Reading status of the references (draft only)}
 
-Two sources were read in full or in an automatic summary of their full text: Sego and Wilson (2007) and Kailkhura et al.\ (2017). All other references in the main text were cited from their bibliographic record or abstract and carry a dagger there. Three of them bear on the novelty of the results and are to be read first: Niederreiter (1988), not cited in this draft, on the dispersion of low-discrepancy sequences; Torquato, Lu and Rubinstein (1990) on nearest-neighbour and void statistics; and ASTM D6982-22 on grid search for hot spots. Thompson (1990) decides how the staged search is positioned against adaptive cluster sampling.
+Two sources were read in full or in an automatic summary of their full text: Sego and Wilson (2007) and Kailkhura et al.\ (2017). All other references in the main text were cited from their bibliographic record or abstract. Three of them bear on the novelty of the results and are to be read first: Niederreiter (1988), not cited in this draft, on the dispersion of low-discrepancy sequences; Torquato, Lu and Rubinstein (1990) on nearest-neighbour and void statistics; and ASTM D6982-22 on grid search for hot spots. Thompson (1990) decides how the staged search is positioned against adaptive cluster sampling.
 
 \end{document}

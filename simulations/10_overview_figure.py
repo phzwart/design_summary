@@ -84,7 +84,7 @@ def walk(m, rho, step):
         return [np.array([x, y, rho]) for x, y in p]
     return f
 
-SIZES = [("Large: always hit", 1.0), ("Middle: approximate", 0.7), ("Small: exact", 0.3)]
+SIZES = [("Large: always hit", 1.0), ("Middle: up to three sites", 0.7), ("Small: at most one site", 0.3)]
 LAYOUT = {  # (generator, number of inclusions, clearance, hits by a point probe)
     (0, 0): (ball(1.0), 2, 2.9, 2), (0, 1): (ball(0.7), 3, 2.0, 2), (0, 2): (ball(0.3), 6, 1.3, 1),
     (1, 0): (ball(1.0), 2, 2.9, 2), (1, 1): (ball(0.7), 3, 2.0, 2), (1, 2): (ball(0.3), 6, 1.3, 1),
@@ -285,8 +285,8 @@ for sp in axe.spines.values(): sp.set_visible(True); sp.set_linewidth(0.5); sp.s
 hk = [plt.Line2D([], [], marker="o", ls="", ms=3.2, mfc=c_, mec="none", label=l_) for c_, l_ in
       ((HIT, "measured, inside"), (RIM, "measured, rim"), (INK, "coarse level, outside"), ("#BDBDBD", "fine level, skipped"))]
 axe.legend(handles=hk, loc="upper left", bbox_to_anchor=(-0.03, -0.04), fontsize=6.5, handletextpad=0.2, labelspacing=0.25, borderaxespad=0)
-fig.text(XE0, (YB1 + 0.14)/HF + 0.021, "Edge: sites spent", fontsize=9, ha="left", va="bottom")
-fig.text(XE0, (YB1 + 0.14)/HF, "on the rim", fontsize=9, ha="left", va="bottom")
+fig.text(XE0, (YB1 + 0.14)/HF + 0.021, "Rim: sites spent", fontsize=9, ha="left", va="bottom")
+fig.text(XE0, (YB1 + 0.14)/HF, "along the edge", fontsize=9, ha="left", va="bottom")
 fig.text(0.105, 1 + 0.004, "Inside: reaching a feature", fontsize=9, ha="left", va="bottom")
 win = ((pe > WIN0) & (pe < WIN1)).all(1)
 print(f"part (b): fine sites in the window {int((fine & win).sum())}, measured inside {int((fine & meas & fg_e & win).sum())}, rim {int((fine & meas & ~fg_e & win).sum())}")

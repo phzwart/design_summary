@@ -1,0 +1,9 @@
+uniform random done
+farthest point done
+Poisson-disk ladder done
+random walk done
+uniform random       largest covered share over bound 1.0000; mean ratio at N = 10: 0.989, at N = 700: 0.749
+farthest point       largest covered share over bound 1.0000; mean ratio at N = 10: 1.000, at N = 700: 0.947
+Poisson-disk ladder  largest covered share over bound 1.0000; mean ratio at N = 10: 1.000, at N = 700: 0.944
+random walk          largest covered share over bound 1.0000; mean ratio at N = 10: 0.457, at N = 700: 0.226
+ladder, N <= 150: covered share over bound between 1.0000 and 1.0000

@@ -16,7 +16,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `report/` | AI-assisted technical report: PDF, its LaTeX source, a Markdown copy for reading here, and the figure |
 | `papers/` | Place for the source PDFs |
 | `docs/` | DOI list of the sources (`sources-to-download.md`) and the literature position: prior work in hot-spot sampling, point-process statistics and space-filling design, with the status of each source |
-| `simulations/` | Thirty-eight scripts, one per study, and the session notebook with the printed output of each run |
+| `simulations/` | Forty-six scripts, one per study, and the session notebook with the printed output of each run |
 | `results/` | The tables the scripts write, as used in the report |
 
 ## Main results
@@ -78,6 +78,14 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `36_shape_series_hit_curves.py` | Hit probability against expected sites for a disc, ellipses of aspect 1:4 to 1:64 and thin tubes bent as C, S and random walk: matched-binomial prediction against simulation, and the closed-form detection limit mu_P(G) against simulated crossings | `shape_series_hit_curves.csv`, `shape_series_detection_limits.csv`, `shape_series_hit_curves.png` |
 | `37_pistachio_moment_plane.py` | Pistachio pieces placed on the detection-limit plane (pair term G, expected sites) and coloured by their find rate | `pistachio_moment_plane.csv`, `pistachio_moment_plane.png` |
 | `38_detection_size_shape_figure.py` | Size and shape against the chance of being found: blob and streak on a design, hit curves, and the pistachio pieces on the same axes | `detection_size_shape.png` |
+| `39_null_scan_independent_designs.py` | Scans without a hit against the number of discs present, a new design for every set of campaigns, disjoint and overlapping discs | `null_scan_independent_designs.csv` |
+| `40_rim_band_area.py` | Rim as the new sites in an outer band around the shape, against the sine benchmark and two maps | `rim_band_area_sine.csv`, `rim_band_area_maps.csv` |
+| `41_worked_case_lattices.py` | Worked planning case: Poisson-disk design against square and hexagonal lattices, and a two-level search | `worked_case_lattices.csv`, `worked_case_two_level.csv` |
+| `42_free_sampler_bound_exact.py` | Bound for free placement with the covered area computed on a raster | `free_sampler_bound_exact.csv` |
+| `43_gp_noise_and_2d.py` | Sites of greatest posterior variance: onset of repeats against the noise term, and a two-dimensional Matern run | `gp_noise_first_repeat.csv`, `gp_2d_matern_pattern.csv` |
+| `44_referee_checks.py` | Checks from stored results: signed error of mu_P, hybrid rule, optimal stage ratio, pistachio pieces and parents, microbialite budget | `referee_checks.csv` |
+| `45_ir_replay_variants.py` | Replay variants on the two infrared maps: piece recall, a ladder at the spot size, threshold quantiles | `ir_replay_variants.csv` |
+| `46_highdim_box_size.py` | Box-size check for the designs in four and six dimensions | `highdim_box_size.csv` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 
