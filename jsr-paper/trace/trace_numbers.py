@@ -440,32 +440,36 @@ def ir_colony():
     num("127", m.rim_sites, note="rim sites measured, microbialite map")
 
 
-@block("Section 3.5: limit areas and connected pieces on the pistachio map", "simulations/39_ir_pistachio_hiposa_components.py",
+@block("Section 3.5: the pistachio map and its staged search", "simulations/39_ir_pistachio_hiposa_components.py",
        r"ir_pistachio_hiposa_components_summary\.csv")
 def ir_pistachio():
-    L = csv("ir_pistachio_lignin_levels.csv")
+    import numpy as _np
     q = csv("ir_pistachio_hiposa_components_summary.csv").iloc[0]
-    b = csv("ir_pistachio_hiposa_components_bins.csv")
-    c = csv("ir_pistachio_hiposa_components.csv")
-    num("98", q.limit_area_aromatic_px, note="limit area 1/lambda, level 2, pixels")
-    num("12", q.limit_area_strong_px, note="limit area 1/lambda, level 3, pixels")
+    z = csv("detection_size_shape.csv").iloc[0]
+    num("274 by 276", _np.load(RES / "ir_pistachio_lignin_levels.npz")["L1"].shape == (274, 276), "text", note="map size in pixels")
     num("50", q.replicates, "int", note="random shifts of the design")
     num("0.17", q.share_measured, note="share of design sites measured")
-    num("every class", bool((b.observed >= b.predicted_isolated - 1e-9).all()), "text", note="found >= shape prediction in every area class")
+    num("29", z.effective_spacing_px * 10, "int", note="effective spacing of the level-3 stage, micrometres: sqrt(0.684/lam_S) x 10")
+
+
+@block("Section 3.5 and Fig. sizeshape: size, shape and neighbours", "simulations/42_detection_size_shape_figure.py",
+       r"detection_size_shape\.csv")
+def size_shape():
+    z = csv("detection_size_shape.csv").iloc[0]
+    b = csv("ir_pistachio_hiposa_components_bins.csv")
+    num("1.6", z.area90_disc_r2, note="area at which a disc is found with probability 0.9, r^2")
+    num("3.1", z.area90_thin_r2, note="the same for a thin random-walk tube")
+    num("0.04", z.largest_gap_shape_series, "le", note="largest |predicted - simulated| over the shape series")
     s = b[(b.level == 3) & (b.area_from == 16)].iloc[0]
     num("0.93", s.observed, note="level-3 pieces of 16-32 px, found")
-    num("0.85", s.predicted_isolated, note="the same, predicted from shape (matched binomial)")
-    num("0.96", s.predicted_area_only, note="the same, area term alone")
-    g = c[c.level == 3]
-    num("0.85", (g.observed * g.area).sum() / g.area.sum(), note="share of level-3 area found")
-    num("0.81", (g.predicted_isolated * g.area).sum() / g.area.sum(), note="share predicted from shape")
-    num("28", q.strong_pieces_above_limit, "int", note="level-3 pieces above the limit")
-    num("0.76", q.strong_area_above_limit, note="their share of level-3 area")
-    m = b[(b.level == 2) & (b.area_from == 8)].iloc[0]
-    num("0.11", m.predicted_isolated, note="level-2 pieces of 8-16 px, predicted from shape")
-    num("0.44", m.observed, note="level-2 pieces of 8-16 px, found")
-    import numpy as _np
-    num("274 by 276", _np.load(RES / "ir_pistachio_lignin_levels.npz")["L1"].shape == (274, 276), "text", note="map size in pixels")
+    num("0.85", s.predicted_isolated, note="the same, predicted from area and shape")
+    num("0.96", s.predicted_area_only, note="the same, area alone")
+    num("41", z.isolated_pieces, "int", note="level-3 pieces 6 px or more from any other")
+    num("0.11", z.isolated_found, note="their found share")
+    num("0.07", z.isolated_predicted, note="their predicted share")
+    num("387", z.crowded_pieces, "int", note="level-3 pieces within 3 px of another")
+    num("0.38", z.crowded_found, note="their found share")
+    num("0.21", z.crowded_predicted, note="their predicted share")
 
 
 @block("Section 3.2.2 and Appendix A: staged search with capped detection", "simulations/31_staged_search_capped_detection.py",

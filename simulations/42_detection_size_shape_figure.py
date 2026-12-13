@@ -12,7 +12,8 @@ c  The pistachio strong-aromatic pieces (scripts 37 and 39) on the same axes: ar
 
 Reads results/shape_series_hit_curves.csv, results/shape_series_detection_limits.csv, results/ir_pistachio_lignin_levels.npz,
 results/ir_pistachio_hiposa_components.csv and results/ir_pistachio_hiposa_components_summary.csv.
-Writes detection_size_shape.png in the current directory.
+Writes detection_size_shape.csv (the numbers quoted with the figure) and detection_size_shape.png in the current
+directory.
 
 Usage: python simulations/42_detection_size_shape_figure.py
 """
@@ -107,4 +108,9 @@ c.set_xscale("log"); c.set_xlim(0.1, 20); c.set_ylim(0, 1.02)
 c.set_xlabel(f"area of the piece (in r², r = {np.sqrt(r_eff2) * 10:.0f} µm)")
 c.set_title("Pistachio lignin pieces", fontsize=8.5); c.legend(loc="upper left", fontsize=7)
 fig.savefig("detection_size_shape.png"); plt.close(fig)
+lim = {f: D[(D.family == f) & (D.P == 0.9)].iloc[0].mu_sim / RHO for f in ("disc", "spaghetti")}
+pd.DataFrame([dict(effective_spacing_px=np.sqrt(r_eff2), area90_disc_r2=lim["disc"], area90_thin_r2=lim["spaghetti"],
+                   isolated_pieces=len(iso), isolated_found=iso.observed.mean(), isolated_predicted=iso.predicted_isolated.mean(),
+                   crowded_pieces=len(crowd), crowded_found=crowd.observed.mean(), crowded_predicted=crowd.predicted_isolated.mean(),
+                   largest_gap_shape_series=(S.predicted - S.simulated).abs().max())]).to_csv("detection_size_shape.csv", index=False)
 print("effective spacing of the strong-aromatic stage:", round(np.sqrt(r_eff2), 2), "px")
