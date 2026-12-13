@@ -1,0 +1,6 @@
+masked pixels 3858
+thresholds: local mean 20.80-24.43, lignin below 0.348, local sd 5.19
+ level                                                                                            rule  pixels  share_of_map  area_ratio_to_parent  perimeter_px  perimeter_over_area  components  largest_component
+     1                                               carbohydrate above 8, holes filled, largest piece   43268         0.572                 1.748       966.040                0.022           1              43268
+     2 local mean carbohydrate 10th-75th percentile and local lignin below 75th percentile, in level 1   24551         0.325                 1.762      3466.747                0.141          22              24328
+     3                                       upper 30 % of the local standard deviation inside level 2    7366         0.097                 3.333      3397.632                0.461          96               2976

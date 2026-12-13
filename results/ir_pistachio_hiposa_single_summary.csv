@@ -1,0 +1,2 @@
+seed,sites_full_design,sites_measured,share_measured,map_pixels,level1_sites,level1_recall,level2_sites,level2_recall,level3_sites,level3_recall,level3_pieces,level3_pieces_found,level3_area_in_found_pieces
+7,49332,8625,0.17483580637314522,75624,28241,0.2853652491059098,11305,0.508624502432552,3395,0.8609720176730487,543,180,0.8543913713405239

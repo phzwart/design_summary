@@ -1,0 +1,4 @@
+level,rule,pixels,share_of_map,area_ratio_to_parent,perimeter_px,perimeter_over_area,components,largest_component
+1,"carbohydrate above 8, holes filled, largest piece",43268,0.572146408547551,1.74780438199131,966.0397409788613,0.02232688686740458,1,43268
+2,"local mean carbohydrate 10th-75th percentile and local lignin below 75th percentile, in level 1",24551,0.32464561514863005,1.7623722047981751,3466.7474932363366,0.14120595874857791,22,24328
+3,upper 30 % of the local standard deviation inside level 2,7366,0.09740294086533376,3.333016562584849,3397.632454857361,0.46125881819947884,96,2976
