@@ -58,10 +58,10 @@ fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.2, 2.7), gridspec_kw=dict(width_r
 a.scatter(pts[:, 0], pts[:, 1], s=7, c="#444444", lw=0)
 a.add_patch(Circle((2.6, 6.4), rd, color="#4c78a8", alpha=0.85, lw=0))
 a.plot(tube[:, 0] + 6.2, tube[:, 1] + 2.6, color="#e45756", lw=2.2, solid_capstyle="round")
-a.plot([0.6, 1.6], [0.35, 0.35], color="k", lw=1); a.text(1.1, 0.5, "r", ha="center", va="bottom", fontsize=8)
+a.plot([0.6, 1.6], [0.35, 0.35], color="k", lw=1); a.text(1.1, 0.5, "$r_P$", ha="center", va="bottom", fontsize=8)
 a.set_xlim(0, 9); a.set_ylim(0, 9); a.set_aspect("equal"); a.set_xticks([]); a.set_yticks([])
 for sp in a.spines.values(): sp.set_visible(True); sp.set_color("#bbbbbb")
-a.set_title("Sites at spacing r; blob and\nstreak of equal area", fontsize=8.5)
+a.set_title("Sites at spacing $r_P$; blob and\nstreak of equal area", fontsize=8.5)
 
 col = {"disc": "#4c78a8", "spaghetti": "#e45756"}; lab = {"disc": "round blob", "spaghetti": "thin streak"}
 for fam in ("disc", "spaghetti"):
@@ -74,8 +74,8 @@ for fam in ("disc", "spaghetti"):
            bbox=dict(fc="white", ec="none", pad=0.5))
 b.axhline(0.9, color="#888888", lw=0.7, ls="--"); b.text(0.11, 0.915, "90 %", fontsize=7, color="#666666")
 b.set_xscale("log"); b.set_xlim(0.1, 20); b.set_ylim(0, 1.02)
-b.set_xlabel("area of the feature (in r²)"); b.set_ylabel("chance of being found")
-b.set_title("A streak needs more area", fontsize=8.5); b.legend(loc="upper left", bbox_to_anchor=(0.0, 0.85))
+b.set_xlabel("area of the feature (in $r_P^2$)"); b.set_ylabel("chance of being found")
+b.set_title("A streak needs more area", fontsize=8.5); b.legend(loc="center right", bbox_to_anchor=(1.0, 0.38))
 
 from scipy import ndimage as ndi  # noqa: E402
 r_eff2 = RHO / Q.lam_strong                       # effective spacing squared, pixels
@@ -102,11 +102,14 @@ x, y = binned(iso, "predicted_isolated"); c.plot(x, y, "--", color="#4c78a8", lw
 print("isolated pieces:", len(iso), "found", round(iso.observed.mean(), 3), "predicted", round(iso.predicted_isolated.mean(), 3),
       "; crowded:", len(crowd), "found", round(crowd.observed.mean(), 3), "predicted", round(crowd.predicted_isolated.mean(), 3))
 for fam in ("disc", "spaghetti"):
-    g = S[S.family == fam]; c.plot(g.area, g.predicted, "-", color=col[fam], lw=0.8, alpha=0.35)
+    g = S[S.family == fam]; c.plot(g.area, g.predicted, "-", color=col[fam], lw=0.8, alpha=0.35,
+                                   label="curves of (b)" if fam == "disc" else None)
 c.axhline(0.9, color="#888888", lw=0.7, ls="--")
 c.set_xscale("log"); c.set_xlim(0.1, 20); c.set_ylim(0, 1.02)
-c.set_xlabel(f"area of the piece (in r², r = {np.sqrt(r_eff2) * 10:.0f} µm)")
-c.set_title("Pistachio lignin pieces", fontsize=8.5); c.legend(loc="upper left", fontsize=7)
+c.set_xlabel(f"area of the piece (in $r_{{eff}}^2$, $r_{{eff}}$ = {np.sqrt(r_eff2) * 10:.0f} µm)")
+c.set_title("Pistachio lignin pieces", fontsize=8.5); c.legend(loc="upper left", bbox_to_anchor=(1.02, 1.0), fontsize=7)
+for ax_, l_ in ((a, "a"), (b, "b"), (c, "c")):
+    ax_.text(-0.02 if ax_ is a else -0.16, 1.30 if ax_ is a else 1.04, l_, transform=ax_.transAxes, fontweight="bold", fontsize=10, va="bottom")
 fig.savefig("detection_size_shape.png"); plt.close(fig)
 lim = {f: D[(D.family == f) & (D.P == 0.9)].iloc[0].mu_sim / RHO for f in ("disc", "spaghetti")}
 pd.DataFrame([dict(effective_spacing_px=np.sqrt(r_eff2), area90_disc_r2=lim["disc"], area90_thin_r2=lim["spaghetti"],

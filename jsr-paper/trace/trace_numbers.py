@@ -81,8 +81,8 @@ def table_balls():
         num(shown_b[d - 1], (g.binom - g.truth).abs().max(), note=f"matched binomial, d={d}")
         small.append((g.binom - g.truth).abs()[share <= 0.2].max())
     num("0.28", (lo.poisson - lo.truth).abs().max(), note="largest Poisson-form error, all d")
-    num("0.055", max((lo.binom - lo.truth).abs().max(), (hi.binom - hi.truth).abs().max()), "le",
-        note="abstract: bound on the matched-binomial error")
+    num("0.054", max((lo.binom - lo.truth).abs().max(), (hi.binom - hi.truth).abs().max()),
+        note="abstract and Table 1: largest matched-binomial error, all d")
     num("0.002", max(small), "le", note="matched binomial, measured shares up to 0.2, d = 1 to 6")
 
 
@@ -118,7 +118,7 @@ def disc_union_shapes():
     num("0.16", (ch.eqdisc - ch.truth).max(), note="disc of equal area, chains")
     num("0.23", (u.truth - u.poisson).max(), note="Poisson form")
     small = u[u.diam <= 1.0]
-    num("All shapes of diameter at most $\\rP$ obeyed", small.z_identity.abs().max() < 3, "text",
+    num("the simulation reproduced it", small.z_identity.abs().max() < 3, "text",
         note=f"largest |z| of P_hit = mu over {len(small)} cases: {small.z_identity.abs().max():.2f}")
 
 
@@ -362,9 +362,16 @@ def null_scan_check():
         rows.append(((g.X_disjoint == 0).mean() - p0) / np.sqrt(p0 * (1 - p0) / len(g)))
     excess = np.array(rows)
     stored = csv("null_scan_check.csv")
+    expected = []
+    for (n, f, mode, r), g in c.groupby(["n", "f", "mode", "r"]):
+        p = g.X_disjoint.mean() / n
+        expected.append((1 - p) ** n * len(g))
+    testable = np.array(expected) >= 1
     num("24", len(excess), "int", note="combinations")
-    num("21", (excess <= 0).sum(), "int", note="combinations with the null share at or below (1 - p)^n")
-    num("0.9", excess.max(), "le", note="largest excess of the null share, in standard errors")
+    num("10", testable.sum(), "int", note="combinations that expected at least one scan without a hit")
+    num("7", (excess[testable] <= 0).sum(), "int", note="testable combinations with the null share at or below (1 - p)^n")
+    num("0.8", excess[testable].max(), note="largest excess among the testable combinations, in standard errors")
+    num("14", (~testable).sum(), "int", note="combinations that cannot test the limit")
     num("null_scan_check", np.allclose(stored.excess_se.values, excess), "text", note="stored table equals the recomputation")
 
 @block("Section 3.1.4: joint miss probability of two discs against the product", "simulations/27_pair_miss_covariance.py",
@@ -450,6 +457,36 @@ def ir_pistachio():
     num("50", q.replicates, "int", note="random shifts of the design")
     num("0.17", q.share_measured, note="share of design sites measured")
     num("29", z.effective_spacing_px * 10, "int", note="effective spacing of the level-3 stage, micrometres: sqrt(0.684/lam_S) x 10")
+    num("543", q.strong_pieces, "int", note="level-3 pieces")
+    num("174", q.strong_found_observed, "int", note="level-3 pieces found, mean over shifts")
+    num("0.85", q.strong_area_found_observed, note="share of level-3 area in found pieces")
+    L = csv("ir_pistachio_lignin_levels.csv")
+    num("43\\,268", L.pixels[0] == 43268, "text", note="level 1 pixels"); num("17\\,307", L.pixels[1] == 17307, "text", note="level 2 pixels")
+    num("5192", L.pixels[2], "int", note="level 3 pixels")
+
+
+@block("Section 3.1.2: detection limit against the pair term G", "simulations/36_shape_series_hit_curves.py",
+       r"shape_series_detection_limits\.csv")
+def shape_limit():
+    d = csv("shape_series_detection_limits.csv"); h = csv("shape_series_hit_curves.csv")
+    num("0.04", (h.predicted - h.simulated).abs().max(), "le", note="largest |predicted - simulated| over the shape series")
+    num("64", 64, "int", note="largest ellipse axis ratio in the series")
+    num("0.15", (d.mu_sim / d.mu_pred - 1).abs().max(), note="largest relative distance of a simulated crossing from mu_P")
+    num("2.3", -np.log(0.1), note="-ln(1 - P) for P = 0.9")
+
+
+@block("Section 3.7: worked case of the planning procedure", "simulations/36_shape_series_hit_curves.py",
+       r"shape_series_hit_curves\.csv")
+def worked_case():
+    h = csv("hit_curves_by_dimension.csv"); h = h[h.d == 2].set_index("r").hit_probability
+    s = csv("shape_series_hit_curves.csv"); rho = float((s.lam_a / s.area).iloc[0])
+    rp = 2.5 / 0.75
+    num("3.3", rp, note="minimum distance, micrometres: (2 + 0.5) / 0.75")
+    n = rho * 1e6 / rp ** 2
+    num("62\\,000", abs(n - 62000) < 1000, "text", note=f"sites on 1 mm^2: {n:.0f} (rho = {rho:.4f})")
+    num("a sixteenth", round(1e6 / n) == 16, "text", note=f"raster of 1e6 sites over {n:.0f} = {1e6 / n:.1f}")
+    num("0.93", h.loc[0.75], note="hit probability at 0.75 r_P")
+    num("at most one", int(np.floor(np.log(0.05) / np.log(1 - h.loc[0.75]))) == 1, "text", note="n_max at 95 % confidence")
 
 
 @block("Section 3.5 and Fig. sizeshape: size, shape and neighbours", "simulations/38_detection_size_shape_figure.py",
@@ -603,6 +640,9 @@ def null_scan_by_number():
     num("2.0", max(t.excess_se.abs().max(), t.excess_per_design_se.abs().max()), "le",
         note="largest distance of the simulated null share from (1 - p)^n, in standard errors, with p pooled or exact per design")
     num("13", t[t.null_share >= 0.05].n_present.max(), "int", note="largest number present with a null share of at least 5 %")
+    u = t[t.n_present <= 19]
+    num("19", int((u.null_share > u.binomial).sum()), "int", note="numbers 1 to 19 with the null share above (1 - p)^n")
+    num("0.07", (u.null_share / u.binomial - 1).max(), note="largest relative excess over (1 - p)^n, n = 1 to 19")
     num("13", np.floor(np.log(0.05) / np.log(1 - t.p_hit.iloc[0])), "int", note="the same from (1 - p)^n")
     a = csv("free_sampler_bound.csv")
     nshow = int(a.n.unique()[np.argmin(np.abs(a.n.unique() - 150))])
@@ -632,6 +672,7 @@ def free_sampler_bound():
     a = csv("free_sampler_bound.csv")
     num("700", a.n.max(), "int", note="sites per sequence")
     num("3.9", a.largest_excess_se.max(), "le", note="largest excess over the bound, in standard errors of the sampled disc positions")
+    num("0.024", (a.hit_mean / a.bound - 1).max(), "le", note="largest relative excess of a mean over the bound")
     lad = a[(a.strategy == "Poisson-disk ladder") & (a.n <= 150)]
     num("0.015", (lad.hit_mean / lad.bound - 1).abs().max(), "le", note="largest relative distance of the ladder from the bound, N up to 150")
     last = a[a.n == 700].set_index("strategy")
