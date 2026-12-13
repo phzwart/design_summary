@@ -12,11 +12,16 @@ Prediction (Section 3.1.2): P = 1 - (1 - mu (1 - G))^(1/(1 - G)), mu = lam a, G 
 correlation g(|u - v|) over pairs of points u, v uniform in the shape; g measured on the same designs. G is averaged
 over 200 sampled walks for spaghetti.
 
-The moment plane: every shape enters the prediction through mu and G alone, so the predicted find probability is a
-surface over (mu, G); each family traces a path across it as its area grows. Two panels: the surface with the paths and
-the simulated values, and the hit curves against mu.
+Detection limit against shape: setting the matched binomial equal to a target P gives the mean number of sites a shape
+needs, in closed form,
+      mu_P(G) = (1 - (1 - P)^(1 - G)) / (1 - G),
+which rises monotonically with G from mu_P = P at G = 0 (at most one site fits: the hard-core limit) to
+mu_P = -ln(1 - P) as G -> 1 (the Poisson limit). The detection limit therefore moves to larger area as a shape
+stretches or bends, and is bounded on both sides. The simulated counterpart is the mu at which each family's simulated
+hit probability reaches P (log-linear interpolation), plotted against that family's G at the same mu.
 
-Writes shape_series_hit_curves.csv and shape_series_hit_curves.png in the current directory.
+Writes shape_series_hit_curves.csv, shape_series_detection_limits.csv and shape_series_hit_curves.png in the current
+directory.
 
 Usage: python simulations/40_shape_series_hit_curves.py
 """
@@ -25,6 +30,7 @@ from collections import defaultdict
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 import numpy as np
 import pandas as pd
 from matplotlib.patches import Ellipse
@@ -151,7 +157,7 @@ print("largest |predicted - simulated|:", round((R.predicted - R.simulated).abs(
 # 2. Shapes of given area: disc, ellipses 1:4, 1:16, 1:64, and tubes of width 0.2 bent as C, S and random walk.
 # 3. Simulated: share of 12,000 random placements (position, orientation) holding at least one site.
 # 4. Predicted: matched binomial with mu = lam a and G = mean g over pairs of points in the shape; the left panel
-#    shades that prediction over (mu, G) with contours at 0.5, 0.9 and 0.99 and traces each family as area grows.
+#    left panel: mu needed for P = 0.5, 0.9, 0.99 against G, closed form, with the simulated crossing of each family.
 plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "legend.fontsize": 8, "xtick.labelsize": 7,
                      "ytick.labelsize": 7, "axes.titlelocation": "left", "legend.frameon": False, "savefig.dpi": 300,
                      "savefig.bbox": "tight", "axes.spines.top": False, "axes.spines.right": False})
@@ -170,19 +176,29 @@ for i, ((fam, k), col) in enumerate(zip(FAMS, cols)):
         ai.add_patch(Ellipse((x0, 0), 2 * A * S, 2 * B * S, color=col, lw=0))
     ai.text(x0, -0.42, NAME(fam, k), ha="center", va="top", fontsize=7)
 ai.set_title("Equal area (2 r_P²), from disc to spaghetti", pad=2)
-# moment plane: predicted surface over (mu, G)
-mus = np.geomspace(0.05, 12, 300); Gs = np.linspace(0, 0.99, 200)
-Z = np.array([[binom(m, g) for m in mus] for g in Gs])
-cf = am.contourf(mus, Gs, Z, levels=np.linspace(0, 1, 11), cmap="Greys", alpha=0.55)
-cs = am.contour(mus, Gs, Z, levels=[0.5, 0.9, 0.99], colors="#555555", linewidths=0.6)
-am.clabel(cs, fmt="%.2f", fontsize=7)
-for (fam, k), col in zip(FAMS, cols):
-    g = R[R.family == NAME(fam, k)]
-    am.plot(g.lam_a, g.G, "-", color=col, lw=1.2)
-    am.scatter(g.lam_a, g.G, s=12, c=col, edgecolors="white", linewidths=0.4, zorder=3)
-am.set_xscale("log"); am.set_xlim(0.05, 12); am.set_ylim(0, 1)
-am.set_xlabel("mean sites in the shape, μ = λa"); am.set_ylabel("pair term G")
-am.set_title("Predicted find probability over (μ, G)")
+# detection limit against G
+Gx = np.linspace(0, 0.995, 300); LIM = []
+for P, ls in ((0.5, ":"), (0.9, "--"), (0.99, "-")):
+    am.plot(Gx, (1 - (1 - P) ** (1 - Gx)) / (1 - Gx), ls, color="#333333", lw=1, label=f"P = {P}")
+    am.axhline(-np.log(1 - P), color="#bbbbbb", lw=0.6, ls=ls); am.axhline(P, color="#bbbbbb", lw=0.6, ls=ls)
+    for (fam, k), col in zip(FAMS, cols):
+        g = R[R.family == NAME(fam, k)].sort_values("lam_a"); y = g.simulated.values
+        j = np.nonzero((y[:-1] < P) & (y[1:] >= P))[0]
+        if len(j):
+            j = j[0]; t = (P - y[j]) / (y[j + 1] - y[j])
+            mu = np.exp(np.log(g.lam_a.values[j]) + t * (np.log(g.lam_a.values[j + 1]) - np.log(g.lam_a.values[j])))
+            Gm = g.G.values[j] + t * (g.G.values[j + 1] - g.G.values[j])
+            am.scatter(Gm, mu, s=22, c=col, edgecolors="white", linewidths=0.5, zorder=3)
+            LIM.append(dict(P=P, family=NAME(fam, k), mu_sim=mu, G=Gm, mu_pred=(1 - (1 - P) ** (1 - Gm)) / (1 - Gm)))
+am.set_yscale("log"); am.set_xlim(0, 1); am.set_ylim(0.4, 6)
+am.set_yticks([0.5, 1, 2, 4]); am.set_yticklabels(["0.5", "1", "2", "4"]); am.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+am.text(0.99, 4.62, "Poisson limit, −ln(1−P)", ha="right", va="bottom", fontsize=7, color="#777777")
+am.text(0.01, 1.03, "hard core, P = 0.99", ha="left", va="bottom", fontsize=7, color="#777777")
+am.set_xlabel("pair term G (0 compact, → 1 long or bent)"); am.set_ylabel("sites needed, μ = λa")
+am.set_title("Detection limit rises with G")
+am.legend(loc="upper left", fontsize=7, title="lines: prediction; dots: simulation", title_fontsize=7)
+pd.DataFrame(LIM).to_csv("shape_series_detection_limits.csv", index=False)
+L_ = pd.DataFrame(LIM); print("detection limit, largest |mu_sim/mu_pred - 1|:", round((L_.mu_sim / L_.mu_pred - 1).abs().max(), 3))
 for (fam, k), col in zip(FAMS, cols):
     g = R[R.family == NAME(fam, k)]
     ax.plot(g.lam_a, g.predicted, "-", color=col, lw=1.2, label=NAME(fam, k))

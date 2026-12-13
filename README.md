@@ -79,7 +79,7 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `37_ir_pistachio_lignin_levels.py` | Tissue, aromatic and strong-aromatic levels, each read from its own pixel | `ir_pistachio_lignin_levels.npz`, `ir_pistachio_lignin_levels.csv`, `ir_pistachio_lignin_levels.png` |
 | `38_ir_pistachio_hiposa_single.py` | One staged search with a periodic HiPoSa design on those levels | `ir_pistachio_hiposa_single.csv`, `ir_pistachio_hiposa_single_summary.csv`, `ir_pistachio_hiposa_single.png` |
 | `39_ir_pistachio_hiposa_components.py` | Detection limits fixed by the design, and predicted against observed find rates of connected pieces over 50 shifted replicates | `ir_pistachio_hiposa_components.csv`, `ir_pistachio_hiposa_components_bins.csv`, `ir_pistachio_hiposa_components_summary.csv`, `ir_pistachio_hiposa_components.png` |
-| `40_shape_series_hit_curves.py` | Hit probability against expected sites for a disc, ellipses of aspect 1:4 to 1:64 and thin tubes bent as C, S and random walk: matched-binomial prediction against simulation, and the prediction as a surface over the two moments (mu, G) | `shape_series_hit_curves.csv`, `shape_series_hit_curves.png` |
+| `40_shape_series_hit_curves.py` | Hit probability against expected sites for a disc, ellipses of aspect 1:4 to 1:64 and thin tubes bent as C, S and random walk: matched-binomial prediction against simulation, and the closed-form detection limit mu_P(G) against simulated crossings | `shape_series_hit_curves.csv`, `shape_series_detection_limits.csv`, `shape_series_hit_curves.png` |
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 
