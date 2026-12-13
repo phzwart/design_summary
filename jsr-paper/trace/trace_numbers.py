@@ -451,17 +451,18 @@ def ir_pistachio():
     num("12", q.limit_area_strong_px, note="limit area 1/lambda, level 3, pixels")
     num("50", q.replicates, "int", note="random shifts of the design")
     num("0.17", q.share_measured, note="share of design sites measured")
-    s = b[(b.level == 3) & (b.area_from >= 16)]
-    num("0.93", s.observed.min(), note="smallest observed find rate, level-3 pieces of 16 px and more")
-    num("1.00", s.observed.max(), note="largest observed find rate, same pieces")
-    num("0.96", s.predicted_isolated.min(), note="smallest predicted rate, same pieces")
+    num("every class", bool((b.observed >= b.predicted_isolated - 1e-9).all()), "text", note="found >= shape prediction in every area class")
+    s = b[(b.level == 3) & (b.area_from == 16)].iloc[0]
+    num("0.93", s.observed, note="level-3 pieces of 16-32 px, found")
+    num("0.85", s.predicted_isolated, note="the same, predicted from shape (matched binomial)")
+    num("0.96", s.predicted_area_only, note="the same, area term alone")
     g = c[c.level == 3]
     num("0.85", (g.observed * g.area).sum() / g.area.sum(), note="share of level-3 area found")
-    num("0.84", (g.predicted_isolated * g.area).sum() / g.area.sum(), note="share predicted")
+    num("0.81", (g.predicted_isolated * g.area).sum() / g.area.sum(), note="share predicted from shape")
     num("28", q.strong_pieces_above_limit, "int", note="level-3 pieces above the limit")
     num("0.76", q.strong_area_above_limit, note="their share of level-3 area")
     m = b[(b.level == 2) & (b.area_from == 8)].iloc[0]
-    num("0.11", m.predicted_isolated, note="level-2 pieces of 8-16 px, predicted")
+    num("0.11", m.predicted_isolated, note="level-2 pieces of 8-16 px, predicted from shape")
     num("0.44", m.observed, note="level-2 pieces of 8-16 px, found")
     import numpy as _np
     num("274 by 276", _np.load(RES / "ir_pistachio_lignin_levels.npz")["L1"].shape == (274, 276), "text", note="map size in pixels")

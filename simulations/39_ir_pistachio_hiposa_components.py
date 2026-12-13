@@ -25,6 +25,11 @@ Pieces closer than one mean Delaunay edge (1.33 times the spacing) are linked by
 is applied to clusters at the scale of the search: aromatic pieces linked at the first aromatic-stage spacing (5.66 px),
 strong pieces at the first strong-stage spacing (2 px), by dilating each level with a disc of half that edge length.
 Each piece then takes the probability of its cluster, with the cluster area in place of the piece area.
+Shape: for an isolated piece of irregular shape, min(1, lam a) is the area-only term and an upper bound on the hit
+probability. The shape enters through the matched binomial of Section 3.1.2,
+      P = 1 - (1 - mu (1 - G))^(1 / (1 - G)),   mu = lam a,   G = mean of g(|u - v|) over pairs u, v in the piece,
+with g the pair correlation of the design levels that search the piece, measured on the periodic tile, and u, v drawn
+uniformly over the piece's pixels. Elongated pieces have large G and a lower P than compact pieces of the same area.
 
 Writes ir_pistachio_hiposa_components.csv (one row per piece: level, area, prediction, observed find rate),
 ir_pistachio_hiposa_components_bins.csv, ir_pistachio_hiposa_components_summary.csv and
@@ -72,7 +77,37 @@ parent3 = np.array([np.bincount(lab2[lab3 == k]).argmax() for k in range(1, n3 +
 # densities of the design, per pixel, from the tile
 lam = np.array([(tl <= l).sum() for l in range(len(SPACINGS))]) / TILE ** 2
 lam_A, lam_S = lam[4], lam[7]
-pred2_iso = np.minimum(1, lam_A * area2)
+pred2_area = np.minimum(1, lam_A * area2)
+
+
+def pair_corr(levels_upto, rmax=40.0, dr=0.05):
+    p = tp[tl <= levels_upto]; n = len(p)
+    from scipy.spatial import cKDTree
+    pr = cKDTree(p, boxsize=TILE).query_pairs(rmax, output_type="ndarray")
+    dl = np.abs(p[pr[:, 0]] - p[pr[:, 1]]); dl = np.minimum(dl, TILE - dl); h = np.sqrt((dl ** 2).sum(1))
+    e = np.arange(0, rmax + dr / 2, dr); cnt = np.histogram(h, e)[0]
+    g = 2 * cnt / (n * (n / TILE ** 2) * np.pi * (e[1:] ** 2 - e[:-1] ** 2)); mid = (e[1:] + e[:-1]) / 2
+    return lambda d: np.where(d < rmax, np.interp(d, mid, g), 1.0)
+
+
+def shape_G(lab, n, gfun, rng, npairs=4000):
+    out = np.zeros(n); ys, xs = np.nonzero(lab); ids = lab[ys, xs]; o = np.argsort(ids, kind="stable")
+    ys, xs, ids = ys[o], xs[o], ids[o]; starts = np.searchsorted(ids, np.arange(1, n + 2))
+    for k in range(n):
+        yy, xx = ys[starts[k]:starts[k + 1]], xs[starts[k]:starts[k + 1]]
+        i = rng.integers(len(yy), size=(2, npairs)); u = rng.random((2, npairs, 2))
+        d = np.hypot(yy[i[0]] + u[0, :, 0] - yy[i[1]] - u[1, :, 0], xx[i[0]] + u[0, :, 1] - xx[i[1]] - u[1, :, 1])
+        out[k] = gfun(d).mean()
+    return out
+
+
+def binom(mu, G):
+    G = np.minimum(G, 0.999999); return 1 - np.clip(1 - mu * (1 - G), 0, None) ** (1 / (1 - G))
+
+
+rg = np.random.default_rng(5)
+G2 = shape_G(lab2, n2, pair_corr(4), rg); G3 = shape_G(lab3, n3, pair_corr(7), rg)
+pred2_iso = binom(lam_A * area2, G2)
 
 
 def clusters(mask, r):
@@ -116,14 +151,15 @@ for r in range(NREP):
     if r == 0: example = ex
     F2 += f2; F3 += f3; P3 += f2[parent3 - 1] * np.minimum(1, lam_S * area3); costs.append((nm, n0, nall))
 F2 /= NREP; F3 /= NREP
-pred3_iso = pred2_iso[parent3 - 1] * np.minimum(1, lam_S * area3)
+pred3_area = pred2_area[parent3 - 1] * np.minimum(1, lam_S * area3)
+pred3_iso = pred2_iso[parent3 - 1] * binom(lam_S * area3, G3)
 pred3 = pred2[parent3 - 1] * np.array([min(1, lam_S * c3_area[c]) for c in c3_of])   # cluster-scale prediction
 cond3 = P3 / NREP                                                     # with the observed parent finds
 
 rows = [dict(level=2, piece=k + 1, area=area2[k], cluster_area=c2_area[c2_of[k]], predicted=pred2[k],
-             predicted_isolated=pred2_iso[k], observed=F2[k]) for k in range(n2)]
+             predicted_isolated=pred2_iso[k], predicted_area_only=pred2_area[k], shape_G=G2[k], observed=F2[k]) for k in range(n2)]
 rows += [dict(level=3, piece=k + 1, area=area3[k], cluster_area=c3_area[c3_of[k]], predicted=pred3[k],
-              predicted_isolated=pred3_iso[k], observed=F3[k]) for k in range(n3)]
+              predicted_isolated=pred3_iso[k], predicted_area_only=pred3_area[k], shape_G=G3[k], observed=F3[k]) for k in range(n3)]
 C = pd.DataFrame(rows); C.to_csv("ir_pistachio_hiposa_components.csv", index=False)
 
 edges = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1e9]
@@ -133,6 +169,7 @@ for lev, g in C.groupby("level"):
     for b, h in g.groupby("bin", observed=True):
         B.append(dict(level=lev, area_from=b.left, area_to=b.right, pieces=len(h), pixels=h.area.sum(),
                       predicted=h.predicted.mean(), predicted_isolated=h.predicted_isolated.mean(),
+                      predicted_area_only=h.predicted_area_only.mean(), shape_G=h.shape_G.mean(),
                       observed=h.observed.mean()))
 B = pd.DataFrame(B); B.to_csv("ir_pistachio_hiposa_components_bins.csv", index=False)
 print(B.round(3).to_string(index=False))
@@ -141,9 +178,11 @@ cost = np.array(costs)
 S = dict(replicates=NREP, coarsest_sites_on_map_mean=cost[:, 1].mean(), coarsest_sites_on_map_min=int(cost[:, 1].min()),
          sites_full_design=cost[:, 2].mean(), sites_measured=cost[:, 0].mean(), share_measured=(cost[:, 0] / cost[:, 2]).mean(),
          lam_aromatic=lam_A, limit_area_aromatic_px=1 / lam_A, lam_strong=lam_S, limit_area_strong_px=1 / lam_S,
-         aromatic_pieces=n2, aromatic_clusters=len(c2_area), aromatic_found_predicted_isolated=pred2_iso.sum(), aromatic_found_predicted=pred2.sum(), aromatic_found_observed=F2.sum(),
+         aromatic_pieces=n2, aromatic_clusters=len(c2_area), aromatic_found_predicted_area_only=pred2_area.sum(), aromatic_found_predicted_isolated=pred2_iso.sum(), aromatic_found_predicted=pred2.sum(), aromatic_found_observed=F2.sum(),
          aromatic_area_found_predicted=(pred2 * area2).sum() / area2.sum(), aromatic_area_found_observed=(F2 * area2).sum() / area2.sum(),
-         strong_pieces=n3, strong_clusters=len(c3_area), strong_found_predicted_isolated=pred3_iso.sum(), strong_found_predicted=pred3.sum(), strong_found_observed=F3.sum(),
+         strong_pieces=n3, strong_clusters=len(c3_area), strong_found_predicted_area_only=pred3_area.sum(), strong_found_predicted_isolated=pred3_iso.sum(),
+         strong_area_found_predicted_area_only=(pred3_area * area3).sum() / area3.sum(),
+         strong_area_found_predicted_isolated=(pred3_iso * area3).sum() / area3.sum(), strong_found_predicted=pred3.sum(), strong_found_observed=F3.sum(),
          strong_area_found_predicted=(pred3 * area3).sum() / area3.sum(), strong_area_found_observed=(F3 * area3).sum() / area3.sum(),
          strong_pieces_above_limit=int((area3 >= 1 / lam_S).sum()), strong_area_above_limit=area3[area3 >= 1 / lam_S].sum() / area3.sum())
 pd.DataFrame([S]).to_csv("ir_pistachio_hiposa_components_summary.csv", index=False)
@@ -154,7 +193,7 @@ for k, v in S.items(): print(f"{k:34s} {v:.3f}" if isinstance(v, float) else f"{
 # 2. One periodic HiPoSa tile (92 px, spacings 32 to 1 px), shifted at random and repeated over the map; 50 replicates.
 # 3. Staged search as in script 38; a piece is found when a measured site falls in it.
 # 4. Prediction from the design densities alone: min(1, lam*area), times the parent's probability for strong pieces;
-#    dotted for the piece alone, solid for its cluster (pieces within one mean Delaunay edge of the stage spacing).
+#    dotted: area only; solid: matched binomial with the piece's own pair-distance term G and the design's g(r).
 # 5. Map: measured sites of one replicate coloured and sized by stage (the level that triggered them).
 # 6. Curves: pieces binned by area (doubling bins); dashed lines mark the detection limits 1/lam.
 plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "legend.fontsize": 8, "xtick.labelsize": 7,
@@ -178,8 +217,8 @@ am.set_title(f"One replicate: {int(meas.sum())} of {len(pts)} design sites measu
 am.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), markerscale=2.5, handletextpad=0.2)
 for ax, lev, limit, title in ((axs[0], 2, 1 / lam_A, "Aromatic pieces"), (axs[1], 3, 1 / lam_S, "Strong-aromatic pieces")):
     g = B[B.level == lev]; xm = np.sqrt(g.area_from * np.minimum(g.area_to, 2 * g.area_from))
-    ax.plot(xm, g.predicted_isolated, ":", color="#4c78a8", label="predicted, piece alone")
-    ax.plot(xm, g.predicted, "-", color="#4c78a8", label="predicted, cluster at search scale")
+    ax.plot(xm, g.predicted_area_only, ":", color="#4c78a8", label="area only, min(1, λa)")
+    ax.plot(xm, g.predicted_isolated, "-", color="#4c78a8", label="shape: matched binomial")
     ax.plot(xm, g.observed, "o", color="#e45756", ms=4, label="observed")
     ax.axvline(limit, color="#888888", ls="--", lw=0.8); ax.set_xscale("log")
     ax.set_xlabel("piece area (pixels of 10 µm)"); ax.set_title(f"{title}: limit {limit:.0f} px")
