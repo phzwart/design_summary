@@ -499,7 +499,7 @@ N_{\mathrm{staged}} \approx \frac{\rho V}{R_1^2} + \sum_{l=1}^{M-1}\left[\rho\pi
 The cost of a stage, $\rho\pi a + 2\pi\kappa\sqrt{a}$, is convex in $\ln a$, so that for a given overall ratio equal stage ratios minimise the sum by Jensen's inequality. The number of stages then follows from the stage ratio that minimises the cost per unit of $\ln a$, $(\rho\pi a + 2\pi\kappa\sqrt{a})/\ln a$, which lies at $a = 3.5$, 3.8 and 3.9 for $\kappa = 0.45$, 0.70 and 0.80\chk{optimal_ratio}.
 Detection capped at $c$. A site whose probe lies wholly inside the feature reports it with probability $c$, and a graded response becomes $c\,\varphi(o)$. For a point probe and all sites measured,
 \begin{equation}
-P_{\mathrm{find}} = 1 - E\left[(1-c)^K\right] ,
+P_{\mathrm{find}} = 1 - E\left[(1-q)^K\right] ,
 \end{equation}
 the expansion above with $q = c$. For the innermost of three nested shapes on the finest level, with a mean of 1.86 sites inside and none in 0.012 of campaigns, this gave 0.401 and 0.687 for $c = 0.25$ and 0.5 against 0.415 and 0.697 simulated, and the matched binomial gave 0.400 and 0.682. In a staged search each level is entered only through a detection at the level above. For a given position of the shape the chance of reaching it is therefore at most the product over the triggering levels of $1 - (1-c)^{K_l}$, with $K_l$ the sites of the triggering level inside the shape, and the find probability is the mean of that product over positions; the counts $K_l$ depend on each other through the position, so a product of the separate means is no bound without a further argument\chk{capped_detection}.
 
