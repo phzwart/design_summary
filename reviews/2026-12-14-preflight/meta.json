@@ -1,4 +1,11 @@
-{"paper_id": "6fe8586f29074a0a742291be1903b18ed9414992", "review": "2026-12-14-preflight", "branch": "review/2026-12-14-preflight",
-  "base_commit": "613cee7e7c4d7474e72030a4d8560b29f311ef2d",
-  "agent": "claude-opus-5-5 via Claude (voice call and cloud session)", "author": "Peter Zwart",
-  "started": "2026-12-14T17:17:00-08:00", "ended": "", "compiled": ""}
+{
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "review": "2026-12-14-preflight",
+ "branch": "review/2026-12-14-preflight",
+ "base_commit": "613cee7e7c4d7474e72030a4d8560b29f311ef2d",
+ "agent": "claude-opus-5-5 via Claude (voice call and cloud session)",
+ "author": "Peter Zwart",
+ "started": "2026-12-14T17:17:00-08:00",
+ "ended": "2026-12-14T17:30:00-08:00",
+ "compiled": "latexmk -pdf main.tex (jsr-paper/), 43 pages, 0 errors"
+}

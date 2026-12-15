@@ -18,3 +18,5 @@ Asked whether an agents.md exists; after a refresh, AGENTS.md and CLAUDE.md were
 "yes", to: get push access and start a review branch for the three open items (stale committed PDF, the two data-credit TODOs, the README).
 ### 17:26 agent
 Branch `review/2026-12-14-preflight` from 613cee7. Compiling 613cee7 fails: `\end{abstract>` (from voice edit 0c4f5ed). Also found that the two "Repeat: «054» → «048»" commits changed the matched-binomial error in Results and Table 1, where the result table gives 0.054 for d = 1.
+### 17:28 agent
+Commits f77a2df (F1, abstract), e0aacb7 (F2, 0.054 restored at line 136 and Table 1), 7f9b758 (F3, dangling $c$), all "proposed only". Branch compiles. F4 to F7 left open for the author.

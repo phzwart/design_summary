@@ -1,0 +1,109 @@
+[
+ {
+  "id": "F1",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:66",
+  "quote": "\\end{abstract>",
+  "finding": "The abstract environment is closed with '>' instead of '}', so main does not compile.",
+  "suggestion": "Write \\end{abstract}.",
+  "status": "edited",
+  "commits": [
+   "f77a2df875ab233afe907174fe53119c8618ca1a"
+  ],
+  "receipts": [
+   "R1",
+   "R2",
+   "R16"
+  ]
+ },
+ {
+  "id": "F2",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:136",
+  "quote": "its largest error was 0.048",
+  "finding": "The repeat edits carried the abstract's 0.054 -> 0.048 into the Results sentence and the d = 1 cell of Table 1, which report the matched binomial alone; its largest error in d = 1 is 0.054. The abstract's 0.048 (hybrid rule beyond the exact ranges) is right.",
+  "suggestion": "Restore 0.054 at line 136 and in the Matched binomial row, d = 1 (line 147).",
+  "status": "edited",
+  "commits": [
+   "e0aacb79b66a83d310c9e7a3420e964cd53e7e04"
+  ],
+  "receipts": [
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7"
+  ]
+ },
+ {
+  "id": "F3",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:437",
+  "quote": "would tie $\\varphi$, $\\eta$ and $c$ to dose and time",
+  "finding": "c no longer names the detection cap (now q), and line 197 uses c for the covered share.",
+  "suggestion": "Read 'would tie $\\varphi$ and $\\eta$ to dose and time'.",
+  "status": "edited",
+  "commits": [
+   "7f9b758f0f59a8a1f528819805a1f7f585ec2cc3"
+  ],
+  "receipts": [
+   "R8",
+   "R9"
+  ]
+ },
+ {
+  "id": "F4",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:352",
+  "quote": "pixels of 1~\\textmu m\\todo{reference and acknowledgement for the infrared map}",
+  "finding": "The microbialite map has no source or acknowledgement; the TODO prints in bold.",
+  "suggestion": "Author to supply the reference and acknowledgement.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R10"
+  ]
+ },
+ {
+  "id": "F5",
+  "severity": "major",
+  "where": "jsr-paper/supplement.tex:103",
+  "quote": "no recorded pixel size\\todo{reference and acknowledgement for the colony map}",
+  "finding": "Same for the colony map in the supporting information.",
+  "suggestion": "Author to supply the reference and acknowledgement.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R11"
+  ]
+ },
+ {
+  "id": "F6",
+  "severity": "minor",
+  "where": "jsr-paper/main.pdf",
+  "quote": "",
+  "finding": "The committed main.pdf was built at 13:16, before the pdf class option, and holds no figures.",
+  "suggestion": "Rebuild and commit main.pdf after merging; not done here (outside the paper sources).",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R12",
+   "R16"
+  ]
+ },
+ {
+  "id": "F7",
+  "severity": "minor",
+  "where": "jsr-paper/README.md:3",
+  "quote": "Working directory for the manuscript \"Detection limits and staged search for nested features in probe-based imaging\", aimed at Journal of Synchrotron Radiation.",
+  "finding": "The paper README gives the old title and journal, lists the measured-data replay and the tomography simulation as open, and calls option s 'for JSR'.",
+  "suggestion": "Update lines 3, 18, 24 and 28 (text in review.md); not done here (outside the paper sources).",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R13",
+   "R14",
+   "R15"
+  ]
+ }
+]
