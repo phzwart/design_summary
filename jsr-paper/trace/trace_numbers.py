@@ -819,6 +819,20 @@ def worked_two_level():
     num("0.32", t.rim[0.02] / t.staged[0.02], note="rim share, 0.02"); num("0.42", t.rim[0.10] / t.staged[0.10], note="rim share, 0.10")
 
 
+@block("Section \\ref{M-sec:simulations}: coverage radius of the designs", "simulations/47_coverage_radius.py",
+       r"coverage_radius_summary\.csv")
+def coverage_radius():
+    s = csv("coverage_radius_summary.csv")
+    single = s[s.design.str.startswith("single")].set_index("design").coverage_radius_max
+    for d, v in ((1, "1.000"), (2, "1.024"), (3, "1.034"), (4, "1.09"), (5, "1.11"), (6, "1.13")):
+        num(v, single[f"single, d={d}"], note=f"largest coverage radius over designs, d = {d}")
+    num("1.03", s[s.design.str.startswith("hierarchy")].coverage_radius_max.max(), note="largest coverage radius on the levels of the hierarchy")
+    c = csv("coverage_radius.csv")
+    a = c[(c.design == "check, d=4")].coverage_radius.iloc[0]
+    b = c[(c.design == "single, d=4") & (c.replicate == 0)].coverage_radius.iloc[0]
+    num("10^{-5}", abs(a - b) < 1e-5, "text", note=f"local search against exact, d = 4, design 0: {abs(a - b):.1e}")
+
+
 @block("Section \\ref{M-sec:simulations}: box size in four and six dimensions", "simulations/46_highdim_box_size.py", r"highdim_box_size\.csv")
 def highdim_box():
     t = csv("highdim_box_size.csv").groupby(["d", "side"]).mean(numeric_only=True)
