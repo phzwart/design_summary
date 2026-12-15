@@ -22,3 +22,5 @@ Proposed: hold the design fixed, place the inclusions at random (or shift the de
 On the capped-detection bound (F3) and the per-level absence statements of the staged search (F4): chose the union bound ("I think Union Bound is going to be nice"), with the error budget split over the stages.
 ### 18:16 author
 "Make sure that the n_eff calculations are going to be followed up in there."
+### 18:23 author
+"Make a plan to fix all this stuff." Plan written to plan.md: four phases (text fixes, new computations, structure, author-only items) and four decisions for the author.
