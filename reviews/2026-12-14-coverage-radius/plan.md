@@ -16,7 +16,7 @@ The finding numbers (F1 to F25) are those of `reviews/2026-12-14-mock-review/fin
 2. F2, n_eff for the absence limit. Hold each design fixed and place n inclusions at random and in worst-case chains (1.325 r_P apart). Read n_eff off the joint-miss rate, bootstrap over placements and designs, and report the limit as a curve against radius. The text then gives 3/p as proved for independent sites and the measured limit for Poisson-disk designs.
 3. F3 and F4, union bound (author's choice). For capped detection, P(all triggering levels detect) ≥ 1 − Σ P(level l misses). For a staged campaign, one statement with the error budget split over the stages. Check both bounds against the existing capped-detection and staged-search runs.
 4. F15, standard errors clustered by design. Recompute from per-design results where they are saved, and otherwise rerun with more designs (staged search, capped detection, pistachio shifts).
-5. F13, nested lattices. Run the staged search and the site law on randomly offset nested square and hexagonal lattices, side by side with the Poisson-disk results.
+5. F13, nested lattices: dropped by the author (18:27). The reason, aliasing, goes into Methods (main.tex:99) as the reason Poisson-disk designs are the reference, cited to the sampling literature on blue noise against aliasing (each citation checked before use). The single-level lattice result stays where it is (main.tex:407).
 6. F9, replays with thresholds fixed in advance. Calibrate the thresholds on the coarsest level, add noise taken from a flat region of each map, and report recall together with the cost of false triggers.
 7. F21, planning procedure. Per-level targets multiply to the overall target, add a dwell rule, and redo the nested worked case.
 8. F7, optional: replay variance-only Gaussian-process acquisition with a fixed kernel on the microbialite map, against Poisson-disk, farthest-point and random designs at equal N.
@@ -37,7 +37,7 @@ The finding numbers (F1 to F25) are those of `reviews/2026-12-14-mock-review/fin
 
 ## Decisions for the author (all four accepted as proposed, 18:25)
 1. Capped detection: the sentence at main.tex:504 claims an upper bound. The union bound gives the conservative lower bound that a plan needs. Proposal: state the lower bound and drop the upper one.
-2. Lattices: if nested lattices match or beat Poisson-disk designs in step 5, should the paper say so up front? Proposal: yes, keeping Poisson-disk designs for arbitrary ratios and composition spaces.
+2. Lattices: superseded (18:27). No nested-lattice runs. Poisson-disk designs are used to avoid aliasing, and the text says so up front.
 3. Scope: limit the paper to step scans, or extend the cost model to fly scans. Proposal: limit it, with one Discussion paragraph on fly scans.
 4. Gaussian-process paragraph: narrow it to the campaigns that qualify, or add the replay of step 8. Proposal: narrow it first.
 
