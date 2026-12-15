@@ -107,7 +107,7 @@ def cost():
         c.plot(g.wavelength_over_distance, g.rim_constant, m, color=c_, ms=2.2, alpha=0.7, mew=0, label=f"ratio {lab}")
         c.axhline(g.rim_expected.iloc[0], color=c_, lw=0.8, ls="--")
     c.set_xscale("log"); log_ticks(c, "x", [1, 10, 100])
-    c.set_ylim(0, 0.85); c.set_xlabel("period / minimum distance"); c.set_ylabel("rim constant")
+    c.set_ylim(0, 0.85); c.set_xlabel("period of the edge, in $r_\\mathrm{P}$"); c.set_ylabel("rim constant")
     c.legend(loc="lower right", handletextpad=0.1, markerscale=1.6)
     c.set_title("Rim along a sine edge"); ps.letter(c, "c", dx=-0.3, dy=1.08)
     for lad, lab, c_, m in (("ratio 2", "2", ps.CAT["grey"], "o"), ("ratio sqrt(2)", "√2", ps.CAT["blue"], "s")):
