@@ -49,15 +49,16 @@
 \title{The geometry of mapping and search in probe-based imaging}
 \shorttitle{Geometry of mapping and search}
 
-\cauthor[a]{Petrus H.}{Zwart}{phzwart@lbl.gov}{}
-\author[c]{Neslihan}{Ta\c{s} Baas}
+\cauthor[a,b,c]{Petrus H.}{Zwart}{phzwart@lbl.gov}{}
+\author[d]{Neslihan}{Ta\c{s} Baas}
 \author[a,b]{HoiYing}{Holman}
-\author[d]{Samuel M.}{Webb}
-\author[d]{Jocelyn A.}{Richardson}
+\author[e]{Samuel M.}{Webb}
+\author[e]{Jocelyn A.}{Richardson}
 \aff[a]{Molecular Biophysics and Integrated Bioimaging Division, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, \country{USA}}
 \aff[b]{Berkeley Synchrotron Infrared Structural Biology Program, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, \country{USA}}
-\aff[c]{Earth and Environmental Sciences Area, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, \country{USA}}
-\aff[d]{Stanford Synchrotron Radiation Lightsource, SLAC National Accelerator Laboratory, Menlo Park, CA, \country{USA}}
+\aff[c]{Center for Advanced Marthematics in Energy Research Applications, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, \country{USA}}
+\aff[d]{Earth and Environmental Sciences Area, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, \country{USA}}
+\aff[e]{Stanford Synchrotron Radiation Lightsource, SLAC National Accelerator Laboratory, Menlo Park, CA 94025, \country{USA}}
 \shortauthor{Zwart, Ta\c{s} Baas, Holman, Webb and Richardson}
 
 \keyword{scanning probe imaging}\keyword{stochastic geometry}\keyword{experimental design}\keyword{Poisson-disk sampling}\keyword{adaptive sampling}
@@ -149,7 +150,7 @@ $n_{\mathrm{s}}$ & number of stages \\
 \end{tabular}
 \end{widetable}
 
-Table~\ref{tab:symbols} lists the symbols used throughout. A design is a set of $N$ sites at density $\lambda$ in a $d$-dimensional domain, each measured by a probe that stops at the site. Continuous readout along a path, as in a fly scan, samples a different geometry and lies outside the present account. The domain is the sample plane in a scan, or a space of compositions or process conditions in which a site is one mixture and a feature is the region of one phase. A feature, called an inclusion below, is a bounded region $S$ placed uniformly at random and with uniform orientation, independently of the design; for a design that is itself fixed, such as a raster, this uniform placement is the source of randomness in every probability below, and for a random design either source serves. $K$ denotes the number of design sites inside the inclusion, and a hit is the event $K \ge 1$. A share $f$ of the sites is measured, either by including each site independently with probability $f$ or by drawing a fixed number of sites without replacement. In the latter case the miss probability is hypergeometric, and $(1-f)^K$ is an upper approximation. Each measured site inside the inclusion fails to flag it with probability $\eta$, and we write $q = f(1-\eta)$. The hit probability $P_{\mathrm{hit}} = P(K\ge 1)$ is a property of the geometry; the find probability $P_{\mathrm{find}}$ is the probability that at least one measured site inside the inclusion flags it, and the two coincide for $q = 1$. Two moments of the count are used: the mean $\mu = \lambda |S|$ and the pair moment $b_2$, the expected number of pairs of sites inside the inclusion.
+Table~\ref{tab:symbols} lists the symbols used throughout. A design is a set of $N$ sites at density $\lambda$ in a $d$-dimensional domain, each measured by a probe that stops at the site. Continuous readout along a path, as in a fly scan, typically involves varying time and presents different detection challenges. This method samples a different geometry and is not covered in the present account. The domain is the sample plane in a scan, or a space of compositions or process conditions in which a site is one mixture and a feature is the region of one phase. A feature, called an inclusion below, is a bounded region $S$ placed uniformly at random and with uniform orientation, independently of the design; for a design that is itself fixed, such as a raster, this uniform placement is the source of randomness in every probability below, and for a random design either source serves. $K$ denotes the number of design sites inside the inclusion, and a hit is the event $K \ge 1$. A share $f$ of the sites is measured, either by including each site independently with probability $f$ or by drawing a fixed number of sites without replacement. In the latter case the miss probability is hypergeometric, and $(1-f)^K$ is an upper approximation. Each measured site inside the inclusion fails to flag it with probability $\eta$, and we write $q = f(1-\eta)$. The hit probability $P_{\mathrm{hit}} = P(K\ge 1)$ is a property of the geometry; the find probability $P_{\mathrm{find}}$ is the probability that at least one measured site inside the inclusion flags it, and the two coincide for $q = 1$. Two moments of the count are used: the mean $\mu = \lambda |S|$ and the pair moment $b_2$, the expected number of pairs of sites inside the inclusion.
 
 \subsection{Designs}
 
