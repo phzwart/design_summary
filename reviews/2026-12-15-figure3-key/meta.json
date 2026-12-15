@@ -1,0 +1,8 @@
+{
+ "id": "2026-12-15-figure3-key",
+ "base_commit": "c4db0e4a2be96ce4d189fa3f55e59fdf98433edc",
+ "agent": "claude-opus-5-5 via Claude (cloud session)",
+ "started": "2026-12-15T09:12:00-08:00",
+ "scope": "the last Figure 3 change, recorded as not decided in review 2026-12-15-figure3",
+ "compiled": "figure only"
+}
