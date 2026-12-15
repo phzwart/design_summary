@@ -1,0 +1,8 @@
+{
+ "id": "2026-12-15-authors",
+ "base_commit": "cf1561e8dd2c5a37fbec6b07e407be5c062a541c",
+ "agent": "claude-opus-5-5 via Claude (cloud session)",
+ "started": "2026-12-15T09:25:00-08:00",
+ "scope": "add four co-authors and affiliations",
+ "compiled": "main builds, 0 errors, 0 undefined; trace 482 numbers, 0 failed"
+}

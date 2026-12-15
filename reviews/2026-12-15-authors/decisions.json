@@ -1,0 +1,59 @@
+{
+ "review": "2026-12-15-authors",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-15-authors",
+ "branch_head": "aa4347020468edef5cffa0f8dcba974752657adf",
+ "base_commit": "cf1561e8dd2c5a37fbec6b07e407be5c062a541c",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-15T09:28:10-0800",
+ "statement": "Added authors",
+ "changes": [
+  {
+   "commit": "78698f496093b49caf839d2116e08efb2ce89e0c",
+   "subject": "Add four co-authors with their affiliations",
+   "finding": "F1",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "c3517fef2bf4e84134d3dcc1f23aff9224c882eb",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "94720",
+      "context": "keley National Laboratory, Berkeley, CA 94720, \\country{USA}} \\aff[b]{Berkeley Synchr"
+     },
+     {
+      "value": "94720",
+      "context": "keley National Laboratory, Berkeley, CA 94720, \\country{USA}} \\aff[c]{Earth and Envir"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "12e93b2e888a21079d4d4219c7a0abe3f04824e1",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "29276547c89642cf3eafacabef77725d039b6e1c",
+   "why": null,
+   "numbers_confirmed": null
+  }
+ ],
+ "receipts": [
+  {
+   "id": null,
+   "kind": "source",
+   "status": "not cited",
+   "note": "no citation is not in the bibliography"
+  },
+  {
+   "id": null,
+   "kind": "source",
+   "status": "not cited",
+   "note": "no citation is not in the bibliography"
+  }
+ ],
+ "problems": []
+}
