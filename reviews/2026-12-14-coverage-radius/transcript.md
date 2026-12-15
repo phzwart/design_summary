@@ -58,3 +58,7 @@ Only needs to show that the early stage of the mapping is dominated by geometry;
 "GP Cam fits length scales during the first couple of cycles and then keeps them roughly fixed, or only does local refinement."
 ### 19:00 agent
 Replaced the refit wording (which had the stages the wrong way round) with that statement in two sentences. Commit agreed in session (F7).
+### 18:59 author
+"But then a new big global fit comes back in." "We shouldn't be adding that if it doesn't provide any added value."
+### 19:01 agent
+Removed the hyperparameter schedule; one sentence keeps the early-stage observation of the reviewed campaigns. Commit agreed in session (F7).
