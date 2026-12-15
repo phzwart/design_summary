@@ -102,13 +102,14 @@
   "where": "jsr-paper/main.tex:417",
   "quote": "Four campaigns of Gaussian-process-driven acquisition",
   "finding": "The rereading of Noack et al. (2021), co-authored by the author, is not checked campaign by campaign (kernel, hyperparameter refits, acquisition function). A twofold hit rate over a grid (neutron example) cannot be geometric since a lattice is the best single-level design. 'Nearer to farthest-point placement' (line 392) conflicts with the paper's own spacing metric. Johnson, Moore & Ylvisaker (1990) is in the .bib but not cited.",
-  "suggestion": "Narrowed to the fixed-hyperparameter stage: the reviewed campaigns held the hyperparameters fixed in their first stage and refit on a schedule after (author). Early-stage observations kept for that stage only; co-authorship noted.",
+  "suggestion": "Two sentences: gpCAM fits length scales in the first few cycles, then keeps them nearly fixed or refines locally, so variance acquisition places most sites by geometry; review cited, co-authorship noted (author, 18:59).",
   "status": "edited",
   "commits": [
    "d4026cde9d74d2b8a5808eef051f6c3269a2930e",
    "4e5b4ececa5c08933d30d3da596be3c8b6540dda",
    "59e87517e46c0526d37ebd3b4ab047021d7dae75",
-   "7045c6567ddb313923654535254f45756a006e6f"
+   "7045c6567ddb313923654535254f45756a006e6f",
+   "3ed01b6e90b75e78805e4acdcd4f46b1810dc21c"
   ],
   "receipts": [
    "R7",

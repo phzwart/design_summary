@@ -52,3 +52,9 @@ Dropped the microbialite and photoemission readings; the Discussion now states t
 "But during the first stages of the experiment, they were kept fixed after some measurements."
 ### 18:57 agent
 Read as: hyperparameters fixed in the first stage, refit on a schedule after. Restored the early-stage observations (spread then gap filling; advantage over random attributed to random clusters), limited to that stage. Commit agreed in session (F7).
+### 18:58 author
+Only needs to show that the early stage of the mapping is dominated by geometry; no campaign-by-campaign detail.
+### 18:59 author
+"GP Cam fits length scales during the first couple of cycles and then keeps them roughly fixed, or only does local refinement."
+### 19:00 agent
+Replaced the refit wording (which had the stages the wrong way round) with that statement in two sentences. Commit agreed in session (F7).
