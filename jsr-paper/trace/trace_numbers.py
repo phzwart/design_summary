@@ -650,6 +650,26 @@ def null_scan_by_number():
 
 
 
+@block("Section \\ref{M-sec:outside}: effective number of features on fixed designs", "simulations/48_absence_neff.py",
+       r"absence_neff_limits\.csv")
+def absence_neff():
+    a = csv("absence_neff_limits.csv")
+    num("20", csv("absence_neff.csv").shape[0] > 0 and 20, "int", note="designs held fixed (NDES in the script)")
+    r = a[a.arrangement == "random"].set_index("R"); o = a[a.arrangement != "random"]
+    num("0.99", r.neff_over_n_at_limit.min(), note="disjoint random discs: smallest n_eff/n at the limit")
+    num("1.00", r.neff_over_n_at_limit.max(), note="disjoint random discs: largest n_eff/n at the limit")
+    for R, v in ((0.3, "14"), (0.4, "7"), (0.5, "3")):
+        num(v, r.n_max_upper95[R], "int", note=f"disjoint random discs, upper bootstrap limit, R = {R}")
+    for R, v in ((0.3, "13"), (0.4, "7"), (0.5, "3")):
+        num(v, r.n_max_binomial[R], "int", note=f"limit from (1 - p)^n, R = {R}")
+    num("0.86", o.neff_over_n_at_limit.min(), note="chains and patches: smallest n_eff/n at the limit")
+    num("0.93", o.neff_over_n_at_limit.max(), note="chains and patches: largest n_eff/n at the limit")
+    for R, lo, hi in ((0.3, "15", "16"), (0.4, "7", "8")):
+        g = o[o.R == R].n_max_upper95
+        num(lo, g.min(), "int", note=f"chains and patches, R = {R}, smallest limit"); num(hi, g.max(), "int", note=f"the same, largest")
+    num("4", o[o.R == 0.5].n_max_upper95.max(), "int", note="chains and patches, R = 0.5")
+
+
 @block("Figure \\ref{M-fig:exclusion} and Section \\ref{M-sec:outside}: upper limits after a null scan", "simulations/19_null_scan_exclusion.py",
        r"null_scan_exclusion\.csv")
 def null_scan_exclusion():
