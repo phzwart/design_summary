@@ -44,3 +44,7 @@ Committed F8 (agreed in session): Methods states that continuous readout along a
 Carried out the plan on this branch: F1 (coverage radius, script 47), F2 (n_eff, script 48), F3 and F4 (union bound), F5, F6, F7 (narrowed), F8 (out of scope), F9 (text part), F10, F13 (aliasing), F14, F15 (scope of errors), F16, F17 (abstract), F18, F19, F21, F23, F24, F25 (two citations). Compiles; trace 483 numbers, 0 failed. Open items listed in review.md. Pushed.
 ### 18:52 author
 "All sources are read. Get rid of that." Removed the reading-status section from the SI and every \nr mark and its macro from main.tex and supplement.tex; README status line updated. Compiles; trace 483 numbers, 0 failed.
+### 18:55 author
+On the reviewed Gaussian-process campaigns: "hyperparameters were refit throughout the campaign, at a fixed schedule."
+### 18:56 agent
+Dropped the microbialite and photoemission readings; the Discussion now states the scheduled refit and what holds between refits. Commit agreed in session (F7). Compiles; trace 483, 0 failed.
