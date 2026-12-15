@@ -332,15 +332,15 @@ A weak signal changes the account more than a wide probe. A detector that report
 The saving of a staged search has to be known when a campaign is planned, and it follows from the area ratios of the nested shapes. For nested discs and a design whose minimum distance at each level equals the radius of the next disc, every stage holds at least one site in its target. The number of sites, the site law, is then the sum of three terms: the coarsest level; the sites of each level inside the shape found so far, proportional to the area ratio $a_l$ of successive shapes; and a rim term proportional to $\sqrt{a_l}$ (Appendix~\ref{app:formulas}). Eight combinations of ratios were simulated with 800 campaigns each (Fig.~\ref{fig:ratiolaw}). The innermost disc was found in every campaign, and the measured number of sites lay within 0.05 of the law in relative terms, with one rim constant, 0.80, fitted to all eight combinations together. The ratio of measured to predicted sites fell from 1.01 for one and two stages to 0.95 for four. The site law is therefore an empirical cost model: the geometry sets its form, and simulation its rim constant. For an overall area ratio of 256 the search used 682 sites in one stage, 155 in two, 119 in three and 113 in four, against about 11\,200 for a single design at the finest distance. A split of that overall ratio into 4 and 64 cost 242 sites in either order\chk{ratio_law}. Since the cost of a stage is convex in the logarithm of its area ratio, equal ratios minimise the sum, and the cost per unit of logarithmic ratio is lowest near an area ratio of 4 per stage (3.5 to 3.9 for the rim constants of Section~\ref{sec:rim}), a halving of the minimum distance (Appendix~\ref{app:formulas})\chk{optimal_ratio}.
 
 \begin{widefigure}
-\includegraphics[width=0.85\textwidth]{figures/staged_search_ratio_law.png}
-\caption{Staged search for nested discs. (a) Sites measured against the number given by the site law, for eight combinations of area ratios. (b) Sites measured against the number of stages over an overall area ratio of 256. Simulation.\protect\chk{ratio_law}}
+\includegraphics[width=0.9\textwidth]{figures/staged_search_cost.png}
+\caption{Cost of a staged search. (a) Sites measured against the number given by the site law, for eight combinations of area ratios. (b) Sites measured against the number of stages over an overall area ratio of 256. (c) Rim constant along a sine boundary against the period in units of the minimum distance of the level, for level ratios 2 and $\sqrt{2}$; dashes mark the band width $1.27$ at a level times the share of new sites at a level. (d) Share of the sites of the finest level that is measured, against the length of the boundary, amplitude 0.1. Simulation.\protect\chk{ratio_law}\protect\chk{rim_sine}}
 \label{fig:ratiolaw}
 \end{widefigure}
 
 \subsection{The rim}
 \label{sec:rim}
 
-A plan for a staged search needs the rim term for boundaries other than a circle. A benchmark with a controlled boundary supplies it: the foreground is the part of a unit square below a sine curve with 1 to 64 periods and an amplitude of 0.05, 0.1 or 0.2, searched on nested designs with a level ratio of 2 or $\sqrt{2}$ over a sixteen-fold range of the minimum distance. Rim sites are the measured sites outside the foreground. Their number at a level, times the minimum distance and divided by the length of the boundary, defines the rim constant (Fig.~\ref{fig:rimsine}). Where one period spans at least eight minimum distances the constant is level, at 0.70 for the ratio 2 and 0.45 for $\sqrt{2}$, with a standard deviation of 0.04 over curves and levels. The two values stand in the ratio 0.64, close to the 0.67 that follows from the share $1 - 1/k^2$ of sites that are new at a level of ratio $k$.
+A plan for a staged search needs the rim term for boundaries other than a circle. A benchmark with a controlled boundary supplies it: the foreground is the part of a unit square below a sine curve with 1 to 64 periods and an amplitude of 0.05, 0.1 or 0.2, searched on nested designs with a level ratio of 2 or $\sqrt{2}$ over a sixteen-fold range of the minimum distance. Rim sites are the measured sites outside the foreground. Their number at a level, times the minimum distance and divided by the length of the boundary, defines the rim constant (Fig.~\ref{fig:ratiolaw}c, d). Where one period spans at least eight minimum distances the constant is level, at 0.70 for the ratio 2 and 0.45 for $\sqrt{2}$, with a standard deviation of 0.04 over curves and levels. The two values stand in the ratio 0.64, close to the 0.67 that follows from the share $1 - 1/k^2$ of sites that are new at a level of ratio $k$.
 
 The constant splits into a geometric part and a share. The sites outside a boundary that have a contact neighbour inside fill an outer band of width $w_{\mathrm{rim}} = 1.27$ to $1.28$ minimum distances, which follows from the mean distance between contact neighbours of the design; of these, the share not measured at a coarser level was taken from the simulation, 0.79 and 0.52 for the two ratios, near the shares 0.75 and 0.50 of sites that are new at a level (supporting information, Section S3). The rim constant is therefore semi-empirical. Written as an area, the rim of level $l$ is the number of new sites in the outer band of width $w_{\mathrm{rim}} = 1.27\,r_l$ around the shape that triggers the level,
 \begin{equation}
@@ -366,12 +366,6 @@ Colony map (Section~\ref{sec:irmap}) & 1.28 & 1.18 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\begin{widefigure}
-\includegraphics[width=0.85\textwidth]{figures/rim_sine_benchmark.png}
-\caption{Rim sites of a staged search along a sine boundary. (a) Sites measured for four periods and amplitude 0.1, level ratio $\sqrt{2}$. (b) Rim constant against the period in units of the minimum distance of the level, for all curves and levels; dashes mark the band width $1.27$ at a level times the share of new sites at a level. (c) Share of the sites of the finest level that is measured, against the length of the boundary, amplitude 0.1. Simulation.\protect\chk{rim_sine}}
-\label{fig:rimsine}
-\end{widefigure}
 
 \subsection{A scan without a hit}
 \label{sec:outside}
