@@ -1,0 +1,24 @@
+{
+ "review": "2026-12-15-figure3-key",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-15-figure3-key",
+ "branch_head": "cd44274aff8a15694838aafc79aa751f5498ae6f",
+ "base_commit": "c4db0e4a2be96ce4d189fa3f55e59fdf98433edc",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-15T09:16:54-0800",
+ "statement": "straggler",
+ "changes": [
+  {
+   "commit": "9b165b6633a71acc42250c11e529dfcade95af2d",
+   "subject": "Figure 3: label under panel a, shorter title and a key for lines in panel b",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "92b8c2ac85b185729e342e3d307921956fa3c6e4",
+   "why": null,
+   "numbers_confirmed": null
+  }
+ ],
+ "receipts": [],
+ "problems": []
+}

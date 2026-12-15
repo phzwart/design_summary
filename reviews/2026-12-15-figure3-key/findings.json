@@ -1,0 +1,10 @@
+[
+ {
+  "id": "F1",
+  "file": "jsr-paper/figures/detection_size_shape.png",
+  "finding": "Review 2026-12-15-figure3 took 1 of 2 changes; the label under panel a, the shorter title and the key in panel b stayed 'not decided', so main does not have the approved Figure 3.",
+  "suggestion": "Take this one change.",
+  "status": "done",
+  "commits": []
+ }
+]
