@@ -12,3 +12,7 @@ Redrew all figures with one style file and one script at final width (88 and 180
 "fig 1 last column looks unbalanced"
 ### 23:05 agent
 Panels b and c now share one column: b square with its top on the grid top, c the same width with its axis bottom on the grid bottom, letters aligned.
+### 22:58 author
+"fig 3 a and b need to be sized to equal height"
+### 23:10 agent
+Figure 3 panels placed by hand: (a) square with the axis height of (b), common baseline; title of (b) on two lines to keep one column.
