@@ -1,0 +1,79 @@
+{
+ "review": "2026-12-14-introduction",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-14-introduction",
+ "branch_head": "649099d850dcb316191c37e82ffc423a1a9b6a81",
+ "base_commit": "9185194a485c9a1c830f68556aae011edf2861fd",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-14T21:00:56-0800",
+ "statement": "shorter intro as requested",
+ "changes": [
+  {
+   "commit": "e3efc97a9a9f002c0c2e0e1b68e358c0b6a4c3e1",
+   "subject": "Rewrite the Introduction around the need for numbers before the first measurement",
+   "finding": "F1",
+   "author_decision_in_session": "proposed only",
+   "decision": "taken",
+   "landed_as": "3d2e53e9dff14a85a797e3afc19d6b16f8a43e8c",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "0423b581b93910f8a15abce7307d776031943471",
+   "subject": "Review folder: close meta",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "edffdacb9281444b73222344f12db0d930876d7d",
+   "why": null,
+   "numbers_confirmed": null
+  }
+ ],
+ "receipts": [
+  {
+   "id": "R1",
+   "kind": "paper",
+   "status": "found",
+   "line": 70,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R2",
+   "kind": "paper",
+   "status": "found",
+   "line": 74,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R3",
+   "kind": "paper",
+   "status": "found",
+   "line": 76,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R4",
+   "kind": "paper",
+   "status": "found",
+   "line": 80,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R5",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R6",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  }
+ ],
+ "problems": []
+}

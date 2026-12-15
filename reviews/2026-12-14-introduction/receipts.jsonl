@@ -1,0 +1,6 @@
+{"id": "R1", "kind": "paper", "file": "jsr-paper/main.tex", "line": 70, "commit": "9185194a485c9a1c830f68556aae011edf2861fd", "quote": "time and dose grow with the number of sites; On a regular raster"}
+{"id": "R2", "kind": "paper", "file": "jsr-paper/main.tex", "line": 74, "commit": "9185194a485c9a1c830f68556aae011edf2861fd", "quote": "many of them steered by statistical models or by agents built on super intelligence"}
+{"id": "R3", "kind": "paper", "file": "jsr-paper/main.tex", "line": 76, "commit": "9185194a485c9a1c830f68556aae011edf2861fd", "quote": "The effect of this geometry can be stated in numbers. In its simplest form the calculation takes one line."}
+{"id": "R4", "kind": "paper", "file": "jsr-paper/main.tex", "line": 80, "commit": "9185194a485c9a1c830f68556aae011edf2861fd", "quote": "A plan for a beamline campaign would otherwise gather these results field by field."}
+{"id": "R5", "kind": "computation", "what": "citations and length of the Introduction before and after", "how": "regex over \\cite{} keys in the replaced text; word count", "result": "31 keys before and after, none dropped or added; 1213 -> 706 words"}
+{"id": "R6", "kind": "computation", "what": "compile and trace", "how": "latexmk -pdf main.tex; python jsr-paper/trace/trace_numbers.py", "result": "44 pages, 0 errors, 0 undefined; 483 numbers, 0 failed"}
