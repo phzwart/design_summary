@@ -386,7 +386,7 @@ def sizeshape():
            bbox=dict(fc="white", ec="none", pad=0.3))
     a.text(5.4, 6.9, "streak", color=ps.CAT["vermillion"], ha="right", va="center", fontsize=7, bbox=dict(fc="white", ec="none", pad=0.3))
     a.set_xlim(0, 9); a.set_ylim(0, 9); a.set_aspect("equal"); ps.frame_box(a)
-    a.set_title("Equal area")
+    a.text(0.5, -0.04, "objects of equal area", transform=a.transAxes, ha="center", va="top")
     col = {"disc": ps.CAT["blue"], "spaghetti": ps.CAT["vermillion"]}; lab = {"disc": "blob", "spaghetti": "streak"}
     mk = {"disc": "o", "spaghetti": "s"}
     for fam in ("disc", "spaghetti"):
@@ -399,10 +399,14 @@ def sizeshape():
     b.axhline(0.9, color=ps.GREY, lw=0.6, ls="--"); b.text(0.11, 0.92, "90 %", fontsize=7, color=ps.GREY, va="bottom")
     b.set_xscale("log"); b.set_xlim(0.1, 20); b.set_ylim(0, 1.03); log_ticks(b, "x", [0.1, 1, 10], ["0.1", "1", "10"])
     b.set_xlabel("area of the feature, in $r_\\mathrm{P}^2$"); b.set_ylabel("chance of being found")
-    b.legend(loc="center right", handletextpad=0.2)
-    b.set_title("A streak needs nearly twice the area", x=-0.33)
+    # colours name blob and streak as in (a); the key says what symbols and lines are
+    hl = [plt.Line2D([], [], ls="", marker="o", ms=2.6, mfc="white", mec=ps.GREY, mew=0.7, label="simulation"),
+          plt.Line2D([], [], color=ps.GREY, lw=1.0, label="binomial")]
+    b.legend(handles=hl, loc="lower right", bbox_to_anchor=(1.03, 0.1), handletextpad=0.3, handlelength=1.2, labelspacing=0.2,
+             frameon=True, facecolor="white", edgecolor="none", framealpha=1.0, borderpad=0.2)
+    b.set_title("A streak needs more area")
     ytop = (B0 + AH) / H + 0.035                     # both letters on one line, level with the titles
-    for ax_, s_, x_ in ((a, "a", a.get_position().x0 - 0.012), (b, "b", b.get_position().x0 - 0.33 * b.get_position().width - 0.012)):
+    for ax_, s_, x_ in ((a, "a", a.get_position().x0 - 0.012), (b, "b", b.get_position().x0 - 0.012)):
         fig.text(x_, ytop, s_, fontsize=9, fontweight="bold", ha="right", va="bottom")
     fig.savefig("detection_size_shape.png")
     return fig
