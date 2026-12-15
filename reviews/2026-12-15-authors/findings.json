@@ -1,0 +1,10 @@
+[
+ {
+  "id": "F1",
+  "file": "jsr-paper/main.tex",
+  "finding": "Author list to grow from one to five authors.",
+  "suggestion": "Add Ta\u015f Baas, Holman, Webb and Richardson with affiliations; make the singular-author statements plural.",
+  "status": "done",
+  "commits": []
+ }
+]
