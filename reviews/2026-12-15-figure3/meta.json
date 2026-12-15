@@ -1,0 +1,8 @@
+{
+ "id": "2026-12-15-figure3",
+ "base_commit": "eeb28d4029a8d7acabb0839f58452c87d297c4e8",
+ "agent": "claude-opus-5-5 via Claude (cloud session)",
+ "started": "2026-12-15T09:07:00-08:00",
+ "scope": "the two Figure 3 changes that main did not take from review/2026-12-15-figure-edits",
+ "compiled": "figure only; paper sources unchanged"
+}
