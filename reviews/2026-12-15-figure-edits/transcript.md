@@ -14,3 +14,11 @@ Figure 3: "objects of equal area" under panel a; b titled "A streak needs more a
 "figure 5c: only say minimum distance, or rp if that is a better value. let me know what you think"
 ### 09:15 agent
 Chose r_P: the paper defines it as the minimum distance of a Poisson-disk design, each level is one, and Figures 2 and 3 already use r_P units. Axis now "period of the edge, in r_P"; caption names r_P as the minimum distance of the level.
+### 08:56 author
+"what do we plot actually?"
+### 08:57 agent
+Explained panel 5c from the sine benchmark: x = 1/(f r_l), y = rim sites x r_l / boundary length, dashes = rho(1 - 1/k^2). Flagged that the caption misdescribed the dashes.
+### 08:57 author
+"yes"
+### 09:20 agent
+Caption corrected; trace 482 numbers, 0 failed; build clean.

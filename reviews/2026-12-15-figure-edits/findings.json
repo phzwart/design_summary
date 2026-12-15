@@ -22,5 +22,13 @@
   "suggestion": "Say only minimum distance, or r_P.",
   "status": "done",
   "commits": []
+ },
+ {
+  "id": "F4",
+  "file": "jsr-paper/main.tex",
+  "finding": "The Figure 5 caption says the dashes in panel c mark the band width 1.27 times the share of new sites; the dashes are rho s, a band one minimum distance wide (rim_expected = RHO * (1 - 1/k^2) in the sine benchmark).",
+  "suggestion": "Say that the dashes mark rho s and that the points level off near 1.27 times this value.",
+  "status": "done",
+  "commits": []
  }
 ]
