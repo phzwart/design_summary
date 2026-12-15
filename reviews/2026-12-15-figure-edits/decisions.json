@@ -1,0 +1,104 @@
+{
+ "review": "2026-12-15-figure-edits",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-15-figure-edits",
+ "branch_head": "f6f9fe8fee24ca7914fc695d9c9a818ebbb9ca9a",
+ "base_commit": "f35d4e6629b7be46c4ba48e85d53418d9939247c",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-15T09:06:30-0800",
+ "statement": "figure edits, all looks good",
+ "changes": [
+  {
+   "commit": "13e44d01c0edf4b49f52ddcb56e3b6de860bb3db",
+   "subject": "Figure 1: align panels b and c in one column with the grid",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "934e4195adbf60ce723fdad5d22317cf94e541cc",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "e8aa215402ae3dcb78c5ca6dc2cd787d3f15763f",
+   "subject": "Figure 3: panels a and b at equal height",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "3b649af11945db08891049bc6ffe0727bc8c0504",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "31a239f256274bacd934ac452b05bf6c7bd22cd9",
+   "subject": "Figure 1: right column moved left, panel b enlarged",
+   "finding": "F1",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "ed258d8c3f099df1383783172b490866c64a9c03",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "fe48068ef8c91c5dc7d2ac67dd2cbc4a49e75f3e",
+   "subject": "Figure 3: letters on one line, one-line titles, panels of equal height",
+   "finding": "F2",
+   "author_decision_in_session": "agreed in session",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "6c9c41f70ac2cd1b3331c4ac73e1b8c4e713e289",
+   "subject": "Figure 3: label under panel a, shorter title and a key for lines in panel b",
+   "finding": "F2",
+   "author_decision_in_session": "agreed in session",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "d27f5615ac818e666e4fa0d61964b985a0d6e7a7",
+   "subject": "Figure 5c: period of the edge in units of r_P",
+   "finding": "F3",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "6c2d9bd1312e7f5ace4b0b8389824418334348da",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "4e506cb87600f69e308dec0437576202cb1b200e",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "47930e25234717a3e7d45bf3c10a70add5f04a3c",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "78931b7854e498c1e137f8d9271b075fe2a2c83b",
+   "subject": "Figure 5 caption: say what the dashes in panel c mark",
+   "finding": "F4",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "3b122dd97d7e7d2f9870943a23e006920d9f626e",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "6b1f145c780ba65351091ca4f0d231445fc864ff",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "b8d05ffffc186d0a33fa02a6bdb69c3bdfd64bf4",
+   "why": null,
+   "numbers_confirmed": null
+  }
+ ],
+ "receipts": [],
+ "problems": []
+}

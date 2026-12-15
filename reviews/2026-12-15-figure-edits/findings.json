@@ -1,0 +1,34 @@
+[
+ {
+  "id": "F1",
+  "file": "jsr-paper/figures/design_overview.png",
+  "finding": "The right column of Figure 1 sits too far right and leaves a gap between panels b and c.",
+  "suggestion": "Move the column left and enlarge panel b to close the gap.",
+  "status": "done",
+  "commits": []
+ },
+ {
+  "id": "F2",
+  "file": "jsr-paper/figures/detection_size_shape.png",
+  "finding": "Panels a and b of Figure 3 differ in height.",
+  "suggestion": "Size them to equal height.",
+  "status": "done",
+  "commits": []
+ },
+ {
+  "id": "F3",
+  "file": "jsr-paper/figures/staged_search_cost.png",
+  "finding": "The axis of Figure 5c reads 'period / minimum distance'.",
+  "suggestion": "Say only minimum distance, or r_P.",
+  "status": "done",
+  "commits": []
+ },
+ {
+  "id": "F4",
+  "file": "jsr-paper/main.tex",
+  "finding": "The Figure 5 caption says the dashes in panel c mark the band width 1.27 times the share of new sites; the dashes are rho s, a band one minimum distance wide (rim_expected = RHO * (1 - 1/k^2) in the sine benchmark).",
+  "suggestion": "Say that the dashes mark rho s and that the points level off near 1.27 times this value.",
+  "status": "done",
+  "commits": []
+ }
+]
