@@ -1,0 +1,33 @@
+[
+ {
+  "id": "F1",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:90",
+  "quote": "A design is a set of $N$ sites at density $\\lambda$",
+  "finding": "Symbols are defined across Methods, Results and the appendix, some far from where they are used (s, kappa, r_eff, the time terms); a reader has no single place to look them up.",
+  "suggestion": "Table 1 at the head of Methods with every symbol and its meaning, grouped by stage of a campaign.",
+  "status": "edited",
+  "commits": [
+   "5a78a57fcf9f1205485b6c8da9efbc7e084ad84d"
+  ],
+  "receipts": [
+   "R1",
+   "R2",
+   "R3",
+   "R4"
+  ]
+ },
+ {
+  "id": "F2",
+  "severity": "note",
+  "where": "jsr-paper/main.tex:295",
+  "quote": "with $r_l$ the minimum distance of the level, $s$ the share above",
+  "finding": "'s the share above' is terse where s is defined; the table spells it out as the share of band sites not measured at a coarser level, from the paragraph before.",
+  "suggestion": "Consider the same wording in the sentence itself.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R2"
+  ]
+ }
+]
