@@ -2,3 +2,5 @@
 {"id": "R2", "kind": "paper", "file": "jsr-paper/main.tex", "line": 295, "commit": "4a4593e28d3142b16ff66daf05e1be7c81339caa", "quote": "with $r_l$ the minimum distance of the level, $s$ the share above"}
 {"id": "R3", "kind": "paper", "file": "jsr-paper/main.tex", "line": 351, "commit": "4a4593e28d3142b16ff66daf05e1be7c81339caa", "quote": "an effective spacing $r_{\\mathrm{eff}} = (\\rho/\\lambda)^{1/2}$"}
 {"id": "R4", "kind": "computation", "what": "compile and trace", "how": "latexmk -pdf main.tex; python jsr-paper/trace/trace_numbers.py", "result": "18 pages, 0 errors, 0 undefined; 483 numbers, 0 failed"}
+{"id": "R5", "kind": "paper", "file": "jsr-paper/main.tex", "line": 349, "commit": "4a4593e28d3142b16ff66daf05e1be7c81339caa", "quote": "gave a similar result (Table~\\ref{tab:maps}; supporting information, Section S5)."}
+{"id": "R6", "kind": "computation", "what": "compile after moving the figures", "how": "latexmk -pdf main.tex; pdflatex supplement.tex x2; trace_numbers.py", "result": "main 19 pages, supplement 13 pages, 0 errors, 0 undefined; colonies Fig. 10, pistachio Fig. 11; 483 numbers, 0 failed"}

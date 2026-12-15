@@ -29,5 +29,21 @@
   "receipts": [
    "R2"
   ]
+ },
+ {
+  "id": "F3",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:349",
+  "quote": "gave a similar result (Table~\\ref{tab:maps}; supporting information, Section S5).",
+  "finding": "The colony and pistachio replays are discussed in the Results but shown only in the supporting information.",
+  "suggestion": "Move both figures to the main text next to the microbialite figure and cite them where the maps are discussed.",
+  "status": "edited",
+  "commits": [
+   "14737d534e161c2b9525d9bf47306a7f0d5e05e1"
+  ],
+  "receipts": [
+   "R5",
+   "R6"
+  ]
  }
 ]

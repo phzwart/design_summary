@@ -1,9 +1,11 @@
 ## Summary
-On request, a table of symbols as Table 1, placed at the head of Methods (Setting and definitions), with one sentence pointing to it. It lists 37 symbols in six groups that follow a campaign, each meaning taken from the place where the paper defines the symbol. Nothing is renamed and no number is added. The paper compiles with latexmk -pdf main.tex (18 pages in the journal layout, table on page 4, 0 errors), and the trace script checks 483 numbers with none failing.
+On request, a table of symbols as Table 1, placed at the head of Methods (Setting and definitions), with one sentence pointing to it. It lists 37 symbols in six groups that follow a campaign, each meaning taken from the place where the paper defines the symbol. Nothing is renamed and no number is added. On a second request the colony and pistachio replay figures move from the supporting information into the main text. The paper compiles with latexmk -pdf main.tex (19 pages in the journal layout with the two figures, table on page 4, 0 errors; supplement 13 pages), and the trace script checks 483 numbers with none failing.
 
 ## Action items
 - [x] `jsr-paper/main.tex:90` **Read Table 1 and accept or reject it.** One commit, 5a78a57.
 - [ ] `jsr-paper/main.tex:295` **Consider spelling out 's the share above' where s is defined.** The table already does: the share of band sites not measured at a coarser level.
+
+- [x] `jsr-paper/main.tex:349` **Colony and pistachio maps as main-text figures.** Moved from the SI and cited in the Results, commit 14737d5.
 
 ## Feedback
 
