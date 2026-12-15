@@ -48,3 +48,7 @@ Carried out the plan on this branch: F1 (coverage radius, script 47), F2 (n_eff,
 On the reviewed Gaussian-process campaigns: "hyperparameters were refit throughout the campaign, at a fixed schedule."
 ### 18:56 agent
 Dropped the microbialite and photoemission readings; the Discussion now states the scheduled refit and what holds between refits. Commit agreed in session (F7). Compiles; trace 483, 0 failed.
+### 18:56 author
+"But during the first stages of the experiment, they were kept fixed after some measurements."
+### 18:57 agent
+Read as: hyperparameters fixed in the first stage, refit on a schedule after. Restored the early-stage observations (spread then gap filling; advantage over random attributed to random clusters), limited to that stage. Commit agreed in session (F7).
