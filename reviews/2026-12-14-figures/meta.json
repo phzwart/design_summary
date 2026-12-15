@@ -1,3 +1,11 @@
-{"paper_id": "6fe8586f29074a0a742291be1903b18ed9414992", "review": "2026-12-14-figures", "branch": "review/2026-12-14-figures",
-  "base_commit": "f9e8c8d8543ddccac533817fbb36d461146c1fdb", "agent": "claude-opus-5-5 via Claude (cloud session)", "author": "Peter Zwart",
-  "started": "2026-12-14T22:02:00-08:00", "ended": "2026-12-14T22:25:00-08:00", "compiled": "not compiled (no paper change)"}
+{
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "review": "2026-12-14-figures",
+ "branch": "review/2026-12-14-figures",
+ "base_commit": "f9e8c8d8543ddccac533817fbb36d461146c1fdb",
+ "agent": "claude-opus-5-5 via Claude (cloud session)",
+ "author": "Peter Zwart",
+ "started": "2026-12-14T22:02:00-08:00",
+ "ended": "2026-12-14T23:30:00-08:00",
+ "compiled": "main 17 pages, supplement 13 pages, 0 errors, 0 undefined; trace 482 numbers, 0 failed"
+}
