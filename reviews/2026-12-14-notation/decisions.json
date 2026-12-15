@@ -1,0 +1,168 @@
+{
+ "review": "2026-12-14-notation",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-14-notation",
+ "branch_head": "49f75446dac8ce4ef8436a5a3569735f53dbc50b",
+ "base_commit": "4a4593e28d3142b16ff66daf05e1be7c81339caa",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-14T21:59:28-0800",
+ "statement": "as requested",
+ "changes": [
+  {
+   "commit": "5a78a57fcf9f1205485b6c8da9efbc7e084ad84d",
+   "subject": "Add Table 1: symbols and their meaning",
+   "finding": "F1",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "3214ac138530f3ae7f0d094f1f43ed530c0b8afc",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "0.72",
+      "context": "tion{Symbols and their meaning.} {lp{0.72\\textwidth}} \\toprule Symbol & Meaning \\"
+     },
+     {
+      "value": "2",
+      "context": "mbol & Meaning \\\\ \\midrule \\multicolumn{2}{l}{\\textit{Domain and design}} \\\\ $d$"
+     },
+     {
+      "value": "0.684",
+      "context": "in units of $\\rP^{-d}$, $\\lambda\\rP^d$; 0.684 in two dimensions \\\\ $g$ & pair correla"
+     },
+     {
+      "value": "2",
+      "context": "ed by a search \\\\ \\midrule \\multicolumn{2}{l}{\\textit{Feature and count}} \\\\ $S$,"
+     },
+     {
+      "value": "2",
+      "context": "xed design $D$ \\\\ \\midrule \\multicolumn{2}{l}{\\textit{Probe and detection}} \\\\ $B"
+     },
+     {
+      "value": "2",
+      "context": "of one feature \\\\ \\midrule \\multicolumn{2}{l}{\\textit{Staged search and rim}} \\\\"
+     },
+     {
+      "value": "1.27",
+      "context": "outside a boundary that holds the rim, 1.27 minimum distances \\\\ $s$ & share of the"
+     },
+     {
+      "value": "2",
+      "context": "r_l$ rim sites \\\\ \\midrule \\multicolumn{2}{l}{\\textit{Scan without a hit}} \\\\ $n$"
+     },
+     {
+      "value": "2",
+      "context": "t P$ of no hit \\\\ \\midrule \\multicolumn{2}{l}{\\textit{Time}} \\\\ $N_{\\mathrm{full}"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "e57219a7ba94ac1d34f74a44250f43a9085458b5",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "aa9bcd3343b171edcdc49ab9c2f3a309812ff3ae",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "14737d534e161c2b9525d9bf47306a7f0d5e05e1",
+   "subject": "Bring the colony and pistachio replays into the main text as figures",
+   "finding": "F3",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "7141ed7e6314f917653b2af01270d53cbe8c37a8",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [
+     {
+      "value": "50",
+      "context": "ed search.} Figure~ shows one of the 50 shifted designs on the pistachio map an"
+     }
+    ],
+    "added": [
+     {
+      "value": "3",
+      "context": "een 3.7 and 4.3 and the recall of level-3 sites between 0.98 and 0.99 . A second"
+     },
+     {
+      "value": "2",
+      "context": "walls. Level 1 holds the tissue; levels 2 and 3 hold the upper 40\\,\\% of the tiss"
+     },
+     {
+      "value": "50",
+      "context": "0 to 10~\\textmu m was shifted at random 50 times, and the staged search measured 0"
+     },
+     {
+      "value": "200",
+      "context": "e map of microbial colonies, one of the 200 designs, with the levels drawn as for t"
+     },
+     {
+      "value": "50",
+      "context": "e pistachio-stem map . Top: one of the 50 shifted designs, with the sites of each"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "49f75446dac8ce4ef8436a5a3569735f53dbc50b",
+   "subject": "Review folder: colony and pistachio figures (F3)",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "604ef41409fd9bcbb64fb77ce09dac33ec16663e",
+   "why": null,
+   "numbers_confirmed": null
+  }
+ ],
+ "receipts": [
+  {
+   "id": "R1",
+   "kind": "paper",
+   "status": "found",
+   "line": 90,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R2",
+   "kind": "paper",
+   "status": "found",
+   "line": 295,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R3",
+   "kind": "paper",
+   "status": "found",
+   "line": 351,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R4",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R5",
+   "kind": "paper",
+   "status": "found",
+   "line": 349,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R6",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  }
+ ],
+ "problems": []
+}
