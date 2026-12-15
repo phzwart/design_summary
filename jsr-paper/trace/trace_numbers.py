@@ -355,7 +355,7 @@ def ratio_law():
         note=f"single design at the finest distance: {t[t.overall_ratio.round() == 256].full_grid_sites.mean():.0f} sites")
     num("242", t.loc["4 then 64", "sites"], note="sites, ratios 4 then 64")
     num("in either order", abs(t.loc["64 then 4", "sites"] - t.loc["4 then 64", "sites"]) < 2, "text", note=f"64 then 4: {t.loc['64 then 4', 'sites']:.0f} sites")
-    num("figures/staged_search_ratio_law.png", (ROOT / "jsr-paper/figures/staged_search_ratio_law.png").exists(), "text", note="figure file present")
+    num("figures/staged_search_cost.png", (ROOT / "jsr-paper/figures/staged_search_cost.png").exists(), "text", note="figure file present")
 
 
 
@@ -575,7 +575,7 @@ def recipe():
     num("always hit", h.loc[1.0] >= 0.9999, "text", note="a disc of radius r_P is always hit (tabulated value %.4f)" % h.loc[1.0])
 
 
-@block("Figure \\ref{M-fig:rimsine} and Section \\ref{M-sec:rim}: rim sites along a sine boundary", "simulations/25_rim_sine_benchmark.py", r"rim_sine_levels\.csv")
+@block("Figure \\ref{M-fig:ratiolaw}c, d and Section \\ref{M-sec:rim}: rim sites along a sine boundary", "simulations/25_rim_sine_benchmark.py", r"rim_sine_levels\.csv")
 def rim_sine():
     g = csv("rim_sine_levels.csv")
     s = csv("rim_sine_summary.csv")
