@@ -87,7 +87,62 @@ Here we summarize these relations for a scanned probe, and test each by simulati
 
 \subsection{Setting and definitions}
 
-A design is a set of $N$ sites at density $\lambda$ in a $d$-dimensional domain, each measured by a probe that stops at the site. Continuous readout along a path, as in a fly scan, samples a different geometry and lies outside the present account. The domain is the sample plane in a scan, or a space of compositions or process conditions in which a site is one mixture and a feature is the region of one phase. A feature, called an inclusion below, is a bounded region $S$ placed uniformly at random and with uniform orientation, independently of the design; for a design that is itself fixed, such as a raster, this uniform placement is the source of randomness in every probability below, and for a random design either source serves. $K$ denotes the number of design sites inside the inclusion, and a hit is the event $K \ge 1$. A share $f$ of the sites is measured, either by including each site independently with probability $f$ or by drawing a fixed number of sites without replacement. In the latter case the miss probability is hypergeometric, and $(1-f)^K$ is an upper approximation. Each measured site inside the inclusion fails to flag it with probability $\eta$, and we write $q = f(1-\eta)$. The hit probability $P_{\mathrm{hit}} = P(K\ge 1)$ is a property of the geometry; the find probability $P_{\mathrm{find}}$ is the probability that at least one measured site inside the inclusion flags it, and the two coincide for $q = 1$. Two moments of the count are used: the mean $\mu = \lambda |S|$ and the pair moment $b_2$, the expected number of pairs of sites inside the inclusion.
+\begin{widetable}
+\centering
+\caption{Symbols and their meaning.}
+\label{tab:symbols}
+\begin{tabular}{lp{0.72\textwidth}}
+\toprule
+Symbol & Meaning \\
+\midrule
+\multicolumn{2}{l}{\textit{Domain and design}} \\
+$d$ & dimension of the domain: the sample plane, or a space of compositions or process conditions \\
+$V$ & volume of the domain \\
+$N$, $\lambda$ & number of sites of a design, and their density $N/V$ \\
+$\rP$ & minimum distance between sites of a Poisson-disk design \\
+$\rho$ & site density in units of $\rP^{-d}$, $\lambda\rP^d$; 0.684 in two dimensions \\
+$g$ & pair correlation of the design \\
+$D_l$, $r_l$, $k$ & level $l$ of a hierarchical design, its minimum distance, and the ratio of minimum distances between levels \\
+$r_{\mathrm{eff}}$ & effective spacing $(\rho/\lambda)^{1/2}$ of the sites measured by a search \\
+\midrule
+\multicolumn{2}{l}{\textit{Feature and count}} \\
+$S$, $|S|$ & inclusion (feature) and its volume \\
+$K$ & number of sites inside $S$; a hit is $K \ge 1$ \\
+$\mu$ & mean of $K$, $\lambda|S|$ \\
+$b_2$, $G$ & expected number of pairs of sites inside $S$, and the mean of $g$ over two random points of $S$, so that $b_2 = \mu^2 G/2$ \\
+$c_D$ & share of the domain covered by the dilated sites of a fixed design $D$ \\
+\midrule
+\multicolumn{2}{l}{\textit{Probe and detection}} \\
+$B$ & footprint of the probe; $S \oplus (-B)$ is the dilated inclusion \\
+$f$ & share of the sites that is measured \\
+$\eta$ & probability that a measured site inside $S$ fails to flag it \\
+$q$ & $f(1-\eta)$; with every site measured, the detection probability of a site inside $S$ \\
+$o$, $\varphi(o)$ & share of the footprint that overlaps $S$, and the graded response; a site detects with probability $q\,\varphi(o)$ \\
+$o_0$, $\beta$ & scale and shape of $\varphi$ \\
+$P_{\mathrm{hit}}$, $P_{\mathrm{find}}$ & probability of a hit, $P(K \ge 1)$, and probability that a measured site flags $S$; equal for $q = 1$ \\
+$p$ & hit (or find) probability of one feature \\
+\midrule
+\multicolumn{2}{l}{\textit{Staged search and rim}} \\
+$t(l)$ & depth that a site must reach to count as a hit at level $l$ \\
+$w_{\mathrm{rim}}$ & width of the band outside a boundary that holds the rim, 1.27 minimum distances \\
+$s$ & share of the band sites not measured at a coarser level \\
+$N_{\mathrm{rim},l}$ & rim sites at level $l$ \\
+$L$, $\kappa$ & length of a boundary, and the rim constant, so that a level spends about $\kappa L/r_l$ rim sites \\
+\midrule
+\multicolumn{2}{l}{\textit{Scan without a hit}} \\
+$n$, $n_{\max}$ & number of features present, and its upper limit after a scan without a hit \\
+$\alpha$, $\alpha_l$ & error budget of that limit, and its share for stage $l$ \\
+$n_{\mathrm{eff}}$ & effective number of independent features, $\ln\hat P/\ln(1-p)$, from the observed chance $\hat P$ of no hit \\
+\midrule
+\multicolumn{2}{l}{\textit{Time}} \\
+$N_{\mathrm{full}}$, $N_{\mathrm{staged}}$ & sites of a full raster and of a staged search \\
+$t_{\mathrm{d}}$, $t_{\mathrm{f}}$, $t_{\mathrm{m}}$, $t_{\mathrm{r}}$ & dwell per site, move between neighbouring raster sites, move between scattered sites, and latency per stage \\
+$n_{\mathrm{s}}$ & number of stages \\
+\bottomrule
+\end{tabular}
+\end{widetable}
+
+Table~\ref{tab:symbols} lists the symbols used throughout. A design is a set of $N$ sites at density $\lambda$ in a $d$-dimensional domain, each measured by a probe that stops at the site. Continuous readout along a path, as in a fly scan, samples a different geometry and lies outside the present account. The domain is the sample plane in a scan, or a space of compositions or process conditions in which a site is one mixture and a feature is the region of one phase. A feature, called an inclusion below, is a bounded region $S$ placed uniformly at random and with uniform orientation, independently of the design; for a design that is itself fixed, such as a raster, this uniform placement is the source of randomness in every probability below, and for a random design either source serves. $K$ denotes the number of design sites inside the inclusion, and a hit is the event $K \ge 1$. A share $f$ of the sites is measured, either by including each site independently with probability $f$ or by drawing a fixed number of sites without replacement. In the latter case the miss probability is hypergeometric, and $(1-f)^K$ is an upper approximation. Each measured site inside the inclusion fails to flag it with probability $\eta$, and we write $q = f(1-\eta)$. The hit probability $P_{\mathrm{hit}} = P(K\ge 1)$ is a property of the geometry; the find probability $P_{\mathrm{find}}$ is the probability that at least one measured site inside the inclusion flags it, and the two coincide for $q = 1$. Two moments of the count are used: the mean $\mu = \lambda |S|$ and the pair moment $b_2$, the expected number of pairs of sites inside the inclusion.
 
 \subsection{Designs}
 
