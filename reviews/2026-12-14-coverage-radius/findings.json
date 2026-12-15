@@ -178,8 +178,8 @@
   "where": "jsr-paper/supplement.tex:129",
   "quote": "All other references in the main text were cited from their bibliographic record or abstract.",
   "finding": "The SI tells referees most references, including those that carry borrowed theorems and novelty, were not read. The 2D four-point bound (r_P/sqrt 2, line 472) has no proof or source.",
-  "suggestion": "Author: read the flagged sources, then remove the reading-status section and the \\nr marks.",
-  "status": "open",
+  "suggestion": "Author: all sources read (18:52). Reading-status section and \\nr marks removed.",
+  "status": "edited",
   "commits": [],
   "receipts": [
    "R12"

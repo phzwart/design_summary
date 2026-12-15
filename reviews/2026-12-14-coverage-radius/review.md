@@ -1,5 +1,5 @@
 ## Summary
-This branch answers the mock review (review/2026-12-14-mock-review) on top of the preflight fixes, following the plan in `plan.md` and the author's decisions in the session. Twenty-four commits change the paper, one finding per commit, seven of them agreed in the session and seventeen proposed only. Two new studies back them: the exact coverage radius of every design family used (script 47) and the effective number of features behind the limit after a scan without a hit (script 48). The paper compiles (46 pages, supplement 15) and the trace script checks 483 numbers with none failing. Open: the author's items (map credits, reading the flagged sources, the Gaussian-process campaign details, a Zenodo DOI), and three computations listed below.
+This branch answers the mock review (review/2026-12-14-mock-review) on top of the preflight fixes, following the plan in `plan.md` and the author's decisions in the session. Twenty-four commits change the paper, one finding per commit, seven of them agreed in the session and seventeen proposed only. Two new studies back them: the exact coverage radius of every design family used (script 47) and the effective number of features behind the limit after a scan without a hit (script 48). The paper compiles (46 pages, supplement 15) and the trace script checks 483 numbers with none failing. Open: the author's items (map credits, the Gaussian-process campaign details, a Zenodo DOI), and three computations listed below.
 
 ## Action items
 - [x] `jsr-paper/main.tex:99` **F1: Coverage radius measured exactly (script 47) and stated in Methods, Section 3.1.1 and planning step 1; no gap filling.** Commits e2939a0, d282277.
@@ -13,7 +13,7 @@ This branch answers the mock review (review/2026-12-14-mock-review) on top of th
 - [x] `jsr-paper/main.tex:350` **F9: Text part only: area ratios set by the quantiles. Replay with thresholds fixed in advance and with noise is open; conformal preprint is the author's call.** Commits 929ef27.
 - [x] `jsr-paper/main.tex:65` **F10: Spot-matched ladder leads the microbialite result and the abstract. Pistachio piece recall stays in Table 3 and the text.** Commits 07b04e2, 4e5b4ec.
 - [ ] `jsr-paper/main.tex:352` **F11: Author: map credits, beamline, colony pixel size.**
-- [ ] `jsr-paper/supplement.tex:129` **F12: Author: read the flagged sources, then remove the reading-status section and the \nr marks.**
+- [x] `jsr-paper/supplement.tex:129` **F12: Author: all sources read (18:52). Reading-status section and \nr marks removed.**
 - [x] `jsr-paper/main.tex:407` **F13: No nested-lattice runs (author, 18:27); aliasing stated as the reason, with three checked citations.** Commits d579507.
 - [x] `jsr-paper/main.tex:300` **F14: Site law called an empirical cost model; stage drift and the per-shape term against the band form reported.** Commits 923d588.
 - [x] `jsr-paper/main.tex:232` **F15: Scope of the standard errors stated. Cluster-robust rerun is open (scripts must record the design of each campaign).** Commits e641472.
@@ -45,4 +45,4 @@ Plan of the session carried out with one adaptation: the paper bounds the number
 Direction as discussed: the text gives the conservative lower bound and drops the product. The bound needs the search to measure every triggering-level site inside a shape once entered; the text states that condition.
 
 ### Not changed
-Uncited .bib entries, the name r_eff (used in Fig. 3c), the Table 3 rows (sub-spot ladder) and the 'reading status' section (author's item).
+Uncited .bib entries, the name r_eff (used in Fig. 3c), and the Table 3 rows (sub-spot ladder).
