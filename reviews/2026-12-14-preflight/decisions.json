@@ -1,0 +1,184 @@
+{
+ "review": "2026-12-14-preflight",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-14-preflight",
+ "branch_head": "2b33a098b95b53645617ce75ab930110c909eb06",
+ "base_commit": "613cee7e7c4d7474e72030a4d8560b29f311ef2d",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-14T20:06:41-0800",
+ "statement": "kept it all, all made sense",
+ "changes": [
+  {
+   "commit": "f77a2df875ab233afe907174fe53119c8618ca1a",
+   "subject": "Close the abstract environment",
+   "finding": "F1",
+   "author_decision_in_session": "proposed only",
+   "decision": "taken",
+   "landed_as": "129c46942f8596a7890721a9be76eb0f7c860399",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "e0aacb79b66a83d310c9e7a3420e964cd53e7e04",
+   "subject": "Restore 0.054 as the matched-binomial error in d = 1",
+   "finding": "F2",
+   "author_decision_in_session": "proposed only",
+   "decision": "taken",
+   "landed_as": "784dd9fe07857c9a101bdab4c6da73ad925fd824",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [
+     {
+      "value": "0.048",
+      "context": "d measured shares its largest error was 0.048, against 0.28 for the Poisson form that"
+     },
+     {
+      "value": "0.048",
+      "context": "ries inside its range, erred by at most 0.048 in two dimensions and by 0.0005 in one,"
+     }
+    ],
+    "added": [
+     {
+      "value": "0.054",
+      "context": "d measured shares its largest error was 0.054, against 0.28 for the Poisson form that"
+     },
+     {
+      "value": "0.054",
+      "context": "errors at 13 radii . Matched binomial & 0.054 & 0.048 & 0.040 & 0.031 & 0.027 & 0.023"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "7f9b758f0f59a8a1f528819805a1f7f585ec2cc3",
+   "subject": "Drop the old cap symbol c from the scope list",
+   "finding": "F3",
+   "author_decision_in_session": "proposed only",
+   "decision": "taken",
+   "landed_as": "2620973f2a8499941b13430e098fd2f6a422d488",
+   "why": null,
+   "numbers_confirmed": null
+  }
+ ],
+ "receipts": [
+  {
+   "id": "R1",
+   "kind": "paper",
+   "status": "found",
+   "line": 66,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R2",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R3",
+   "kind": "paper",
+   "status": "found",
+   "line": 136,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R4",
+   "kind": "paper",
+   "status": "found",
+   "line": 147,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R5",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R6",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R7",
+   "kind": "paper",
+   "status": "found",
+   "line": 65,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R8",
+   "kind": "paper",
+   "status": "found",
+   "line": 437,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R9",
+   "kind": "paper",
+   "status": "found",
+   "line": 197,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R10",
+   "kind": "paper",
+   "status": "found",
+   "line": 352,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R11",
+   "kind": "paper",
+   "status": "found",
+   "line": 103,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R12",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R13",
+   "kind": "paper",
+   "status": "found",
+   "line": 3,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R14",
+   "kind": "paper",
+   "status": "found",
+   "line": 18,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R15",
+   "kind": "paper",
+   "status": "found",
+   "line": 24,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R16",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  }
+ ],
+ "problems": []
+}
