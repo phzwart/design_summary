@@ -347,6 +347,8 @@ def ratio_law():
     num("0.05", (t.ratio_to_law - 1).abs().max(), "le", note="largest relative distance of the measured sites from the law with rim")
     rim = ((t.law_with_rim - t.law_leading) / (2 * np.pi * t.sum_sqrt_ratios)).mean()
     num("0.80", rim, note="rim constant")
+    num("1.01", t.loc[["1 stage", "2 stages"], "ratio_to_law"].mean(), note="measured over predicted sites, one and two stages")
+    num("0.95", t.loc["4 stages", "ratio_to_law"], note="measured over predicted sites, four stages")
     for shown, cfg in (("682", "1 stage"), ("155", "2 stages"), ("119", "3 stages"), ("113", "4 stages")):
         num(shown, t.loc[cfg, "sites"], note=f"sites, {cfg}, overall ratio 256")
     num("11\\,200", abs(t[t.overall_ratio.round() == 256].full_grid_sites.mean() - 11200) < 150, "text",
