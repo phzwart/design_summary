@@ -334,7 +334,7 @@ def figure_hit_curves():
     lo, hi = csv("pfind_approximations_hardcore.csv"), csv("highdim_pfind_approximations.csv")
     src = pd.concat([lo[np.isclose(lo.f, 1.0)][["d", "r", "truth"]], hi[np.isclose(hi.q, 1.0)][["d", "r", "truth"]]]).sort_values(["d", "r"])
     same = len(h) == len(src) and np.allclose(h.hit_probability.values, src.truth.values)
-    num("figures/hit_curves_by_dimension.png", same and h.d.nunique() == 6 and (ROOT / "jsr-paper/figures/hit_curves_by_dimension.png").exists(),
+    num("figures/hit_curves_and_exclusion.png", same and h.d.nunique() == 6 and (ROOT / "jsr-paper/figures/hit_curves_and_exclusion.png").exists(),
         "text", note="six curves; the plotted values equal the simulated hit probabilities of scripts 01 and 04")
 
 @block("Figure \\ref{M-fig:ratiolaw} and Section \\ref{M-sec:ratiolaw}: cost of the staged search against the area ratios", "simulations/21_staged_search_ratio_law.py",
@@ -672,7 +672,7 @@ def absence_neff():
     num("4", o[o.R == 0.5].n_max_upper95.max(), "int", note="chains and patches, R = 0.5")
 
 
-@block("Figure \\ref{M-fig:exclusion} and Section \\ref{M-sec:outside}: upper limits after a null scan", "simulations/19_null_scan_exclusion.py",
+@block("Figure \\ref{M-fig:curves}b and Section \\ref{M-sec:outside}: upper limits after a null scan", "simulations/19_null_scan_exclusion.py",
        r"null_scan_exclusion\.csv")
 def null_scan_exclusion():
     h = csv("hit_curves_by_dimension.csv")
@@ -684,9 +684,9 @@ def null_scan_exclusion():
     num("3.0", -np.log(0.05), note="-ln(0.05), the limit on the covered share times N")
     num("3.00", -np.log(0.05), note="-ln(0.05), to two decimals, in the appendix derivation")
     stored = csv("null_scan_exclusion.csv").set_index("radius")
-    num("figures/null_scan_exclusion.png", all(stored.n_upper_95.loc[r] == up(r) for r in h.index)
-        and (ROOT / "jsr-paper/figures/null_scan_exclusion.png").exists(), "text",
-        note="the plotted limits equal the recomputation from the hit probabilities of Fig. 2")
+    num("figures/hit_curves_and_exclusion.png", all(stored.n_upper_95.loc[r] == up(r) for r in h.index)
+        and (ROOT / "jsr-paper/figures/hit_curves_and_exclusion.png").exists(), "text",
+        note="the plotted limits (Fig. 2b) equal the recomputation from the hit probabilities of Fig. 2a")
 
 @block("Figure \\ref{M-fig:free}a: bound for sites placed at any distance, sampled positions", "simulations/20_free_sampler_bound_and_levels.py",
        r"free_sampler_bound\.csv")
