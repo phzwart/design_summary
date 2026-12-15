@@ -1,0 +1,967 @@
+{
+ "review": "2026-12-14-coverage-radius",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-14-coverage-radius",
+ "branch_head": "082d8d1cf82052c4be64f34854306d4ef09c8c88",
+ "base_commit": "2b33a098b95b53645617ce75ab930110c909eb06",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-14T20:18:30-0800",
+ "statement": "kept it all, all made sense",
+ "changes": [
+  {
+   "commit": "8d85213724e458e16ec65ded6c88e3db92784add",
+   "subject": "Review folder: meta and transcript",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "f77a2df875ab233afe907174fe53119c8618ca1a",
+   "subject": "Close the abstract environment",
+   "finding": "F1",
+   "author_decision_in_session": "proposed only",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "e0aacb79b66a83d310c9e7a3420e964cd53e7e04",
+   "subject": "Restore 0.054 as the matched-binomial error in d = 1",
+   "finding": "F2",
+   "author_decision_in_session": "proposed only",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "7f9b758f0f59a8a1f528819805a1f7f585ec2cc3",
+   "subject": "Drop the old cap symbol c from the scope list",
+   "finding": "F3",
+   "author_decision_in_session": "proposed only",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "2b33a098b95b53645617ce75ab930110c909eb06",
+   "subject": "Review folder: findings, receipts and review",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "d282277ea8858d1be2a13116938b8c51736bdc10",
+   "subject": "Coverage radius: measurement script, review folder with decisions and follow-ups",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "a60462038a69b0dc8696c9f4fa9c43c4ca87ef78",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "6dc199e223af1c821e5a5dda7f3975c823b9f7e6",
+   "subject": "Write (1-c_D)^n for the no-hit chance given a design, and correct the second-order excess",
+   "finding": "F6 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "4140071ca155b16c2f756c7acc5683f2b79be779",
+   "subject": "Remove a doubled word in the abstract",
+   "finding": "F24 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "taken",
+   "landed_as": "271905140f67c3f2d02413e8497a54010c289a91",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "bcd0ebf39ad2479b8cdd2c6b2c301c2d5ab2eb69",
+   "subject": "Correct the article before 'outer level'",
+   "finding": "F24 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "taken",
+   "landed_as": "2d5dd5a08872f6a8e805c10d730afc3b997a4bda",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "1812e07a2b1015ed54f615beb8acf893d4cd26cd",
+   "subject": "Set the journal code to J. Appl. Cryst.",
+   "finding": "F24 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "taken",
+   "landed_as": "c480f27393aafe94d398a818677f819bd0748e00",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "6fb93c42a2a80b538eaaf0d3c806b6b0283864de",
+   "subject": "Align the Conclusions with the Results on the saving of a staged search",
+   "finding": "F16 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "taken",
+   "landed_as": "afa102e4b42f9e08afbcf9d28889c70a6eabff4f",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "63add84d25ffa60a05d528c56c60cc732ffbd7b3",
+   "subject": "State that continuous readout along a path (fly scans) is out of scope",
+   "finding": "F8 (mock review)",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "a1c98aa8908eca8c0123578f0d4d1291c2ddc651",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "e1df0c52816f73b8e13b292b3b4e9775e58467bd",
+   "subject": "Say what the convex order proves; report the binomial comparison as empirical",
+   "finding": "F5 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "07b04e2ab7879cb8a8aa16a4ee92fa477cd39bbb",
+   "subject": "Lead the microbialite replay with the ladder matched to the infrared spot",
+   "finding": "F10 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "taken",
+   "landed_as": "d52d60159c87ad15f3ff74460d244589b1e91a0a",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "923d588a13d61d00745745b5000e471a13eccfbf",
+   "subject": "Call the site law an empirical cost model; give the per-shape rim term against the band form",
+   "finding": "F14 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "taken",
+   "landed_as": "dc3bf7244bd39f091d7f9ddc5f59d798011457b7",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "1.01",
+      "context": "f measured to predicted sites fell from 1.01 for one and two stages to 0.95 for four"
+     },
+     {
+      "value": "0.95",
+      "context": "ell from 1.01 for one and two stages to 0.95 for four. The site law is therefore an"
+     },
+     {
+      "value": "3.5",
+      "context": "west near an area ratio of 4 per stage (3.5 to 3.9 for the rim constants of Section"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "d579507bed0ec97927e3e97cffd2bc7d50a83dd7",
+   "subject": "State aliasing as the reason for Poisson-disk designs, with checked citations",
+   "finding": "F13 (mock review)",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "4fca65288a01a04458009fdc5b5ecccc75100225",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "19",
+      "context": "through stochastic sampling}}, volume={19}, DOI={10.1145/325165.325182}, number={"
+     },
+     {
+      "value": "10.1145",
+      "context": "tochastic sampling}}, volume={19}, DOI={10.1145/325165.325182}, number={3}, journal={AC"
+     },
+     {
+      "value": "325165.325182",
+      "context": "c sampling}}, volume={19}, DOI={10.1145/325165.325182}, number={3}, journal={ACM SIGGRAPH Com"
+     },
+     {
+      "value": "3",
+      "context": "}, DOI={10.1145/325165.325182}, number={3}, journal={ACM SIGGRAPH Computer Graphi"
+     },
+     {
+      "value": "1985",
+      "context": "rk A. Z. and Wold, Erling Henry}, year={1985}, pages={69--78} } @article{cook1986,"
+     },
+     {
+      "value": "69",
+      "context": "old, Erling Henry}, year={1985}, pages={69--78} } @article{cook1986, title={{Stoc"
+     },
+     {
+      "value": "78",
+      "context": "Erling Henry}, year={1985}, pages={69--78} } @article{cook1986, title={{Stochast"
+     },
+     {
+      "value": "5",
+      "context": "ampling in computer graphics}}, volume={5}, DOI={10.1145/7529.8927}, number={1},"
+     },
+     {
+      "value": "10.1145",
+      "context": "n computer graphics}}, volume={5}, DOI={10.1145/7529.8927}, number={1}, journal={ACM Tr"
+     },
+     {
+      "value": "7529.8927",
+      "context": "er graphics}}, volume={5}, DOI={10.1145/7529.8927}, number={1}, journal={ACM Transactions"
+     },
+     {
+      "value": "1",
+      "context": "e={5}, DOI={10.1145/7529.8927}, number={1}, journal={ACM Transactions on Graphics"
+     },
+     {
+      "value": "1986",
+      "context": "={ACM}, author={Cook, Robert L.}, year={1986}, pages={51--72} } @article{thibault20"
+     },
+     {
+      "value": "51",
+      "context": "={Cook, Robert L.}, year={1986}, pages={51--72} } @article{thibault2009, title={{"
+     },
+     {
+      "value": "72",
+      "context": "ok, Robert L.}, year={1986}, pages={51--72} } @article{thibault2009, title={{Prob"
+     },
+     {
+      "value": "109",
+      "context": "coherent diffractive imaging}}, volume={109}, DOI={10.1016/j.ultramic.2008.12.011},"
+     },
+     {
+      "value": "10.1016",
+      "context": "ffractive imaging}}, volume={109}, DOI={10.1016/j.ultramic.2008.12.011}, number={4}, jo"
+     },
+     {
+      "value": "4",
+      "context": "0.1016/j.ultramic.2008.12.011}, number={4}, journal={Ultramicroscopy}, publisher="
+     },
+     {
+      "value": "2009",
+      "context": "el, Andreas and Pfeiffer, Franz}, year={2009}, pages={338--343} }"
+     },
+     {
+      "value": "338",
+      "context": "d Pfeiffer, Franz}, year={2009}, pages={338--343} }"
+     },
+     {
+      "value": "343",
+      "context": "iffer, Franz}, year={2009}, pages={338--343} }"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "d4026cde9d74d2b8a5808eef051f6c3269a2930e",
+   "subject": "Narrow the reading of published Gaussian-process campaigns",
+   "finding": "F7 (mock review)",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "9f3184fa08ed1fde2242332a9bb314982fa1dd41",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [
+     {
+      "value": "500",
+      "context": "on, and the difference faded once about 500 points had been placed, where the densi"
+     }
+    ],
+    "added": []
+   }
+  },
+  {
+   "commit": "45455a4f38c608d2ff29a38788a5fac0661073d1",
+   "subject": "One meaning per symbol: define P_hit, write S(k) for the point-pattern structure factor, tie the cap to q",
+   "finding": "F19 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "taken",
+   "landed_as": "b9d3be569024911f2c0250a010aaf17e067c27ed",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "b2817f089024f7328530449aa831e86cb9221207",
+   "subject": "Replace the product bound for capped detection by the union bound",
+   "finding": "F3 (mock review)",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "47fef6c57bc34b9c8e7a549681a03be98e1108f7",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "27147de69afcd9c8e3c9cd87f727c8424118ed39",
+   "subject": "One absence statement per staged campaign, by the union bound over stages",
+   "finding": "F4 (mock review)",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "e493e58f0ae4605865c0c525cead71dde78bd239",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "938265eafde229de602990319ddbade0a8b8cf95",
+   "subject": "Compose per-level targets in the planning procedure; redo the nested worked case",
+   "finding": "F21 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "taken",
+   "landed_as": "604e002d39a4e16e59f541c955b0dc3a22dadbab",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "0.93",
+      "context": "ites, finds the grains with probability 0.93, and refinement inside the grains found"
+     },
+     {
+      "value": "0.93",
+      "context": "taking 0.32 and 0.42 of the sites . At 0.93 for the grains and 0.93 for the inclusi"
+     },
+     {
+      "value": "0.93",
+      "context": "the sites . At 0.93 for the grains and 0.93 for the inclusions inside them, an incl"
+     },
+     {
+      "value": "0.87",
+      "context": "an inclusion is found with probability 0.87, below the target of 0.9; a minimum dis"
+     },
+     {
+      "value": "0.9",
+      "context": "h probability 0.87, below the target of 0.9; a minimum distance at which the dilate"
+     },
+     {
+      "value": "0.8",
+      "context": "istance at which the dilated radius is $0.8\\,\\rP$, at both levels, gives 0.965 per"
+     },
+     {
+      "value": "0.965",
+      "context": "us is $0.8\\,\\rP$, at both levels, gives 0.965 per level and 0.93 overall, for about 1"
+     },
+     {
+      "value": "14",
+      "context": "5 per level and 0.93 overall, for about 14\\,\\% more sites at each level ."
+     }
+    ]
+   }
+  },
+  {
+   "commit": "e641472f52a401554fdb3c917b59f2e7b6591b54",
+   "subject": "Say what the standard errors cover",
+   "finding": "F15 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "929ef27e02a4deddae2273fb5a456e2f6945292e",
+   "subject": "Say that the area ratios of the replayed levels follow from the chosen quantiles",
+   "finding": "F9 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "taken",
+   "landed_as": "be60e47be176263e67f9d55f694e128f089c7e43",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "4e5b4ececa5c08933d30d3da596be3c8b6540dda",
+   "subject": "Rewrite the abstract and synopsis around the descriptive message",
+   "finding": "F17, F10 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "taken",
+   "landed_as": "86a3b5144ccae2b022326576b3e09ac7a39e3f98",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [
+     {
+      "value": "0.577",
+      "context": "designs this probability is exact up to 0.577 of the minimum site distance in two or"
+     },
+     {
+      "value": "0.048",
+      "context": "lows a two-moment binomial form, within 0.048, beyond. Its boundary sets the cost of"
+     },
+     {
+      "value": "95",
+      "context": "3/p$ features of hit probability $p$ at 95\\,\\% confidence. Together these give a p"
+     },
+     {
+      "value": "0.99",
+      "context": "ry pixel known, a staged search reached 0.99 of the sites in the innermost level wit"
+     }
+    ],
+    "added": [
+     {
+      "value": "0.96",
+      "context": "he sites of the full raster and reached 0.96 of the innermost level. Acquisition by"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "c6c0828421e65558e534fae66cedad7c6252458f",
+   "subject": "Keep findings in Results: new symbol for stages, forward pointer in the Introduction, extensions marked as conjecture",
+   "finding": "F18 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "a05f86da691ec52cc1f1c63bb02c29e8fff8e4d5",
+   "subject": "Fix the bibliography entries flagged by the editor",
+   "finding": "F23 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "taken",
+   "landed_as": "67507b1d4bd3d27a134a3ae0f82848e797a816b5",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "9ba8395310829d9e0907383a3e3a76a45a6fdbee",
+   "subject": "Cite the grid-search prior art already in the bibliography",
+   "finding": "F25 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "a19c4fe8ab1f056f84b010e6dc3656caa5090eb1",
+   "subject": "Measure the effective number of features behind the limit after a scan without a hit",
+   "finding": "F2 (mock review)",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "ae50589cf1a536e18b509d6b74c285279c7c0972",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "95",
+      "context": "us in units of $\\rP$ alone (Fig.~ ). At 95\\,\\% confidence a null scan leaves at mo"
+     },
+     {
+      "value": "20",
+      "context": "% confidence a null scan leaves at most 20 discs of radius $0.25\\,\\rP$ and at most"
+     },
+     {
+      "value": "3",
+      "context": "discs of radius $0.25\\,\\rP$ and at most 3 of radius $0.5\\,\\rP$, and from $0.8\\,\\r"
+     },
+     {
+      "value": "0.5",
+      "context": "us $0.25\\,\\rP$ and at most 3 of radius $0.5\\,\\rP$, and from $0.8\\,\\rP$ upward, wher"
+     },
+     {
+      "value": "0.99",
+      "context": "dent positions $n_{\\mathrm{eff}}/n$ was 0.99 to 1.00 at the limit, and the limits at"
+     },
+     {
+      "value": "1.00",
+      "context": "itions $n_{\\mathrm{eff}}/n$ was 0.99 to 1.00 at the limit, and the limits at the upp"
+     },
+     {
+      "value": "14",
+      "context": "bound of a bootstrap over designs were 14, 7 and 3 for radii of 0.3, 0.4 and 0.5"
+     },
+     {
+      "value": "7",
+      "context": "nd of a bootstrap over designs were 14, 7 and 3 for radii of 0.3, 0.4 and 0.5 $\\r"
+     },
+     {
+      "value": "3",
+      "context": "a bootstrap over designs were 14, 7 and 3 for radii of 0.3, 0.4 and 0.5 $\\rP$, ag"
+     },
+     {
+      "value": "0.3",
+      "context": "r designs were 14, 7 and 3 for radii of 0.3, 0.4 and 0.5 $\\rP$, against 13, 7 and 3"
+     },
+     {
+      "value": "0.4",
+      "context": "igns were 14, 7 and 3 for radii of 0.3, 0.4 and 0.5 $\\rP$, against 13, 7 and 3 from"
+     },
+     {
+      "value": "13",
+      "context": "adii of 0.3, 0.4 and 0.5 $\\rP$, against 13, 7 and 3 from $(1-p)^n$. For chains and"
+     },
+     {
+      "value": "7",
+      "context": "of 0.3, 0.4 and 0.5 $\\rP$, against 13, 7 and 3 from $(1-p)^n$. For chains and pa"
+     },
+     {
+      "value": "0.86",
+      "context": "nd patches $n_{\\mathrm{eff}}/n$ fell to 0.86 to 0.93, and the limits rose to 15 to 1"
+     },
+     {
+      "value": "0.93",
+      "context": "es $n_{\\mathrm{eff}}/n$ fell to 0.86 to 0.93, and the limits rose to 15 to 16, 7 to"
+     },
+     {
+      "value": "15",
+      "context": "to 0.86 to 0.93, and the limits rose to 15 to 16, 7 to 8 and 4. For features that"
+     },
+     {
+      "value": "16",
+      "context": "6 to 0.93, and the limits rose to 15 to 16, 7 to 8 and 4. For features that may cl"
+     },
+     {
+      "value": "7",
+      "context": "0.93, and the limits rose to 15 to 16, 7 to 8 and 4. For features that may clust"
+     },
+     {
+      "value": "8",
+      "context": ", and the limits rose to 15 to 16, 7 to 8 and 4. For features that may cluster, t"
+     },
+     {
+      "value": "4",
+      "context": "the limits rose to 15 to 16, 7 to 8 and 4. For features that may cluster, the lim"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "631b8f7f20e110891f5cc05806cbf06aa719dead",
+   "subject": "Cite SI Section S4 where refinement on a miss keeps the per-level limits",
+   "finding": "F20, F4 (mock review)",
+   "author_decision_in_session": "proposed only",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "d93474e0eb251ab58a79e058cbcd69729917a1c8",
+   "subject": "Regenerate the trace table and Appendix Z map after the edits",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "1d3a7227395c383fd275deb434a0059809ae868d",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [
+     {
+      "value": "3",
+      "context": "number found among several inclusions. 3 values checked by \\texttt{number\\_\\allo"
+     },
+     {
+      "value": "13",
+      "context": "staged search against the area ratios. 13 values checked by \\texttt{ratio\\_\\allow"
+     },
+     {
+      "value": "7",
+      "context": "worked case of the planning procedure. 7 values checked by \\texttt{worked\\_\\allo"
+     }
+    ],
+    "added": [
+     {
+      "value": "6",
+      "context": "number found among several inclusions. 6 values checked by \\texttt{number\\_\\allo"
+     },
+     {
+      "value": "15",
+      "context": "staged search against the area ratios. 15 values checked by \\texttt{ratio\\_\\allow"
+     },
+     {
+      "value": "16",
+      "context": "ve number of features on fixed designs. 16 values checked by \\texttt{absence\\_\\all"
+     },
+     {
+      "value": "48",
+      "context": "uced by \\texttt{simulations/\\allowbreak 48\\_\\allowbreak absence\\_\\allowbreak neff."
+     },
+     {
+      "value": "11",
+      "context": "at the spot size, threshold quantiles). 11 values checked by \\texttt{ir\\_\\allowbre"
+     },
+     {
+      "value": "56",
+      "context": "p_on_hit}{55} \\@namedef{zn@table_retry}{56}"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "e2939a027398b2ea05500cc80f42894e9288d4d7",
+   "subject": "State the measured coverage radius of the designs in place of maximality",
+   "finding": "F1 (mock review)",
+   "author_decision_in_session": "agreed in session",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "a6d4e41d16a4748cc261bfa69fdcf146b4703003",
+   "subject": "Remove the unread-source marks and the reading-status section",
+   "finding": "F12 (mock review)",
+   "author_decision_in_session": "agreed in session",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "93c2dd8c72d2d23226e73c58a03f6615c4f6cbb8",
+   "subject": "Review folder and trace table after removing the unread marks",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "59e87517e46c0526d37ebd3b4ab047021d7dae75",
+   "subject": "Drop the reading of the reviewed Gaussian-process campaigns as fixed-kernel cases",
+   "finding": "F7 (mock review)",
+   "author_decision_in_session": "agreed in session",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "722d69a8786ef1c9e4a4b6762bc65696e5640168",
+   "subject": "Review folder: campaigns refit on a schedule (F7)",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "7045c6567ddb313923654535254f45756a006e6f",
+   "subject": "Restore the early-stage reading of the reviewed campaigns",
+   "finding": "F7 (mock review)",
+   "author_decision_in_session": "agreed in session",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "ac4dcf747a9aff4259c5a150e92e14886f05749c",
+   "subject": "Review folder: fixed first stage of the reviewed campaigns (F7)",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "3ed01b6e90b75e78805e4acdcd4f46b1810dc21c",
+   "subject": "State how gpCAM fits length scales; keep the campaign reading to two sentences",
+   "finding": "F7 (mock review)",
+   "author_decision_in_session": "agreed in session",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "c99d6360728a3ed495f6591c8bec9ee0fd54d841",
+   "subject": "Review folder: gpCAM length-scale fitting (F7)",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "f4884bcecc9a3c143b6c80b73056459c6f44dfd5",
+   "subject": "Keep the campaign reading to the early stage, without hyperparameter details",
+   "finding": "F7 (mock review)",
+   "author_decision_in_session": "agreed in session",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "082d8d1cf82052c4be64f34854306d4ef09c8c88",
+   "subject": "Review folder: early-stage sentence only (F7)",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  }
+ ],
+ "receipts": [
+  {
+   "id": "R1",
+   "kind": "paper",
+   "status": "found",
+   "line": 99,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R2",
+   "kind": "paper",
+   "status": "found",
+   "line": 339,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R3",
+   "kind": "paper",
+   "status": "found",
+   "line": 504,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R4",
+   "kind": "paper",
+   "status": "found",
+   "line": 339,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R5",
+   "kind": "paper",
+   "status": "found",
+   "line": 494,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R6",
+   "kind": "paper",
+   "status": "found",
+   "line": 494,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R7",
+   "kind": "paper",
+   "status": "found",
+   "line": 417,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R8",
+   "kind": "paper",
+   "status": "found",
+   "line": 95,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R9",
+   "kind": "paper",
+   "status": "found",
+   "line": 350,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R10",
+   "kind": "paper",
+   "status": "found",
+   "line": 65,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R11",
+   "kind": "paper",
+   "status": "found",
+   "line": 352,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R12",
+   "kind": "paper",
+   "status": "found",
+   "line": 129,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R13",
+   "kind": "paper",
+   "status": "found",
+   "line": 407,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R14",
+   "kind": "paper",
+   "status": "found",
+   "line": 300,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R15",
+   "kind": "paper",
+   "status": "found",
+   "line": 232,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R16",
+   "kind": "paper",
+   "status": "found",
+   "line": 445,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R17",
+   "kind": "paper",
+   "status": "found",
+   "line": 65,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R18",
+   "kind": "paper",
+   "status": "found",
+   "line": 424,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R19",
+   "kind": "paper",
+   "status": "found",
+   "line": 277,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R20",
+   "kind": "paper",
+   "status": "found",
+   "line": 87,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R21",
+   "kind": "paper",
+   "status": "found",
+   "line": 409,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R22",
+   "kind": "paper",
+   "status": "found",
+   "line": 523,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R23",
+   "kind": "paper",
+   "status": "found",
+   "line": 142,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R24",
+   "kind": "paper",
+   "status": "found",
+   "line": 65,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R25",
+   "kind": "paper",
+   "status": "found",
+   "line": 79,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "C1",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "C2",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "C3",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "C4",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "C5",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "C6",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "C7",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "C8",
+   "kind": "source",
+   "status": "not cited",
+   "note": "dippe1985, cook1986, thibault2009, niederreiter1988, drew1979, davidson1995, johnson1990 is not in the bibliography"
+  }
+ ],
+ "problems": []
+}
