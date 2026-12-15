@@ -28,3 +28,7 @@ On the capped-detection bound (F3) and the per-level absence statements of the s
 Noted that no reviewer found the science fundamentally flawed.
 ### 18:25 author
 On the four decisions (capped detection stated as the conservative lower bound; lattices said up front if they match; scope limited to step scans with one fly-scan paragraph; Gaussian-process paragraph narrowed first): "Correct. Do that."
+### 18:26 author
+"Didn't I do that? I have nested lattices, right?"
+### 18:27 agent
+Checked the repository: lattices appear only as single-level comparisons (script 01, the hit curves; script 41, the worked case). No staged search or site law on nested lattices is in the repository. Phase-1 commits so far: F6, F24 (three), F16; branch compiles (43 pages, 0 errors).
