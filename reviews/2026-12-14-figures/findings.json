@@ -1,0 +1,171 @@
+[
+ {
+  "id": "F1",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:82",
+  "quote": "Reaching a feature, the cost of its edge, and the meaning of a scan without a hit.",
+  "finding": "Fig. 1 is the hook but reads as a contents page: panel a is strong, panels b-d are small previews in other colours, and d repeats Fig. 8a.",
+  "suggestion": "Enlarge panel a; replace b-d by one row of three numeric panels (hit curve with exact range, staged saving, limit after an empty scan); delete d.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R_overview"
+  ]
+ },
+ {
+  "id": "F2",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:435",
+  "quote": "Staged search replayed on a measured infrared map with three nested levels",
+  "finding": "The three measured maps sit in three figures with different layouts (landscape, portrait, a busy two-row panel), units (um, pixels, pixels of 10 um) and colours; the application of the paper is scattered.",
+  "suggestion": "One measured-maps figure: a row per map (all sites | staged sites, same colours, scale bar in um or pixels as recorded), then the pistachio found-share panels with Fig. 3c.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R_irmap"
+  ]
+ },
+ {
+  "id": "F3",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:182",
+  "quote": "Hit probability of a ball against its radius, in units of the minimum site distance $\\rP$, for maximal Poisson-disk designs",
+  "finding": "Fig. 2 and Fig. 7 are cause and consequence (Fig. 7 is computed from Fig. 2) but sit five figures apart; Fig. 2 uses six sequential blues whose lightest curve is faint on white.",
+  "suggestion": "Merge as Fig. 2a,b; use a sequential map with a darker light end or direct labels at the curve ends; label the 0.577 line as 'exact range'.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R_curves"
+  ]
+ },
+ {
+  "id": "F4",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:393",
+  "quote": "(a) Probability that a disc of radius $0.3\\,\\rP$ in a domain of area $144\\,\\rP^2$ is hit within $N$ measurements",
+  "finding": "Section 3.6 (sites chosen by posterior variance) has no figure although its result tables exist; Fig. 8a (free placement) belongs with it.",
+  "suggestion": "New figure: variance-driven spacing or S(k) against step (results/gp_maxvar_*.csv) beside Fig. 8a; Fig. 8b to the SI.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R_free"
+  ]
+ },
+ {
+  "id": "F5",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:336",
+  "quote": "Staged search for nested discs. (a) Sites measured against the number given by the site law",
+  "finding": "Figs 5 and 6 together state the cost of a staged search but are separate; Fig. 6a is unreadable at print size (dots merge into a block; panel letter runs into its title 'aSites measured').",
+  "suggestion": "Fig. 5c,d from Fig. 6b,c; Fig. 6a as a zoom on one period, or to the SI.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R_ratiolaw"
+  ]
+ },
+ {
+  "id": "F6",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:286",
+  "quote": "One staged search on a hierarchical Poisson-disk design, point probe.",
+  "finding": "Two font families across the set: Inter (Figs 1, 3, 4, 11) and DejaVu Sans (Figs 2, 5-10); font sizes in print differ by figure because the PNGs are drawn at different sizes and scaled.",
+  "suggestion": "Redraw all figures with one style file at final width (single 8.4 cm or double 17.1 cm column, to be confirmed for J. Appl. Cryst.), one font, 7-8 pt labels, panel letters bold 9 pt.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R_staged"
+  ]
+ },
+ {
+  "id": "F7",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:82",
+  "quote": "Reaching a feature, the cost of its edge, and the meaning of a scan without a hit.",
+  "finding": "Colour carries different meanings across figures: 'measured' is orange in Fig. 4, red for rim and blue for inside in Fig. 1b, dark blue in Fig. 6a; 'hit' is light blue in Fig. 1a; Fig. 3 uses blue/red for blob/streak and orange/blue for crowded/isolated.",
+  "suggestion": "One palette with fixed roles: measured-at-this-level, measured earlier, skipped, rim, nesting levels (one sequential ramp), and two categorical colours for comparisons.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R_overview"
+  ]
+ },
+ {
+  "id": "F8",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:385",
+  "quote": "Largest number of disjoint discs that a scan without a hit leaves possible",
+  "finding": "The figures say 'null scan' (Figs 7, 8b y-axes) where the text says 'scan without a hit'; Fig. 6b axis says 'wavelength' where the caption says 'period'; Fig. 2 caption still says 'maximal Poisson-disk designs'.",
+  "suggestion": "Use the paper's terms in axis labels and captions: 'scan without a hit', 'period', 'Poisson-disk designs'.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R_exclusion"
+  ]
+ },
+ {
+  "id": "F9",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:336",
+  "quote": "Staged search for nested discs. (a) Sites measured against the number given by the site law",
+  "finding": "Fig. 5a legend overprints the top data point ('stages' over the 700-site marker); Fig. 5b log axis spends half its height on 1k-10k with only the reference line there; tick labels '1k', '10k' differ from the plain numbers used elsewhere.",
+  "suggestion": "Move the legend to the empty lower right; set the y-range to 80-1000 with the single-design reference as an annotated arrow; one tick style throughout.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R_ratiolaw"
+  ]
+ },
+ {
+  "id": "F10",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:372",
+  "quote": "Rim sites of a staged search along a sine boundary.",
+  "finding": "Fig. 6c y-range 0.48-0.62 makes a change of a few per cent look steep; the dashed reference lines of Fig. 6b are explained only in the caption.",
+  "suggestion": "Start the axis at the foreground share 0.50 with a note, or show excess over the foreground; label the dashed lines in the panel.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R_rimsine"
+  ]
+ },
+ {
+  "id": "F11",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:448",
+  "quote": "Staged search on the pistachio-stem map",
+  "finding": "Fig. 11 is busy: a long title, legend entries like '22.6-8 px (520)', markers too small on the grey map, and two found-share panels with a different style from Fig. 3c.",
+  "suggestion": "Shorten labels (stage and spacing), enlarge markers, drop the title, share the found-share style with Fig. 3c.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R_pistachio"
+  ]
+ },
+ {
+  "id": "F12",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:215",
+  "quote": "Size, shape and the chance of being found.",
+  "finding": "Fig. 3: legend of panel c sits outside the axes and widens the figure; r_eff typeset as italic subscript 'eff' in the axis label; 'curves of (b)' are too faint to read.",
+  "suggestion": "Legend inside c; r_{\\mathrm{eff}} roman; draw the reference curves at 50 % grey.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R_sizeshape"
+  ]
+ },
+ {
+  "id": "F13",
+  "severity": "note",
+  "where": "jsr-paper/main.tex:442",
+  "quote": "Staged search replayed on the map of microbial colonies",
+  "finding": "Fig. 9 titles give one design's counts (1159, 291) while the text gives means (1140, 287); the caption says so but readers compare.",
+  "suggestion": "Show the mean counts in the panel titles or drop counts from titles.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R_colonies"
+  ]
+ }
+]

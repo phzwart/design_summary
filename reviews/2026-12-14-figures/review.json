@@ -1,0 +1,114 @@
+{
+ "hook_verdict": {
+  "would_send_for_review": "weak",
+  "fig1_is": "a 3x3 detection grid (a) plus three small panels (rim, scan without a hit, free placement) that each preview a later figure",
+  "why": "Panel a carries the paper on its own and is the strongest image in the set. Panels b-d are small, use other colours for the same ideas, and d repeats Fig. 8a, so the figure reads as a contents page rather than one claim.",
+  "fig1_should_be": "Panel a enlarged, with one row of three panels below that each carry a number: the hit curve with the exact range, a staged search with its saving, and the limit after a scan without a hit."
+ },
+ "arc": [
+  {
+   "fig": "Fig. 1 (fig:overview)",
+   "one_line": "Geometry sets reach, edge cost and the meaning of an empty scan",
+   "role": "hook"
+  },
+  {
+   "fig": "Fig. 2 (fig:curves) + Fig. 7 (fig:exclusion)",
+   "one_line": "Hit probability by radius and dimension, and the limit it implies after a scan without a hit",
+   "role": "mechanism"
+  },
+  {
+   "fig": "Fig. 3 (fig:sizeshape)",
+   "one_line": "Shape matters beyond area",
+   "role": "mechanism"
+  },
+  {
+   "fig": "Fig. 4 (fig:staged)",
+   "one_line": "How a staged search spends its sites",
+   "role": "mechanism"
+  },
+  {
+   "fig": "Fig. 5 (fig:ratiolaw) + Fig. 6 (fig:rimsine) b,c",
+   "one_line": "Cost of a staged search: area ratios plus the rim",
+   "role": "evidence"
+  },
+  {
+   "fig": "New: sites chosen by posterior variance + Fig. 8a",
+   "one_line": "Variance-driven sites and free placement against the bound",
+   "role": "evidence"
+  },
+  {
+   "fig": "Fig. 9 + Fig. 10 + Fig. 11 (measured maps)",
+   "one_line": "Three measured maps replayed, with pieces found against area",
+   "role": "application"
+  },
+  {
+   "fig": "Fig. 8b (levels)",
+   "one_line": "Limit after a scan without a hit for each level of a nested design",
+   "role": "supplement"
+  }
+ ],
+ "figure_moves": [
+  {
+   "what": "Fig. 7 (limit after a scan without a hit)",
+   "from_fig": "Fig. 7",
+   "to_fig": "Fig. 2 as panel b",
+   "why": "Fig. 7 is computed from the curves of Fig. 2; side by side they read as cause and consequence."
+  },
+  {
+   "what": "Fig. 6b,c (rim constant, cost against boundary length)",
+   "from_fig": "Fig. 6",
+   "to_fig": "Fig. 5 as panels c,d",
+   "why": "Both give the cost of a staged search; one figure states the whole cost model."
+  },
+  {
+   "what": "Fig. 10 and Fig. 11",
+   "from_fig": "Fig. 10, Fig. 11",
+   "to_fig": "Fig. 9",
+   "why": "One figure of the three measured maps, one row each, in the same colours and units, is the application figure; the pistachio found-share panel becomes its last panel."
+  },
+  {
+   "what": "Fig. 3c (pistachio lignin pieces)",
+   "from_fig": "Fig. 3",
+   "to_fig": "measured-maps figure",
+   "why": "It is measured data and pairs with the pistachio found-share panel of Fig. 11."
+  },
+  {
+   "what": "Fig. 8a (free placement against the bound)",
+   "from_fig": "Fig. 8",
+   "to_fig": "a figure for Section 3.6 with the sites chosen by posterior variance",
+   "why": "Section 3.6 has no figure; free placement and variance-driven placement answer the same question."
+  }
+ ],
+ "missing_panels": [
+  {
+   "target_fig": "Section 3.6 figure",
+   "what_to_show": "Sites chosen by posterior variance: spacing (or S(k) at low wavenumber) against step, with the transition from blue noise to repeats",
+   "analysis_needed": "Plot the existing tables; no new runs",
+   "data_hint": "results/gp_maxvar_mean_distance.csv, results/gp_maxvar_structure_factor.csv, results/gp_maxvar_transition_summary.csv"
+  },
+  {
+   "target_fig": "Fig. 1",
+   "what_to_show": "A one-row strip with a number in each panel: hit curve (exact range marked), staged saving, limit after an empty scan",
+   "analysis_needed": "Redraw from existing tables",
+   "data_hint": "results/hit_curves_by_dimension.csv, results/staged_search_ratio_law.csv, null-scan table"
+  }
+ ],
+ "kill_list": [
+  {
+   "what": "Fig. 1d (share of the bound, four placements)",
+   "why": "Repeats Fig. 8a at a smaller size",
+   "demote_to": "delete"
+  },
+  {
+   "what": "Fig. 6a (sites measured along the sine boundary)",
+   "why": "At print size the 10 000 dots merge into a solid block and the rim cannot be seen; a zoom on one period would show it",
+   "demote_to": "supplement"
+  },
+  {
+   "what": "Fig. 8b (limit for each level)",
+   "why": "Off the main line once the limit sits with the hit curves",
+   "demote_to": "supplement"
+  }
+ ],
+ "boldest_defensible_fig1": "Before the first measurement, the geometry of the sites fixes the chance of reaching a feature, the sites a staged search spends on its edge, and how many features a scan without a hit leaves possible."
+}
