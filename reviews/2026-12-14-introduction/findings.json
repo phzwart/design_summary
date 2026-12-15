@@ -1,0 +1,36 @@
+[
+ {
+  "id": "F1",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:70",
+  "quote": "Each measurement in probe-based imaging costs time and often dose",
+  "finding": "The Introduction is hard to follow and does not make the case for the work: the need is split over two paragraphs, the opportunity (geometry decides the early stage of any campaign) is buried in a long paragraph on tools, the motivating one-line calculation follows it with results mixed in, the sources read as a list, and the roadmap restates the Results. One sentence is broken ('sites; On a regular raster').",
+  "suggestion": "Rewritten as need, opportunity, what geometry gives before the first measurement, the scattered sources, and this work with a short roadmap.",
+  "status": "edited",
+  "commits": [
+   "e3efc97a9a9f002c0c2e0e1b68e358c0b6a4c3e1"
+  ],
+  "receipts": [
+   "R1",
+   "R3",
+   "R4",
+   "R5",
+   "R6"
+  ]
+ },
+ {
+  "id": "F2",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:74",
+  "quote": "many of them steered by statistical models or by agents built on super intelligence",
+  "finding": "'Super intelligence' (voice edit e5495bb) reads as a transcription slip and would stop a referee.",
+  "suggestion": "The rewrite drops the clause and names the cited tools instead. Reinstate a wording if wanted ('artificial intelligence', or the kind of agent meant).",
+  "status": "edited",
+  "commits": [
+   "e3efc97a9a9f002c0c2e0e1b68e358c0b6a4c3e1"
+  ],
+  "receipts": [
+   "R2"
+  ]
+ }
+]
