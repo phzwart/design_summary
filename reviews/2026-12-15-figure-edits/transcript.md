@@ -6,3 +6,7 @@ Branch review/2026-12-15-figure-edits from main, with the two figure commits mai
 "now do figure 3. it is unbalanced. the label a and b need to be on the same height. figure a needs to be vertically as tall as b"
 ### 09:05 agent
 Figure 3: panel a square and as tall as the axis of b on one baseline; title of b back on one line; letters a and b placed at one height.
+### 08:52 author
+"the title for b is too long. for a, perhaps equal area is equal area object, and goes underneath. for b, we need to list what the solid lines are"
+### 09:10 agent
+Figure 3: "objects of equal area" under panel a; b titled "A streak needs more area"; key in b: open symbols simulation, solid lines binomial, placed in the empty lower right.
