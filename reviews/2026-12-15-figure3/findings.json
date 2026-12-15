@@ -1,0 +1,10 @@
+[
+ {
+  "id": "F1",
+  "file": "jsr-paper/figures/detection_size_shape.png",
+  "finding": "Main took 7 of 9 changes from review/2026-12-15-figure-edits; the two later Figure 3 changes (letters on one line and one-line titles; label under panel a, shorter title, key in panel b) did not reach main.",
+  "suggestion": "Take them from this branch.",
+  "status": "done",
+  "commits": []
+ }
+]

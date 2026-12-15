@@ -1,0 +1,34 @@
+{
+ "review": "2026-12-15-figure3",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-15-figure3",
+ "branch_head": "6cb34b04f74b2d757cb63d01cda4bad67c36ead3",
+ "base_commit": "eeb28d4029a8d7acabb0839f58452c87d297c4e8",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-15T09:10:50-0800",
+ "statement": "edits to fig 3 approved",
+ "changes": [
+  {
+   "commit": "8e85637965bb9f1b8720753fa15e6cbd5d5c52d6",
+   "subject": "Figure 3: letters on one line, one-line titles, panels of equal height",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "e9a1f2be5f295bcc452d4275da763bd26eea95d5",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "e89fd93eabdfbfd6d0a71335573a60dbfaf5a588",
+   "subject": "Figure 3: label under panel a, shorter title and a key for lines in panel b",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  }
+ ],
+ "receipts": [],
+ "problems": []
+}
