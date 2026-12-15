@@ -1,0 +1,9 @@
+{
+ "id": "2026-12-15-figure-edits",
+ "base_commit": "f35d4e6629b7be46c4ba48e85d53418d9939247c",
+ "agent": "claude-opus-5-5 via Claude (cloud session)",
+ "started": "2026-12-15T08:47:00-08:00",
+ "ended": "2026-12-15T09:00:00-08:00",
+ "scope": "layout edits to Figures 1 and 3 asked for by the author",
+ "compiled": "figure redrawn and checked by eye; paper sources unchanged"
+}
