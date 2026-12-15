@@ -1,0 +1,311 @@
+{
+ "review": "2026-12-14-mock-review",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-14-mock-review",
+ "branch_head": "c910790a67867c79d23ef4ed768703ca23dcea1d",
+ "base_commit": "2b33a098b95b53645617ce75ab930110c909eb06",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-14T20:07:21-0800",
+ "statement": "kept it all, all made sense",
+ "changes": [
+  {
+   "commit": "8d85213724e458e16ec65ded6c88e3db92784add",
+   "subject": "Review folder: meta and transcript",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "f77a2df875ab233afe907174fe53119c8618ca1a",
+   "subject": "Close the abstract environment",
+   "finding": "F1",
+   "author_decision_in_session": "proposed only",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "e0aacb79b66a83d310c9e7a3420e964cd53e7e04",
+   "subject": "Restore 0.054 as the matched-binomial error in d = 1",
+   "finding": "F2",
+   "author_decision_in_session": "proposed only",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "7f9b758f0f59a8a1f528819805a1f7f585ec2cc3",
+   "subject": "Drop the old cap symbol c from the scope list",
+   "finding": "F3",
+   "author_decision_in_session": "proposed only",
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "2b33a098b95b53645617ce75ab930110c909eb06",
+   "subject": "Review folder: findings, receipts and review",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "not decided",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  }
+ ],
+ "receipts": [
+  {
+   "id": "R1",
+   "kind": "paper",
+   "status": "found",
+   "line": 99,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "C1",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R2",
+   "kind": "paper",
+   "status": "found",
+   "line": 339,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "C2",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R3",
+   "kind": "paper",
+   "status": "found",
+   "line": 504,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R4",
+   "kind": "paper",
+   "status": "found",
+   "line": 339,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R5",
+   "kind": "paper",
+   "status": "found",
+   "line": 494,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R6",
+   "kind": "paper",
+   "status": "found",
+   "line": 494,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "C3",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R7",
+   "kind": "paper",
+   "status": "found",
+   "line": 417,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R8",
+   "kind": "paper",
+   "status": "found",
+   "line": 95,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R9",
+   "kind": "paper",
+   "status": "found",
+   "line": 350,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R10",
+   "kind": "paper",
+   "status": "found",
+   "line": 65,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R11",
+   "kind": "paper",
+   "status": "found",
+   "line": 352,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R12",
+   "kind": "paper",
+   "status": "found",
+   "line": 103,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R13",
+   "kind": "paper",
+   "status": "found",
+   "line": 129,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R14",
+   "kind": "paper",
+   "status": "found",
+   "line": 407,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "C4",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R15",
+   "kind": "paper",
+   "status": "found",
+   "line": 300,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R16",
+   "kind": "paper",
+   "status": "found",
+   "line": 232,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R17",
+   "kind": "paper",
+   "status": "found",
+   "line": 445,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R18",
+   "kind": "paper",
+   "status": "found",
+   "line": 65,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R19",
+   "kind": "paper",
+   "status": "found",
+   "line": 424,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R20",
+   "kind": "paper",
+   "status": "found",
+   "line": 277,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R21",
+   "kind": "paper",
+   "status": "found",
+   "line": 87,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R22",
+   "kind": "paper",
+   "status": "found",
+   "line": 409,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "C5",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R23",
+   "kind": "paper",
+   "status": "found",
+   "line": 523,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R24",
+   "kind": "paper",
+   "status": "found",
+   "line": 142,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R25",
+   "kind": "paper",
+   "status": "found",
+   "line": 65,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R26",
+   "kind": "paper",
+   "status": "found",
+   "line": 400,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R27",
+   "kind": "paper",
+   "status": "found",
+   "line": 79,
+   "note": "at the line given",
+   "still_in_paper": true
+  }
+ ],
+ "problems": []
+}

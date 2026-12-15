@@ -1,0 +1,11 @@
+{
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "review": "2026-12-14-mock-review",
+ "branch": "review/2026-12-14-mock-review",
+ "base_commit": "2b33a098b95b53645617ce75ab930110c909eb06",
+ "agent": "claude-opus-5-5 via Claude (voice call and cloud session), with three AI reviewer sub-agents",
+ "author": "Peter Zwart",
+ "started": "2026-12-14T17:31:00-08:00",
+ "ended": "2026-12-14T17:50:00-08:00",
+ "compiled": "latexmk -pdf main.tex (jsr-paper/), 43 pages, 0 errors"
+}

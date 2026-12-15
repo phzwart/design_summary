@@ -1,0 +1,45 @@
+## Summary
+Mock review of the paper as it stands on review/2026-12-14-preflight (2b33a09), by three independent AI reviewers: a statistics and stochastic-geometry referee (major revision), a beamline-imaging referee (major revision) and the handling co-editor (return for revision before review). Their reports are in `reports/` unchanged; the 25 findings below merge them, each quote checked against the base commit. The common thread: the paper shows more than it proves, and the line between the two has to be drawn in the text, in particular for the designs (not saturated as generated), the 3/p absence limit, the capped-detection bound and the rereading of the Gaussian-process campaigns. Practice-side, the replays and the cost model need their scope said plainly (known levels, step scans). No change to the paper was made on this branch; the paper compiled (latexmk -pdf main.tex, 43 pages, no errors).
+
+## Action items
+- [ ] `jsr-paper/main.tex:99` **Make the designs truly maximal and saturated, or stop calling them so.** The simulated designs are not saturated or maximal: the 2D log gives packing fraction 0.5384 (lambda r_P^2 = 0.6855) against about 0.547 at RSA saturation, largest empty ball 1.010 r_P in 2D and up to 1.061 r_P in 6D; d = 4-6 designs fall 15-28% short of the saturation law. (F1, major; stats)
+- [ ] `jsr-paper/main.tex:339` **Scope the 3/p absence limit to what is proved; test adversarial arrangements on Poisson-disk designs.** The 3/p absence limit rests on negative association, proved for i.i.d. (F2, major; stats)
+- [ ] `jsr-paper/main.tex:504` **Replace the product bound for capped detection with the minimum over levels.** Nested levels share sites and detection marks, so by Harris-FKG the product is a lower bound on the joint event, not an upper bound. (F3, major; stats)
+- [ ] `jsr-paper/main.tex:339` **Limit per-level absence statements to levels measured in full.** In a staged search finer levels are measured only near hits, so the measured sites depend on the features and per-level exclusion does not follow; the supporting curves use fully measured levels. (F4, major; stats)
+- [ ] `jsr-paper/main.tex:494` **Say what the convex order proves; report the binomial-tail comparison as empirical.** Convex order gives Chernoff-type bounds but not P(X<=k) <= P(Bin<=k) for k>=1, which line 199 tests as if expected; overlapping placements show variance ratio up to 1.23 and tails above the binomial. (F5, major; stats)
+- [ ] `jsr-paper/main.tex:494` **Write (1-c_D)^n and correct the second-order term.** q_D appears where c_D is defined; likely left by the automatic repeat '1-c' -> '1-q' (commit 08c6c6e) after the cap was renamed q. (F6, major; editor, stats)
+- [ ] `jsr-paper/main.tex:417` **Back the rereading of the four Gaussian-process campaigns campaign by campaign, or narrow it.** The rereading of Noack et al. (F7, major; stats, beamline, editor)
+- [ ] `jsr-paper/main.tex:95` **State that the cost model is for step scans; evaluate the time inequality.** The cost model counts sites for step scans; fly-scan XRF and ptychography are used as motivation (line 71) but not covered, and the time inequality at line 424 is left symbolic, so a site saving cannot be read as beam time. (F8, major; beamline)
+- [ ] `jsr-paper/main.tex:350` **Say the replays test geometry with known levels; replay with fixed thresholds and noise.** The replays read noise-free pixel levels with full-map quantile thresholds, so the area ratios (and the fourfold saving) follow the chosen quantiles; the conformal rule meant to replace them rests on an in-preparation self-citation. (F9, major; beamline, editor, stats)
+- [ ] `jsr-paper/main.tex:65` **Lead with the spot-matched ladder and with piece recall.** The microbialite headline uses a ladder down to 0.85 um, below the pixel and the IR spot; at the spot-matched 2.4 um ladder the saving is 2.1 and piece recall 0.45; pistachio piece recall is 0.32 and appears only in Table 3. (F10, major; beamline)
+- [ ] `jsr-paper/main.tex:352` **Give source, beamline and acknowledgement for the microbialite and colony maps.** Microbialite and colony maps lack source, instrument and acknowledgement; the colony map has no pixel size; the TODO prints. (F11, major; editor, beamline, stats)
+- [ ] `jsr-paper/supplement.tex:129` **Read the flagged sources, remove the reading-status section and \nr marks, prove the four-point bound.** The SI tells referees most references, including those that carry borrowed theorems and novelty, were not read. (F12, major; editor, stats, beamline)
+- [ ] `jsr-paper/main.tex:407` **Justify Poisson-disk designs against nested lattices, by simulation.** The paper's own worked case favours lattices, yet Poisson-disk designs are the reference throughout and nested lattices (what beamlines run) are never compared. (F13, major; beamline, editor)
+- [ ] `jsr-paper/main.tex:300` **Call the site law an empirical cost model; reconcile the per-shape rim term with the SI.** The rim constant is fitted and the per-shape term disagrees with the SI (3.5 predicted, line 59); site-law residuals drift with the number of stages (1.013 to 0.953). (F14, major; stats)
+- [ ] `jsr-paper/main.tex:232` **Use cluster-robust errors by design realisation.** Standard errors treat campaigns as independent though 2000 campaigns use 8 designs, 1020 use 6, and the pistachio results are 50 shifts of one design. (F15, major; stats)
+- [ ] `jsr-paper/main.tex:445` **Align the Conclusions with the Results on where the saving ends.** Contradicts line 400 ('They do not end it') and the fourfold saving observed. (F16, minor; editor)
+- [ ] `jsr-paper/main.tex:65` **Shorten the abstract around the descriptive message.** The abstract (about 310 words) reads as a list of bounds; 'exact' needs a numerically known pair correlation; the intended descriptive message is buried. (F17, minor; editor, stats)
+- [ ] `jsr-paper/main.tex:424` **Move new results out of the Introduction and Discussion.** New untested cost model in the Discussion, reusing K (site count). (F18, minor; editor, beamline)
+- [ ] `jsr-paper/main.tex:277` **One meaning per symbol (q, p, P_hit, r_eff, kappa, S(k)).** q now means both f(1-eta) and a per-site cap; p is called hit probability in the abstract and find probability at line 197; P_hit is undefined; r_eff names two things; kappa used before defined; 'structure factor' needs S(k) for crystallographers. (F19, minor; editor, stats)
+- [ ] `jsr-paper/main.tex:87` **Merge duplicate figure panels, renumber, trim to the SI.** Figures are cited out of order; Fig. (F20, minor; editor)
+- [ ] `jsr-paper/main.tex:409` **Compose per-level targets in the planning procedure; redo the nested example.** The nested worked case composes two levels at 0.93 each, about 0.865 end to end, below the 0.9 target; the procedure never composes per-level targets and gives no numerical dwell rule. (F21, minor; beamline)
+- [ ] `jsr-paper/main.tex:523` **Give a DOI and access terms in the data availability statement.** Data availability names no repository or DOI and says nothing on access to the measured maps. (F22, minor; editor)
+- [ ] `jsr-paper/references.bib:142` **Clean the bibliography; cite the relevant uncited prior art.** Twelve .bib entries are uncited (some are relevant prior art: Drew 1979, Davidson 1995, Johnson 1990, Niederreiter 1988), several entries have format errors, and the conformal method rests on this in-preparation entry. (F23, minor; editor)
+- [ ] `jsr-paper/main.tex:65` **Fix 'with with', 'A outer level' and the JSR code comment.** Doubled word; also 'A outer level' (line 400) and the JSR journal code comment (line 8). (F24, minor; editor, beamline, stats)
+- [ ] `jsr-paper/main.tex:79` **Check and add the missing imaging prior work.** Missing imaging prior work: stereology of systematic sampling, MX raster/mesh crystal search, dynamic sparse sampling (SLADS), ptychography scan geometry, fly-scan XRF. (F25, note; beamline, stats)
+
+## Feedback
+
+### Where the reviewers agree
+All three flag the data provenance of the maps (F11), the unread-references section (F12), the Gaussian-process rereading (F7) and results placed outside Results (F18). Two of three raise the lattice comparison (F13) and the abstract (F17).
+
+### What I checked
+Spot checks against the repository agree with the reviewers: the 2D log reports packing fraction 0.5384, density 0.6855 and a largest empty ball of 1.010 r_P (F1); the pair-miss table gives a +0.0856 joint-miss excess at 1.325 r_P for R = 0.5 r_P (F2); line 494 reads (1-q_D)^n with c_D defined (F6), a leftover of the automatic repeat in 08c6c6e. The chain heuristic in F2 is the statistics referee's closure, not a proof, and was not rerun here.
+
+### Treat with care
+Citations suggested by the reviewers (F25, F7, F1) were not checked against a database. Numbers marked computed in the reports were run by the reviewers in a scratch copy; only those listed as receipts were checked here.
+
+### Full reports
+- `reports/referee_stats.md`
+- `reports/referee_beamline.md`
+- `reports/editor.md`
