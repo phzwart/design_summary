@@ -1,4 +1,11 @@
-{"paper_id": "6fe8586f29074a0a742291be1903b18ed9414992", "review": "2026-12-14-coverage-radius", "branch": "review/2026-12-14-coverage-radius",
-  "base_commit": "2b33a098b95b53645617ce75ab930110c909eb06",
-  "agent": "claude-opus-5-5 via Claude (voice call and cloud session)", "author": "Peter Zwart",
-  "started": "2026-12-14T18:10:00-08:00", "ended": "", "compiled": ""}
+{
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "review": "2026-12-14-coverage-radius",
+ "branch": "review/2026-12-14-coverage-radius",
+ "base_commit": "2b33a098b95b53645617ce75ab930110c909eb06",
+ "agent": "claude-opus-5-5 via Claude (voice call and cloud session)",
+ "author": "Peter Zwart",
+ "started": "2026-12-14T18:10:00-08:00",
+ "ended": "2026-12-14T18:50:00-08:00",
+ "compiled": "latexmk -pdf main.tex (jsr-paper/): 46 pages, 0 errors; supplement 15 pages, 0 errors"
+}

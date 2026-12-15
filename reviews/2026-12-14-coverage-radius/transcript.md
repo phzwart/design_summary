@@ -38,3 +38,7 @@ No nested-lattice comparison: "I'm not willing to do this, because the main reas
 Fly scans: "a completely different problem with a completely different geometry, and this is out of scope. And we can probably say so."
 ### 18:30 agent
 Committed F8 (agreed in session): Methods states that continuous readout along a path lies outside the account; the Discussion's strip sketch is replaced by a sentence that its geometry is a separate problem. Plan updated.
+### 18:30 author
+"When all is done push to the branch."
+### 18:50 agent
+Carried out the plan on this branch: F1 (coverage radius, script 47), F2 (n_eff, script 48), F3 and F4 (union bound), F5, F6, F7 (narrowed), F8 (out of scope), F9 (text part), F10, F13 (aliasing), F14, F15 (scope of errors), F16, F17 (abstract), F18, F19, F21, F23, F24, F25 (two citations). Compiles; trace 483 numbers, 0 failed. Open items listed in review.md. Pushed.
