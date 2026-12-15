@@ -1,0 +1,263 @@
+{
+ "review": "2026-12-14-catchup",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-14-catchup",
+ "branch_head": "49e22b7212904c0f8df8259701c271f7c889bb7b",
+ "base_commit": "43342e8a9be92efcb4c21f1bc6236dc4d82183af",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-14T20:29:17-0800",
+ "statement": "all accpeted",
+ "changes": [
+  {
+   "commit": "121d8ff9bca97f1c729f4550fa6bf11f8ba8c204",
+   "subject": "Write (1-c_D)^n for the no-hit chance given a design, and correct the second-order excess",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "8211b6128cbbedcf6974a8fd8d28c7f722f638d4",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "c93f85766e642dfe880ee3eb83d9f66e71080656",
+   "subject": "Say what the convex order proves; report the binomial comparison as empirical",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "9479d20e55e6aa3613d8f80d92161b841f71d493",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "24",
+      "context": "al law is empirical. In simulation over 24 combinations of design size, inclusion"
+     },
+     {
+      "value": "14",
+      "context": "rlap, the tail exceeded the binomial in 14 of the 24, by up to 3.6 standard errors"
+     },
+     {
+      "value": "3.6",
+      "context": "the binomial in 14 of the 24, by up to 3.6 standard errors, and the variance of th"
+     },
+     {
+      "value": "1.23",
+      "context": "he variance of the number found reached 1.23 times the binomial variance . and an or"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "ee62b4d08751a045d47c302eea8724d52c11d198",
+   "subject": "Say what the standard errors cover",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "cde71c5ac59c60139868ddda3c789ffee03c1791",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "50",
+      "context": "capped detection and one design shifted 50 times for the pistachio map, they omit"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "19df8b770ec1de40bd28f9e865bfe9be125af917",
+   "subject": "Keep findings in Results: new symbol for stages, forward pointer in the Introduction, extensions marked as conjecture",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "543221c45fb1c2bb3a64e55107fa915145642894",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "3",
+      "context": "and the feature. The results of Section 3 were tested on simulated designs in per"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "9dcd70c497e92cbc9dc1db03276fb90849a0b4d4",
+   "subject": "Cite the grid-search prior art already in the bibliography",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "ac7160b9d314b27838754dcdfde424c9401c2ab0",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "653a5ff8e82abd695ae9a2b19f67f125ad92cb66",
+   "subject": "Cite SI Section S4 where refinement on a miss keeps the per-level limits",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "64d7ec3873185fbda623d0ad432eb78e6dd6cc22",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "0509d91f2dc0c48b3b2cb650f8e75b66f20aca62",
+   "subject": "State the measured coverage radius of the designs in place of maximality",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "fa63e46c249ecfd3ff073716749c9ed9c53198da",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "10",
+      "context": "ound, which matched the exact value to $10^{-5}$ on a four-dimensional design. Thi"
+     },
+     {
+      "value": "1.000",
+      "context": "n. This coverage radius reached at most 1.000, 1.024 and 1.034 $\\rP$ in one to three"
+     },
+     {
+      "value": "1.024",
+      "context": "coverage radius reached at most 1.000, 1.024 and 1.034 $\\rP$ in one to three dimensi"
+     },
+     {
+      "value": "1.034",
+      "context": "radius reached at most 1.000, 1.024 and 1.034 $\\rP$ in one to three dimensions, 1.09"
+     },
+     {
+      "value": "1.09",
+      "context": "1.034 $\\rP$ in one to three dimensions, 1.09 and 1.11 in four and five and at least"
+     },
+     {
+      "value": "1.11",
+      "context": "P$ in one to three dimensions, 1.09 and 1.11 in four and five and at least 1.13 in s"
+     },
+     {
+      "value": "1.13",
+      "context": "and 1.11 in four and five and at least 1.13 in six, and at most 1.03 on the levels"
+     },
+     {
+      "value": "1.03",
+      "context": "e and at least 1.13 in six, and at most 1.03 on the levels of the hierarchical desig"
+     },
+     {
+      "value": "1.03",
+      "context": "istance of its level. A disc of radius $1.03\\,\\rP$, the largest coverage radius of t"
+     },
+     {
+      "value": "8",
+      "context": "tion : coverage radius of the designs. 8 values checked by \\texttt{coverage\\_\\al"
+     },
+     {
+      "value": "47",
+      "context": "uced by \\texttt{simulations/\\allowbreak 47\\_\\allowbreak coverage\\_\\allowbreak radi"
+     },
+     {
+      "value": "57",
+      "context": "p_on_hit}{56} \\@namedef{zn@table_retry}{57}"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "50dd53792fdc94493a9a87b51283ad9a86d36bf8",
+   "subject": "Remove the unread-source marks and the reading-status section",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "13d82c42679efbe2190228c025cffc89b5c7a9f9",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [
+     {
+      "value": "2007",
+      "context": "ry of their full text: Sego and Wilson (2007) and Kailkhura et al.\\ (2017). All othe"
+     },
+     {
+      "value": "2017",
+      "context": "nd Wilson (2007) and Kailkhura et al.\\ (2017). All other references in the main text"
+     },
+     {
+      "value": "1988",
+      "context": "and are to be read first: Niederreiter (1988), not cited in this draft, on the dispe"
+     },
+     {
+      "value": "1990",
+      "context": "sequences; Torquato, Lu and Rubinstein (1990) on nearest-neighbour and void statisti"
+     },
+     {
+      "value": "22",
+      "context": "our and void statistics; and ASTM D6982-22 on grid search for hot spots. Thompson"
+     },
+     {
+      "value": "1990",
+      "context": "on grid search for hot spots. Thompson (1990) decides how the staged search is posit"
+     }
+    ],
+    "added": []
+   }
+  },
+  {
+   "commit": "176588a7df15b8d54993f9e8a1330d98e373dee0",
+   "subject": "Drop the reading of the reviewed Gaussian-process campaigns as fixed-kernel cases",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "1338672fc621e2963a5c4d677f1dadc5f6c988d8",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "0e6ae01698143f06c430b7f9e8a16aa05c87f004",
+   "subject": "Restore the early-stage reading of the reviewed campaigns",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "244421906b0020fd6a4f34364b829985da3acaa4",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "0e293ded8ac17c829cab9959631264d0b4d0c4fd",
+   "subject": "State how gpCAM fits length scales; keep the campaign reading to two sentences",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "0373248782aa253a96dc8d57d1f5ce8ae2e25196",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "5b55959c04dc65f6d8eb40648d63ad665dbaeb69",
+   "subject": "Keep the campaign reading to the early stage, without hyperparameter details",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "5e0877f0db826366ef7a4721f6a65d30763ce13e",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "daa53a60ee6d713d43647b2d882b06ad707a8013",
+   "subject": "Regenerate the trace table and Appendix Z map",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "0fd39afd75e01851498fb2e0b748c048e6c867ea",
+   "why": null,
+   "numbers_confirmed": null
+  }
+ ],
+ "receipts": [],
+ "problems": [
+  "reviews/2026-12-14-catchup/findings.json is missing",
+  "reviews/2026-12-14-catchup/receipts.jsonl is missing"
+ ]
+}

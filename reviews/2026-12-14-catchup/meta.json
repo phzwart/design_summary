@@ -1,0 +1,3 @@
+{"paper_id": "6fe8586f29074a0a742291be1903b18ed9414992", "review": "2026-12-14-catchup", "branch": "review/2026-12-14-catchup",
+ "base_commit": "43342e8a9be92efcb4c21f1bc6236dc4d82183af", "agent": "claude-opus-5-5 via Claude (cloud session)", "author": "Peter Zwart",
+ "started": "2026-12-14T20:24:00-08:00", "ended": "2026-12-14T20:30:00-08:00", "compiled": "latexmk -pdf main.tex: 45 pages, 0 errors; supplement 15 pages, 0 errors"}
