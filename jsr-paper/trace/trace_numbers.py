@@ -642,16 +642,13 @@ def ir_replay():
     num("7.0", q.sites_finest_level / q.law_leading, note="the same with the area terms of the site law alone")
 
 
-@block("Figure \\ref{M-fig:overview}c, d: null share against the number present; placements in the overview figure",
+@block("Figure \\ref{M-fig:overview}c: null share against the number present",
        "simulations/22_null_scan_by_number_present.py", r"null_scan_by_number_present\.csv")
 def null_scan_by_number():
     t = csv("null_scan_by_number_present.csv")
     num("24", t.n_present.max(), "int", note="largest number of discs present")
     num("13", t[t.null_share >= 0.05].n_present.max(), "int", note="largest number present with a null share of at least 5 %")
     num("13", np.floor(np.log(0.05) / np.log(1 - t.p_hit.iloc[0])), "int", note="the same from (1 - p)^n")
-    a = csv("free_sampler_bound.csv")
-    nshow = int(a.n.unique()[np.argmin(np.abs(a.n.unique() - 150))])
-    num("148", nshow, "int", note="sites drawn in part (c): the tabulated N nearest to 150")
 
 
 
@@ -691,7 +688,7 @@ def null_scan_exclusion():
         and (ROOT / "jsr-paper/figures/null_scan_exclusion.png").exists(), "text",
         note="the plotted limits equal the recomputation from the hit probabilities of Fig. 2")
 
-@block("Figures \\ref{M-fig:overview}d and \\ref{M-fig:free}a: bound for sites placed at any distance, sampled positions", "simulations/20_free_sampler_bound_and_levels.py",
+@block("Figure \\ref{M-fig:free}a: bound for sites placed at any distance, sampled positions", "simulations/20_free_sampler_bound_and_levels.py",
        r"free_sampler_bound\.csv")
 def free_sampler_bound():
     a = csv("free_sampler_bound.csv")
