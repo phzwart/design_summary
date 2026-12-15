@@ -10,3 +10,7 @@ Figure 3: panel a square and as tall as the axis of b on one baseline; title of 
 "the title for b is too long. for a, perhaps equal area is equal area object, and goes underneath. for b, we need to list what the solid lines are"
 ### 09:10 agent
 Figure 3: "objects of equal area" under panel a; b titled "A streak needs more area"; key in b: open symbols simulation, solid lines binomial, placed in the empty lower right.
+### 08:55 author
+"figure 5c: only say minimum distance, or rp if that is a better value. let me know what you think"
+### 09:15 agent
+Chose r_P: the paper defines it as the minimum distance of a Poisson-disk design, each level is one, and Figures 2 and 3 already use r_P units. Axis now "period of the edge, in r_P"; caption names r_P as the minimum distance of the level.

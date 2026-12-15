@@ -14,5 +14,13 @@
   "suggestion": "Size them to equal height.",
   "status": "done",
   "commits": []
+ },
+ {
+  "id": "F3",
+  "file": "jsr-paper/figures/staged_search_cost.png",
+  "finding": "The axis of Figure 5c reads 'period / minimum distance'.",
+  "suggestion": "Say only minimum distance, or r_P.",
+  "status": "done",
+  "commits": []
  }
 ]
