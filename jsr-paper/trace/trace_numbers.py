@@ -201,6 +201,11 @@ def number_found():
     num("24", len(f), "int", note="combinations")
     num("17", (excess <= 0).sum(), "int", note="combinations with the observed tail below the binomial tail")
     num("0.9", excess.max(), "le", note="largest excess of the observed tail, in standard errors")
+    se_o = np.sqrt(f.X_overlap_ok_tail_binom * (1 - f.X_overlap_ok_tail_binom) / f.campaigns)
+    z_o = (f.X_overlap_ok_tail_obs - f.X_overlap_ok_tail_binom) / se_o
+    num("14", (z_o > 0).sum(), "int", note="overlapping placement: combinations with the observed tail above the binomial tail")
+    num("3.6", z_o.max(), note="overlapping placement: largest excess of the observed tail, in standard errors")
+    num("1.23", f.X_overlap_ok_varratio.max(), note="overlapping placement: largest variance ratio to the binomial")
 
 
 @block("Table \\ref{M-tab:nested} and Section \\ref{M-sec:single}: nested inclusions on one design", "simulations/11_nested_shapes.py",
