@@ -1,0 +1,52 @@
+{
+ "pitch": "The geometry of the measured sites, known before the first measurement, sets how likely a scan is to reach a feature, what a staged search spends along its edge, and what a scan without a hit rules out.",
+ "vision": "A beamline user can turn feature sizes and a target probability into a site spacing, a number of sites and an expected cost, and read an outcome against what geometry alone delivers.",
+ "audience": "J. Appl. Cryst. readers who plan scanning-probe and composition-space campaigns",
+ "most_arresting_asset": "Fig. 9 (fig:irmap): the staged search on the measured microbialite map, all sites against the 291 measured",
+ "figures": [
+  {
+   "key": "Fig. 1 (fig:overview)",
+   "claim": "Reaching a feature, the cost of its edge and the meaning of a scan without a hit follow from geometry."
+  },
+  {
+   "key": "Fig. 2 (fig:curves)",
+   "claim": "The hit probability of a ball rises with radius and is exact up to 0.577 r_P, in one to six dimensions."
+  },
+  {
+   "key": "Fig. 3 (fig:sizeshape)",
+   "claim": "Shape as well as area sets the chance of being found; a thin streak needs about twice the area of a blob, and measured lignin pieces follow."
+  },
+  {
+   "key": "Fig. 4 (fig:staged)",
+   "claim": "A staged search measures the coarse level in full and only contact neighbours of hits after."
+  },
+  {
+   "key": "Fig. 5 (fig:ratiolaw)",
+   "claim": "The site law predicts the cost of a staged search from the area ratios."
+  },
+  {
+   "key": "Fig. 6 (fig:rimsine)",
+   "claim": "The rim costs a constant number of sites per boundary length once a period spans eight minimum distances."
+  },
+  {
+   "key": "Fig. 7 (fig:exclusion)",
+   "claim": "A scan without a hit bounds the number of features left, for every radius."
+  },
+  {
+   "key": "Fig. 8 (fig:free)",
+   "claim": "Spaced designs reach the free-placement bound N|S|/V; random and walk placements fall below; finer levels tighten the limit."
+  },
+  {
+   "key": "Fig. 9 (fig:irmap)",
+   "claim": "On a measured microbialite map the staged search reaches the innermost level with a fraction of the sites."
+  },
+  {
+   "key": "Fig. 10 (fig:colonies)",
+   "claim": "The same holds on a map of microbial colonies."
+  },
+  {
+   "key": "Fig. 11 (fig:pistachio)",
+   "claim": "On a pistachio stem the share of pieces found follows from area and shape."
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "review": "2026-12-14-figures",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-14-figures",
+ "branch_head": "855cd91ff24df6977ae8c10355bc24fbddc35f2f",
+ "base_commit": "f9e8c8d8543ddccac533817fbb36d461146c1fdb",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-14T22:56:36-0800",
+ "statement": "ok",
+ "changes": [
+  {
+   "commit": "f70f4c0ff84bfc0ca9eb678b349cb99011ac1ab7",
+   "subject": "One figure style and one script that draws the paper's figures",
+   "finding": "F6",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "514bdf67af8b5093ad228e446ba2cd790ee821c4",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "77d1e468e9966ab0f6560b400d30a07bec94114d",
+   "subject": "Figure 1: enlarge the detection grid and drop the placement panel",
+   "finding": "F1",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "eda5b8f3ce68b8d180c6b4b61b4796998788a934",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [
+     {
+      "value": "0.3",
+      "context": "ign for features of radius 1.0, 0.7 and 0.3 $\\rP$ (columns). Top: point probe; a fe"
+     },
+     {
+      "value": "148",
+      "context": "95\\,\\% confidence. (d) Area covered by 148 sites under four placements, for a disc"
+     },
+     {
+      "value": "144",
+      "context": "radius $0.3\\,\\rP$ in a domain of area $144\\,\\rP^2$; the number is the share of the"
+     },
+     {
+      "value": "148",
+      "context": "$N|S|/V$ that each placement reaches at 148 sites (Fig.~ a follows these placements"
+     },
+     {
+      "value": "700",
+      "context": "es (Fig.~ a follows these placements to 700 sites).\\protect \\protect \\protect }"
+     }
+    ],
+    "added": []
+   }
+  },
+  {
+   "commit": "ff381e95b331836106aa4fa70699cb3ede1ee079",
+   "subject": "Figure 2: hit curves and the limit after a scan without a hit in one figure",
+   "finding": "F3",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "4c45722f518b10b1b2af61d2d58236f3c147c97b",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "a671ef41f28ed2b786ac69d7727ef08eacd8a381",
+   "subject": "Figure 3: size and shape at one column",
+   "finding": "F12",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "309988c4de6479ec068b2f8ddc8a6ec69e6ff2a7",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [
+     {
+      "value": "50",
+      "context": "{eff}}$ of the search, share found over 50 shifted designs, binned by area: isolat"
+     },
+     {
+      "value": "6",
+      "context": "signs, binned by area: isolated pieces (6 pixels or more from any other) with the"
+     },
+     {
+      "value": "3",
+      "context": "piece alone, and crowded pieces (under 3 pixels); the 115 pieces between 3 and 6"
+     },
+     {
+      "value": "115",
+      "context": "nd crowded pieces (under 3 pixels); the 115 pieces between 3 and 6 pixels from a ne"
+     },
+     {
+      "value": "3",
+      "context": "under 3 pixels); the 115 pieces between 3 and 6 pixels from a neighbour are left"
+     },
+     {
+      "value": "6",
+      "context": "3 pixels); the 115 pieces between 3 and 6 pixels from a neighbour are left out. F"
+     }
+    ],
+    "added": []
+   }
+  },
+  {
+   "commit": "8ca346016ac14746c4b0787ad8167f264dfdd7be",
+   "subject": "Figure 4: the staged search in one row of four levels",
+   "finding": "F6",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "025ce4b6793ee08f152a1a6fb9dc57a41a89f759",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "91407acacbd2a127007c269d9c4bf74a3302f6e9",
+   "subject": "Figure 5: cost of a staged search, with the rim",
+   "finding": "F5",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "374f4746901d3db0aee0a039b261f526837b76b4",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [
+     {
+      "value": "0.1",
+      "context": "to 64 periods and an amplitude of 0.05, 0.1 or 0.2, searched on nested designs with"
+     }
+    ],
+    "added": [
+     {
+      "value": "2",
+      "context": "distance of the level, for level ratios 2 and $\\sqrt{2}$; dashes mark the band wi"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "41f723bcfbb9621ebf24e0240004a1c399965a2e",
+   "subject": "Figure 6: the three measured maps in one figure",
+   "finding": "F2",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "c2cbfe53f060f6005f3c04e357d16128e25023de",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [
+     {
+      "value": "200",
+      "context": "3.3. The staged search was replayed on 200 nested designs of seven levels, with mi"
+     }
+    ],
+    "added": [
+     {
+      "value": "3",
+      "context": "rom 900 to 1850~cm$^{-1}$. Levels 2 and 3 hold the upper 40\\,\\% of level 1 and th"
+     },
+     {
+      "value": "3",
+      "context": "g of 2.1, and reached 0.96 of the level-3 sites and 0.45 of the level-3 pieces; a"
+     },
+     {
+      "value": "6",
+      "context": "ents of the 41 isolated level-3 pieces, 6 pixels or more from any other, were fou"
+     },
+     {
+      "value": "115",
+      "context": "t, at the price of the extra sites. The 115 pieces between 3 and 6 pixels from a ne"
+     },
+     {
+      "value": "6",
+      "context": "tra sites. The 115 pieces between 3 and 6 pixels from a neighbour lay in between,"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "a7783c6afb2f51f8e018fe7805321039bc8d052c",
+   "subject": "Figure 7: sites chosen by posterior variance, with free placement",
+   "finding": "F4",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "3c99feeed94893a6e285d0ead4370e9a544e75de",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [
+     {
+      "value": "95",
+      "context": "s in units of $\\rP$ alone (Fig.~ b). At 95\\,\\% confidence a null scan leaves at mo"
+     }
+    ],
+    "added": [
+     {
+      "value": "1",
+      "context": "S|/V = 1.37$ and the bound is therefore 1, farthest-point placement reached 0.95"
+     },
+     {
+      "value": "100",
+      "context": "nential kernel of length scale 1/16 and 100 campaigns that measured at each step th"
+     },
+     {
+      "value": "95",
+      "context": "a scan without a hit leaves possible at 95\\,\\% confidence, against the disc radius"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "d07ee664b9a43fa4234ce4891a0b4ddd64a39e27",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "d80b8a26b5713a61f507037c3fe92e6dac3a80cb",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [
+     {
+      "value": "4",
+      "context": "ent; placements in the overview figure. 4 values checked by \\texttt{null\\_\\allowb"
+     }
+    ],
+    "added": [
+     {
+      "value": "3",
+      "context": "null share against the number present. 3 values checked by \\texttt{null\\_\\allowb"
+     }
+    ]
+   }
+  }
+ ],
+ "receipts": [
+  {
+   "id": "R_overview",
+   "kind": "paper",
+   "status": "found",
+   "line": 82,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R_curves",
+   "kind": "paper",
+   "status": "found",
+   "line": 182,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R_exclusion",
+   "kind": "paper",
+   "status": "found",
+   "line": 393,
+   "note": "at line 393, not 385",
+   "still_in_paper": true
+  },
+  {
+   "id": "R_free",
+   "kind": "paper",
+   "status": "found",
+   "line": 393,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R_rimsine",
+   "kind": "paper",
+   "status": "found",
+   "line": 372,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R_ratiolaw",
+   "kind": "paper",
+   "status": "found",
+   "line": 336,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R_irmap",
+   "kind": "paper",
+   "status": "found",
+   "line": 435,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R_colonies",
+   "kind": "paper",
+   "status": "found",
+   "line": 442,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R_pistachio",
+   "kind": "paper",
+   "status": "found",
+   "line": 448,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R_sizeshape",
+   "kind": "paper",
+   "status": "found",
+   "line": 215,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R_staged",
+   "kind": "paper",
+   "status": "found",
+   "line": 286,
+   "note": "at the line given",
+   "still_in_paper": true
+  }
+ ],
+ "problems": []
+}
