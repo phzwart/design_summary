@@ -49,9 +49,16 @@
 \title{The geometry of mapping and search in probe-based imaging}
 \shorttitle{Geometry of mapping and search}
 
-\cauthor{Petrus H.}{Zwart}{phzwart@lbl.gov}{}
-\aff{Molecular Biophysics and Integrated Bioimaging Division, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, \country{USA}}
-\shortauthor{Zwart}
+\cauthor[a]{Petrus H.}{Zwart}{phzwart@lbl.gov}{}
+\author[c]{Neslihan}{Ta\c{s} Baas}
+\author[a,b]{HoiYing}{Holman}
+\author[d]{Samuel M.}{Webb}
+\author[d]{Jocelyn A.}{Richardson}
+\aff[a]{Molecular Biophysics and Integrated Bioimaging Division, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, \country{USA}}
+\aff[b]{Berkeley Synchrotron Infrared Structural Biology Program, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, \country{USA}}
+\aff[c]{Earth and Environmental Sciences Area, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, \country{USA}}
+\aff[d]{Stanford Synchrotron Radiation Lightsource, SLAC National Accelerator Laboratory, Menlo Park, CA, \country{USA}}
+\shortauthor{Zwart, Ta\c{s} Baas, Holman, Webb and Richardson}
 
 \keyword{scanning probe imaging}\keyword{stochastic geometry}\keyword{experimental design}\keyword{Poisson-disk sampling}\keyword{adaptive sampling}
 
@@ -552,11 +559,11 @@ where the inequality follows from $-\ln(1-p) \ge p$ for $0 \le p < 1$. At $\alph
 
 
 
-\ack{This work was prepared with the assistance of Claude (Anthropic). Derivations, simulation code, literature search and drafting were produced by the model under the direction of the author, who is responsible for the content.}
+\ack{This work was prepared with the assistance of Claude (Anthropic). Derivations, simulation code, literature search and drafting were produced by the model under the direction of the corresponding author; the authors are responsible for the content.}
 
 \paragraph{Funding information.} This work was supported by the Center for Advanced Mathematics for Energy Research Applications (CAMERA), funded jointly by the Advanced Scientific Computing Research and Basic Energy Sciences programs of the Office of Science of the US Department of Energy, and by the Berkeley Synchrotron Infrared Structural Biology (BSISB) Imaging Program, funded by the Office of Biological and Environmental Research of the Office of Science of the US Department of Energy, both under Contract No. DE-AC02-05CH11231. The Advanced Light Source is supported by the Director, Office of Science, Office of Basic Energy Sciences, of the US Department of Energy under Contract No. DE-AC02-05CH11231.
 
-\paragraph{Conflicts of interest.} The author declares no conflicts of interest.
+\paragraph{Conflicts of interest.} The authors declare no conflicts of interest.
 
 \paragraph{Data availability.}\sloppy The supporting information lists, for each study, the simulation procedure, its random seeds and the result table (Section S1), and traces every computed number in the paper to the code that produced it (Section S7). The repository provides: generation of single and hierarchical Poisson-disk designs and measurement of their coverage radius; counting of sites in balls, disc unions and nested shapes; computation of pair moments from design pair distances; overlap responses for finite probes; the staged search; the rim benchmark, the rim constant from the contact distances of the design, and the rim of closed discs and ellipses; the replay of the staged search on three measured maps, with the band maps derived from the spectra; the find rate of connected pieces against their size and shape; hit curves and detection limits for shapes from discs to thin tubes; the joint miss probability of two features against their separation; limits after a scan without a hit; comparison of site placements against the bound for free placement; and the scripts that draw the figures. A rerun reproduces the result tables.
 
