@@ -35,7 +35,7 @@ The finding numbers (F1 to F25) are those of `reviews/2026-12-14-mock-review/fin
 - F22: an archived DOI (Zenodo) for code and tables, and the access terms for each map.
 - F9: the conformal rule. Deposit a preprint of the accountable-mapping paper, or describe the quantile thresholds as an idealisation.
 
-## Decisions for the author
+## Decisions for the author (all four accepted as proposed, 18:25)
 1. Capped detection: the sentence at main.tex:504 claims an upper bound. The union bound gives the conservative lower bound that a plan needs. Proposal: state the lower bound and drop the upper one.
 2. Lattices: if nested lattices match or beat Poisson-disk designs in step 5, should the paper say so up front? Proposal: yes, keeping Poisson-disk designs for arbitrary ratios and composition spaces.
 3. Scope: limit the paper to step scans, or extend the cost model to fly scans. Proposal: limit it, with one Discussion paragraph on fly scans.

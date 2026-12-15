@@ -24,3 +24,7 @@ On the capped-detection bound (F3) and the per-level absence statements of the s
 "Make sure that the n_eff calculations are going to be followed up in there."
 ### 18:23 author
 "Make a plan to fix all this stuff." Plan written to plan.md: four phases (text fixes, new computations, structure, author-only items) and four decisions for the author.
+### 18:24 author
+Noted that no reviewer found the science fundamentally flawed.
+### 18:25 author
+On the four decisions (capped detection stated as the conservative lower bound; lattices said up front if they match; scope limited to step scans with one fly-scan paragraph; Gaussian-process paragraph narrowed first): "Correct. Do that."
