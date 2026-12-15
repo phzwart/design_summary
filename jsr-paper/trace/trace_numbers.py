@@ -688,16 +688,16 @@ def null_scan_exclusion():
         and (ROOT / "jsr-paper/figures/hit_curves_and_exclusion.png").exists(), "text",
         note="the plotted limits (Fig. 2b) equal the recomputation from the hit probabilities of Fig. 2a")
 
-@block("Figure \\ref{M-fig:free}a: bound for sites placed at any distance, sampled positions", "simulations/20_free_sampler_bound_and_levels.py",
+@block("Figure \\ref{M-fig:gp}c: bound for sites placed at any distance, sampled positions", "simulations/20_free_sampler_bound_and_levels.py",
        r"free_sampler_bound\.csv")
 def free_sampler_bound():
     a = csv("free_sampler_bound.csv")
     num("700", a.n.max(), "int", note="sites per sequence")
-    num("figures/free_sampler_bound_and_levels.png", (ROOT / "jsr-paper/figures/free_sampler_bound_and_levels.png").exists(), "text",
+    num("figures/variance_and_free_placement.png", (ROOT / "jsr-paper/figures/variance_and_free_placement.png").exists(), "text",
         note="figure file present")
 
 
-@block("Figure \\ref{M-fig:free}b and Section \\ref{M-sec:outside}: null-scan limit level by level", "simulations/20_free_sampler_bound_and_levels.py",
+@block("Section \\ref{M-sec:outside} and Figure \\ref{fig:si:levels}: null-scan limit level by level", "simulations/20_free_sampler_bound_and_levels.py",
        r"exclusion_by_level\.csv")
 def exclusion_by_level():
     b = csv("exclusion_by_level.csv")
