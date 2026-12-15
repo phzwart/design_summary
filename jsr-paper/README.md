@@ -14,7 +14,7 @@ Working directory for the manuscript "Detection limits and staged search for nes
 ## Status
 
 - Funding, the conflict-of-interest statement and the ORCID are placeholders for the author to fill in.
-- Dagger marks are switched off (`\nr` is empty in the preamble). Which sources have been read in full is tracked in `papers/INDEX.md`.
+- All cited sources have been read (author, 2026-12-14); the unread marks and the reading-status section are removed.
 - All results are simulated. A replay on measured beamline data and a sinogram-space simulation for scattering tomography are open.
 
 ## To do before submission
