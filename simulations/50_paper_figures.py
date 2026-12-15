@@ -267,7 +267,8 @@ def overview():
     meas = np.zeros(len(pe), bool); meas[:n0] = True; front = np.flatnonzero(meas & fg)
     while len(front):
         cand = np.unique(np.concatenate([ind[ip[i]:ip[i + 1]] for i in front])); new = cand[~meas[cand]]; meas[new] = True; front = new[fg[new]]
-    axb = fig.add_axes([0.79, 0.92 - 0.19 * ps.COL2 / 4.25, 0.19, 0.19 * ps.COL2 / 4.25])   # square, top on the grid top, same x as (c)
+    XR, WR = 0.745, 0.234                         # right column: left edge and width, shared by (b) and (c)
+    axb = fig.add_axes([XR, 0.92 - WR * ps.COL2 / 4.25, WR, WR * ps.COL2 / 4.25])   # square, top on the grid top
     g_ = np.linspace(WIN0, WIN1, 400); G = np.stack(np.meshgrid(g_, g_), -1).reshape(-1, 2)
     axb.contourf(g_, g_, inside(G).reshape(400, 400).astype(float), levels=[0.5, 1.5], colors=[ps.LEVELS[0]], zorder=1)
     axb.contour(g_, g_, inside(G).reshape(400, 400).astype(float), levels=[0.5], colors=[ps.LEVELS[2]], linewidths=0.6, zorder=1)
@@ -280,11 +281,11 @@ def overview():
     hk = [mk(marker="o", ms=3.5, mfc=c_, mec="none", label=l_) for c_, l_ in
           ((ps.EARLIER, "coarse level"), (ps.MEASURED, "fine level, measured"), (ps.SKIPPED, "fine level, skipped"))]
     axb.legend(handles=hk, loc="upper left", bbox_to_anchor=(-0.02, -0.01), handletextpad=0.1, labelspacing=0.2, borderaxespad=0)
-    ps.letter(axb, "b", dx=-0.36, dy=1.1)
+    ps.letter(axb, "b", dx=-0.29, dy=1.08)
     # (c) share of scans without a hit, from script 22's table
     nsx = pd.read_csv(RES / "null_scan_by_number_present.csv")
     p_hit = nsx.p_hit.iloc[0]; n_left = int(nsx[nsx.null_share >= 0.05].n_present.max())
-    axc = fig.add_axes([0.79, 0.2, 0.19, 0.2])   # bottom on the grid bottom
+    axc = fig.add_axes([XR, 0.2, WR, 0.17])   # bottom on the grid bottom
     axc.axvspan(n_left + 0.5, nsx.n_present.max() + 0.8, color="#EDEDED", lw=0, zorder=0)
     axc.axhline(0.05, color=ps.GREY, lw=0.6, ls=":")
     axc.plot(nsx.n_present, (1 - p_hit)**nsx.n_present, color=ps.HIT, lw=1.1, label="$(1-p)^n$", zorder=2)
@@ -294,9 +295,9 @@ def overview():
     axc.text(n_left + 1, 0.4, "ruled out\nat 95 %", fontsize=7, color=ps.GREY, va="center")
     axc.text(1, 0.058, "5 %", fontsize=7, color=ps.GREY, va="bottom")
     axc.set_xlabel("features present, $n$"); axc.set_ylabel("scans without a hit")
-    axc.legend(loc="lower left", handletextpad=0.3)
+    axc.legend(loc="lower left", bbox_to_anchor=(-0.02, -0.04), handletextpad=0.3, labelspacing=0.15)
     axc.set_title(f"At most {n_left} left")
-    ps.letter(axc, "c", dx=-0.36, dy=1.1)
+    ps.letter(axc, "c", dx=-0.29, dy=1.12)
     fig.savefig("design_overview.png")
     return fig
 
