@@ -375,8 +375,9 @@ def sizeshape():
     S, D, RHO, pts, rd, tube = (ns[k] for k in ("S", "D", "RHO", "pts", "rd", "tube"))
     W, H, AH, B0 = ps.COL1, 1.95, 1.4, 0.42       # inches: figure, axes height, axes bottom; (a) square, (b) as tall
     fig = plt.figure(figsize=(W, H))
-    a = fig.add_axes([0.01, B0 / H, AH / W, AH / H])
-    b = fig.add_axes([(0.01 * W + AH + 0.62) / W, B0 / H, (W - 0.01 * W - AH - 0.62 - 0.05) / W, AH / H])
+    X0 = 0.045                                       # room for letter a
+    a = fig.add_axes([X0, B0 / H, AH / W, AH / H])
+    b = fig.add_axes([(X0 * W + AH + 0.62) / W, B0 / H, (W - X0 * W - AH - 0.62 - 0.03) / W, AH / H])
     a.scatter(pts[:, 0], pts[:, 1], s=3, c=ps.INK, lw=0)
     a.add_patch(Circle((2.6, 6.4), rd, color=ps.CAT["blue"], lw=0, alpha=0.9))
     a.plot(tube[:, 0] + 6.2, tube[:, 1] + 2.6, color=ps.CAT["vermillion"], lw=1.8, solid_capstyle="round")
@@ -385,7 +386,7 @@ def sizeshape():
            bbox=dict(fc="white", ec="none", pad=0.3))
     a.text(5.4, 6.9, "streak", color=ps.CAT["vermillion"], ha="right", va="center", fontsize=7, bbox=dict(fc="white", ec="none", pad=0.3))
     a.set_xlim(0, 9); a.set_ylim(0, 9); a.set_aspect("equal"); ps.frame_box(a)
-    a.set_title("Equal area"); ps.letter(a, "a", dx=-0.04, dy=1.03)
+    a.set_title("Equal area")
     col = {"disc": ps.CAT["blue"], "spaghetti": ps.CAT["vermillion"]}; lab = {"disc": "blob", "spaghetti": "streak"}
     mk = {"disc": "o", "spaghetti": "s"}
     for fam in ("disc", "spaghetti"):
@@ -399,7 +400,10 @@ def sizeshape():
     b.set_xscale("log"); b.set_xlim(0.1, 20); b.set_ylim(0, 1.03); log_ticks(b, "x", [0.1, 1, 10], ["0.1", "1", "10"])
     b.set_xlabel("area of the feature, in $r_\\mathrm{P}^2$"); b.set_ylabel("chance of being found")
     b.legend(loc="center right", handletextpad=0.2)
-    b.set_title("A streak needs nearly\ntwice the area", linespacing=1.0); ps.letter(b, "b", dx=-0.26, dy=1.03)
+    b.set_title("A streak needs nearly twice the area", x=-0.33)
+    ytop = (B0 + AH) / H + 0.035                     # both letters on one line, level with the titles
+    for ax_, s_, x_ in ((a, "a", a.get_position().x0 - 0.012), (b, "b", b.get_position().x0 - 0.33 * b.get_position().width - 0.012)):
+        fig.text(x_, ytop, s_, fontsize=9, fontweight="bold", ha="right", va="bottom")
     fig.savefig("detection_size_shape.png")
     return fig
 
