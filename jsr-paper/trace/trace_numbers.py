@@ -495,6 +495,10 @@ def worked_case():
 
     num("0.93", h.loc[0.75], note="hit probability at 0.75 r_P")
     num("at most one", int(np.floor(np.log(0.05) / np.log(1 - h.loc[0.75]))) == 1, "text", note="n_max at 95 % confidence")
+    num("0.87", h.loc[0.75] ** 2, note="two levels at 0.75 r_P: product of the level probabilities")
+    num("0.965", h.loc[0.8], note="hit probability at 0.8 r_P")
+    num("0.93", h.loc[0.8] ** 2, note="two levels at 0.8 r_P")
+    num("14", 100 * ((0.8 / 0.75) ** 2 - 1), "int", note="more sites per level at 0.8 against 0.75 r_P, per cent")
 
 
 @block("Section \\ref{M-sec:irmap} and Figure \\ref{M-fig:sizeshape}: size, shape and neighbours", "simulations/38_detection_size_shape_figure.py",
