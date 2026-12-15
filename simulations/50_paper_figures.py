@@ -372,7 +372,10 @@ def sizeshape():
     ns = dict(np=np, pd=pd, cKDTree=cKDTree, pathlib=pathlib, __file__=str(HERE / "38_detection_size_shape_figure.py"))
     exec(_script_part("38_detection_size_shape_figure.py", "RES = pathlib", "plt.rcParams.update"), ns)
     S, D, RHO, pts, rd, tube = (ns[k] for k in ("S", "D", "RHO", "pts", "rd", "tube"))
-    fig, (a, b) = plt.subplots(1, 2, figsize=(ps.COL1 * 1.18, 1.75), gridspec_kw=dict(width_ratios=[0.75, 1], wspace=0.28))
+    W, H, AH, B0 = ps.COL1, 1.95, 1.4, 0.42       # inches: figure, axes height, axes bottom; (a) square, (b) as tall
+    fig = plt.figure(figsize=(W, H))
+    a = fig.add_axes([0.01, B0 / H, AH / W, AH / H])
+    b = fig.add_axes([(0.01 * W + AH + 0.62) / W, B0 / H, (W - 0.01 * W - AH - 0.62 - 0.05) / W, AH / H])
     a.scatter(pts[:, 0], pts[:, 1], s=3, c=ps.INK, lw=0)
     a.add_patch(Circle((2.6, 6.4), rd, color=ps.CAT["blue"], lw=0, alpha=0.9))
     a.plot(tube[:, 0] + 6.2, tube[:, 1] + 2.6, color=ps.CAT["vermillion"], lw=1.8, solid_capstyle="round")
@@ -395,7 +398,7 @@ def sizeshape():
     b.set_xscale("log"); b.set_xlim(0.1, 20); b.set_ylim(0, 1.03); log_ticks(b, "x", [0.1, 1, 10], ["0.1", "1", "10"])
     b.set_xlabel("area of the feature, in $r_\\mathrm{P}^2$"); b.set_ylabel("chance of being found")
     b.legend(loc="center right", handletextpad=0.2)
-    b.set_title("A streak needs nearly twice the area"); ps.letter(b, "b", dx=-0.26, dy=1.03)
+    b.set_title("A streak needs nearly\ntwice the area", linespacing=1.0); ps.letter(b, "b", dx=-0.26, dy=1.03)
     fig.savefig("detection_size_shape.png")
     return fig
 
