@@ -210,11 +210,11 @@ The average $G$ runs over all pairs of points of the shape, whether or not the s
 
 Elongation raises $G$, and with it the area that a feature needs. A disc is found with probability 0.9 once its area reaches 1.6\,$\rP^2$, a thin tube bent at random only at 3.1\,$\rP^2$ (Fig.~\ref{fig:sizeshape}b), and over discs, ellipses of axis ratio up to 64, arcs and random tubes the matched binomial stayed within 0.04 of the simulation. Setting the matched binomial equal to a target $P$ gives the mean number of sites that a shape needs, $\mu_P = [1-(1-P)^{1-G}]/(1-G)$, which rises with $G$ from $P$ for a compact shape to $-\ln(1-P)$ for a long or bent one; for $P = 0.9$ the range is 0.9 to 2.3 sites\chk{shape_limit}. At $P = 0.9$, $\mu_P$ lay between 0.07 below and 0.05 above the simulated number of sites in relative terms, below it for every elongated or bent shape, and at $P = 0.99$ it overstated the disc by 0.18 and understated the 1:64 ellipse by 0.08\chk{mu_p_errors}. For elongated features $-\ln(1-P)$ is the safe choice; it exceeded the simulated number for every shape tested.
 
-\begin{widefigure}
-\includegraphics[width=0.95\textwidth]{figures/detection_size_shape.png}
-\caption{Size, shape and the chance of being found. (a)~Sites of a design at minimum distance $\rP$ with a disc and a thin bent tube of equal area (blob and streak in the panels). (b)~Chance that a disc or a thin tube holds a site against its area in units of $\rP^2$: circles from simulation, lines from the matched binomial, dotted lines at the areas that give 0.9. (c)~Lignin pieces of the pistachio map (Section~\ref{sec:irmap}) against their area in units of the effective spacing $r_{\mathrm{eff}}$ of the search, share found over 50 shifted designs, binned by area: isolated pieces (6 pixels or more from any other) with their prediction for a piece alone, and crowded pieces (under 3 pixels); the 115 pieces between 3 and 6 pixels from a neighbour are left out. Faint lines repeat the curves of (b).\protect\chk{size_shape}}
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/detection_size_shape.png}
+\caption{Size, shape and the chance of being found. (a)~Sites of a design at minimum distance $\rP$ with a disc and a thin bent tube of equal area (blob and streak). (b)~Chance that a disc or a thin tube holds a site against its area in units of $\rP^2$: symbols from simulation, lines from the matched binomial, dotted lines at the areas that give 0.9.\protect\chk{size_shape}}
 \label{fig:sizeshape}
-\end{widefigure}
+\end{figure}
 
 \subsubsection{Probes of finite width}\label{sec:probes}
 
