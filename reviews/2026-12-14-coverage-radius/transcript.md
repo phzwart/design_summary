@@ -34,3 +34,7 @@ On the four decisions (capped detection stated as the conservative lower bound; 
 Checked the repository: lattices appear only as single-level comparisons (script 01, the hit curves; script 41, the worked case). No staged search or site law on nested lattices is in the repository. Phase-1 commits so far: F6, F24 (three), F16; branch compiles (43 pages, 0 errors).
 ### 18:27 author
 No nested-lattice comparison: "I'm not willing to do this, because the main reason why we went to Poisson discs is to avoid aliasing." F13 is answered in the text. Methods states aliasing as the reason for Poisson-disk designs, with a checked citation, and the single-level lattice result stays.
+### 18:29 author
+Fly scans: "a completely different problem with a completely different geometry, and this is out of scope. And we can probably say so."
+### 18:30 agent
+Committed F8 (agreed in session): Methods states that continuous readout along a path lies outside the account; the Discussion's strip sketch is replaced by a sentence that its geometry is a separate problem. Plan updated.

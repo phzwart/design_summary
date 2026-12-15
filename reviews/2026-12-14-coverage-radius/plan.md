@@ -25,7 +25,7 @@ The finding numbers (F1 to F25) are those of `reviews/2026-12-14-mock-review/fin
 - F17: an abstract of about 200 words built on the descriptive message, with one or two numbers, and a synopsis recast to match.
 - F18: move findings out of the Introduction and Discussion. The time model goes to Methods or the SI with its own symbol for stages, and the d-dimensional rim scaling is marked as conjecture.
 - F20: merge Fig. 1d into Fig. 8a and Fig. 8b into Fig. 7, renumber in order of citation, and move the listed sections to the SI. Cite SI S4 or drop it.
-- F8: say in the abstract that the account covers point-by-point acquisition. Evaluate the time inequality for two or three regimes, and add a fly-scan paragraph to the Discussion.
+- F8: done in commit (out-of-scope statement in Methods and the Discussion). The time inequality is evaluated for step-scan regimes only.
 - F23 and F25: clean the bibliography, and check each suggested reference against OpenAlex or Crossref before citing it.
 
 ## Phase 4: only the author can do these
@@ -38,7 +38,7 @@ The finding numbers (F1 to F25) are those of `reviews/2026-12-14-mock-review/fin
 ## Decisions for the author (all four accepted as proposed, 18:25)
 1. Capped detection: the sentence at main.tex:504 claims an upper bound. The union bound gives the conservative lower bound that a plan needs. Proposal: state the lower bound and drop the upper one.
 2. Lattices: superseded (18:27). No nested-lattice runs. Poisson-disk designs are used to avoid aliasing, and the text says so up front.
-3. Scope: limit the paper to step scans, or extend the cost model to fly scans. Proposal: limit it, with one Discussion paragraph on fly scans.
+3. Scope: fly scans are out of scope (18:29). Continuous readout along a path has a different geometry; the paper says so in Methods and the Discussion, with no fly-scan model.
 4. Gaussian-process paragraph: narrow it to the campaigns that qualify, or add the replay of step 8. Proposal: narrow it first.
 
 ## Order
