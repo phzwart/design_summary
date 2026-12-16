@@ -1,0 +1,5 @@
+# Files written by a script, never by hand. GitHub collapses their diffs, and proef
+# takes changes that touch only these files without asking (they are recorded).
+jsr-paper/trace/TRACE.md linguist-generated=true
+jsr-paper/trace/appendix_z.tex linguist-generated=true
+jsr-paper/trace/zmap.tex linguist-generated=true
