@@ -442,7 +442,7 @@ def maps():
     fig = plt.figure(figsize=(ps.COL2, 6.7))
     band = fig.add_gridspec(1, 3, left=0.01, right=0.93, top=0.955, bottom=0.705, width_ratios=ratios, wspace=0.3)
     top = fig.add_gridspec(1, 3, left=0.01, right=0.93, top=0.64, bottom=0.39, width_ratios=ratios, wspace=0.3)
-    bot = fig.add_gridspec(1, 3, left=0.075, right=0.99, top=0.285, bottom=0.06, wspace=0.12)
+    bot = fig.add_gridspec(1, 3, left=0.075, right=0.99, top=0.275, bottom=0.06, wspace=0.12)
     # (a-c) the band that sets the levels: amide II height on the two infrared maps, aromatic-ring (lignin) band on the stem
     zm = np.load(RES / "ir_map_band_maps.npz"); zc = np.load(RES / "ir_colony_band_maps.npz"); zp = np.load(RES / "ir_pistachio_band_maps.npz")
     arom = np.where(zp["valid"], zp["aromatic"], np.nan)
@@ -480,13 +480,13 @@ def maps():
     hh = [mk(marker="s", ms=6, mfc=c_, mec="#BBBBBB" if i_ == 0 else "none", mew=0.4, label=l_) for i_, (c_, l_) in
           enumerate(zip(["#F2F2F2"] + ps.LEVELS, ["background", "level 1", "level 2", "level 3"]))]
     hh.append(mk(marker="o", ms=3.5, mfc=ps.MEASURED, mec="none", label="site measured"))
-    fig.legend(handles=hh, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 0.375), handletextpad=0.2, columnspacing=1.2)
+    fig.legend(handles=hh, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 0.385), handletextpad=0.2, columnspacing=1.2)
 
     # (d, e) share of pistachio pieces found, from script 35's bins; (f) strong-aromatic pieces by crowding (script 38)
     B = pd.read_csv(RES / "ir_pistachio_hiposa_components_bins.csv"); Q = pd.read_csv(RES / "ir_pistachio_hiposa_components_summary.csv").iloc[0]
     lim = {2: Q.limit_area_aromatic_px, 3: Q.limit_area_strong_px}
     axd = fig.add_subplot(bot[0, 0]); axe = fig.add_subplot(bot[0, 1], sharey=axd); axf = fig.add_subplot(bot[0, 2], sharey=axd)
-    for ax, lev, title, lt in ((axd, 2, "Aromatic pieces", "g"), (axe, 3, "Strong-aromatic pieces", "h")):
+    for ax, lev, title, lt in ((axd, 2, "Aromatic pieces (level 2)", "g"), (axe, 3, "Strong-aromatic pieces (level 3)", "h")):
         g = B[B.level == lev]; xm = np.sqrt(g.area_from * np.minimum(g.area_to, 2 * g.area_from))
         ax.plot(xm, g.predicted_area_only, ":", color=ps.CAT["blue"], lw=1.0, label="predicted: area")
         ax.plot(xm, g.predicted_isolated, "-", color=ps.CAT["blue"], lw=1.0, label="predicted: shape")
@@ -518,7 +518,9 @@ def maps():
     axf.set_xlabel(f"area, in $r_\\mathrm{{eff}}^2$ ($r_\\mathrm{{eff}}$ = {np.sqrt(r_eff2) * 10:.0f} µm)")
     plt.setp(axf.get_yticklabels(), visible=False)
     axf.legend(loc="lower right", bbox_to_anchor=(1.03, 0.0), handletextpad=0.3, fontsize=7)
-    axf.set_title("Crowded pieces are found more often"); ps.letter(axf, "i", dx=-0.04, dy=1.04)
+    axf.set_title("Level 3: crowded pieces found more often")
+    fig.text(0.5, 0.335, "Pistachio stem (c, f): share of lignin pieces found, over 50 shifted designs",
+             ha="center", va="center", fontsize=8, fontweight="bold"); ps.letter(axf, "i", dx=-0.04, dy=1.04)
     fig.savefig("measured_maps.png")
     return fig
 
