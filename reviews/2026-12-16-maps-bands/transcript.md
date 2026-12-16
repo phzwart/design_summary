@@ -16,3 +16,7 @@ Row header over g-i: "Pistachio stem (c, f): share of lignin pieces found, over 
 "for d and e we don't see at what level the subpoints were measured."
 ### 14:00 agent
 Sites in d-f now shaded and sized by design level (coarsest large and dark, finest small and light); key and caption updated.
+### 13:21 author
+"you show three levels but plot 4"
+### 14:10 agent
+The site key had three entries for a shading over seven (eleven) design levels. Sites now grouped into the four stages of the search (coarse, around level 1, 2, 3), four key entries; caption follows.
