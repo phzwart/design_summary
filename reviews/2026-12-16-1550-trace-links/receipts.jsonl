@@ -1,0 +1,2 @@
+{"id": "R1", "kind": "paper", "file": "jsr-paper/trace/trace_numbers.py", "line": 933, "commit": "82e8705ebcbe8a56f39163ee18d3b14aa43a7a10", "quote": "base = f\"https://github.com/phzwart/design_summary/blob/{head}/\""}
+{"id": "R2", "kind": "computation", "what": "what a regeneration on review/2026-12-15-figure-edits changed in TRACE.md", "how": "git diff --word-diff=porcelain 4e506cb8^ 4e506cb8 -- jsr-paper/trace/TRACE.md", "result": "482 rows changed; the only changed words are the commit hash in each link (a7783c6a... to 4f94c52f...); 0 failed rows"}
