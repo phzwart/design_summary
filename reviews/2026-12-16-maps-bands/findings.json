@@ -14,5 +14,13 @@
   "suggestion": "Scale bars on all maps, colony bar in \u00b5m, wavenumber ranges in titles and caption, pixel size in the text.",
   "status": "done",
   "commits": []
+ },
+ {
+  "id": "F3",
+  "file": "jsr-paper/figures/measured_maps.png",
+  "finding": "Panels g-i do not say which map they belong to.",
+  "suggestion": "Name the pistachio stem and its panels over the row; name the level in each title.",
+  "status": "done",
+  "commits": []
  }
 ]
