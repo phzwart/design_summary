@@ -501,7 +501,7 @@ def worked_case():
     num("14", 100 * ((0.8 / 0.75) ** 2 - 1), "int", note="more sites per level at 0.8 against 0.75 r_P, per cent")
 
 
-@block("Figures \\ref{M-fig:sizeshape} and \\ref{M-fig:maps}f: size, shape and neighbours", "simulations/38_detection_size_shape_figure.py",
+@block("Figures \\ref{M-fig:sizeshape} and \\ref{M-fig:maps}e: size, shape and neighbours", "simulations/38_detection_size_shape_figure.py",
        r"detection_size_shape\.csv")
 def size_shape():
     z = csv("detection_size_shape.csv").iloc[0]

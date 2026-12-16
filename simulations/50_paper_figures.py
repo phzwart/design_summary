@@ -417,6 +417,33 @@ SITE_RAMP = _LSC.from_list("sites", ["#7F2704", "#D55E00", "#FDAE6B"])   # coars
 ISO = ["#6BAED6", "#2171B5", "#08306B"]                                   # isolines of levels 1, 2, 3
 
 
+def _pist_found(ax, lev, B, lim, title):
+    """Share of pistachio pieces of one level found, against area, with the stored predictions (script 35's bins)."""
+    g = B[B.level == lev]; xm = np.sqrt(g.area_from * np.minimum(g.area_to, 2 * g.area_from))
+    # band between the prediction for an isolated piece (floor) and for a piece linked to its neighbours (ceiling);
+    # at the aromatic stage every aromatic piece links into one cluster, so that ceiling is 1 and is not drawn
+    if lev == 3:
+        ax.fill_between(xm, g.predicted_isolated, g.predicted, color=ps.CAT["blue"], alpha=0.15, lw=0)
+        ax.plot(xm, g.predicted, "--", color=ps.CAT["blue"], lw=1.0, label="predicted: linked")
+    ax.plot(xm, g.predicted_isolated, "-", color=ps.CAT["blue"], lw=1.0, label="predicted: isolated")
+    ax.plot(xm, g.observed, "o", color=ps.MEASURED, ms=3, label="found")
+    ax.axvline(lim[lev], color=ps.GREY, ls="--", lw=0.6)
+    ax.text(lim[lev] * 1.08, 0.04, f"limit {lim[lev]:.0f}", color=ps.GREY, fontsize=7)
+    ax.set_xscale("log"); ax.set_ylim(-0.03, 1.05)
+    ax.set_xlabel("piece area, in pixels of 10 µm"); ax.set_title(title)
+
+
+def pistachio_aromatic_si():
+    """Fig. S2: share of aromatic (level 2) pistachio pieces found against area, with the isolated-piece prediction."""
+    B = pd.read_csv(RES / "ir_pistachio_hiposa_components_bins.csv"); Q = pd.read_csv(RES / "ir_pistachio_hiposa_components_summary.csv").iloc[0]
+    lim = {2: Q.limit_area_aromatic_px, 3: Q.limit_area_strong_px}
+    fig, ax = plt.subplots(figsize=(ps.COL1, 2.3))
+    _pist_found(ax, 2, B, lim, "Pistachio stem: aromatic pieces (level 2)")
+    ax.set_ylabel("share of pieces found"); ax.legend(loc="upper left", handletextpad=0.3, fontsize=7)
+    fig.savefig("pistachio_aromatic_found.png")
+    return fig
+
+
 def maps():
     """Fig. 7: staged search on three measured maps (a-c) and the pistachio pieces it finds (d-f)."""
     from matplotlib.colors import ListedColormap
@@ -446,7 +473,7 @@ def maps():
 
     fig = plt.figure(figsize=(ps.COL2, 5.2))
     top = fig.add_gridspec(1, 3, left=0.01, right=0.93, top=0.88, bottom=0.535, width_ratios=ratios, wspace=0.3)
-    bot = fig.add_gridspec(1, 3, left=0.075, right=0.99, top=0.36, bottom=0.075, wspace=0.12)
+    bot = fig.add_gridspec(1, 2, left=0.14, right=0.86, top=0.36, bottom=0.075, wspace=0.12)
     # (a-c) the band that sets the levels in grey, the level boundaries as coloured isolines, and the measured sites
     zm = np.load(RES / "ir_map_band_maps.npz"); zc = np.load(RES / "ir_colony_band_maps.npz"); zp = np.load(RES / "ir_pistachio_band_maps.npz")
     arom = np.where(zp["valid"], zp["aromatic"], np.nan)
@@ -485,21 +512,9 @@ def maps():
     # (d, e) share of pistachio pieces found, from script 35's bins; (f) strong-aromatic pieces by crowding (script 38)
     B = pd.read_csv(RES / "ir_pistachio_hiposa_components_bins.csv"); Q = pd.read_csv(RES / "ir_pistachio_hiposa_components_summary.csv").iloc[0]
     lim = {2: Q.limit_area_aromatic_px, 3: Q.limit_area_strong_px}
-    axd = fig.add_subplot(bot[0, 0]); axe = fig.add_subplot(bot[0, 1], sharey=axd); axf = fig.add_subplot(bot[0, 2], sharey=axd)
-    for ax, lev, title, lt in ((axd, 2, "Aromatic pieces (level 2)", "d"), (axe, 3, "Strong-aromatic pieces (level 3)", "e")):
-        g = B[B.level == lev]; xm = np.sqrt(g.area_from * np.minimum(g.area_to, 2 * g.area_from))
-        # band between the prediction for an isolated piece (floor) and for a piece linked to its neighbours (ceiling)
-        # level 2: at the aromatic stage's spacing every aromatic piece links into one cluster, so the ceiling is 1 and is not drawn
-        if lev == 3:
-            ax.fill_between(xm, g.predicted_isolated, g.predicted, color=ps.CAT["blue"], alpha=0.15, lw=0)
-            ax.plot(xm, g.predicted, "--", color=ps.CAT["blue"], lw=1.0, label="predicted: linked")
-        ax.plot(xm, g.predicted_isolated, "-", color=ps.CAT["blue"], lw=1.0, label="predicted: isolated")
-        ax.plot(xm, g.observed, "o", color=ps.MEASURED, ms=3, label="found")
-        ax.axvline(lim[lev], color=ps.GREY, ls="--", lw=0.6)
-        ax.text(lim[lev] * 1.08, 0.04, f"limit {lim[lev]:.0f}", color=ps.GREY, fontsize=7)
-        ax.set_xscale("log"); ax.set_ylim(-0.03, 1.05)
-        ax.set_xlabel("piece area, in pixels of 10 µm"); ax.set_title(title); ps.letter(ax, lt, dx=-0.18 if lt == "d" else -0.04, dy=1.04)
-    axd.set_ylabel("share of pieces found"); plt.setp(axe.get_yticklabels(), visible=False)
+    axe = fig.add_subplot(bot[0, 0]); axf = fig.add_subplot(bot[0, 1], sharey=axe)
+    _pist_found(axe, 3, B, lim, "Strong-aromatic pieces (level 3)")
+    ps.letter(axe, "d", dx=-0.16, dy=1.04); axe.set_ylabel("share of pieces found")
     axe.legend(loc="center right", bbox_to_anchor=(1.02, 0.42), handletextpad=0.3, fontsize=7)
     ns38 = dict(np=np, pd=pd, pathlib=pathlib, __file__=str(HERE / "38_detection_size_shape_figure.py"))
     exec(_script_part("38_detection_size_shape_figure.py", "RES = pathlib", "rng = np.random"), ns38)
@@ -524,12 +539,12 @@ def maps():
     axf.legend(loc="lower right", bbox_to_anchor=(1.03, 0.0), handletextpad=0.3, fontsize=7)
     axf.set_title("Level 3: crowded pieces found more often")
     fig.text(0.5, 0.44, "Pistachio stem (c): share of lignin pieces found, over 50 shifted designs",
-             ha="center", va="center", fontsize=8, fontweight="bold"); ps.letter(axf, "f", dx=-0.04, dy=1.04)
+             ha="center", va="center", fontsize=8, fontweight="bold"); ps.letter(axf, "e", dx=-0.04, dy=1.04)
     fig.savefig("measured_maps.png")
     return fig
 
 
-FIGS.update(staged=staged, sizeshape=sizeshape, maps=maps)
+FIGS.update(staged=staged, sizeshape=sizeshape, maps=maps, pistachio_aromatic_si=pistachio_aromatic_si)
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or list(FIGS)):
