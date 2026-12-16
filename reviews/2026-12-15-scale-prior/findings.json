@@ -1,0 +1,11 @@
+[
+ {
+  "id": "F1",
+  "file": "jsr-paper/main.tex",
+  "line": 481,
+  "finding": "The design rests on a feature scale known in advance (to set the minimum distance); a referee will ask.",
+  "suggestion": "State it in the list of assumptions in the Discussion.",
+  "status": "done",
+  "commits": []
+ }
+]

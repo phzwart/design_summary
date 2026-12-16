@@ -1,0 +1,41 @@
+{
+ "review": "2026-12-15-scale-prior",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-15-scale-prior",
+ "branch_head": "6edd6e1bfde30f53c2eb050ffd373f8f3a71d036",
+ "base_commit": "82e8705ebcbe8a56f39163ee18d3b14aa43a7a10",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-16T13:59:33-0800",
+ "statement": "all done",
+ "changes": [
+  {
+   "commit": "d8fcfaea0ed525a84565945ef6b73685bb87bc88",
+   "subject": "Discussion: state that the design scale assumes a known feature scale",
+   "finding": "F1",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "03ebb48f2902ed1c30d629995dab719da04fc79e",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "c73cc562fd29472462feabc90a3b0546286ced07",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "01b1c50495daefbd392090a5f32c506716d878c8",
+   "why": null,
+   "numbers_confirmed": null
+  }
+ ],
+ "branch_vs_main": [
+  {
+   "path": "jsr-paper/main.tex",
+   "not_taken": []
+  }
+ ],
+ "reopened": 0,
+ "receipts": [],
+ "problems": []
+}
