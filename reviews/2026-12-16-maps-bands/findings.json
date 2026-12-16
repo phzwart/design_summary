@@ -1,0 +1,58 @@
+[
+ {
+  "id": "F1",
+  "file": "jsr-paper/figures/measured_maps.png",
+  "finding": "The measured-maps figure shows the levels but not the signal they are cut from.",
+  "suggestion": "Add a top row: amide II for the microbialite and colonies (amide I needs the spectral cubes; the author accepted amide II), lignin for the pistachio stem.",
+  "status": "done",
+  "commits": []
+ },
+ {
+  "id": "F2",
+  "file": "jsr-paper/figures/measured_maps.png",
+  "finding": "Colony pixels are 5 \u00b5m; maps lack scale bars in the top row; wavenumbers not stated.",
+  "suggestion": "Scale bars on all maps, colony bar in \u00b5m, wavenumber ranges in titles and caption, pixel size in the text.",
+  "status": "done",
+  "commits": []
+ },
+ {
+  "id": "F3",
+  "file": "jsr-paper/figures/measured_maps.png",
+  "finding": "Panels g-i do not say which map they belong to.",
+  "suggestion": "Name the pistachio stem and its panels over the row; name the level in each title.",
+  "status": "done",
+  "commits": []
+ },
+ {
+  "id": "F4",
+  "file": "jsr-paper/figures/measured_maps.png",
+  "finding": "Panels d and e do not show at which design level a site was measured.",
+  "suggestion": "Shade and size sites by design level, with a key.",
+  "status": "done",
+  "commits": []
+ },
+ {
+  "id": "F5",
+  "file": "jsr-paper/figures/measured_maps.png",
+  "finding": "Panels g and h show a large mismatch between found and predicted shares for small pieces: the plotted prediction is for an isolated piece, while most small pieces lie near others and gain the refinement around them.",
+  "suggestion": "Show the band from the isolated to the linked prediction (both in results/ir_pistachio_hiposa_components_bins.csv) and say why small pieces sit above the isolated prediction.",
+  "status": "done",
+  "commits": []
+ },
+ {
+  "id": "F6",
+  "file": "jsr-paper/figures/measured_maps.png",
+  "finding": "Band maps and level maps take two rows to say one thing.",
+  "suggestion": "One row: band map in grey with coloured isolines for the levels and the measured sites drawn in.",
+  "status": "done",
+  "commits": []
+ },
+ {
+  "id": "F7",
+  "file": "jsr-paper/figures/measured_maps.png",
+  "finding": "The aromatic-pieces panel shows only found shares above a floor that holds by construction.",
+  "suggestion": "Move it to the supplement.",
+  "status": "done",
+  "commits": []
+ }
+]

@@ -1,0 +1,360 @@
+{
+ "review": "2026-12-16-maps-bands",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-16-maps-bands",
+ "branch_head": "959702668e142d0edfde14e8ddaa4937c65c0598",
+ "base_commit": "82e8705ebcbe8a56f39163ee18d3b14aa43a7a10",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-16T15:47:50-0800",
+ "statement": "all done",
+ "changes": [
+  {
+   "commit": "b61667a4fba9b011b0773ae41d2b04cbfc0b3b03",
+   "subject": "Measured-maps figure: a top row with the band that sets the levels",
+   "finding": "F1",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "0b7e604622bb887bff77bd169a898dc39dbd48d5",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "22fff4da43721981b2816bec3635055182d48b4a",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "left",
+   "landed_as": null,
+   "why": "error",
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "484bdd8812e5dc40742112fac65f57bbaaa5209d",
+   "subject": "Measured maps: scale bars on every map, wavenumbers, colony pixels of 5 \u00b5m",
+   "finding": "F2",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "209f30c89c284f4adfa53effc7f0b547332d1c17",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "5",
+      "context": "map, of microbial colonies in pixels of 5~\\textmu m, replayed on that ladder read"
+     },
+     {
+      "value": "1500",
+      "context": "e levels: amide II height (maximum over 1500--1580~cm$^{-1}$) on the microbialite an"
+     },
+     {
+      "value": "1580",
+      "context": "ls: amide II height (maximum over 1500--1580~cm$^{-1}$) on the microbialite and the"
+     },
+     {
+      "value": "1500",
+      "context": ", aromatic-ring (lignin) band area over 1500--1520~cm$^{-1}$ on the pistachio stem;"
+     },
+     {
+      "value": "1520",
+      "context": "atic-ring (lignin) band area over 1500--1520~cm$^{-1}$ on the pistachio stem; scale"
+     },
+     {
+      "value": "5",
+      "context": "microbial colonies, 47 by 25 pixels of 5~\\textmu m\\todo{reference and acknowledg"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "16da102751fa2810b9d7ed6b6fe4ca98f2e442b5",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "left",
+   "landed_as": null,
+   "why": "the paper's text of these files has changed since the review was written, so this change no longer applies as it stands: Applied patch to 'jsr-paper/trace/TRACE.md' with conflicts. U jsr-paper/trace/TRACE.md",
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "8509f82e9449937948039627ffa260b0fcb5ab0c",
+   "subject": "Measured maps: tie panels g-i to the pistachio map",
+   "finding": "F3",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "1215578fb4ff1ff9142e5b2c33f0cabba090125f",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "1fc30d92fc8cb97e5419a0311586bf953abefa82",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "left",
+   "landed_as": null,
+   "why": "The paper's text of these files has changed since the review was written: this change does not apply as it stands.",
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "d1a8b25f9849e0340828181b797777b384edcb67",
+   "subject": "Measured maps: show the design level of each measured site",
+   "finding": "F4",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "602d06f2de688a595c7d4ab77685f88616d60f7a",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "110f06f845211548eb9c7cd9430b5016ace128e0",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "left",
+   "landed_as": null,
+   "why": "The paper's text of these files has changed since the review was written: this change does not apply as it stands.",
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "36b8531111b8fd117a1c395b7eeaadcbb13876e5",
+   "subject": "Measured maps: sites grouped by the four stages of the search",
+   "finding": "F4",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "1e6e8ea81e4eb958f070b7e1cf119375dbce8f0a",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "1",
+      "context": "dark), then the refinement around level 1, level 2 and level 3 (smaller, lighter)"
+     },
+     {
+      "value": "2",
+      "context": "en the refinement around level 1, level 2 and level 3 (smaller, lighter): microbi"
+     },
+     {
+      "value": "3",
+      "context": "ement around level 1, level 2 and level 3 (smaller, lighter): microbialite and co"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "538d11477b3d932d87b55fefbcaa0bd9491823bd",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "left",
+   "landed_as": null,
+   "why": "The paper's text of these files has changed since the review was written: this change does not apply as it stands.",
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "389a471d6e88134c9ed81ebc87c9a14b09be80d5",
+   "subject": "Pistachio found shares: prediction band from isolated to linked pieces",
+   "finding": "F5",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "65ca6f96c29fd589e7fcfb5b47059c0b7d43b797",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "4b604d6b238a123fd2ba83720198daa28a7e7cf6",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "left",
+   "landed_as": null,
+   "why": "The paper's text of these files has changed since the review was written: this change does not apply as it stands.",
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "ef3b1d50cef08c4522522f34ead82428edb170f3",
+   "subject": "Pistachio panel g: no ceiling for the aromatic pieces",
+   "finding": "F5",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "82c0b34e00359648ff2491ca2d0ddb191199cd02",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "1",
+      "context": "and in streaks along cell walls. Level 1 holds the tissue; levels 2 and 3 hold t"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "9dd9ecd7bc7a82ed9700c8670677c49fa5636b5e",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "left",
+   "landed_as": null,
+   "why": "The paper's text of these files has changed since the review was written: this change does not apply as it stands.",
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "673d740ebba84da285dc0e303f81705828cfcd77",
+   "subject": "Measured maps in one row: band in grey, level isolines in colour, measured sites",
+   "finding": "F6",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "ac033546f45ce8d2c903f250eb9caf0aa7a3e80c",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "1",
+      "context": "microbialite sample, 29 by 42 pixels of 1~\\textmu m\\todo{reference and acknowledg"
+     },
+     {
+      "value": "2",
+      "context": "ated from 900 to 1850~cm$^{-1}$. Levels 2 and 3 hold the upper 40\\,\\% of level 1"
+     },
+     {
+      "value": "3",
+      "context": "rom 900 to 1850~cm$^{-1}$. Levels 2 and 3 hold the upper 40\\,\\% of level 1 and th"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "e7046211ff8994fd586b05e9915e64ede388a2d2",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "left",
+   "landed_as": null,
+   "why": "The paper's text of these files has changed since the review was written: this change does not apply as it stands.",
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "ab5ace5b190a161b273f41e8c2f51941010935fa",
+   "subject": "Measured maps: aromatic-pieces panel to the supplement",
+   "finding": "F7",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "0c167933fbb28c7a4f220ff2c3581ec9eb4a1284",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [
+     {
+      "value": "1",
+      "context": "and in streaks along cell walls. Level 1 holds the tissue; levels 2 and 3 hold t"
+     }
+    ],
+    "added": [
+     {
+      "value": "50",
+      "context": "c, d of the main text shows one of the 50 shifted designs on the pistachio map an"
+     },
+     {
+      "value": "2",
+      "context": "against their area. The aromatic (level 2) pieces are shown here (Fig.~S2), with"
+     },
+     {
+      "value": "1",
+      "context": "so the prediction for linked pieces is 1 at every area. Every found share lies a"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "2efb1804f34115d6f73e6209cfac11af24ef5136",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "left",
+   "landed_as": null,
+   "why": "The paper's text of these files has changed since the review was written: this change does not apply as it stands.",
+   "numbers_confirmed": null
+  }
+ ],
+ "branch_vs_main": [
+  {
+   "path": "jsr-paper/main.tex",
+   "not_taken": []
+  },
+  {
+   "path": "jsr-paper/trace/TRACE.md",
+   "not_taken": [
+    {
+     "sha": "22fff4da43721981b2816bec3635055182d48b4a",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    },
+    {
+     "sha": "16da102751fa2810b9d7ed6b6fe4ca98f2e442b5",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    },
+    {
+     "sha": "1fc30d92fc8cb97e5419a0311586bf953abefa82",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    },
+    {
+     "sha": "110f06f845211548eb9c7cd9430b5016ace128e0",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    },
+    {
+     "sha": "538d11477b3d932d87b55fefbcaa0bd9491823bd",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    },
+    {
+     "sha": "4b604d6b238a123fd2ba83720198daa28a7e7cf6",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    },
+    {
+     "sha": "9dd9ecd7bc7a82ed9700c8670677c49fa5636b5e",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    },
+    {
+     "sha": "e7046211ff8994fd586b05e9915e64ede388a2d2",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    },
+    {
+     "sha": "2efb1804f34115d6f73e6209cfac11af24ef5136",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    }
+   ]
+  },
+  {
+   "path": "jsr-paper/trace/appendix_z.tex",
+   "not_taken": [
+    {
+     "sha": "22fff4da43721981b2816bec3635055182d48b4a",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    },
+    {
+     "sha": "e7046211ff8994fd586b05e9915e64ede388a2d2",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    },
+    {
+     "sha": "2efb1804f34115d6f73e6209cfac11af24ef5136",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    }
+   ]
+  }
+ ],
+ "reopened": 0,
+ "receipts": [],
+ "problems": []
+}
