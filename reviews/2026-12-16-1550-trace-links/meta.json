@@ -1,0 +1,4 @@
+{"paper_id": "6fe8586f29074a0a742291be1903b18ed9414992", "review": "2026-12-16-1550-trace-links", "branch": "review/2026-12-16-1550-trace-links",
+ "base_commit": "82e8705ebcbe8a56f39163ee18d3b14aa43a7a10",
+ "agent": "claude-opus-5-5 via Claude (cloud session)", "author": "Peter Zwart",
+ "started": "2026-12-16T15:50:07-08:00", "ended": null, "compiled": "not compiled"}
