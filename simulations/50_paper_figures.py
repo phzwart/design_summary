@@ -493,8 +493,10 @@ def maps():
     axd = fig.add_subplot(bot[0, 0]); axe = fig.add_subplot(bot[0, 1], sharey=axd); axf = fig.add_subplot(bot[0, 2], sharey=axd)
     for ax, lev, title, lt in ((axd, 2, "Aromatic pieces (level 2)", "g"), (axe, 3, "Strong-aromatic pieces (level 3)", "h")):
         g = B[B.level == lev]; xm = np.sqrt(g.area_from * np.minimum(g.area_to, 2 * g.area_from))
-        ax.plot(xm, g.predicted_area_only, ":", color=ps.CAT["blue"], lw=1.0, label="predicted: area")
-        ax.plot(xm, g.predicted_isolated, "-", color=ps.CAT["blue"], lw=1.0, label="predicted: shape")
+        # band between the prediction for an isolated piece (floor) and for a piece linked to its neighbours (ceiling)
+        ax.fill_between(xm, g.predicted_isolated, g.predicted, color=ps.CAT["blue"], alpha=0.15, lw=0)
+        ax.plot(xm, g.predicted_isolated, "-", color=ps.CAT["blue"], lw=1.0, label="predicted: isolated")
+        ax.plot(xm, g.predicted, "--", color=ps.CAT["blue"], lw=1.0, label="predicted: linked")
         ax.plot(xm, g.observed, "o", color=ps.MEASURED, ms=3, label="found")
         ax.axvline(lim[lev], color=ps.GREY, ls="--", lw=0.6)
         ax.text(lim[lev] * 1.08, 0.04, f"limit {lim[lev]:.0f}", color=ps.GREY, fontsize=7)
@@ -518,7 +520,7 @@ def maps():
     iso, crowd = g3[g3.gap >= 6], g3[g3.gap < 3]
     x, y = binned(crowd, "observed"); axf.plot(x, y, "s-", color=ps.CAT["orange"], ms=3, lw=0.8, label=f"crowded, found ({len(crowd)})")
     x, y = binned(iso, "observed"); axf.plot(x, y, "o-", color=ps.CAT["blue"], ms=3, lw=0.8, label=f"isolated, found ({len(iso)})")
-    x, y = binned(iso, "predicted_isolated"); axf.plot(x, y, "--", color=ps.CAT["blue"], lw=1.0, label="isolated, predicted")
+    x, y = binned(iso, "predicted_isolated"); axf.plot(x, y, ":", color=ps.CAT["blue"], lw=1.2, label="isolated, predicted")
     axf.set_xscale("log"); axf.set_xlim(0.1, 20); log_ticks(axf, "x", [0.1, 1, 10], ["0.1", "1", "10"])
     axf.set_xlabel(f"area, in $r_\\mathrm{{eff}}^2$ ($r_\\mathrm{{eff}}$ = {np.sqrt(r_eff2) * 10:.0f} µm)")
     plt.setp(axf.get_yticklabels(), visible=False)
