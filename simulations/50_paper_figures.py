@@ -494,9 +494,11 @@ def maps():
     for ax, lev, title, lt in ((axd, 2, "Aromatic pieces (level 2)", "g"), (axe, 3, "Strong-aromatic pieces (level 3)", "h")):
         g = B[B.level == lev]; xm = np.sqrt(g.area_from * np.minimum(g.area_to, 2 * g.area_from))
         # band between the prediction for an isolated piece (floor) and for a piece linked to its neighbours (ceiling)
-        ax.fill_between(xm, g.predicted_isolated, g.predicted, color=ps.CAT["blue"], alpha=0.15, lw=0)
+        # level 2: at the aromatic stage's spacing every aromatic piece links into one cluster, so the ceiling is 1 and is not drawn
+        if lev == 3:
+            ax.fill_between(xm, g.predicted_isolated, g.predicted, color=ps.CAT["blue"], alpha=0.15, lw=0)
+            ax.plot(xm, g.predicted, "--", color=ps.CAT["blue"], lw=1.0, label="predicted: linked")
         ax.plot(xm, g.predicted_isolated, "-", color=ps.CAT["blue"], lw=1.0, label="predicted: isolated")
-        ax.plot(xm, g.predicted, "--", color=ps.CAT["blue"], lw=1.0, label="predicted: linked")
         ax.plot(xm, g.observed, "o", color=ps.MEASURED, ms=3, label="found")
         ax.axvline(lim[lev], color=ps.GREY, ls="--", lw=0.6)
         ax.text(lim[lev] * 1.08, 0.04, f"limit {lim[lev]:.0f}", color=ps.GREY, fontsize=7)
