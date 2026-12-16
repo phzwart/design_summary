@@ -28,3 +28,13 @@ Explained: the plotted prediction is for an isolated piece; crowded small pieces
 "make it so"
 ### 14:25 agent
 Band drawn; found share inside it in every bin; Results sentence and caption added. Build and trace clean.
+### 13:38 author
+"the band we show is what exactly?"
+### 13:42 author
+"why is the most left upper band going up to 1?"
+### 13:42 agent
+At the aromatic stage the linking dilation (about 3.8 px) joins all 736 aromatic pieces into one cluster of 17,307 px, so the ceiling is 1 everywhere. Proposed to drop it from g and keep the band in h.
+### 13:43 author
+"yes"
+### 14:35 agent
+Done; caption and Results give the linking distance and why g has no ceiling.
