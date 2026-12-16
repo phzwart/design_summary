@@ -439,9 +439,24 @@ def maps():
     ex.append(dict(title="Pistachio stem", D=ns["DEPTH"], pts=pts, meas=meas, stage=stage, bar=(50, "500 µm")))
     ratios = [e["D"].shape[1] / e["D"].shape[0] for e in ex]
 
-    fig = plt.figure(figsize=(ps.COL2, 4.6))
-    top = fig.add_gridspec(1, 3, left=0.01, right=0.99, top=0.94, bottom=0.53, width_ratios=ratios, wspace=0.08)
-    bot = fig.add_gridspec(1, 3, left=0.075, right=0.99, top=0.37, bottom=0.08, wspace=0.12)
+    fig = plt.figure(figsize=(ps.COL2, 6.7))
+    band = fig.add_gridspec(1, 3, left=0.01, right=0.93, top=0.955, bottom=0.705, width_ratios=ratios, wspace=0.3)
+    top = fig.add_gridspec(1, 3, left=0.01, right=0.93, top=0.64, bottom=0.39, width_ratios=ratios, wspace=0.3)
+    bot = fig.add_gridspec(1, 3, left=0.075, right=0.99, top=0.285, bottom=0.06, wspace=0.12)
+    # (a-c) the band that sets the levels: amide II height on the two infrared maps, aromatic-ring (lignin) band on the stem
+    zm = np.load(RES / "ir_map_band_maps.npz"); zc = np.load(RES / "ir_colony_band_maps.npz"); zp = np.load(RES / "ir_pistachio_band_maps.npz")
+    arom = np.where(zp["valid"], zp["aromatic"], np.nan)
+    for k, (B_, title_, lab_) in enumerate(((zm["amide2_height"], "Microbialite: amide II", "amide II height"),
+                                            (zc["amide2_height"], "Colonies: amide II", "amide II height"),
+                                            (arom, "Pistachio stem: lignin", "aromatic-ring band area"))):
+        ax = fig.add_subplot(band[0, k]); NY, NX = B_.shape
+        lo_, hi_ = np.nanpercentile(B_, [1, 99])
+        cm_b = matplotlib.colormaps["viridis"].copy(); cm_b.set_bad("#F2F2F2")
+        im = ax.imshow(B_, cmap=cm_b, extent=(0, NX, NY, 0), vmin=lo_, vmax=hi_, interpolation="nearest")
+        ax.set_aspect("equal"); ps.frame_box(ax); ax.set_title(title_)
+        cax = ax.inset_axes([1.03, 0.0, 0.05, 1.0]); cb = fig.colorbar(im, cax=cax)
+        cb.ax.tick_params(labelsize=6.5, length=2); cb.outline.set_linewidth(0.4); cb.locator = matplotlib.ticker.MaxNLocator(3); cb.update_ticks()
+        ps.letter(ax, "abc"[k], dx=-0.01, dy=1.02)
     for k, e in enumerate(ex):
         ax = fig.add_subplot(top[0, k]); D = e["D"]; NY, NX = D.shape
         ax.imshow(D, cmap=cm, extent=(0, NX, NY, 0), vmin=-0.5, vmax=3.5, interpolation="nearest")
@@ -457,18 +472,18 @@ def maps():
         ax.text(x1 - L_ / 2, y - 0.02 * NY, lab_, ha="center", va="bottom", fontsize=7,
                 bbox=dict(fc="white", ec="none", pad=0.4, alpha=0.85))
         ax.set_title(f"{e['title']}\n{int(m.sum())} of {len(p)} sites", linespacing=1.1)
-        ps.letter(ax, "abc"[k], dx=-0.01, dy=1.02)
+        ps.letter(ax, "def"[k], dx=-0.01, dy=1.02)
     mk = lambda **k: plt.Line2D([], [], ls="", **k)
     hh = [mk(marker="s", ms=6, mfc=c_, mec="#BBBBBB" if i_ == 0 else "none", mew=0.4, label=l_) for i_, (c_, l_) in
           enumerate(zip(["#F2F2F2"] + ps.LEVELS, ["background", "level 1", "level 2", "level 3"]))]
     hh.append(mk(marker="o", ms=3.5, mfc=ps.MEASURED, mec="none", label="site measured"))
-    fig.legend(handles=hh, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 0.515), handletextpad=0.2, columnspacing=1.2)
+    fig.legend(handles=hh, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 0.375), handletextpad=0.2, columnspacing=1.2)
 
     # (d, e) share of pistachio pieces found, from script 35's bins; (f) strong-aromatic pieces by crowding (script 38)
     B = pd.read_csv(RES / "ir_pistachio_hiposa_components_bins.csv"); Q = pd.read_csv(RES / "ir_pistachio_hiposa_components_summary.csv").iloc[0]
     lim = {2: Q.limit_area_aromatic_px, 3: Q.limit_area_strong_px}
     axd = fig.add_subplot(bot[0, 0]); axe = fig.add_subplot(bot[0, 1], sharey=axd); axf = fig.add_subplot(bot[0, 2], sharey=axd)
-    for ax, lev, title, lt in ((axd, 2, "Aromatic pieces", "d"), (axe, 3, "Strong-aromatic pieces", "e")):
+    for ax, lev, title, lt in ((axd, 2, "Aromatic pieces", "g"), (axe, 3, "Strong-aromatic pieces", "h")):
         g = B[B.level == lev]; xm = np.sqrt(g.area_from * np.minimum(g.area_to, 2 * g.area_from))
         ax.plot(xm, g.predicted_area_only, ":", color=ps.CAT["blue"], lw=1.0, label="predicted: area")
         ax.plot(xm, g.predicted_isolated, "-", color=ps.CAT["blue"], lw=1.0, label="predicted: shape")
@@ -476,7 +491,7 @@ def maps():
         ax.axvline(lim[lev], color=ps.GREY, ls="--", lw=0.6)
         ax.text(lim[lev] * 1.08, 0.04, f"limit {lim[lev]:.0f}", color=ps.GREY, fontsize=7)
         ax.set_xscale("log"); ax.set_ylim(-0.03, 1.05)
-        ax.set_xlabel("piece area, in pixels of 10 µm"); ax.set_title(title); ps.letter(ax, lt, dx=-0.18 if lt == "d" else -0.04, dy=1.04)
+        ax.set_xlabel("piece area, in pixels of 10 µm"); ax.set_title(title); ps.letter(ax, lt, dx=-0.18 if lt == "g" else -0.04, dy=1.04)
     axd.set_ylabel("share of pieces found"); plt.setp(axe.get_yticklabels(), visible=False)
     axe.legend(loc="center right", bbox_to_anchor=(1.02, 0.42), handletextpad=0.3, fontsize=7)
     ns38 = dict(np=np, pd=pd, pathlib=pathlib, __file__=str(HERE / "38_detection_size_shape_figure.py"))
@@ -500,7 +515,7 @@ def maps():
     axf.set_xlabel(f"area, in $r_\\mathrm{{eff}}^2$ ($r_\\mathrm{{eff}}$ = {np.sqrt(r_eff2) * 10:.0f} µm)")
     plt.setp(axf.get_yticklabels(), visible=False)
     axf.legend(loc="lower right", bbox_to_anchor=(1.03, 0.0), handletextpad=0.3, fontsize=7)
-    axf.set_title("Crowded pieces are found more often"); ps.letter(axf, "f", dx=-0.04, dy=1.04)
+    axf.set_title("Crowded pieces are found more often"); ps.letter(axf, "i", dx=-0.04, dy=1.04)
     fig.savefig("measured_maps.png")
     return fig
 
