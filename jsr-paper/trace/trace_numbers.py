@@ -501,7 +501,7 @@ def worked_case():
     num("14", 100 * ((0.8 / 0.75) ** 2 - 1), "int", note="more sites per level at 0.8 against 0.75 r_P, per cent")
 
 
-@block("Figures \\ref{M-fig:sizeshape} and \\ref{M-fig:maps}i: size, shape and neighbours", "simulations/38_detection_size_shape_figure.py",
+@block("Figures \\ref{M-fig:sizeshape} and \\ref{M-fig:maps}f: size, shape and neighbours", "simulations/38_detection_size_shape_figure.py",
        r"detection_size_shape\.csv")
 def size_shape():
     z = csv("detection_size_shape.csv").iloc[0]
@@ -616,7 +616,7 @@ def rim_edge():
     num("0.50", 1 - 1 / 2, note="share of new sites, ratio sqrt(2)")
 
 
-@block("Figure \\ref{M-fig:maps}a, d, Table \\ref{M-tab:maps} and Section \\ref{M-sec:irmap}: staged search replayed on the microbialite map", "simulations/24_ir_map_staged_replay.py",
+@block("Figure \\ref{M-fig:maps}a, Table \\ref{M-tab:maps} and Section \\ref{M-sec:irmap}: staged search replayed on the microbialite map", "simulations/24_ir_map_staged_replay.py",
        r"ir_map_staged_replay_summary\.csv")
 def ir_replay():
     L = csv("ir_map_levels.csv")
