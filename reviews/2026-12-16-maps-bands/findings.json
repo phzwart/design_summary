@@ -1,0 +1,10 @@
+[
+ {
+  "id": "F1",
+  "file": "jsr-paper/figures/measured_maps.png",
+  "finding": "The measured-maps figure shows the levels but not the signal they are cut from.",
+  "suggestion": "Add a top row: amide II for the microbialite and colonies (amide I needs the spectral cubes; the author accepted amide II), lignin for the pistachio stem.",
+  "status": "done",
+  "commits": []
+ }
+]

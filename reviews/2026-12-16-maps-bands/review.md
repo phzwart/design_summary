@@ -1,0 +1,10 @@
+# Band maps on the measured-maps figure, 2026-12-16
+
+## Summary
+Top row of band maps added to the measured-maps figure; panels relettered a-i.
+
+## Action items
+- [x] Band-map row (F1): amide II height (microbialite, colonies), aromatic-ring band area (pistachio), from results/ir_*_band_maps.npz.
+
+## Feedback
+Amide I would need the spectral cubes: BP-area.npz is in phzwart/_forge_accountable_experiments (IR_data); the colony HDF5 was uploaded in a chat and is not in a repository.
