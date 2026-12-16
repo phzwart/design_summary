@@ -429,7 +429,7 @@ def maps():
                                ("30_ir_colony_staged_replay.py", "Colonies", (10, "50 µm"))):   # colony pixels are 5 µm
         ns = _replay_example(script)
         pts, lvl, meas, depth = ns["example"]
-        ex.append(dict(title=title, D=ns["DEPTH"], pts=pts, meas=meas, lvl=np.asarray(lvl), s0=7.0, s1=0.9, bar=bar))
+        ex.append(dict(title=title, D=ns["DEPTH"], pts=pts, meas=meas, stage=np.asarray(ns["T_LEVEL"])[np.asarray(lvl)], s0=7.0, s1=1.2, bar=bar))
     src = (HERE / "35_ir_pistachio_hiposa_components.py").read_text().split("\n")
     i = next(q for q, l in enumerate(src) if l.startswith("SPACINGS")); j = next(q for q, l in enumerate(src) if l.startswith("pred2_area"))
     code = "\n".join(l for l in src[i:j] if not l.lstrip().startswith("print(")).replace(
@@ -440,7 +440,7 @@ def maps():
     exec(code, ns)
     _, _, _, _, _, (pts, lvl, meas) = ns["staged"](np.random.default_rng(20261212))
     T = ns["T_LEVEL"]; stage = np.array([T[l] for l in lvl])
-    ex.append(dict(title="Pistachio stem", D=ns["DEPTH"], pts=pts, meas=meas, lvl=np.asarray(lvl), s0=3.0, s1=0.04, bar=(50, "500 µm")))
+    ex.append(dict(title="Pistachio stem", D=ns["DEPTH"], pts=pts, meas=meas, stage=stage, s0=3.0, s1=0.06, bar=(50, "500 µm")))
     ratios = [e["D"].shape[1] / e["D"].shape[0] for e in ex]
 
     fig = plt.figure(figsize=(ps.COL2, 6.7))
@@ -468,12 +468,11 @@ def maps():
         ax = fig.add_subplot(top[0, k]); D = e["D"]; NY, NX = D.shape
         ax.imshow(D, cmap=cm, extent=(0, NX, NY, 0), vmin=-0.5, vmax=3.5, interpolation="nearest")
         p, m = e["pts"], e["meas"]
-        # design level of each measured site: coarse sites large and dark, fine sites small and light
-        nl = int(e["lvl"].max()) + 1
-        for l in range(nl):
-            f_ = l / max(nl - 1, 1)
-            sel = m & (e["lvl"] == l)
-            ax.scatter(*p[sel].T, s=e["s0"] * (e["s1"] / e["s0"]) ** f_, c=[SITE_RAMP(f_)], lw=0, zorder=3 + nl - l)
+        # stage of each measured site: the coarse stage over the whole map, then the refinement around each level
+        for st in range(4):
+            f_ = st / 3
+            sel = m & (e["stage"] == st)
+            ax.scatter(*p[sel].T, s=e["s0"] * (e["s1"] / e["s0"]) ** f_, c=[SITE_RAMP(f_)], lw=0, zorder=7 - st)
         ax.set_xlim(0, NX); ax.set_ylim(NY, 0); ax.set_aspect("equal"); ps.frame_box(ax)
         L_, lab_ = e["bar"]; pad = 0.04 * NX; x1 = NX - pad; y = NY - 0.05 * NY
         ax.plot([x1 - L_, x1], [y, y], color=ps.INK, lw=1.4, solid_capstyle="butt")
@@ -484,9 +483,9 @@ def maps():
     mk = lambda **k: plt.Line2D([], [], ls="", **k)
     hh = [mk(marker="s", ms=6, mfc=c_, mec="#BBBBBB" if i_ == 0 else "none", mew=0.4, label=l_) for i_, (c_, l_) in
           enumerate(zip(["#F2F2F2"] + ps.LEVELS, ["background", "level 1", "level 2", "level 3"]))]
-    for f_, ms_, l_ in ((0.0, 4.2, "measured at coarsest design level"), (0.5, 3.0, "middle"), (1.0, 1.8, "finest")):
+    for f_, ms_, l_ in ((0.0, 4.2, "measured: coarse stage"), (1 / 3, 3.4, "around level 1"), (2 / 3, 2.6, "around level 2"), (1.0, 1.9, "around level 3")):
         hh.append(mk(marker="o", ms=ms_, mfc=SITE_RAMP(f_), mec="none", label=l_))
-    fig.legend(handles=hh, loc="upper center", ncol=7, bbox_to_anchor=(0.5, 0.385), handletextpad=0.2, columnspacing=1.2)
+    fig.legend(handles=hh, loc="upper center", ncol=8, bbox_to_anchor=(0.5, 0.385), columnspacing=0.9, handletextpad=0.2)
 
     # (d, e) share of pistachio pieces found, from script 35's bins; (f) strong-aromatic pieces by crowding (script 38)
     B = pd.read_csv(RES / "ir_pistachio_hiposa_components_bins.csv"); Q = pd.read_csv(RES / "ir_pistachio_hiposa_components_summary.csv").iloc[0]
