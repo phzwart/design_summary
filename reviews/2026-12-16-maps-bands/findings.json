@@ -6,5 +6,13 @@
   "suggestion": "Add a top row: amide II for the microbialite and colonies (amide I needs the spectral cubes; the author accepted amide II), lignin for the pistachio stem.",
   "status": "done",
   "commits": []
+ },
+ {
+  "id": "F2",
+  "file": "jsr-paper/figures/measured_maps.png",
+  "finding": "Colony pixels are 5 \u00b5m; maps lack scale bars in the top row; wavenumbers not stated.",
+  "suggestion": "Scale bars on all maps, colony bar in \u00b5m, wavenumber ranges in titles and caption, pixel size in the text.",
+  "status": "done",
+  "commits": []
  }
 ]
