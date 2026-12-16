@@ -38,5 +38,13 @@
   "suggestion": "Show the band from the isolated to the linked prediction (both in results/ir_pistachio_hiposa_components_bins.csv) and say why small pieces sit above the isolated prediction.",
   "status": "done",
   "commits": []
+ },
+ {
+  "id": "F6",
+  "file": "jsr-paper/figures/measured_maps.png",
+  "finding": "Band maps and level maps take two rows to say one thing.",
+  "suggestion": "One row: band map in grey with coloured isolines for the levels and the measured sites drawn in.",
+  "status": "done",
+  "commits": []
  }
 ]

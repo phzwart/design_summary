@@ -38,3 +38,11 @@ At the aromatic stage the linking dilation (about 3.8 px) joins all 736 aromatic
 "yes"
 ### 14:35 agent
 Done; caption and Results give the linking distance and why g has no ceiling.
+### 13:53 author
+"explain me if this figure earns its keep"
+### 13:53 agent
+Assessment: d-f and the strong-aromatic and crowding panels carry the claim; band maps are context; panel g is weakest. Suggested a leaner version.
+### 13:54 author
+"can we use the bands figure (a-c) and use coloured isolines for the levels and draw in the locations?"
+### 14:50 agent
+Merged into one row of maps (grey band, blue-ramp isolines, sites by stage); pistachio panels now d-f. Build and trace clean.
