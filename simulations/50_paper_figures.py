@@ -414,6 +414,7 @@ def sizeshape():
 
 from matplotlib.colors import LinearSegmentedColormap as _LSC
 SITE_RAMP = _LSC.from_list("sites", ["#7F2704", "#D55E00", "#FDAE6B"])   # coarse (dark) to fine (light) measured sites
+ISO = ["#6BAED6", "#2171B5", "#08306B"]                                   # isolines of levels 1, 2, 3
 
 
 def maps():
@@ -443,55 +444,49 @@ def maps():
     ex.append(dict(title="Pistachio stem", D=ns["DEPTH"], pts=pts, meas=meas, stage=stage, s0=3.0, s1=0.06, bar=(50, "500 µm")))
     ratios = [e["D"].shape[1] / e["D"].shape[0] for e in ex]
 
-    fig = plt.figure(figsize=(ps.COL2, 6.7))
-    band = fig.add_gridspec(1, 3, left=0.01, right=0.93, top=0.955, bottom=0.705, width_ratios=ratios, wspace=0.3)
-    top = fig.add_gridspec(1, 3, left=0.01, right=0.93, top=0.64, bottom=0.39, width_ratios=ratios, wspace=0.3)
-    bot = fig.add_gridspec(1, 3, left=0.075, right=0.99, top=0.275, bottom=0.06, wspace=0.12)
-    # (a-c) the band that sets the levels: amide II height on the two infrared maps, aromatic-ring (lignin) band on the stem
+    fig = plt.figure(figsize=(ps.COL2, 5.2))
+    top = fig.add_gridspec(1, 3, left=0.01, right=0.93, top=0.88, bottom=0.535, width_ratios=ratios, wspace=0.3)
+    bot = fig.add_gridspec(1, 3, left=0.075, right=0.99, top=0.36, bottom=0.075, wspace=0.12)
+    # (a-c) the band that sets the levels in grey, the level boundaries as coloured isolines, and the measured sites
     zm = np.load(RES / "ir_map_band_maps.npz"); zc = np.load(RES / "ir_colony_band_maps.npz"); zp = np.load(RES / "ir_pistachio_band_maps.npz")
     arom = np.where(zp["valid"], zp["aromatic"], np.nan)
-    for k, (B_, title_, lab_) in enumerate(((zm["amide2_height"], "Microbialite: amide II\n1500–1580 cm$^{-1}$", "amide II height"),
-                                            (zc["amide2_height"], "Colonies: amide II\n1500–1580 cm$^{-1}$", "amide II height"),
-                                            (arom, "Pistachio stem: lignin\n1500–1520 cm$^{-1}$", "aromatic-ring band area"))):
-        ax = fig.add_subplot(band[0, k]); NY, NX = B_.shape
-        lo_, hi_ = np.nanpercentile(B_, [1, 99])
-        cm_b = matplotlib.colormaps["viridis"].copy(); cm_b.set_bad("#F2F2F2")
-        im = ax.imshow(B_, cmap=cm_b, extent=(0, NX, NY, 0), vmin=lo_, vmax=hi_, interpolation="nearest")
-        ax.set_aspect("equal"); ps.frame_box(ax); ax.set_title(title_, linespacing=1.1)
-        L_, lb_ = ex[k]["bar"]; x1 = NX - 0.04 * NX; y = NY - (0.12 if k == 2 else 0.05) * NY   # stem map: above the empty rows
-        ax.plot([x1 - L_, x1], [y, y], color="white", lw=1.4, solid_capstyle="butt")
-        ax.text(x1 - L_ / 2, y - 0.02 * NY, lb_, ha="center", va="bottom", fontsize=7, color="white")
-        cax = ax.inset_axes([1.03, 0.0, 0.05, 1.0]); cb = fig.colorbar(im, cax=cax)
-        cb.ax.tick_params(labelsize=6.5, length=2); cb.outline.set_linewidth(0.4); cb.locator = matplotlib.ticker.MaxNLocator(3); cb.update_ticks()
-        ps.letter(ax, "abc"[k], dx=-0.01, dy=1.02)
+    BANDS_ = ((zm["amide2_height"], "amide II, 1500–1580 cm$^{-1}$"), (zc["amide2_height"], "amide II, 1500–1580 cm$^{-1}$"),
+              (arom, "lignin, 1500–1520 cm$^{-1}$"))
+    grey = _LSC.from_list("band", ["#FFFFFF", "#5A5A5A"]); grey.set_bad("#FFFFFF")
     for k, e in enumerate(ex):
-        ax = fig.add_subplot(top[0, k]); D = e["D"]; NY, NX = D.shape
-        ax.imshow(D, cmap=cm, extent=(0, NX, NY, 0), vmin=-0.5, vmax=3.5, interpolation="nearest")
+        B_, band_ = BANDS_[k]; D = e["D"]; NY, NX = D.shape
+        ax = fig.add_subplot(top[0, k])
+        lo_, hi_ = np.nanpercentile(B_, [1, 99])
+        im = ax.imshow(B_, cmap=grey, extent=(0, NX, NY, 0), vmin=lo_, vmax=hi_, interpolation="nearest")
+        xc, yc = np.arange(NX) + 0.5, np.arange(NY) + 0.5
+        lw0 = 0.45 if k == 2 else 0.9
+        for lev in (1, 2, 3):
+            ax.contour(xc, yc, (D >= lev).astype(float), levels=[0.5], colors=[ISO[lev - 1]], linewidths=lw0 * (0.8 + 0.2 * lev), zorder=2)
         p, m = e["pts"], e["meas"]
-        # stage of each measured site: the coarse stage over the whole map, then the refinement around each level
         for st in range(4):
             f_ = st / 3
             sel = m & (e["stage"] == st)
             ax.scatter(*p[sel].T, s=e["s0"] * (e["s1"] / e["s0"]) ** f_, c=[SITE_RAMP(f_)], lw=0, zorder=7 - st)
         ax.set_xlim(0, NX); ax.set_ylim(NY, 0); ax.set_aspect("equal"); ps.frame_box(ax)
-        L_, lab_ = e["bar"]; pad = 0.04 * NX; x1 = NX - pad; y = NY - 0.05 * NY
-        ax.plot([x1 - L_, x1], [y, y], color=ps.INK, lw=1.4, solid_capstyle="butt")
-        ax.text(x1 - L_ / 2, y - 0.02 * NY, lab_, ha="center", va="bottom", fontsize=7,
+        L_, lb_ = e["bar"]; x1 = NX - 0.04 * NX; y = NY - (0.12 if k == 2 else 0.05) * NY   # stem map: above the empty rows
+        ax.plot([x1 - L_, x1], [y, y], color=ps.INK, lw=1.4, solid_capstyle="butt", zorder=9)
+        ax.text(x1 - L_ / 2, y - 0.02 * NY, lb_, ha="center", va="bottom", fontsize=7, zorder=9,
                 bbox=dict(fc="white", ec="none", pad=0.4, alpha=0.85))
-        ax.set_title(f"{e['title']}\n{int(m.sum())} of {len(p)} sites", linespacing=1.1)
-        ps.letter(ax, "def"[k], dx=-0.01, dy=1.02)
+        ax.set_title(f"{e['title']}\n{band_}\n{int(m.sum())} of {len(p)} sites measured", linespacing=1.1)
+        cax = ax.inset_axes([1.03, 0.0, 0.05, 1.0]); cb = fig.colorbar(im, cax=cax)
+        cb.ax.tick_params(labelsize=6.5, length=2); cb.outline.set_linewidth(0.4); cb.locator = matplotlib.ticker.MaxNLocator(3); cb.update_ticks()
+        ps.letter(ax, "abc"[k], dx=-0.01, dy=1.02)
     mk = lambda **k: plt.Line2D([], [], ls="", **k)
-    hh = [mk(marker="s", ms=6, mfc=c_, mec="#BBBBBB" if i_ == 0 else "none", mew=0.4, label=l_) for i_, (c_, l_) in
-          enumerate(zip(["#F2F2F2"] + ps.LEVELS, ["background", "level 1", "level 2", "level 3"]))]
+    hh = [plt.Line2D([], [], color=ISO[i_], lw=0.9 * (0.8 + 0.2 * (i_ + 1)), label=f"level {i_ + 1}") for i_ in range(3)]
     for f_, ms_, l_ in ((0.0, 4.2, "measured: coarse stage"), (1 / 3, 3.4, "around level 1"), (2 / 3, 2.6, "around level 2"), (1.0, 1.9, "around level 3")):
         hh.append(mk(marker="o", ms=ms_, mfc=SITE_RAMP(f_), mec="none", label=l_))
-    fig.legend(handles=hh, loc="upper center", ncol=8, bbox_to_anchor=(0.5, 0.385), columnspacing=0.9, handletextpad=0.2)
+    fig.legend(handles=hh, loc="upper center", ncol=7, bbox_to_anchor=(0.5, 0.515), columnspacing=0.9, handletextpad=0.3, handlelength=1.4)
 
     # (d, e) share of pistachio pieces found, from script 35's bins; (f) strong-aromatic pieces by crowding (script 38)
     B = pd.read_csv(RES / "ir_pistachio_hiposa_components_bins.csv"); Q = pd.read_csv(RES / "ir_pistachio_hiposa_components_summary.csv").iloc[0]
     lim = {2: Q.limit_area_aromatic_px, 3: Q.limit_area_strong_px}
     axd = fig.add_subplot(bot[0, 0]); axe = fig.add_subplot(bot[0, 1], sharey=axd); axf = fig.add_subplot(bot[0, 2], sharey=axd)
-    for ax, lev, title, lt in ((axd, 2, "Aromatic pieces (level 2)", "g"), (axe, 3, "Strong-aromatic pieces (level 3)", "h")):
+    for ax, lev, title, lt in ((axd, 2, "Aromatic pieces (level 2)", "d"), (axe, 3, "Strong-aromatic pieces (level 3)", "e")):
         g = B[B.level == lev]; xm = np.sqrt(g.area_from * np.minimum(g.area_to, 2 * g.area_from))
         # band between the prediction for an isolated piece (floor) and for a piece linked to its neighbours (ceiling)
         # level 2: at the aromatic stage's spacing every aromatic piece links into one cluster, so the ceiling is 1 and is not drawn
@@ -503,7 +498,7 @@ def maps():
         ax.axvline(lim[lev], color=ps.GREY, ls="--", lw=0.6)
         ax.text(lim[lev] * 1.08, 0.04, f"limit {lim[lev]:.0f}", color=ps.GREY, fontsize=7)
         ax.set_xscale("log"); ax.set_ylim(-0.03, 1.05)
-        ax.set_xlabel("piece area, in pixels of 10 µm"); ax.set_title(title); ps.letter(ax, lt, dx=-0.18 if lt == "g" else -0.04, dy=1.04)
+        ax.set_xlabel("piece area, in pixels of 10 µm"); ax.set_title(title); ps.letter(ax, lt, dx=-0.18 if lt == "d" else -0.04, dy=1.04)
     axd.set_ylabel("share of pieces found"); plt.setp(axe.get_yticklabels(), visible=False)
     axe.legend(loc="center right", bbox_to_anchor=(1.02, 0.42), handletextpad=0.3, fontsize=7)
     ns38 = dict(np=np, pd=pd, pathlib=pathlib, __file__=str(HERE / "38_detection_size_shape_figure.py"))
@@ -528,8 +523,8 @@ def maps():
     plt.setp(axf.get_yticklabels(), visible=False)
     axf.legend(loc="lower right", bbox_to_anchor=(1.03, 0.0), handletextpad=0.3, fontsize=7)
     axf.set_title("Level 3: crowded pieces found more often")
-    fig.text(0.5, 0.335, "Pistachio stem (c, f): share of lignin pieces found, over 50 shifted designs",
-             ha="center", va="center", fontsize=8, fontweight="bold"); ps.letter(axf, "i", dx=-0.04, dy=1.04)
+    fig.text(0.5, 0.44, "Pistachio stem (c): share of lignin pieces found, over 50 shifted designs",
+             ha="center", va="center", fontsize=8, fontweight="bold"); ps.letter(axf, "f", dx=-0.04, dy=1.04)
     fig.savefig("measured_maps.png")
     return fig
 
