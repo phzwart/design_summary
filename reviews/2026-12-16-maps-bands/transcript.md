@@ -20,3 +20,11 @@ Sites in d-f now shaded and sized by design level (coarsest large and dark, fine
 "you show three levels but plot 4"
 ### 14:10 agent
 The site key had three entries for a shading over seven (eleven) design levels. Sites now grouped into the four stages of the search (coarse, around level 1, 2, 3), four key entries; caption follows.
+### 13:36 author
+"I am concerned about the large mismatch between the observed and predicted curves in the bottom"
+### 13:36 agent
+Explained: the plotted prediction is for an isolated piece; crowded small pieces gain the refinement around found neighbours (panel i). Proposed a band from the isolated to the linked prediction, both already stored.
+### 13:37 author
+"make it so"
+### 14:25 agent
+Band drawn; found share inside it in every bin; Results sentence and caption added. Build and trace clean.

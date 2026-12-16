@@ -30,5 +30,13 @@
   "suggestion": "Shade and size sites by design level, with a key.",
   "status": "done",
   "commits": []
+ },
+ {
+  "id": "F5",
+  "file": "jsr-paper/figures/measured_maps.png",
+  "finding": "Panels g and h show a large mismatch between found and predicted shares for small pieces: the plotted prediction is for an isolated piece, while most small pieces lie near others and gain the refinement around them.",
+  "suggestion": "Show the band from the isolated to the linked prediction (both in results/ir_pistachio_hiposa_components_bins.csv) and say why small pieces sit above the isolated prediction.",
+  "status": "done",
+  "commits": []
  }
 ]
