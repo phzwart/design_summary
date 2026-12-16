@@ -22,5 +22,13 @@
   "suggestion": "Name the pistachio stem and its panels over the row; name the level in each title.",
   "status": "done",
   "commits": []
+ },
+ {
+  "id": "F4",
+  "file": "jsr-paper/figures/measured_maps.png",
+  "finding": "Panels d and e do not show at which design level a site was measured.",
+  "suggestion": "Shade and size sites by design level, with a key.",
+  "status": "done",
+  "commits": []
  }
 ]

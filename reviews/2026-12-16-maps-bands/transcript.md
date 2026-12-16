@@ -12,3 +12,7 @@ Scale bars on all six maps (colony 50 µm = 10 px), wavenumbers on a second titl
 "also, look at the g,h,i figures. it is not clear if this is in relation to which figure."
 ### 13:50 agent
 Row header over g-i: "Pistachio stem (c, f): share of lignin pieces found, over 50 shifted designs"; titles name level 2 and level 3; caption opens g-i with the pistachio stem.
+### 13:18 author
+"for d and e we don't see at what level the subpoints were measured."
+### 14:00 agent
+Sites in d-f now shaded and sized by design level (coarsest large and dark, finest small and light); key and caption updated.
