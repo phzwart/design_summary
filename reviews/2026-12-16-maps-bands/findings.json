@@ -46,5 +46,13 @@
   "suggestion": "One row: band map in grey with coloured isolines for the levels and the measured sites drawn in.",
   "status": "done",
   "commits": []
+ },
+ {
+  "id": "F7",
+  "file": "jsr-paper/figures/measured_maps.png",
+  "finding": "The aromatic-pieces panel shows only found shares above a floor that holds by construction.",
+  "suggestion": "Move it to the supplement.",
+  "status": "done",
+  "commits": []
  }
 ]

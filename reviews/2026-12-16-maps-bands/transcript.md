@@ -46,3 +46,7 @@ Assessment: d-f and the strong-aromatic and crowding panels carry the claim; ban
 "can we use the bands figure (a-c) and use coloured isolines for the levels and draw in the locations?"
 ### 14:50 agent
 Merged into one row of maps (grey band, blue-ramp isolines, sites by stage); pistachio panels now d-f. Build and trace clean.
+### 13:57 author
+"make it so"
+### 15:00 agent
+Aromatic panel moved to supplement Fig. S2 with a sentence on the missing ceiling; main figure keeps maps a-c, strong-aromatic band d and crowding e. Main 17 pages, supplement 14; trace clean.
