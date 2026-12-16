@@ -422,7 +422,7 @@ def maps():
     # one design per map, as the first design of each study script
     ex = []
     for script, title, bar in (("24_ir_map_staged_replay.py", "Microbialite", (10, "10 µm")),
-                               ("30_ir_colony_staged_replay.py", "Colonies", (10, "10 pixels"))):
+                               ("30_ir_colony_staged_replay.py", "Colonies", (10, "50 µm"))):   # colony pixels are 5 µm
         ns = _replay_example(script)
         pts, lvl, meas, depth = ns["example"]
         ex.append(dict(title=title, D=ns["DEPTH"], pts=pts, meas=meas, sizes=None, bar=bar))
@@ -446,14 +446,17 @@ def maps():
     # (a-c) the band that sets the levels: amide II height on the two infrared maps, aromatic-ring (lignin) band on the stem
     zm = np.load(RES / "ir_map_band_maps.npz"); zc = np.load(RES / "ir_colony_band_maps.npz"); zp = np.load(RES / "ir_pistachio_band_maps.npz")
     arom = np.where(zp["valid"], zp["aromatic"], np.nan)
-    for k, (B_, title_, lab_) in enumerate(((zm["amide2_height"], "Microbialite: amide II", "amide II height"),
-                                            (zc["amide2_height"], "Colonies: amide II", "amide II height"),
-                                            (arom, "Pistachio stem: lignin", "aromatic-ring band area"))):
+    for k, (B_, title_, lab_) in enumerate(((zm["amide2_height"], "Microbialite: amide II\n1500–1580 cm$^{-1}$", "amide II height"),
+                                            (zc["amide2_height"], "Colonies: amide II\n1500–1580 cm$^{-1}$", "amide II height"),
+                                            (arom, "Pistachio stem: lignin\n1500–1520 cm$^{-1}$", "aromatic-ring band area"))):
         ax = fig.add_subplot(band[0, k]); NY, NX = B_.shape
         lo_, hi_ = np.nanpercentile(B_, [1, 99])
         cm_b = matplotlib.colormaps["viridis"].copy(); cm_b.set_bad("#F2F2F2")
         im = ax.imshow(B_, cmap=cm_b, extent=(0, NX, NY, 0), vmin=lo_, vmax=hi_, interpolation="nearest")
-        ax.set_aspect("equal"); ps.frame_box(ax); ax.set_title(title_)
+        ax.set_aspect("equal"); ps.frame_box(ax); ax.set_title(title_, linespacing=1.1)
+        L_, lb_ = ex[k]["bar"]; x1 = NX - 0.04 * NX; y = NY - (0.12 if k == 2 else 0.05) * NY   # stem map: above the empty rows
+        ax.plot([x1 - L_, x1], [y, y], color="white", lw=1.4, solid_capstyle="butt")
+        ax.text(x1 - L_ / 2, y - 0.02 * NY, lb_, ha="center", va="bottom", fontsize=7, color="white")
         cax = ax.inset_axes([1.03, 0.0, 0.05, 1.0]); cb = fig.colorbar(im, cax=cax)
         cb.ax.tick_params(labelsize=6.5, length=2); cb.outline.set_linewidth(0.4); cb.locator = matplotlib.ticker.MaxNLocator(3); cb.update_ticks()
         ps.letter(ax, "abc"[k], dx=-0.01, dy=1.02)
