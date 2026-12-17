@@ -575,7 +575,7 @@ def recipe():
     h = h[h.d == 2].set_index("r").hit_probability
     num("0.93", h.loc[0.75], note="hit probability of a disc of radius 0.75 r_P, d = 2")
     num("0.82", h.loc[0.65], note="hit probability of a disc of radius 0.65 r_P, d = 2")
-    num("0.42", 0.65 ** 2, note="sites at a minimum distance of R / 0.65 over sites at a minimum distance of R: 0.65 squared")
+    num("0.40", (0.65 / 1.03) ** 2, note="sites at a minimum distance of R / 0.65 over sites at R / 1.03: (0.65 / 1.03) squared")
     num("always hit", h.loc[1.0] >= 0.9999, "text", note="a disc of radius r_P is always hit (tabulated value %.4f)" % h.loc[1.0])
 
 
