@@ -1,0 +1,16 @@
+## Summary
+The author asked whether the paper says plainly what is possible and what is not, and why Gaussian-process (GP) campaigns work. The limits were present but scattered and absent from the abstract, and the Discussion covered only the variance-driven stage of a GP. The Discussion now opens with a subsection, "What geometry guarantees and what a model adds" (Section \ref{sec:limits}), that collects the three limits, states the prior needed to go below them, and gives standard results for what a GP adds once measured values enter; the rest of the Discussion sits under "Context and scope". The abstract, the GP section and the scope list were adjusted to match, and the introduction and conclusions point to the new subsection. Compiled with `latexmk -pdf main.tex` and `latexmk -pdf supplement.tex` (main 18 pages, supplement 14, 0 errors, 0 undefined); trace 482 numbers, 0 failed.
+
+## Action items
+- [x] `jsr-paper/main.tex:459` **Discussion subsection collecting the limits and what a GP adds** (16a0c0f, a33e50d). Makes the paper's central floor and the role of the prior findable in one place.
+- [x] `jsr-paper/main.tex:72` **Abstract sentence on the coverage limit and the prior** (2f134c2). The abstract stated no limit.
+- [x] `jsr-paper/main.tex:432` **GP section: plan a variance-steered campaign as a design of fixed minimum distance** (2a266d5). Draws the planning consequence of the existing result.
+- [x] `jsr-paper/main.tex:487` **Scope item names the reliance on published results** (0202920). The prior claim is a consequence of the bound, not a simulation of value steering.
+- [ ] `general` **Check the new paragraph on what a GP adds against your own reading of Kanagawa et al. (2018) Sections 3.4 and 5.2.** Receipts R5 and R6 rest on a reading of the arXiv text, not on exact copied quotes.
+- [ ] `general` **This branch starts from main and does not contain review/2026-12-16-theory-fixes.** Both touch different paragraphs; take theory-fixes first if convenient.
+
+## Feedback
+### What the new subsection claims
+Three limits from geometry: coverage N|S|/V before the first detection for any strategy; the coarsest level as a floor of a staged search (sentence moved from the later nesting paragraph); the null-scan limit. A saving below them needs a prior. With a fixed kernel, posterior variance depends on positions only (Rasmussen & Williams), so variance steering is a fixed design whose length scale commits it to a feature scale. Once values enter: posterior sd as worst-case RKHS interpolation error, decaying with the local fill distance, i.e. the coverage radius (Kanagawa et al.; Wendland); regret of UCB steering bounded through information gain (Srinivas et al.); threshold steering measures a band of width posterior sd over gradient, the rim of the paper narrowed by smoothness (first-order argument, uncited, matching the rim paragraph); a sharp-edged inclusion lies outside the space of a continuous kernel, so coverage governs and small posterior variance understates the miss risk; hyperparameter refits are outside the cited guarantees.
+### Citations left out
+Level-set estimation (Gotovos et al., IJCAI 2013) has no DOI and was not added; the threshold-steering sentence describes the rule without a citation.

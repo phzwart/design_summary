@@ -1,4 +1,11 @@
-{"paper_id": "6fe8586f29074a0a742291be1903b18ed9414992", "review": "2026-12-16-gp-limits", "branch": "review/2026-12-16-gp-limits",
-  "base_commit": "eabfd1c2e343b8708d8281b5f560e211a5b461c2",
-  "agent": "claude-opus-5-5 via Claude (cloud session)", "author": "Peter Zwart",
-  "started": "2026-12-16T20:55:00-08:00", "ended": "", "compiled": ""}
+{
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "review": "2026-12-16-gp-limits",
+ "branch": "review/2026-12-16-gp-limits",
+ "base_commit": "eabfd1c2e343b8708d8281b5f560e211a5b461c2",
+ "agent": "claude-opus-5-5 via Claude (cloud session)",
+ "author": "Peter Zwart",
+ "started": "2026-12-16T20:55:00-08:00",
+ "ended": "2026-12-16T21:20:00-08:00",
+ "compiled": "latexmk -pdf main.tex; latexmk -pdf supplement.tex: main 18 pages, supplement 14, 0 errors, 0 undefined; trace 482 numbers, 0 failed"
+}

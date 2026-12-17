@@ -1,0 +1,69 @@
+[
+ {
+  "id": "F1",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:72",
+  "quote": "turning feature sizes and a target probability into a site spacing, a number of sites and an expected cost.",
+  "finding": "The abstract states no limit; the paper's floor on what any campaign reaches before its first detection, and the prior needed to go below it, are invisible to a reader of the abstract.",
+  "suggestion": "Add one sentence naming the coverage limit and the prior.",
+  "status": "edited",
+  "commits": [
+   "2f134c2"
+  ],
+  "receipts": [
+   "R1",
+   "R2"
+  ]
+ },
+ {
+  "id": "F2",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:459",
+  "quote": "Geometry enters every mapping and search campaign through the sites that it measures.",
+  "finding": "The limits (coverage bound, coarsest-level floor, null-scan limit) are spread over Results, Discussion and Conclusions, and the Discussion explains the variance-driven stage of a Gaussian process but not what the process adds once measured values enter.",
+  "suggestion": "Open the Discussion with a subsection that collects the limits, states the prior, and gives the standard results for what a Gaussian process adds: posterior sd as worst-case error, its decay with fill distance (the coverage radius), regret bounds through information gain, threshold steering as a rim, and the failure for sharp-edged features. Point to it from the introduction and the conclusions.",
+  "status": "edited",
+  "commits": [
+   "16a0c0f",
+   "a33e50d"
+  ],
+  "receipts": [
+   "R1",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8"
+  ]
+ },
+ {
+  "id": "F3",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:432",
+  "quote": "until the spacing reaches a fraction of the length scale that the noise term fixes.",
+  "finding": "The GP section shows that variance acquisition with a fixed kernel acts as a hard-core design down to a spacing set by length scale and noise, but does not draw the planning consequence.",
+  "suggestion": "Say that such a campaign is planned as a design of that minimum distance.",
+  "status": "edited",
+  "commits": [
+   "2a266d5"
+  ],
+  "receipts": [
+   "R9"
+  ]
+ },
+ {
+  "id": "F4",
+  "severity": "note",
+  "where": "jsr-paper/main.tex:487",
+  "quote": "\\item The bound for free placement was tested on fixed sequences of sites; a sampler steered by measured values was not simulated.",
+  "finding": "The claim that a saving below coverage needs a prior follows from the bound and from cited results, and the scope list should say so.",
+  "suggestion": "Extend the scope item to name the new subsection's reliance on published results.",
+  "status": "edited",
+  "commits": [
+   "0202920"
+  ],
+  "receipts": [
+   "R3"
+  ]
+ }
+]
