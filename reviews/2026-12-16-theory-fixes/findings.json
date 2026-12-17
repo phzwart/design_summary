@@ -1,0 +1,121 @@
+[
+ {
+  "id": "F1",
+  "file": "jsr-paper/main.tex",
+  "finding": "Three results are reported apart and left unexplained, and one mechanism covers them: the rim per unit length of boundary falls when the boundary curves on the scale of a few site distances. (a) The site law's measured/predicted ratio does not fall with the number of stages, as line 340 says; it follows the area ratio per stage: the effective rim constant is 0.68-0.71 at ratios 4-6.35 and 0.79-0.85 at 8-256 (R2); at a ratio a the shape is only sqrt(a) site distances in radius. (b) Closed shapes cost 2.5-2.8 sites against 3.5 from the band form (line 358), and the shortfall is largest for discs of radius 0.5-1 site distance and tight ellipses (R3). (c) On the maps the band form overpredicts by 1.30 and 1.18 (Conclusions, line 492) with no reason given in Section 3.5; the worst levels are those made of small pieces (R4).",
+  "suggestion": "State the curvature dependence in Section 3.4 and use it to explain the site-law trend (rewrite line 340: the ratio follows the stage area ratio, not the number of stages) and the map overprediction (a sentence in Section 3.5). Consider a rim constant that depends on the boundary's curvature radius in site distances, fitted from rim_closed_shapes, or at least report kappa for small and large ratios. Recheck the optimal stage ratio (line 340, Appendix) with the lower kappa at small ratios.",
+  "source_review": "2026-12-16-1857-theory-gaps",
+  "status": "done",
+  "commits": [
+   "3c66ce7"
+  ]
+ },
+ {
+  "id": "F2",
+  "file": "jsr-paper/main.tex",
+  "finding": "The matched binomial's largest errors are always underestimates, and only with every site measured, between 0.65 and about 1 r_P (R7): the regime where the design approaches covering the domain. Line 269 calls it 'the known underestimate' and points to a figure, but no mechanism is given anywhere. Two moments cannot see the covering property: above the coverage radius P(K=0) is zero for the design, while any binomial with a fractional number of trials leaves (1-p)^n > 0. Thinning (f < 1) removes the covering and the error vanishes (below 0.002 for f <= 0.2, line 194).",
+  "suggestion": "Add one or two sentences at line 194 giving the mechanism and the range; in the planning procedure, note that near saturation the binomial is conservative (it underestimates the hit probability), which is the safe direction for a plan. The three-term exact series (2D, up to r_P/sqrt 2) would cover only the lower part of the error range.",
+  "source_review": "2026-12-16-1857-theory-gaps",
+  "status": "done",
+  "commits": [
+   "9a906e5"
+  ]
+ },
+ {
+  "id": "F3",
+  "file": "jsr-paper/main.tex",
+  "finding": "The planning procedure multiplies the per-level find probabilities (line 446, used in the worked case at line 455: 0.93 x 0.93 = 0.87), while the appendix states that a product of the level terms is no bound because nested levels share sites (line 551). The worked two-level case was not simulated. The chain rule makes the product exact only with conditional probabilities; whether the unconditional product is conservative depends on the sign of the dependence between levels, which is not shown.",
+  "suggestion": "Either argue the direction (positive association of the level events, which would make the product conservative) and say so at line 446, or simulate the worked two-level case and report the overall find probability next to 0.87. Then remove the apparent contradiction with line 551.",
+  "source_review": "2026-12-16-1857-theory-gaps",
+  "status": "pending",
+  "commits": []
+ },
+ {
+  "id": "F4",
+  "file": "jsr-paper/main.tex",
+  "finding": "Line 331 states that the loss against the full grid has one source, a coarse miss (0.7%). That holds for the strategy that refines one level finer (0.983 against 0.990). The strategy 'level l refined inside shape l' to level 2 finds the innermost shape in 0.37 of campaigns against 0.45 for all of level 2 (Table 4a): a loss of 0.08 that a 0.7% coarse miss cannot carry. A second mechanism is at work: with the threshold t(l) = l the refinement spreads only through hits, so level-2 sites inside the innermost shape that are not contact neighbours of the flood started from the shape found at the level above are never measured.",
+  "suggestion": "Restrict the statement at line 331 to the strategy of the fourth row, and name the connectivity loss for the threshold t(l) = l; it is also the reason to refine one level finer.",
+  "source_review": "2026-12-16-1857-theory-gaps",
+  "status": "done",
+  "commits": [
+   "64be4d3"
+  ]
+ },
+ {
+  "id": "F5",
+  "file": "jsr-paper/main.tex",
+  "finding": "The claim that -ln(1-P), the Poisson count, is a safe number of sites rests on G < 1: the count must be under-dispersed relative to Poisson. Every shape tested had G <= 0.79 (R13), so the claim held, but nothing in the theory guarantees it. A feature whose point pairs sit mostly at distances where the pair correlation of the design exceeds one (just beyond r_P) can have G > 1; the matched binomial then has no solution (it requires G < 1, Appendix) and more than -ln(1-P) sites are needed.",
+  "suggestion": "State the condition at line 219: safe while G <= 1, which held for every shape tested; for G > 1 the binomial does not apply. If a shape with G > 1 can be built (two small specks about 1.1-1.3 r_P apart, a thin ring of that diameter), one simulation would show the size of the effect.",
+  "source_review": "2026-12-16-1857-theory-gaps",
+  "status": "done",
+  "commits": [
+   "e372a32"
+  ]
+ },
+ {
+  "id": "F6",
+  "file": "jsr-paper/main.tex",
+  "finding": "The order 'Poisson-disk hits more often than uniform sites' is called unproven, but the paper's own forms give it in two regimes. In the exact range P_hit = mu > 1 - exp(-mu), the uniform value. Beyond it, the matched binomial with 0 <= G < 1 gives 1 - (1 - mu(1-G))^(1/(1-G)) >= 1 - exp(-mu), since ln(1-x) <= -x; and that approximation itself underestimates near saturation (F2), the direction that keeps the order. What remains unproven is the order where the binomial is only an approximation.",
+  "suggestion": "Replace 'has no proof' by the argument above, and keep 'empirical' only for the part that rests on the binomial approximation.",
+  "source_review": "2026-12-16-1857-theory-gaps",
+  "status": "done",
+  "commits": [
+   "41d6e1e"
+  ]
+ },
+ {
+  "id": "F7",
+  "file": "jsr-paper/main.tex",
+  "finding": "For a weak signal the staged search drops to 0.36 and 0.06 (q = 0.5, 0.25), and the text explains this only in words; the appendix gives a union bound that is empty at these q (one minus a sum of terms near or above one). The simulation shows the outer gate alone passing in 0.746 and 0.434 of campaigns and the later gates in about 0.49 and 0.14 of those (R16), so the losses compound over the gates. No formula in the paper predicts 0.36 and 0.06, though this is the case a planner most needs.",
+  "suggestion": "Give an approximate prediction, such as the product over triggering levels of 1 - E[(1-q)^(K_l)], and compare it with 0.36 and 0.06; or state plainly that the staged find probability under weak detection is not predicted and must be simulated.",
+  "source_review": "2026-12-16-1857-theory-gaps",
+  "status": "done",
+  "commits": [
+   "0a06708"
+  ]
+ },
+ {
+  "id": "F8",
+  "file": "jsr-paper/main.tex",
+  "finding": "The advantage of the Poisson-disk design over uniform sites falls from 2.4 in one dimension to 1.07 in six, with no reason given. Saturated random sequential addition loses short-range order as the dimension rises, so its counts approach those of uniform sites; the paper already cites a study of that process in high dimension (torquato2006).",
+  "suggestion": "One sentence with the mechanism and the citation, after checking that the cited work states it.",
+  "source_review": "2026-12-16-1857-theory-gaps",
+  "status": "done",
+  "commits": [
+   "f27e8ca"
+  ]
+ },
+ {
+  "id": "F9",
+  "file": "jsr-paper/main.tex",
+  "finding": "Line 257 reports a variance of the number found up to 1.23 times binomial for overlapping inclusions, and line 383 says such inclusions behave like independent ones 'since the covered share varies little between designs of this size'. Both hold, because the excess is the design-to-design variance of the covered share (Appendix, Jensen term) and shrinks with design size: up to 1.23 at 134 sites, 1.15 at 526 (R19). The text does not connect them, so they read as contradictory.",
+  "suggestion": "Add the design sizes at line 257 and point to the Jensen term in the appendix.",
+  "source_review": "2026-12-16-1857-theory-gaps",
+  "status": "done",
+  "commits": [
+   "b78f5d6"
+  ]
+ },
+ {
+  "id": "F10",
+  "file": "jsr-paper/main.tex",
+  "finding": "Two small inconsistencies. (a) 'The last with 0.42 of the sites of the first' compares with a disc of radius 1.0 r_P (the trace computes 0.65^2), but the first disc of the sentence has radius 1.03 r_P; against it the share is 0.40. (b) The caption of Fig. 2 calls the designs maximal, while Section 2.4 states that the simulated designs stop short of maximal, with coverage radii up to 1.13 r_P in six dimensions.",
+  "suggestion": "(a) Write 0.40, or compare with 1.0 r_P explicitly. (b) 'near-maximal' in the caption of Fig. 2, as in Section 2.4.",
+  "source_review": "2026-12-16-1857-theory-gaps",
+  "status": "done",
+  "commits": [
+   "3e3c476"
+  ]
+ },
+ {
+  "id": "F11",
+  "file": "jsr-paper/main.tex",
+  "finding": "The share s of new sites in the rim band was taken from simulation (0.79, 0.52) and lies above the share of new sites at a level (0.75, 0.50) without comment. A likely reason: a coarse-level site in the fine band counts as measured only if the coarse search reached it as a contact neighbour of a coarse hit, which not every such site was.",
+  "suggestion": "Check that reason in the rim benchmark (share of coarse sites in the band that were measured at the coarse stage), and state it; s would then follow from geometry as well.",
+  "source_review": "2026-12-16-1857-theory-gaps",
+  "status": "done",
+  "commits": [
+   "d42baa7"
+  ]
+ }
+]
