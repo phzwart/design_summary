@@ -808,6 +808,16 @@ def worked_lattice():
     num("80\\,000", abs(a.loc["square lattice, hit certain"].sites - 80000) < 500, "text", note="square lattice for certainty: %.0f sites" % a.loc["square lattice, hit certain"].sites)
 
 
+@block("Section \\ref{M-sec:procedure}: two-level case, product of the level probabilities", "simulations/51_two_level_product.c", r"two_level_product\.csv")
+def two_level_product():
+    t = csv("two_level_product.csv").iloc[0]
+    n = t.campaigns; g, i, b = t.grain_found / n, t.inclusion_hit / n, t.both / n
+    num("10\\,000", n == 10000, "text", note="simulated campaigns: %d" % n)
+    num("0.92", g, note="grain found by the coarsest level"); num("0.92", i, note="inclusion hit by the finest level")
+    num("0.85", b, note="grain and inclusion both")
+    num("0.001", abs(b - g * i), "le", note="joint minus product: %.4f" % (b - g * i))
+
+
 @block("Section \\ref{M-sec:procedure}: worked case, two levels", "simulations/41_worked_case_lattices.py", r"worked_case_two_level\.csv")
 def worked_two_level():
     t = csv("worked_case_two_level.csv").set_index("grain_share")
