@@ -1,0 +1,190 @@
+{
+ "review": "2026-12-16-gp-limits",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-16-gp-limits",
+ "branch_head": "998e515ec5c421b5531c5ea09bc2c04e6e79f486",
+ "base_commit": "eabfd1c2e343b8708d8281b5f560e211a5b461c2",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-16T21:31:33-0800",
+ "statement": "done",
+ "changes": [
+  {
+   "commit": "2f134c29fdc9c4be0533596105a9ccbb92997db9",
+   "subject": "Abstract: state the coverage limit and the prior",
+   "finding": "F1",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "caa50e0bf6508435a598dafd1ff36115bf47e954",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "16a0c0fc112241591127c8640def8b26dd3dbd68",
+   "subject": "Discussion: collect the limits and what a Gaussian process adds, in a subsection",
+   "finding": "F2",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "7542fdb091f467bc3db98110368d0d9b8b8bf197",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "10.7551",
+      "context": "Processes for Machine Learning}}, DOI={10.7551/mitpress/3206.001.0001}, publisher={MIT"
+     },
+     {
+      "value": "3206.001",
+      "context": "chine Learning}}, DOI={10.7551/mitpress/3206.001.0001}, publisher={MIT Press}, address={"
+     },
+     {
+      "value": "2006",
+      "context": "and Williams, Christopher K. I.}, year={2006} } @book{wendland2004, title={{Scatter"
+     },
+     {
+      "value": "10.1017",
+      "context": "={{Scattered Data Approximation}}, DOI={10.1017/CBO9780511617539}, publisher={Cambridge"
+     },
+     {
+      "value": "2004",
+      "context": "idge}, author={Wendland, Holger}, year={2004} } @article{srinivas2012, title={{Info"
+     },
+     {
+      "value": "58",
+      "context": "zation in the Bandit Setting}}, volume={58}, DOI={10.1109/TIT.2011.2182033}, numbe"
+     },
+     {
+      "value": "10.1109",
+      "context": "the Bandit Setting}}, volume={58}, DOI={10.1109/TIT.2011.2182033}, number={5}, journal="
+     },
+     {
+      "value": "5",
+      "context": "DOI={10.1109/TIT.2011.2182033}, number={5}, journal={IEEE Transactions on Informa"
+     },
+     {
+      "value": "2012",
+      "context": "Sham M. and Seeger, Matthias W.}, year={2012}, pages={3250--3265} } @misc{kanagawa2"
+     },
+     {
+      "value": "3250",
+      "context": "eger, Matthias W.}, year={2012}, pages={3250--3265} } @misc{kanagawa2018, author={K"
+     },
+     {
+      "value": "3265",
+      "context": "Matthias W.}, year={2012}, pages={3250--3265} } @misc{kanagawa2018, author={Kanagaw"
+     },
+     {
+      "value": "2018",
+      "context": "n Connections and Equivalences}}, year={2018}, howpublished={arXiv:1807.02582}, DOI="
+     },
+     {
+      "value": "1807.02582",
+      "context": "ces}}, year={2018}, howpublished={arXiv:1807.02582}, DOI={10.48550/arXiv.1807.02582} }"
+     },
+     {
+      "value": "10.48550",
+      "context": ", howpublished={arXiv:1807.02582}, DOI={10.48550/arXiv.1807.02582} }"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "2a266d54652928ab35827bb7e2d52d87bf948916",
+   "subject": "GP section: a variance-steered campaign is planned as a design of fixed minimum distance",
+   "finding": "F3",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "c01daac1e5edc6a2172358cf8f2237562fcebaa7",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "02029208a3eecd73e87cd146019da9063f7976e4",
+   "subject": "Scope: Section on limits rests on published results for value steering",
+   "finding": "F4",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "d9831ae17f1fad15b70e583dc0223022f5efa1f9",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "a33e50d3d272483b0399e8221b6586889580c768",
+   "subject": "Discussion: cite Kanagawa et al. and Wendland without page arguments, which the class does not take",
+   "finding": "F2",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "15b71792ef05365e5e5d3676df15ab62588bfbbf",
+   "why": null,
+   "numbers_confirmed": null
+  }
+ ],
+ "branch_vs_main": [],
+ "generated": null,
+ "reopened": 0,
+ "receipts": [
+  {
+   "id": "R1",
+   "kind": "paper",
+   "status": "found",
+   "line": 461,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R2",
+   "kind": "paper",
+   "status": "found",
+   "line": 72,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R3",
+   "kind": "paper",
+   "status": "found",
+   "line": 487,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R4",
+   "kind": "source",
+   "status": "cited",
+   "note": "in the bibliography; the passage itself is not checked"
+  },
+  {
+   "id": "R5",
+   "kind": "source",
+   "status": "cited",
+   "note": "in the bibliography; the passage itself is not checked"
+  },
+  {
+   "id": "R6",
+   "kind": "source",
+   "status": "cited",
+   "note": "in the bibliography; the passage itself is not checked"
+  },
+  {
+   "id": "R7",
+   "kind": "source",
+   "status": "cited",
+   "note": "in the bibliography; the passage itself is not checked"
+  },
+  {
+   "id": "R8",
+   "kind": "source",
+   "status": "doi",
+   "note": "a DOI: open it to check the passage"
+  },
+  {
+   "id": "R9",
+   "kind": "paper",
+   "status": "found",
+   "line": 432,
+   "note": "at the line given",
+   "still_in_paper": true
+  }
+ ],
+ "problems": []
+}
