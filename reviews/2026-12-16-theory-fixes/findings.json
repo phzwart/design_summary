@@ -27,8 +27,10 @@
   "finding": "The planning procedure multiplies the per-level find probabilities (line 446, used in the worked case at line 455: 0.93 x 0.93 = 0.87), while the appendix states that a product of the level terms is no bound because nested levels share sites (line 551). The worked two-level case was not simulated. The chain rule makes the product exact only with conditional probabilities; whether the unconditional product is conservative depends on the sign of the dependence between levels, which is not shown.",
   "suggestion": "Either argue the direction (positive association of the level events, which would make the product conservative) and say so at line 446, or simulate the worked two-level case and report the overall find probability next to 0.87. Then remove the apparent contradiction with line 551.",
   "source_review": "2026-12-16-1857-theory-gaps",
-  "status": "pending",
-  "commits": []
+  "status": "done",
+  "commits": [
+   "5676754"
+  ]
  },
  {
   "id": "F4",

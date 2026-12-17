@@ -4,5 +4,5 @@
  "agent": "claude-opus-5-5 via Claude (cloud session)",
  "started": "2026-12-16T20:28:00-08:00",
  "scope": "text fixes for the findings of review 2026-12-16-1857-theory-gaps, and a simulation of the worked two-level case (F3)",
- "compiled": "main 18 pages, supplement 14, 0 errors, 0 undefined; trace 485 numbers, 0 failed"
+ "compiled": "main 18 pages, supplement 14, 0 errors, 0 undefined; trace 490 numbers, 0 failed"
 }
