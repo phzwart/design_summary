@@ -1,0 +1,185 @@
+{
+ "review": "2026-12-16-1857-theory-gaps",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-16-1857-theory-gaps",
+ "branch_head": "6ce0b21f18d7377fd52efe9bbc398a5363fcce96",
+ "base_commit": "eabfd1c2e343b8708d8281b5f560e211a5b461c2",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-16T21:36:17-0800",
+ "statement": "done",
+ "changes": [],
+ "branch_vs_main": [],
+ "generated": null,
+ "reopened": 0,
+ "receipts": [
+  {
+   "id": "R1",
+   "kind": "paper",
+   "status": "found",
+   "line": 340,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R2",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R3",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R4",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R5",
+   "kind": "paper",
+   "status": "found",
+   "line": 492,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R6",
+   "kind": "paper",
+   "status": "found",
+   "line": 269,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R7",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R8",
+   "kind": "paper",
+   "status": "found",
+   "line": 446,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R9",
+   "kind": "paper",
+   "status": "found",
+   "line": 551,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R10",
+   "kind": "paper",
+   "status": "found",
+   "line": 331,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R11",
+   "kind": "paper",
+   "status": "found",
+   "line": 311,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R12",
+   "kind": "paper",
+   "status": "found",
+   "line": 219,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R13",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R14",
+   "kind": "paper",
+   "status": "found",
+   "line": 257,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R15",
+   "kind": "paper",
+   "status": "found",
+   "line": 335,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R16",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R17",
+   "kind": "paper",
+   "status": "found",
+   "line": 211,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R18",
+   "kind": "paper",
+   "status": "found",
+   "line": 383,
+   "note": "at the line given",
+   "still_in_paper": true
+  },
+  {
+   "id": "R19",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R20",
+   "kind": "paper",
+   "status": "found",
+   "line": 445,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R21",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R22",
+   "kind": "paper",
+   "status": "found",
+   "line": 190,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R23",
+   "kind": "paper",
+   "status": "found",
+   "line": 353,
+   "note": "at the line given",
+   "still_in_paper": true
+  }
+ ],
+ "problems": []
+}
