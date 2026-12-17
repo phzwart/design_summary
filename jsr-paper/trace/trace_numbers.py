@@ -206,6 +206,8 @@ def number_found():
     num("14", (z_o > 0).sum(), "int", note="overlapping placement: combinations with the observed tail above the binomial tail")
     num("3.6", z_o.max(), note="overlapping placement: largest excess of the observed tail, in standard errors")
     num("1.23", f.X_overlap_ok_varratio.max(), note="overlapping placement: largest variance ratio to the binomial")
+    num("134", f.N.min(), "int", note="smaller design size"); num("526", f.N.max(), "int", note="larger design size")
+    num("1.15", f[f.N == f.N.max()].X_overlap_ok_varratio.max(), note="overlapping placement, largest variance ratio at the larger design size")
 
 
 @block("Table \\ref{M-tab:nested} and Section \\ref{M-sec:single}: nested inclusions on one design", "simulations/11_nested_shapes.py",
