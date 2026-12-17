@@ -1,0 +1,450 @@
+{
+ "review": "2026-12-16-theory-fixes",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-16-theory-fixes",
+ "branch_head": "ddb7668927ecfdf527f120f6e9d30e20e2edc256",
+ "base_commit": "eabfd1c2e343b8708d8281b5f560e211a5b461c2",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-16T21:35:45-0800",
+ "statement": "done",
+ "changes": [
+  {
+   "commit": "3c66ce72141127f324f96bafb8e3a7b5aab1efe8",
+   "subject": "Rim and curvature: one effect behind the site-law trend, the per-shape rim and the map overprediction",
+   "finding": "F1",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "dd9962ac13113bd02527c1760b61bb6d8d726ef2",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "0.80",
+      "context": "relative terms, with one rim constant, 0.80, fitted to all eight combinations toget"
+     },
+     {
+      "value": "0.96",
+      "context": "tage, not the number of stages: 0.95 to 0.96 at ratios of 4 to 6.35, in two stages a"
+     },
+     {
+      "value": "4",
+      "context": "er of stages: 0.95 to 0.96 at ratios of 4 to 6.35, in two stages as in four, and"
+     },
+     {
+      "value": "6.35",
+      "context": "stages: 0.95 to 0.96 at ratios of 4 to 6.35, in two stages as in four, and 0.99 to"
+     },
+     {
+      "value": "0.99",
+      "context": "to 6.35, in two stages as in four, and 0.99 to 1.01 at ratios of 8 and more (Sectio"
+     },
+     {
+      "value": "8",
+      "context": "in four, and 0.99 to 1.01 at ratios of 8 and more (Section~ ). The site law is t"
+     },
+     {
+      "value": "4",
+      "context": "nce. A split of that overall ratio into 4 and 64 cost 242 sites in either order ."
+     },
+     {
+      "value": "0.87",
+      "context": "s. Measured over predicted, the rim was 0.87 to 0.96 for discs of radius 0.5 to 1 mi"
+     },
+     {
+      "value": "0.96",
+      "context": "red over predicted, the rim was 0.87 to 0.96 for discs of radius 0.5 to 1 minimum di"
+     },
+     {
+      "value": "0.5",
+      "context": "im was 0.87 to 0.96 for discs of radius 0.5 to 1 minimum distance and 0.80 for a 3:"
+     },
+     {
+      "value": "1",
+      "context": "0.87 to 0.96 for discs of radius 0.5 to 1 minimum distance and 0.80 for a 3:1 ell"
+     },
+     {
+      "value": "3",
+      "context": ".5 to 1 minimum distance and 0.80 for a 3:1 ellipse with a tip radius of 0.17, ag"
+     },
+     {
+      "value": "1",
+      "context": "to 1 minimum distance and 0.80 for a 3:1 ellipse with a tip radius of 0.17, agai"
+     },
+     {
+      "value": "0.17",
+      "context": "for a 3:1 ellipse with a tip radius of 0.17, against 0.97 for discs of radius 3 and"
+     },
+     {
+      "value": "0.97",
+      "context": "ipse with a tip radius of 0.17, against 0.97 for discs of radius 3 and 4. A stage of"
+     },
+     {
+      "value": "3",
+      "context": "0.17, against 0.97 for discs of radius 3 and 4. A stage of area ratio $a$ has a"
+     },
+     {
+      "value": "1.30",
+      "context": "). The band form overstated that rim by 1.30 on this map and 1.18 on the colony map,"
+     },
+     {
+      "value": "1.18",
+      "context": "stated that rim by 1.30 on this map and 1.18 on the colony map, most at the two desi"
+     },
+     {
+      "value": "2",
+      "context": "he two design levels triggered by level 2, 1.46 and 1.38, whose shapes are small"
+     },
+     {
+      "value": "1.46",
+      "context": "two design levels triggered by level 2, 1.46 and 1.38, whose shapes are small pieces"
+     },
+     {
+      "value": "1.38",
+      "context": "n levels triggered by level 2, 1.46 and 1.38, whose shapes are small pieces with bou"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "9a906e54deac83f948019a5bcea838803d1b198a",
+   "subject": "Matched binomial: the mechanism of its underestimate near saturation",
+   "finding": "F2",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "7b853ce8183ab94d5e90306f19c759237c8a6bda",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "0.02",
+      "context": "t stayed below 0.002. Every error above 0.02 was an underestimate, with every site m"
+     },
+     {
+      "value": "0.65",
+      "context": "ith every site measured and at radii of 0.65 to 0.95~$\\rP$ in two dimensions, where"
+     },
+     {
+      "value": "0.95",
+      "context": "y site measured and at radii of 0.65 to 0.95~$\\rP$ in two dimensions, where the desi"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "64be4d32e58f82f3327c49acbf1b75b6142448e2",
+   "subject": "Staged search: the loss has one source only for the one-level-finer strategy",
+   "finding": "F4",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "a3b605ff54c7a08f40e5bb5fd29d6c0b694a8b6b",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "0.37",
+      "context": "inside shape $l$ a second loss appears, 0.37 against 0.45 for all of level 2 (Table~"
+     },
+     {
+      "value": "0.45",
+      "context": "$l$ a second loss appears, 0.37 against 0.45 for all of level 2 (Table~ a): the refi"
+     },
+     {
+      "value": "2",
+      "context": "ars, 0.37 against 0.45 for all of level 2 (Table~ a): the refinement spreads thro"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "e372a32733459d64e6699f85c79bb729d789aa57",
+   "subject": "Safe choice -ln(1-P): state that it rests on G <= 1",
+   "finding": "F5",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "f8fa222d1741b78c9f4a4164887da921a803c0d0",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "0.79",
+      "context": "or every shape tested, with $G$ at most 0.79; for $G > 1$ the matched binomial does"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "41d6e1e8b9239ea6fa17b4d44dff25feb51ed3fc",
+   "subject": "Poisson-disk against uniform sites: give the order where the paper's forms prove it",
+   "finding": "F6",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "ea2a74dfe26e922ae450aae7241280a8e8dc4f6d",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "0a067089364e868f10d4f5f8e5448f8feb48d1f0",
+   "subject": "Weak detection: say that no formula predicts the staged values",
+   "finding": "F7",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "3d90482f7ad36accdcbda8d198d6add3b486b6fd",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "f27e8caa769397a09ce008a0b6e3de5076d7d29a",
+   "subject": "Dimension: why the Poisson-disk advantage narrows",
+   "finding": "F8",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": null,
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "b78f5d6e7b9859b2a39b5329748656435ce32a99",
+   "subject": "Variance of the number found: tie the excess to design size",
+   "finding": "F9",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "150d629e001acc6f241beeadbe9f7f1631f6da53",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "134",
+      "context": "es the binomial variance for designs of 134 sites and 1.15 for 526 . The excess is"
+     },
+     {
+      "value": "1.15",
+      "context": "l variance for designs of 134 sites and 1.15 for 526 . The excess is the spread of t"
+     },
+     {
+      "value": "526",
+      "context": "e for designs of 134 sites and 1.15 for 526 . The excess is the spread of the cover"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "3e3c4765a23425ccc49a689666db629e7f543b8d",
+   "subject": "Two slips: 0.40 of the sites, near-maximal designs in Fig. 2",
+   "finding": "F10",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "7bf14447b074542e2ac2ab6a8f48f06fb3268eff",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [
+     {
+      "value": "0.42",
+      "context": "of $0.65\\,\\rP$ with 0.82, the last with 0.42 of the sites of the first . A maximal d"
+     }
+    ],
+    "added": [
+     {
+      "value": "0.40",
+      "context": "of $0.65\\,\\rP$ with 0.82, the last with 0.40 of the sites of the first . A maximal d"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "d42baa78248283d991c589966a77d60f4749ec7d",
+   "subject": "Rim share s: why it lies above the share of new sites",
+   "finding": "F11",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "dfdd9b5faab87c536e3a13bd25549ecfc0db9e07",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "ac61ea180dc7be7a016251255a9bcc1a4f05c65b",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "left",
+   "landed_as": null,
+   "why": "the paper's text of these files has changed since the review was written, so this change no longer applies as it stands: Applied patch to 'jsr-paper/trace/TRACE.md' with conflicts. Applied patch to 'jsr-paper/trace/appendix_z.tex' cleanly. U jsr-paper/trace/TRACE.md",
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "5676754b862a7197324ef060466e8bf8b6331565",
+   "subject": "Planning procedure: the product of level probabilities, tested on the worked case",
+   "finding": "F3",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "fa0692ad3959b4cdbb867533a9b1001e21f430c1",
+   "why": null,
+   "numbers_confirmed": {
+    "removed": [],
+    "added": [
+     {
+      "value": "0.001",
+      "context": "independent and the product held within 0.001. Each further level takes the dilated r"
+     },
+     {
+      "value": "000",
+      "context": "grains cover 0.02 of the field and 12\\,000 where they cover 0.10. That is a twenty"
+     },
+     {
+      "value": "10",
+      "context": "ility 0.87, below the target of 0.9. In 10\\,000 simulated campaigns of this case,"
+     },
+     {
+      "value": "0.92",
+      "context": "hort of maximal, the grain was found in 0.92, the inclusion was hit by the finest le"
+     },
+     {
+      "value": "0.92",
+      "context": "nclusion was hit by the finest level in 0.92, and both in 0.85, the product of the t"
+     },
+     {
+      "value": "0.85",
+      "context": "y the finest level in 0.92, and both in 0.85, the product of the two within 0.001 ;"
+     },
+     {
+      "value": "0.001",
+      "context": "in 0.85, the product of the two within 0.001 ; a minimum distance at which the dilat"
+     }
+    ]
+   }
+  },
+  {
+   "commit": "9079a054b9ac1bf30a296c2b70d792e6a7931668",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "left",
+   "landed_as": null,
+   "why": "the paper's text of these files has changed since the review was written, so this change no longer applies as it stands: Applied patch to 'jsr-paper/trace/TRACE.md' with conflicts. Applied patch to 'jsr-paper/trace/appendix_z.tex' cleanly. Applied patch to 'jsr-paper/trace/zmap.tex' cleanly. U jsr-paper/trace/TRACE.md",
+   "numbers_confirmed": null
+  }
+ ],
+ "branch_vs_main": [
+  {
+   "path": "jsr-paper/main.tex",
+   "not_taken": []
+  },
+  {
+   "path": "jsr-paper/trace/trace_numbers.py",
+   "not_taken": []
+  },
+  {
+   "path": "jsr-paper/trace/TRACE.md",
+   "not_taken": [
+    {
+     "sha": "ac61ea180dc7be7a016251255a9bcc1a4f05c65b",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    },
+    {
+     "sha": "9079a054b9ac1bf30a296c2b70d792e6a7931668",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    }
+   ]
+  },
+  {
+   "path": "jsr-paper/trace/appendix_z.tex",
+   "not_taken": [
+    {
+     "sha": "ac61ea180dc7be7a016251255a9bcc1a4f05c65b",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    },
+    {
+     "sha": "9079a054b9ac1bf30a296c2b70d792e6a7931668",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    }
+   ]
+  },
+  {
+   "path": "jsr-paper/trace/zmap.tex",
+   "not_taken": [
+    {
+     "sha": "9079a054b9ac1bf30a296c2b70d792e6a7931668",
+     "subject": "Regenerate the trace table",
+     "decision": "left"
+    }
+   ]
+  }
+ ],
+ "generated": null,
+ "reopened": 0,
+ "receipts": [
+  {
+   "id": "R1",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R2",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R3",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R4",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R5",
+   "kind": "paper",
+   "status": "found",
+   "line": 311,
+   "note": "at line 311, not 0",
+   "still_in_paper": true
+  },
+  {
+   "id": "R6",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R7",
+   "kind": "source",
+   "status": "not cited",
+   "note": "no citation is not in the bibliography"
+  },
+  {
+   "id": "R8",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R9",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  },
+  {
+   "id": "R10",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  }
+ ],
+ "problems": [
+  "reviews/2026-12-16-theory-fixes/review.md is missing"
+ ]
+}
