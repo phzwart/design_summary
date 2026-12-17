@@ -1,0 +1,80 @@
+{
+ "review": "2026-12-16-1550-trace-links",
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "branch": "review/2026-12-16-1550-trace-links",
+ "branch_head": "b51f58492b57383528850b5815966551cb326767",
+ "base_commit": "82e8705ebcbe8a56f39163ee18d3b14aa43a7a10",
+ "decided_by": "phzwart <phzwart@lbl.gov>",
+ "decided_at": "2026-12-16T21:29:45-0800",
+ "statement": "ok",
+ "changes": [
+  {
+   "commit": "fbb802d258968727988838177ef48187109c6a49",
+   "subject": "Trace table: links relative to the table, not to one commit",
+   "finding": "F1",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "9cce7cbdb9365a931f66e0b0e03af70107028745",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "103ea569fd74d305e42935faa532d9bbaf971610",
+   "subject": "Mark the trace table and its appendix as generated",
+   "finding": "F2",
+   "author_decision_in_session": "agreed in session",
+   "decision": "taken",
+   "landed_as": "823bf8fca15b11e69d7005935c0952773e66a5fd",
+   "why": null,
+   "numbers_confirmed": null
+  },
+  {
+   "commit": "d90ca1070a2ede208fad41c5b28e9378a9720142",
+   "subject": "Regenerate the trace table",
+   "finding": null,
+   "author_decision_in_session": null,
+   "decision": "taken",
+   "landed_as": "c2140a5119ad1f98a707a3aa9a758bcd4c9dc68b",
+   "why": null,
+   "numbers_confirmed": null
+  }
+ ],
+ "branch_vs_main": [
+  {
+   "path": "jsr-paper/trace/trace_numbers.py",
+   "not_taken": []
+  }
+ ],
+ "generated": {
+  "files": [
+   "jsr-paper/trace/TRACE.md"
+  ],
+  "from": "b51f58492b57383528850b5815966551cb326767",
+  "changes": [
+   "d90ca1070a2ede208fad41c5b28e9378a9720142"
+  ],
+  "changed": [
+   "jsr-paper/trace/TRACE.md"
+  ],
+  "warning": null,
+  "landed_as": "c2140a5119ad1f98a707a3aa9a758bcd4c9dc68b"
+ },
+ "reopened": 0,
+ "receipts": [
+  {
+   "id": "R1",
+   "kind": "paper",
+   "status": "found",
+   "line": 933,
+   "note": "at the line given",
+   "still_in_paper": false
+  },
+  {
+   "id": "R2",
+   "kind": "computation",
+   "status": "by hand",
+   "note": "a computation: rerun it to check"
+  }
+ ],
+ "problems": []
+}

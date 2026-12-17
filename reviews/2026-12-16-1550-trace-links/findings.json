@@ -1,0 +1,31 @@
+[
+ {
+  "id": "F1",
+  "severity": "minor",
+  "where": "jsr-paper/trace/trace_numbers.py:933",
+  "quote": "base = f\"https://github.com/phzwart/design_summary/blob/{head}/\"",
+  "finding": "Links in TRACE.md carry the current commit hash, so every regeneration rewrites all 482 rows.",
+  "suggestion": "Write links relative to the table's folder.",
+  "status": "edited",
+  "commits": [
+   "fbb802d258968727988838177ef48187109c6a49"
+  ],
+  "receipts": [
+   "R1",
+   "R2"
+  ]
+ },
+ {
+  "id": "F2",
+  "severity": "note",
+  "where": "general",
+  "quote": "",
+  "finding": "The trace files are written by a script but were not marked as generated.",
+  "suggestion": "Mark them linguist-generated in .gitattributes.",
+  "status": "edited",
+  "commits": [
+   "103ea569fd74d305e42935faa532d9bbaf971610"
+  ],
+  "receipts": []
+ }
+]
