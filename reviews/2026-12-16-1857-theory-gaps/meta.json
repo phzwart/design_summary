@@ -1,0 +1,11 @@
+{
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "review": "2026-12-16-1857-theory-gaps",
+ "branch": "review/2026-12-16-1857-theory-gaps",
+ "base_commit": "eabfd1c2e343b8708d8281b5f560e211a5b461c2",
+ "agent": "claude-opus-5-5 via Claude (cloud session)",
+ "author": "Peter Zwart",
+ "started": "2026-12-16T18:57:15-08:00",
+ "ended": "2026-12-16T18:57:15-08:00",
+ "compiled": "not compiled (no TeX source changed)"
+}
