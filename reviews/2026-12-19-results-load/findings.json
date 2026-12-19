@@ -159,10 +159,13 @@
   "quote": "Pixel size & 1~\\textmu m & not recorded & 10~\\textmu m \\\\",
   "finding": "Colony pixel size: the table says not recorded, while the text (and SI S5) says 5 micrometres.",
   "suggestion": "Settle the pixel size and make table and SI agree. The trimmed main text no longer states it.",
-  "status": "open",
-  "commits": [],
+  "status": "edited",
+  "commits": [
+   "ae4e85a"
+  ],
   "receipts": [
-   "R10"
+   "R10",
+   "R23"
   ]
  },
  {
@@ -172,8 +175,10 @@
   "quote": "the present author is a co-author",
   "finding": "Five authors now; 'the present author' no longer fits.",
   "suggestion": "Name the author or say 'the corresponding author'.",
-  "status": "open",
-  "commits": [],
+  "status": "edited",
+  "commits": [
+   "e4a298d"
+  ],
   "receipts": [
    "R12"
   ]
@@ -185,8 +190,10 @@
   "quote": "Center for Advanced Marthematics in Energy Research Applications",
   "finding": "Typo in the CAMERA affiliation; the funding paragraph spells it 'Mathematics for'.",
   "suggestion": "Correct to the centre's name.",
-  "status": "open",
-  "commits": [],
+  "status": "edited",
+  "commits": [
+   "7a9b2e9"
+  ],
   "receipts": [
    "R13"
   ]

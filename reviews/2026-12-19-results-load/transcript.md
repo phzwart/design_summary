@@ -30,3 +30,5 @@ Agreed to rewrite the caption so it states what the paper does and "highlights t
 Caption rewritten, to-do removed, commit b2a541f (F13). Trace passes; compiles.
 ### 11:28 author
 "Fix the mathematics typo." On "the present author": "get rid of that." Colony map pixel size: "I'm pretty sure, is 5 microns."
+### 11:32 agent
+Affiliation typo fixed (7a9b2e9, F12); "the present author" replaced by a named citation of Noack et al. (2021) (e4a298d, F11); colony pixel size set to 5 micrometres in the map table (ae4e85a, F10). Trace passes; compiles.
