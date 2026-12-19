@@ -8,3 +8,11 @@ Read main.tex at e9169f8, including the to-do notes dictated this morning; liste
 Proposed: each Results subsection keeps its claim, one or two numbers and a pointer to its figure or table; checks, error ranges, case counts and side tests move to the supporting information; the box sizes and coverage radii of the Methods as well. One commit per section on a review branch.
 ### 11:09 author
 Agreed: "do exactly what the agent's MD file tells you to do."
+### 11:10 agent
+Branch review/2026-12-19-results-load from e9169f8. Moved the Methods simulation details to SI S7 (22aa145, F1).
+### 11:12 agent
+Cut Sections 3.1 and 3.2 to headline results; checks to SI S8 and S9; subsubsection headings made run-in (a1fc7f3 F2, b27dc7c F3). Trace passes after each.
+### 11:15 agent
+Cut the rim, no-hit, map, posterior-variance and planning sections (3606d4d F4, 557d3f4 F5, ea05835 F6, 3f3e7ca F7, e387043 F8); kept the author's order on the microbialite ladders. Pointed Data availability at S14 (7259dc1 F9).
+### 11:19 author
+Asked whether the Discussion is tight enough. Answered in the call; no change to the Discussion on this branch.

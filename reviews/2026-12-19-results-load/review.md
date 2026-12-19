@@ -1,0 +1,24 @@
+## Summary
+The Results and the Simulations paragraph were cut back to their headline findings, as the author's to-dos asked; every number taken out moved verbatim to the supporting information, in new Sections S7 to S13 and in the existing S3 and S6. Each Results subsection now keeps its claim, one or two numbers and a pointer to its figure or table, and the subsubsection headings are run-in paragraph headings. The Results went from 8380 to 5328 words (captions and tables included), and the paper from 19 to 16 pages; the supplement grew from 14 to 19. No number, citation or result changed: the number trace passes (490 numbers, 0 failed) after every commit. Four smaller items were seen and left open. Compiled with `make` in jsr-paper (plus one more `pdflatex supplement.tex`), no errors or undefined references.
+
+## Action items
+- [x] `jsr-paper/main.tex:188` **Cut Section 3.1 to its headline results; move checks to SI S8; make the subsubsection headings run-in.** Done in a1fc7f3 (F2); references to its parts now resolve to Section 3.1.
+- [x] `jsr-paper/main.tex:272` **Cut Section 3.2; move the nested table and details to SI S9.** Done in b27dc7c (F3).
+- [x] `jsr-paper/main.tex:355` **Cut the rim section to the constant and the band form; move the benchmark to SI S3.** Done in 3606d4d (F4).
+- [x] `jsr-paper/main.tex:385` **Cut the no-hit section; move n_eff and the per-level argument to SI S10.** Done in 557d3f4 (F5).
+- [x] `jsr-paper/main.tex:394` **Cut the map section to one headline per map; details to SI S6 and S11.** Done in ea05835 (F6).
+- [x] `jsr-paper/main.tex:436` **Cut the posterior-variance section; parameters to SI S12.** Done in 3f3e7ca (F7).
+- [x] `jsr-paper/main.tex:448` **Cut the planning procedure to its steps and two worked cases; side numbers to SI S13.** Done in e387043 (F8).
+- [x] `jsr-paper/main.tex:182` **Move box sizes and coverage radii out of the Methods to SI S7.** Done in 22aa145 (F1).
+- [x] `jsr-paper/main.tex:586` **Point Data availability at the number trace, now S14.** Done in 7259dc1 (F9).
+- [ ] `jsr-paper/main.tex:416` **Settle the colony pixel size.** The table says "not recorded", the supplement says 5 micrometres (F10).
+- [ ] `jsr-paper/main.tex:475` **Replace "the present author".** There are five authors now (F11).
+- [ ] `jsr-paper/main.tex:59` **Fix "Marthematics" in the CAMERA affiliation.** Typo (F12).
+- [ ] `jsr-paper/main.tex:94` **Figure 1 to-do.** Not part of this session (F13).
+
+## Feedback
+### What moved
+Moved text is the author's own wording; only the bridging sentences left in the main text are new, and citations in the supplement are written out as author and year, as the supplement already does. The trace entry for the nested-inclusion table now points at its new place in the supplement.
+
+### Not done
+The Discussion was not changed. The to-dos on the pair moment and on k = 2 (main.tex:156, 160) were not edited: k = 2 holds for the synthetic staged search (levels of about 98, 400, 1610 and 6450 sites), while the maps, the rim benchmark, the per-level limit and the worked case use root 2. The tracked main.pdf and supplement.pdf were not rebuilt.

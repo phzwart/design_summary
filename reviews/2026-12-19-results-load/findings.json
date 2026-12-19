@@ -1,0 +1,207 @@
+[
+ {
+  "id": "F1",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:182",
+  "quote": "Box sides were 3000, 80 and 16 $\\rP$ in one to three dimensions",
+  "finding": "Simulation details (box sides, high-dimensional box check, coverage radius in every dimension, shared designs) crowd the Methods.",
+  "suggestion": "Moved to new SI Section S7; Methods keep the generator, inclusions, staged-search domain and the 2-D coverage radius.",
+  "status": "edited",
+  "commits": [
+   "22aa145"
+  ],
+  "receipts": [
+   "R8",
+   "R14",
+   "R15"
+  ]
+ },
+ {
+  "id": "F2",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:188",
+  "quote": "\\todo{Reduce the size of the subsection headings only. Move the large amount of detail in this subsection to the appendix or supplement.}",
+  "finding": "Section 3.1 carries every check in the main text.",
+  "suggestion": "Headline per part kept; checks moved verbatim to new SI Section S8; subsubsection headings made run-in paragraph headings.",
+  "status": "edited",
+  "commits": [
+   "a1fc7f3"
+  ],
+  "receipts": [
+   "R1",
+   "R14",
+   "R15",
+   "R16"
+  ]
+ },
+ {
+  "id": "F3",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:272",
+  "quote": "\\todo{Reduce the results in this section significantly: keep the headline findings only and move the other details to the appendix or supplement.}",
+  "finding": "Section 3.2 carries the nested table, spreads, probe ratios, the weak-detection derivation and site-law trends.",
+  "suggestion": "Headline kept; details and the nested table moved to new SI Section S9; trace entry for the table now points to the supplement.",
+  "status": "edited",
+  "commits": [
+   "b27dc7c"
+  ],
+  "receipts": [
+   "R2",
+   "R14",
+   "R15"
+  ]
+ },
+ {
+  "id": "F4",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:355",
+  "quote": "\\todo{reduce this as well, too kmuch info for people to comprehend. move details to appendix or supplement}",
+  "finding": "The rim section carries the full benchmark and curvature study.",
+  "suggestion": "Kept the definition, constants, band equation, per-shape cost and the rim table; benchmark, share s, curvature and unresolved-boundary numbers moved to SI Section S3.",
+  "status": "edited",
+  "commits": [
+   "3606d4d"
+  ],
+  "receipts": [
+   "R3",
+   "R14",
+   "R15"
+  ]
+ },
+ {
+  "id": "F5",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:385",
+  "quote": "\\todo{move details to appendix or supplement}",
+  "finding": "The no-hit section carries the clustered-error check, the n_eff study and the per-level argument.",
+  "suggestion": "Kept the rule of three, the limits and one sentence each on clustering and staged searches; details moved to new SI Section S10.",
+  "status": "edited",
+  "commits": [
+   "557d3f4"
+  ],
+  "receipts": [
+   "R4",
+   "R14",
+   "R15"
+  ]
+ },
+ {
+  "id": "F6",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:394",
+  "quote": "\\todo{reduce load, details to appendix, headline results only}",
+  "finding": "The map section carries site counts, threshold shifts and the full piece analysis.",
+  "suggestion": "Kept levels, replay and leading result per map, in the author's order; details moved to SI Sections S6 and new S11.",
+  "status": "edited",
+  "commits": [
+   "ea05835"
+  ],
+  "receipts": [
+   "R5",
+   "R14",
+   "R15"
+  ]
+ },
+ {
+  "id": "F7",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:436",
+  "quote": "\\todo{reduce load, details to appendix, headline results",
+  "finding": "The posterior-variance section carries kernel parameters and the noise sweep.",
+  "suggestion": "Kept the claim and one sentence per dimension; parameters moved to new SI Section S12.",
+  "status": "edited",
+  "commits": [
+   "3f3e7ca"
+  ],
+  "receipts": [
+   "R6",
+   "R14",
+   "R15"
+  ]
+ },
+ {
+  "id": "F8",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:448",
+  "quote": "\\todo{reduce load, details to appendix, headline results",
+  "finding": "The planning procedure carries side numbers in its steps and worked cases.",
+  "suggestion": "Kept steps and both worked cases with one number each; side numbers moved to new SI Section S13.",
+  "status": "edited",
+  "commits": [
+   "e387043"
+  ],
+  "receipts": [
+   "R7",
+   "R14",
+   "R15"
+  ]
+ },
+ {
+  "id": "F9",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:586",
+  "quote": "traces every computed number in the paper to the code that produced it (Section S7)",
+  "finding": "New SI sections move the number trace from S7 to S14.",
+  "suggestion": "Reference updated; TRACE.md regenerated.",
+  "status": "edited",
+  "commits": [
+   "7259dc1"
+  ],
+  "receipts": [
+   "R9",
+   "R14"
+  ]
+ },
+ {
+  "id": "F10",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:416",
+  "quote": "Pixel size & 1~\\textmu m & not recorded & 10~\\textmu m \\\\",
+  "finding": "Colony pixel size: the table says not recorded, while the text (and SI S5) says 5 micrometres.",
+  "suggestion": "Settle the pixel size and make table and SI agree. The trimmed main text no longer states it.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R10"
+  ]
+ },
+ {
+  "id": "F11",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:475",
+  "quote": "the present author is a co-author",
+  "finding": "Five authors now; 'the present author' no longer fits.",
+  "suggestion": "Name the author or say 'the corresponding author'.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R12"
+  ]
+ },
+ {
+  "id": "F12",
+  "severity": "note",
+  "where": "jsr-paper/main.tex:59",
+  "quote": "Center for Advanced Marthematics in Energy Research Applications",
+  "finding": "Typo in the CAMERA affiliation; the funding paragraph spells it 'Mathematics for'.",
+  "suggestion": "Correct to the centre's name.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R13"
+  ]
+ },
+ {
+  "id": "F13",
+  "severity": "note",
+  "where": "jsr-paper/main.tex:94",
+  "quote": "\\todo{This figure needs to earn its keep by explaining what the paper is about.}",
+  "finding": "Author's to-do on Figure 1; not part of this session.",
+  "suggestion": "Left for a separate session.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R11"
+  ]
+ }
+]
