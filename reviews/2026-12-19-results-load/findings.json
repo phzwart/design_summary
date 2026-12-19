@@ -196,12 +196,15 @@
   "severity": "note",
   "where": "jsr-paper/main.tex:94",
   "quote": "\\todo{This figure needs to earn its keep by explaining what the paper is about.}",
-  "finding": "Author's to-do on Figure 1; not part of this session.",
-  "suggestion": "Left for a separate session.",
-  "status": "open",
-  "commits": [],
+  "finding": "Figure 1 caption describes panels instead of what the paper does, and does not say how its probabilities are obtained.",
+  "suggestion": "Open on the message; state per panel whether numbers are simulated, exact or approximated, and that they serve planning and budgets.",
+  "status": "edited",
+  "commits": [
+   "b2a541f"
+  ],
   "receipts": [
-   "R11"
+   "R11",
+   "R22"
   ]
  },
  {

@@ -1,5 +1,5 @@
 ## Summary
-The Results and the Simulations paragraph were cut back to their headline findings, as the author's to-dos asked; every number taken out moved verbatim to the supporting information, in new Sections S7 to S13 and in the existing S3 and S6. Each Results subsection now keeps its claim, one or two numbers and a pointer to its figure or table, and the subsubsection headings are run-in paragraph headings. The Results went from 8380 to 5328 words (captions and tables included), and the paper from 19 to 15 pages; the supplement grew from 14 to 19. No number, citation or result changed: the number trace passes (490 numbers, 0 failed) after every commit. The Discussion was then tightened at the author's request, from 1892 to 1369 words, short of the 1100 aimed at. Four smaller items were seen and left open. Compiled with `make` in jsr-paper (plus one more `pdflatex supplement.tex`), no errors or undefined references.
+The Results and the Simulations paragraph were cut back to their headline findings, as the author's to-dos asked; every number taken out moved verbatim to the supporting information, in new Sections S7 to S13 and in the existing S3 and S6. Each Results subsection now keeps its claim, one or two numbers and a pointer to its figure or table, and the subsubsection headings are run-in paragraph headings. The Results went from 8380 to 5328 words (captions and tables included), and the paper from 19 to 15 pages; the supplement grew from 14 to 19. No number, citation or result changed: the number trace passes (490 numbers, 0 failed) after every commit. The Discussion was then tightened at the author's request, from 1892 to 1369 words, short of the 1100 aimed at. The Figure 1 caption was rewritten at the author's request. Three smaller items were seen and left open. Compiled with `make` in jsr-paper (plus one more `pdflatex supplement.tex`), no errors or undefined references.
 
 ## Action items
 - [x] `jsr-paper/main.tex:188` **Cut Section 3.1 to its headline results; move checks to SI S8; make the subsubsection headings run-in.** Done in a1fc7f3 (F2); references to its parts now resolve to Section 3.1.
@@ -18,7 +18,7 @@ The Results and the Simulations paragraph were cut back to their headline findin
 - [ ] `jsr-paper/main.tex:416` **Settle the colony pixel size.** The table says "not recorded", the supplement says 5 micrometres (F10).
 - [ ] `jsr-paper/main.tex:475` **Replace "the present author".** There are five authors now (F11).
 - [ ] `jsr-paper/main.tex:59` **Fix "Marthematics" in the CAMERA affiliation.** Typo (F12).
-- [ ] `jsr-paper/main.tex:94` **Figure 1 to-do.** Not part of this session (F13).
+- [x] `jsr-paper/main.tex:92` **Rewrite the Figure 1 caption around what the paper does and how its numbers are obtained.** Done in b2a541f (F13).
 
 ## Feedback
 ### What moved

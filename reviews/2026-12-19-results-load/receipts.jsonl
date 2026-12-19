@@ -19,3 +19,4 @@
 {"id": "R19", "kind": "paper", "file": "jsr-paper/main.tex", "line": 486, "commit": "e9169f8c7ea2fc32e0c9d80c0a5a1b77f04bc4e4", "quote": "Acquisition along strips, as in X-ray fluorescence microscopy, reads out along a path"}
 {"id": "R20", "kind": "paper", "file": "jsr-paper/main.tex", "line": 502, "commit": "e9169f8c7ea2fc32e0c9d80c0a5a1b77f04bc4e4", "quote": "The site law was tested for nested discs with the site distance of each level matched to the next shape"}
 {"id": "R21", "kind": "computation", "what": "words in the Discussion", "how": "awk from \\section{Discussion} to \\section{Conclusions} | wc -w", "result": "1892 at base, 1369 at branch head"}
+{"id": "R22", "kind": "computation", "what": "one-term miss probability of the small disc (radius 0.3 r_P) under the point probe, against the simulated 0.80697 in results/design_overview_miss_probabilities.csv", "how": "1 - 0.684*pi*0.3**2", "result": "0.8066"}
