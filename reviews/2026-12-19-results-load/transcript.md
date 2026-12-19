@@ -20,3 +20,5 @@ Asked whether the Discussion is tight enough. Answered in the call; no change to
 Discussion is about 1900 words and partly repeats the Results: two paragraphs restate results, the Gaussian-process paragraph is heavy and overlaps the rim-to-mapping paragraph, the fly-scan scope appears again, and some scope items repeat earlier sections. Proposed cutting to about 1100 words on this branch.
 ### 11:21 author
 "Yeah, absolutely."
+### 11:26 agent
+Discussion cut in four commits (F14 to F17), 1892 to 1369 words; trace passes, compiles, paper now 15 pages.
