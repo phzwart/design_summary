@@ -28,3 +28,5 @@ Figure 1 sits on top and should show at a glance what the paper does; "the visua
 Agreed to rewrite the caption so it states what the paper does and "highlights that the probabilities that we show are either calculated or simulated or approximated, such that we can then use this as a planning tool to estimate budgets."
 ### 11:29 agent
 Caption rewritten, to-do removed, commit b2a541f (F13). Trace passes; compiles.
+### 11:28 author
+"Fix the mathematics typo." On "the present author": "get rid of that." Colony map pixel size: "I'm pretty sure, is 5 microns."
