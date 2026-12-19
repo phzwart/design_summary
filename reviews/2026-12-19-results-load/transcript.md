@@ -32,3 +32,7 @@ Caption rewritten, to-do removed, commit b2a541f (F13). Trace passes; compiles.
 "Fix the mathematics typo." On "the present author": "get rid of that." Colony map pixel size: "I'm pretty sure, is 5 microns."
 ### 11:32 agent
 Affiliation typo fixed (7a9b2e9, F12); "the present author" replaced by a named citation of Noack et al. (2021) (e4a298d, F11); colony pixel size set to 5 micrometres in the map table (ae4e85a, F10). Trace passes; compiles.
+### 11:29 author
+Asked to go over the full text for more room: "start hunting for restating things and duplication ... I tend to do that."
+### 11:30 agent
+Read the full text. Sentences added by the author's voice edits this morning are left in place; where an older sentence repeats one of them, the older one goes. Duplicates that involve only today's sentences, and the abstract, are listed for the author, not edited.
