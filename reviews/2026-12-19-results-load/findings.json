@@ -276,5 +276,121 @@
    "R20",
    "R21"
   ]
+ },
+ {
+  "id": "F18",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:156",
+  "quote": "Two moments of the count are used: the mean",
+  "finding": "The pair moment is defined in the definitions paragraph and again in the hit-and-find subsection (author's to-do: 'should it be a function of the geometry?'). It is: b_2 integrates the design's pair correlation against the shape's covariogram.",
+  "suggestion": "Define it once, in the hit-and-find subsection; give mu = lambda|S| there.",
+  "status": "edited",
+  "commits": [
+   "cdfbd21"
+  ],
+  "receipts": [
+   "R24"
+  ]
+ },
+ {
+  "id": "F19",
+  "severity": "note",
+  "where": "jsr-paper/main.tex:178",
+  "quote": "Sites measured outside the shape that triggered them form the rim.",
+  "finding": "Rim sites defined in the Methods and again at the start of the rim section.",
+  "suggestion": "Keep the Methods definition.",
+  "status": "edited",
+  "commits": [
+   "53b6e62"
+  ],
+  "receipts": [
+   "R25"
+  ]
+ },
+ {
+  "id": "F20",
+  "severity": "note",
+  "where": "jsr-paper/main.tex:388",
+  "quote": "Section~\\ref{sec:found} gives $(1-p)^n$ for the chance of a scan without a hit",
+  "finding": "The no-hit section restates the (1-p)^n bound and the joint-miss remark of Section 3.1.",
+  "suggestion": "Refer back.",
+  "status": "edited",
+  "commits": [
+   "80947a3"
+  ],
+  "receipts": [
+   "R26"
+  ]
+ },
+ {
+  "id": "F21",
+  "severity": "note",
+  "where": "jsr-paper/main.tex:475",
+  "quote": "With a fixed kernel the posterior variance of a Gaussian process depends on the measured positions alone",
+  "finding": "Discussion restates the variance-steered pattern of Section 3.6.",
+  "suggestion": "Refer back.",
+  "status": "edited",
+  "commits": [
+   "35fa206"
+  ],
+  "receipts": [
+   "R27"
+  ]
+ },
+ {
+  "id": "F22",
+  "severity": "note",
+  "where": "jsr-paper/main.tex:481",
+  "quote": "is practised at a microdiffraction beamline",
+  "finding": "Coarse-to-fine rastering and adaptive cluster sampling are described in the Introduction and again in the Discussion.",
+  "suggestion": "Keep only what the Discussion adds.",
+  "status": "edited",
+  "commits": [
+   "72a1829"
+  ],
+  "receipts": [
+   "R28"
+  ]
+ },
+ {
+  "id": "F23",
+  "severity": "note",
+  "where": "jsr-paper/main.tex:460",
+  "quote": "Feature sizes are a physical input",
+  "finding": "The planning note on unknown feature sizes repeats the scope item on a feature scale known in advance.",
+  "suggestion": "Remove the planning note.",
+  "status": "edited",
+  "commits": [
+   "6bc8d30"
+  ],
+  "receipts": [
+   "R29"
+  ]
+ },
+ {
+  "id": "F24",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:78",
+  "quote": "Plans for a scan often rest on the Poisson form",
+  "finding": "The first Introduction paragraph and the opening of the hit-and-find subsection both say that the Poisson form ignores the minimum distance and that planning needs better approximations. Both were added this morning, so neither was cut. The Introduction also opens on what is done wrong, not on a need.",
+  "suggestion": "Keep one; the Introduction could open on the second paragraph (small features, limited beam time).",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R30"
+  ]
+ },
+ {
+  "id": "F25",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:72",
+  "quote": "This work explores how this geometry affects campaign planning and interpretation",
+  "finding": "The abstract states the aim three times (explores how geometry affects planning; links spacing to features reached and measurements required; turns feature sizes and a target probability into spacing, number of sites and cost).",
+  "suggestion": "Keep the last, most concrete statement.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R31"
+  ]
  }
 ]

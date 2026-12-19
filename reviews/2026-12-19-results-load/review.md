@@ -1,5 +1,5 @@
 ## Summary
-The Results and the Simulations paragraph were cut back to their headline findings, as the author's to-dos asked; every number taken out moved verbatim to the supporting information, in new Sections S7 to S13 and in the existing S3 and S6. Each Results subsection now keeps its claim, one or two numbers and a pointer to its figure or table, and the subsubsection headings are run-in paragraph headings. The Results went from 8380 to 5328 words (captions and tables included), and the paper from 19 to 15 pages; the supplement grew from 14 to 19. No number, citation or result changed: the number trace passes (490 numbers, 0 failed) after every commit. The Discussion was then tightened at the author's request, from 1892 to 1369 words, short of the 1100 aimed at. The Figure 1 caption was rewritten at the author's request. Three smaller items (pixel size, "the present author", an affiliation typo) were then fixed at the author's request. Compiled with `make` in jsr-paper (plus one more `pdflatex supplement.tex`), no errors or undefined references.
+The Results and the Simulations paragraph were cut back to their headline findings, as the author's to-dos asked; every number taken out moved verbatim to the supporting information, in new Sections S7 to S13 and in the existing S3 and S6. Each Results subsection now keeps its claim, one or two numbers and a pointer to its figure or table, and the subsubsection headings are run-in paragraph headings. The Results went from 8380 to 5328 words (captions and tables included), and the paper from 19 to 15 pages; the supplement grew from 14 to 19. No number, citation or result changed: the number trace passes (490 numbers, 0 failed) after every commit. The Discussion was then tightened at the author's request, from 1892 to 1369 words, short of the 1100 aimed at. The Figure 1 caption was rewritten at the author's request. Three smaller items (pixel size, "the present author", an affiliation typo) were then fixed at the author's request. A last pass for repetition removed six repeats (F18 to F23); two more, between sentences the author added this morning, are listed for the author (F24, F25). The body went from 13654 to 9784 words. Compiled with `make` in jsr-paper (plus one more `pdflatex supplement.tex`), no errors or undefined references.
 
 ## Action items
 - [x] `jsr-paper/main.tex:188` **Cut Section 3.1 to its headline results; move checks to SI S8; make the subsubsection headings run-in.** Done in a1fc7f3 (F2); references to its parts now resolve to Section 3.1.
@@ -19,6 +19,15 @@ The Results and the Simulations paragraph were cut back to their headline findin
 - [x] `jsr-paper/main.tex:475` **Replace "the present author".** Now cites Noack et al. (2021) by name; done in e4a298d (F11). There are five authors now (F11).
 - [x] `jsr-paper/main.tex:59` **Fix "Marthematics" in the CAMERA affiliation.** Done in 7a9b2e9 (F12). Typo (F12).
 - [x] `jsr-paper/main.tex:92` **Rewrite the Figure 1 caption around what the paper does and how its numbers are obtained.** Done in b2a541f (F13).
+
+- [x] `jsr-paper/main.tex:156` **Define it once, in the hit-and-find subsection; give mu = lambda|S| there.** Done in cdfbd21 (F18).
+- [x] `jsr-paper/main.tex:178` **Keep the Methods definition.** Done in 53b6e62 (F19).
+- [x] `jsr-paper/main.tex:388` **Refer back.** Done in 80947a3 (F20).
+- [x] `jsr-paper/main.tex:475` **Refer back.** Done in 35fa206 (F21).
+- [x] `jsr-paper/main.tex:481` **Keep only what the Discussion adds.** Done in 72a1829 (F22).
+- [x] `jsr-paper/main.tex:460` **Remove the planning note.** Done in 6bc8d30 (F23).
+- [ ] `jsr-paper/main.tex:78` **Keep one; the Introduction could open on the second paragraph (small features, limited beam time).** The first Introduction paragraph and the opening of the hit-and-find subsection both say that the Poisson form ignores the minimum distance and that planning needs better approximations. Both were added this morning, so neither was cut. The Introduction also opens on what is done wrong, not on a need. (F24)
+- [ ] `jsr-paper/main.tex:72` **Keep the last, most concrete statement.** The abstract states the aim three times (explores how geometry affects planning; links spacing to features reached and measurements required; turns feature sizes and a target probability into spacing, number of sites and cost). (F25)
 
 ## Feedback
 ### What moved

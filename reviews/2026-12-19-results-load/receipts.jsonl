@@ -21,3 +21,12 @@
 {"id": "R21", "kind": "computation", "what": "words in the Discussion", "how": "awk from \\section{Discussion} to \\section{Conclusions} | wc -w", "result": "1892 at base, 1369 at branch head"}
 {"id": "R22", "kind": "computation", "what": "one-term miss probability of the small disc (radius 0.3 r_P) under the point probe, against the simulated 0.80697 in results/design_overview_miss_probabilities.csv", "how": "1 - 0.684*pi*0.3**2", "result": "0.8066"}
 {"id": "R23", "kind": "source", "cite": "author, in session 2026-12-19 11:28", "where": "voice call", "quote": "the pixel size, I'm pretty sure, is 5 microns"}
+{"id": "R24", "kind": "paper", "file": "jsr-paper/main.tex", "line": 156, "commit": "e9169f8c7ea2fc32e0c9d80c0a5a1b77f04bc4e4", "quote": "Two moments of the count are used: the mean"}
+{"id": "R25", "kind": "paper", "file": "jsr-paper/main.tex", "line": 178, "commit": "e9169f8c7ea2fc32e0c9d80c0a5a1b77f04bc4e4", "quote": "Sites measured outside the shape that triggered them form the rim."}
+{"id": "R26", "kind": "paper", "file": "jsr-paper/main.tex", "line": 388, "commit": "e9169f8c7ea2fc32e0c9d80c0a5a1b77f04bc4e4", "quote": "Section~\\ref{sec:found} gives $(1-p)^n$ for the chance of a scan without a hit"}
+{"id": "R27", "kind": "paper", "file": "jsr-paper/main.tex", "line": 475, "commit": "e9169f8c7ea2fc32e0c9d80c0a5a1b77f04bc4e4", "quote": "With a fixed kernel the posterior variance of a Gaussian process depends on the measured positions alone"}
+{"id": "R28", "kind": "paper", "file": "jsr-paper/main.tex", "line": 481, "commit": "e9169f8c7ea2fc32e0c9d80c0a5a1b77f04bc4e4", "quote": "is practised at a microdiffraction beamline"}
+{"id": "R29", "kind": "paper", "file": "jsr-paper/main.tex", "line": 460, "commit": "e9169f8c7ea2fc32e0c9d80c0a5a1b77f04bc4e4", "quote": "Feature sizes are a physical input"}
+{"id": "R30", "kind": "paper", "file": "jsr-paper/main.tex", "line": 78, "commit": "e9169f8c7ea2fc32e0c9d80c0a5a1b77f04bc4e4", "quote": "Plans for a scan often rest on the Poisson form"}
+{"id": "R31", "kind": "paper", "file": "jsr-paper/main.tex", "line": 72, "commit": "e9169f8c7ea2fc32e0c9d80c0a5a1b77f04bc4e4", "quote": "This work explores how this geometry affects campaign planning and interpretation"}
+{"id": "R32", "kind": "computation", "what": "words from Introduction to the appendix", "how": "awk from \\\\section{Introduction} to \\\\appendix | wc -w", "result": "13654 at base, 9784 at branch head"}
