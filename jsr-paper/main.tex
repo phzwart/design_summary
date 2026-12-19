@@ -166,6 +166,8 @@ Both the truncated series and the matched binomial thus need $b_2$, and it has t
 
 \subsection{Probe model}\label{sec:probemodel}
 
+The probes used in experiments have a finite width, and a probe that overlaps a feature does not always flag it. Finding a feature therefore needs two things: the probe must hit it, and the measurement must show that it did. The model below treats both, the first through the footprint and the second through a graded response.
+
 A probe interrogates a footprint $B$ centred on its site. The probe overlaps the inclusion exactly when the site lies in the dilation of $S$ by the reflected footprint, the Minkowski sum $S \oplus (-B)$ \cite{chiu2013}. Detection by any overlap is therefore the point-probe problem on the dilated inclusion, whose volume for convex sets follows from the Steiner formula \cite{schneider2013}.
 
 A graded response assigns to a probe that overlaps the inclusion by a share $o$ of its footprint the detection probability $q\,\varphi(o)$, with $\varphi$ monotone and $\varphi(0)=0$. The family $\varphi(o) = 1-\exp[-(o/o_0)^\beta]$ is used; its two parameters are fixed by two stated points, and it contains detection by any overlap ($o_0 \to 0$) and a threshold at $o_0$ (large $\beta$) as limits. The example response passes through $\varphi(0.10)=0.25$ and $\varphi(0.50)=0.90$, which gives $\beta=1.29$ and $o_0=0.262$\chk{example_response}.
