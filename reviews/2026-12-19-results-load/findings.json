@@ -203,5 +203,68 @@
   "receipts": [
    "R11"
   ]
+ },
+ {
+  "id": "F14",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:484",
+  "quote": "The saving of the staged search depends on the nesting.",
+  "finding": "Two Discussion paragraphs restate the Results (staged-search saving; scan without a hit).",
+  "suggestion": "Remove both.",
+  "status": "edited",
+  "commits": [
+   "f2f6623"
+  ],
+  "receipts": [
+   "R17",
+   "R21"
+  ]
+ },
+ {
+  "id": "F15",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:477",
+  "quote": "Once the measured values enter, a Gaussian process adds an estimate",
+  "finding": "The Gaussian-process paragraph is heavy and overlaps the rim-to-mapping paragraph, which reads against it (soft gradient widens vs narrowed where smooth).",
+  "suggestion": "Shorten, merge the two, keep the widening reading.",
+  "status": "edited",
+  "commits": [
+   "3ed3c0f"
+  ],
+  "receipts": [
+   "R18",
+   "R21"
+  ]
+ },
+ {
+  "id": "F16",
+  "severity": "note",
+  "where": "jsr-paper/main.tex:486",
+  "quote": "Acquisition along strips, as in X-ray fluorescence microscopy, reads out along a path",
+  "finding": "Path-readout scope stated a second time.",
+  "suggestion": "Remove; the Methods state it.",
+  "status": "edited",
+  "commits": [
+   "2ace3be"
+  ],
+  "receipts": [
+   "R19"
+  ]
+ },
+ {
+  "id": "F17",
+  "severity": "note",
+  "where": "jsr-paper/main.tex:502",
+  "quote": "The site law was tested for nested discs with the site distance of each level matched to the next shape",
+  "finding": "Scope list repeats what Sections 3.2, 3.3 and 3.5 say.",
+  "suggestion": "Trim to what the Results do not say.",
+  "status": "edited",
+  "commits": [
+   "845100d"
+  ],
+  "receipts": [
+   "R20",
+   "R21"
+  ]
  }
 ]
