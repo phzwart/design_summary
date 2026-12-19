@@ -210,7 +210,7 @@ def number_found():
     num("1.15", f[f.N == f.N.max()].X_overlap_ok_varratio.max(), note="overlapping placement, largest variance ratio at the larger design size")
 
 
-@block("Table \\ref{M-tab:nested} and Section \\ref{M-sec:single}: nested inclusions on one design", "simulations/11_nested_shapes.py",
+@block("Table \\ref{tab:si:nested} and Section \\ref{M-sec:single}: nested inclusions on one design", "simulations/11_nested_shapes.py",
        r"nested_shapes_summary\.csv")
 def table_nested():
     n = csv("nested_shapes_summary.csv")
