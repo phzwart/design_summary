@@ -204,6 +204,11 @@ The levels of the microbialite map hold 731, 293 and 88 pixels in 7, 7 and 5 pie
 
 The rim took 127 sites, 0.44 of those measured. The band form overstated that rim by 1.30 on this map and 1.18 on the colony map, most at the two design levels triggered by level 2, 1.46 and 1.38, whose shapes are small pieces with boundaries that turn within a few minimum distances. Moving each threshold quantile by a tenth of its value kept the saving between 3.7 and 4.3 and the recall of level-3 sites between 0.98 and 0.99\chk{ir_variants}.
 
+\section{Sites chosen by posterior variance: further results}
+\label{si:gp}
+
+In one dimension, with a squared-exponential kernel of length scale 1/16 and 100 campaigns that measured at each step the grid point of largest posterior variance, the first 29 sites formed a blue-noise pattern, with $S(k)$ of 0.17 to 0.24 at low wavenumbers and gaps whose standard deviation was 0.20 to 0.28 of their mean. The first site measured twice came after a median of 41 steps (32 to 48), and $S(k)$ at low wavenumbers passed one between 94 and 108 sites (Fig.~\ref{M-fig:gp}a, b of the paper)\chk{gp_maxvar}. The onset of repeats is set by the noise term of the kernel: over noise variances from $10^{-6}$ to $10^{-2}$ the first repeat moved from a median of 46 to 29 steps and the site spacing at that point from 0.36 to 0.57 length scales\chk{gp_noise}. In two dimensions the Mat\'ern kernel had smoothness 5/2 and length scale 1/8 on the unit square; the spread of nearest-neighbour distances was 0.12 of their mean, against 0.08 for a Poisson-disk pattern of equal size and 0.54 for uniform random sites\chk{gp_2d}. The results that run through the minimum distance, the bound for free placement and the limit after a scan without a hit apply to such a campaign in that stage; the hit probabilities of the paper hold with the density and pair correlation of its own pattern.
+
 \input{trace/appendix_z}
 
 \end{document}
