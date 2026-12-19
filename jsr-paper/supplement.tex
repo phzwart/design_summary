@@ -126,6 +126,10 @@ Figure~\ref{M-fig:maps}c, d of the main text shows one of the 50 shifted designs
 \label{fig:si:aromatic}
 \end{figure}
 
+\section{Simulation details}
+\label{si:simdetails}
+
+Box sides were 3000, 80 and 16 $\rP$ in one to three dimensions and 8.3, 5.25 and 4.6 $\rP$ in four to six. Boxes of side 11.0 in four and 5.8 in six dimensions changed the site density by at most 0.4\,\% and the hit probability of a ball by at most 0.003\chk{highdim_box}. The largest ball that holds no site of a design, whose radius is the dispersion of the point set (Niederreiter, 1988), was measured exactly from the circumradii of the Delaunay simplices on the periodic box; in six dimensions, where the triangulation exceeded the memory available, a local search gave a lower bound, which matched the exact value to $10^{-5}$ on a four-dimensional design. This coverage radius reached at most 1.000, 1.024 and 1.034 $\rP$ in one to three dimensions, 1.09 and 1.11 in four and five and at least 1.13 in six, and at most 1.03 on the levels of the hierarchical design; the generator stops short of a maximal pattern by these margins, and no further gap filling was applied\chk{coverage_radius}. Where campaigns share design realisations, eight hierarchical designs for the staged search, six for the capped detection and one design shifted 50 times for the pistachio map, the binomial standard errors omit the variation between designs and understate the uncertainty of comparisons between strategies.
 
 \input{trace/appendix_z}
 
