@@ -22,3 +22,7 @@ Discussion is about 1900 words and partly repeats the Results: two paragraphs re
 "Yeah, absolutely."
 ### 11:26 agent
 Discussion cut in four commits (F14 to F17), 1892 to 1369 words; trace passes, compiles, paper now 15 pages.
+### 11:24 author
+Figure 1 sits on top and should show at a glance what the paper does; "the visual part is there, but the caption probably doesn't read like this."
+### 11:26 author
+Agreed to rewrite the caption so it states what the paper does and "highlights that the probabilities that we show are either calculated or simulated or approximated, such that we can then use this as a planning tool to estimate budgets."
