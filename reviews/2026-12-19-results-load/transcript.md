@@ -16,3 +16,7 @@ Cut Sections 3.1 and 3.2 to headline results; checks to SI S8 and S9; subsubsect
 Cut the rim, no-hit, map, posterior-variance and planning sections (3606d4d F4, 557d3f4 F5, ea05835 F6, 3f3e7ca F7, e387043 F8); kept the author's order on the microbialite ladders. Pointed Data availability at S14 (7259dc1 F9).
 ### 11:19 author
 Asked whether the Discussion is tight enough. Answered in the call; no change to the Discussion on this branch.
+### 11:21 agent
+Discussion is about 1900 words and partly repeats the Results: two paragraphs restate results, the Gaussian-process paragraph is heavy and overlaps the rim-to-mapping paragraph, the fly-scan scope appears again, and some scope items repeat earlier sections. Proposed cutting to about 1100 words on this branch.
+### 11:21 author
+"Yeah, absolutely."
