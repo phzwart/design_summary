@@ -374,8 +374,10 @@
   "quote": "Plans for a scan often rest on the Poisson form",
   "finding": "The first Introduction paragraph and the opening of the hit-and-find subsection both say that the Poisson form ignores the minimum distance and that planning needs better approximations. Both were added this morning, so neither was cut. The Introduction also opens on what is done wrong, not on a need.",
   "suggestion": "Keep one; the Introduction could open on the second paragraph (small features, limited beam time).",
-  "status": "open",
-  "commits": [],
+  "status": "edited",
+  "commits": [
+   "2c57a79"
+  ],
   "receipts": [
    "R30"
   ]
@@ -387,8 +389,10 @@
   "quote": "This work explores how this geometry affects campaign planning and interpretation",
   "finding": "The abstract states the aim three times (explores how geometry affects planning; links spacing to features reached and measurements required; turns feature sizes and a target probability into spacing, number of sites and cost).",
   "suggestion": "Keep the last, most concrete statement.",
-  "status": "open",
-  "commits": [],
+  "status": "edited",
+  "commits": [
+   "fa888dd"
+  ],
   "receipts": [
    "R31"
   ]

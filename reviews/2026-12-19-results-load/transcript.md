@@ -40,3 +40,5 @@ Read the full text. Sentences added by the author's voice edits this morning are
 Removed six repeats, one commit each (F18 cdfbd21, F19 53b6e62, F20 80947a3, F21 35fa206, F22 72a1829, F23 6bc8d30). Listed two for the author: the Poisson-form opening of the Introduction against the opening of the hit-and-find subsection (F24), and the abstract's three statements of its aim (F25). Trace passes; compiles at 15 pages.
 ### 14:20 author
 On F24 and F25: "I want to operate by rules, no repeats. So you take it out."
+### 14:23 agent
+Introduction now opens on the need (2c57a79, F24); abstract states its aim once, with the scope clause folded into the second sentence (fa888dd, F25). Trace passes; compiles at 15 pages.
