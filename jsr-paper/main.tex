@@ -260,32 +260,16 @@ A sampler that is free to place its sites at any distance needs a limit as well,
 
 \subsection{Nested features and staged search}
 \label{sec:nested}
-\todo{Reduce the results in this section significantly: keep the headline findings only and move the other details to the appendix or supplement.}
 
-\subsubsection{Nested inclusions on a single design}\label{sec:single}
+\paragraph{Nested inclusions on a single design.}\label{sec:single}
 
-Nested inclusions measured with one design follow from the results for a single shape. A site inside $S_m$ lies inside every outer level, so the probability of reaching level $m$ or deeper equals the hit probability of $S_m$ alone. Table~\ref{tab:nested} gives the simulated values for 100 three-level hierarchies. Levels 2 and 3 agreed with the prediction from their own area and $G$ within simulation noise. Level 1, a compact shape near saturation, was hit more often than predicted, 0.991 against 0.974, the known underestimate of the matched binomial in that regime (Fig.~\ref{fig:sizeshape}b). Given that a level is reached, the chance that this design reaches the next one is close to the ratio of the two areas once the outer of the two holds one site at most (0.12 simulated against an area ratio of 0.11). With a single design the innermost level is found as if the outer levels were absent.
+Nested inclusions measured with one design follow from the results for a single shape. A site inside $S_m$ lies inside every outer level, so the probability of reaching level $m$ or deeper equals the hit probability of $S_m$ alone, and with a single design the innermost level is found as if the outer levels were absent (supporting information, Section S9)\chk{table_nested}.
 
-\begin{widetable}
-\centering
-\caption{Three-level nested inclusions on Poisson-disk designs, point probe. Areas in units of $\rP^2$.\protect\chk{table_nested}}
-\label{tab:nested}
-\begin{tabular}{cccccc}
-\toprule
-Level & Area & Hit probability & Prediction & Deepest level reached & Reach of next level \\
-\midrule
-1 & 3.15 & 0.991 & 0.974 & 0.740 & 0.25 \\
-2 & 0.366 & 0.251 & 0.250 & 0.222 & 0.12 \\
-3 & 0.042 & 0.029 & 0.029 & 0.029 & \\
-\bottomrule
-\end{tabular}
-\end{widetable}
-
-\subsubsection{Staged search on a hierarchical design}\label{sec:staged}
+\paragraph{Staged search on a hierarchical design.}\label{sec:staged}
 
 The nesting becomes useful when each level found directs the measurements for the next. A single design that finds the innermost shape needs of order $V/|S_M|$ sites in a domain of volume $V$. A search that refines only inside the level already found needs of order $V/|S_1| + |S_1|/|S_2| + \dots + |S_{M-1}|/|S_M|$ sites, the sum of the ratios, with a further term for the sites on the rim of each shape.
 
-Figure~\ref{fig:staged} follows one campaign through the four levels of the hierarchical design, and Table~\ref{tab:staged}a gives the outcome of 2000 campaigns for four choices of the threshold $t(l)$. Refining each shape one level finer than its index found the innermost shape in 98.3\,\% of campaigns with 191 sites, against 99.0\,\% with all 6446 sites of the finest level. A single design of 191 sites would find it in 5.6\,\% of campaigns. The number of sites varied by 7\,\% between campaigns: the coarse level is a constant, and the refinement scales with the size of what is found.
+Figure~\ref{fig:staged} follows one campaign through the four levels of the hierarchical design, and Table~\ref{tab:staged}a gives the outcome of 2000 campaigns for four choices of the threshold $t(l)$. Refining each shape one level finer than its index found the innermost shape in 98.3\,\% of campaigns with 191 sites, against 99.0\,\% with all 6446 sites of the finest level. A single design of 191 sites would find it in 5.6\,\% of campaigns.
 
 \begin{widefigure}
 \includegraphics[width=\textwidth]{figures/staged_search_example.png}
@@ -326,16 +310,16 @@ Point probe & $191 \pm 14$ & 0.980 & 0.988 & 34$\times$ & 0.056 \\
 \end{tabular}
 \end{widetable}
 
-For the strategy that refines one level finer, the loss against the full grid has one source, a miss at a coarser level: the outer shape was missed by $D_0$ in 0.7\,\% of campaigns. With level $l$ refined inside shape $l$ a second loss appears, 0.37 against 0.45 for all of level 2 (Table~\ref{tab:staged}a): the refinement spreads through hits alone, so sites of the level inside the innermost shape that no hit reaches as a contact neighbour stay unmeasured, which is the reason to refine one level finer. The detection probability of the staged search is therefore bounded by the hit probability of each shape at the level where it must first be hit, which the preceding sections supply.
+For the strategy that refines one level finer, the loss against the full grid has one source, a miss at a coarser level: the outer shape was missed by $D_0$ in 0.7\,\% of campaigns. Refining level $l$ only inside shape $l$ adds a second loss, 0.37 against 0.45 for all of level 2, since the refinement spreads through hits alone (supporting information, Section S9). The detection probability of the staged search is therefore bounded by the hit probability of each shape at the level where it must first be hit, which the preceding sections supply.
 
-A probe of finite width fits the same rule (Table~\ref{tab:staged}b). A wider probe raised the detection at every stage at the cost of some further sites around the dilated shapes, and the saving in sites stayed near thirty. The ratio of the find probability to that of a single design of equal budget fell from 18 (0.980 against 0.056) to 7 (0.999 against 0.146), since the wider probe helps the single design as well.
+A probe of finite width fits the same rule (Table~\ref{tab:staged}b): a wider probe raised the detection at every stage at the cost of some further sites around the dilated shapes, and the saving in sites stayed near thirty.
 
-A weak signal changes the account more than a wide probe. A detector that reports a feature at a site with probability at most $q$, here with every site measured so that $q = 1-\eta$, as a trace element at short dwell or a weak band would, enters the formula per site. Here $q = f(1-\eta)$ is the detection efficiency of Section~\ref{sec:probemodel}, so a smaller $1-\eta$ gives a smaller $q$. With the point probe and the full finest level the innermost shape was found in 0.99, 0.70 and 0.41 of campaigns for $q = 1$, 0.5 and 0.25, as $1 - E[(1-q)^K]$ gives for independent detection at each site, to within 0.9 standard errors. The staged search fell to 0.98, 0.36 and 0.06, with 191, 142 and 110 sites: a refinement starts only where a site of the triggering level detects, and the few such sites inside a small shape pass that gate with about $1-(1-q)^K$ (Appendix~\ref{app:formulas}). The losses compound over the gates, and no formula given here predicts the staged values; under weak detection the find probability of a staged search has to be simulated\chk{capped_detection}. A staged search therefore pays only where the triggering levels detect almost surely, and the dwell at those levels has to be set for that.
+A weak signal changes the account more than a wide probe. With every site measured, a detector that reports a feature at a site with probability $q < 1$, as a trace element at short dwell or a weak band would, lowered the share of campaigns that found the innermost shape on the full finest level to 0.70 and 0.41 for $q = 0.5$ and 0.25, and that of the staged search to 0.36 and 0.06: a refinement starts only where a site of the triggering level detects, and the losses compound over the gates (supporting information, Section S9)\chk{capped_detection}. A staged search therefore pays only where the triggering levels detect almost surely, and the dwell at those levels has to be set for that.
 
-\subsubsection{Cost of the staged search and the area ratios}
+\paragraph{Cost of the staged search and the area ratios.}
 \label{sec:ratiolaw}
 
-The saving of a staged search has to be known when a campaign is planned, and it follows from the area ratios of the nested shapes. For nested discs and a design whose minimum distance at each level equals the radius of the next disc, every stage holds at least one site in its target. The number of sites, the site law, is then the sum of three terms: the coarsest level; the sites of each level inside the shape found so far, proportional to the area ratio $a_l$ of successive shapes; and a rim term proportional to $\sqrt{a_l}$ (Appendix~\ref{app:formulas}). Eight combinations of ratios were simulated with 800 campaigns each (Fig.~\ref{fig:ratiolaw}). The innermost disc was found in every campaign, and the measured number of sites lay within 0.05 of the law in relative terms, with one rim constant, 0.80, fitted to all eight combinations together. The ratio of measured to predicted sites followed the area ratio per stage, not the number of stages: 0.95 to 0.96 at ratios of 4 to 6.35, in two stages as in four, and 0.99 to 1.01 at ratios of 8 and more (Section~\ref{sec:rim}). The site law is therefore an empirical cost model: the geometry sets its form, and simulation its rim constant. For an overall area ratio of 256 the search used 682 sites in one stage, 155 in two, 119 in three and 113 in four, against about 11\,200 for a single design at the finest distance. A split of that overall ratio into 4 and 64 cost 242 sites in either order\chk{ratio_law}. Since the cost of a stage is convex in the logarithm of its area ratio, equal ratios minimise the sum, and the cost per unit of logarithmic ratio is lowest near an area ratio of 4 per stage (3.5 to 3.9 for the rim constants of Section~\ref{sec:rim}), a halving of the minimum distance (Appendix~\ref{app:formulas})\chk{optimal_ratio}.
+The saving of a staged search has to be known when a campaign is planned, and it follows from the area ratios of the nested shapes. For nested discs and a design whose minimum distance at each level equals the radius of the next disc, every stage holds at least one site in its target. The number of sites, the site law, is then the sum of three terms: the coarsest level; the sites of each level inside the shape found so far, proportional to the area ratio $a_l$ of successive shapes; and a rim term proportional to $\sqrt{a_l}$ (Appendix~\ref{app:formulas}). Eight combinations of ratios were simulated with 800 campaigns each (Fig.~\ref{fig:ratiolaw}). The innermost disc was found in every campaign, and the measured number of sites lay within 0.05 of the law in relative terms, with one rim constant, 0.80, fitted to all eight combinations together. The site law is therefore an empirical cost model: the geometry sets its form, and simulation its rim constant. For an overall area ratio of 256 the search used 682 sites in one stage, 155 in two, 119 in three and 113 in four, against about 11\,200 for a single design at the finest distance\chk{ratio_law}. Equal stage ratios minimise the cost, and the cost per unit of logarithmic ratio is lowest near an area ratio of 4 per stage, a halving of the minimum distance (Appendix~\ref{app:formulas}; supporting information, Section S9)\chk{optimal_ratio}.
 
 \begin{widefigure}
 \includegraphics[width=0.9\textwidth]{figures/staged_search_cost.png}

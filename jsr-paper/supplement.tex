@@ -152,6 +152,32 @@ For a single disc the hit probability on Poisson-disk designs exceeded that on u
 
 \paragraph{Free placement.} The four placements of the bound for free placement were compared with the covered area computed on a raster of the domain. A nested Poisson-disk design measured level by level met the bound while its minimum distance exceeded two disc radii, since its discs did not overlap\chk{free_sampler_exact}.
 
+\section{Nested features and staged search: further results}
+\label{si:nested}
+
+\paragraph{Single design.} Table~\ref{tab:si:nested} gives the simulated values for 100 three-level hierarchies on one design. Levels 2 and 3 agreed with the prediction from their own area and $G$ within simulation noise. Level 1, a compact shape near saturation, was hit more often than predicted, 0.991 against 0.974, the known underestimate of the matched binomial in that regime (Fig.~\ref{M-fig:sizeshape}b of the paper). Given that a level is reached, the chance that this design reaches the next one is close to the ratio of the two areas once the outer of the two holds one site at most (0.12 simulated against an area ratio of 0.11).
+
+\begin{table}[tp]
+\centering
+\caption{Three-level nested inclusions on Poisson-disk designs, point probe. Areas in units of $\rP^2$.\protect\chk{table_nested}}
+\label{tab:si:nested}
+\begin{tabular}{cccccc}
+\toprule
+Level & Area & Hit probability & Prediction & Deepest level reached & Reach of next level \\
+\midrule
+1 & 3.15 & 0.991 & 0.974 & 0.740 & 0.25 \\
+2 & 0.366 & 0.251 & 0.250 & 0.222 & 0.12 \\
+3 & 0.042 & 0.029 & 0.029 & 0.029 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Staged search.} The number of sites varied by 7\,\% between campaigns: the coarse level is a constant, and the refinement scales with the size of what is found. With level $l$ refined inside shape $l$, sites of the level inside the innermost shape that no hit reaches as a contact neighbour stay unmeasured, which is the reason to refine one level finer (Table~\ref{M-tab:staged}a of the paper). For the probes of Table~\ref{M-tab:staged}b, the ratio of the find probability to that of a single design of equal budget fell from 18 (0.980 against 0.056) to 7 (0.999 against 0.146), since the wider probe helps the single design as well.
+
+\paragraph{Weak detection.} A detector that reports a feature at a site with probability at most $q$, here with every site measured so that $q = 1-\eta$, enters the formula per site; $q = f(1-\eta)$ is the detection efficiency of the probe model, so a smaller $1-\eta$ gives a smaller $q$. With the point probe and the full finest level the innermost shape was found in 0.99, 0.70 and 0.41 of campaigns for $q = 1$, 0.5 and 0.25, as $1 - E[(1-q)^K]$ gives for independent detection at each site, to within 0.9 standard errors. The staged search fell to 0.98, 0.36 and 0.06, with 191, 142 and 110 sites: a refinement starts only where a site of the triggering level detects, and the few such sites inside a small shape pass that gate with about $1-(1-q)^K$ (Appendix~\ref{M-app:formulas} of the paper). The losses compound over the gates, and no formula given here predicts the staged values; under weak detection the find probability of a staged search has to be simulated\chk{capped_detection}.
+
+\paragraph{Site law.} The ratio of measured to predicted sites followed the area ratio per stage, not the number of stages: 0.95 to 0.96 at ratios of 4 to 6.35, in two stages as in four, and 0.99 to 1.01 at ratios of 8 and more (Section~\ref{M-sec:rim} of the paper). A split of an overall ratio of 256 into 4 and 64 cost 242 sites in either order\chk{ratio_law}. Since the cost of a stage is convex in the logarithm of its area ratio, equal ratios minimise the sum, and the cost per unit of logarithmic ratio is lowest at an area ratio of 3.5 to 3.9 per stage for the rim constants of the paper\chk{optimal_ratio}.
+
 \input{trace/appendix_z}
 
 \end{document}
