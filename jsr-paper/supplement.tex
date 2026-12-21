@@ -209,6 +209,17 @@ The rim took 127 sites, 0.44 of those measured. The band form overstated that ri
 
 In one dimension, with a squared-exponential kernel of length scale 1/16 and 100 campaigns that measured at each step the grid point of largest posterior variance, the first 29 sites formed a blue-noise pattern, with $S(k)$ of 0.17 to 0.24 at low wavenumbers and gaps whose standard deviation was 0.20 to 0.28 of their mean. The first site measured twice came after a median of 41 steps (32 to 48), and $S(k)$ at low wavenumbers passed one between 94 and 108 sites (Fig.~\ref{M-fig:gp}a, b of the paper)\chk{gp_maxvar}. The onset of repeats is set by the noise term of the kernel: over noise variances from $10^{-6}$ to $10^{-2}$ the first repeat moved from a median of 46 to 29 steps and the site spacing at that point from 0.36 to 0.57 length scales\chk{gp_noise}. In two dimensions the Mat\'ern kernel had smoothness 5/2 and length scale 1/8 on the unit square; the spread of nearest-neighbour distances was 0.12 of their mean, against 0.08 for a Poisson-disk pattern of equal size and 0.54 for uniform random sites\chk{gp_2d}. The results that run through the minimum distance, the bound for free placement and the limit after a scan without a hit apply to such a campaign in that stage; the hit probabilities of the paper hold with the density and pair correlation of its own pattern.
 
+\section{Planning procedure: further details}
+\label{si:procedure}
+
+\paragraph{Spacing.} A disc of radius $0.65\,\rP$ is hit with probability 0.82, with 0.40 of the sites needed at $1.03\,\rP$\chk{recipe}.
+
+\paragraph{Levels.} An outer level that covers much of the field, or area ratios of about 3 or less, shrink the saving, because the rim then takes a larger share of the sites. They do not end it: on the measured map of Section~\ref{M-sec:irmap} of the paper the first level covered 0.60 of the field and the ratios were 1.7 to 3.3, and the staged search still needed about a quarter of the sites of the finest level measured in full.
+
+\paragraph{Single level.} In the worked case a map without a hit leaves inclusions covering at most 12.6~\textmu m$^2$ per mm$^2$ of the field, with the dilated inclusion area being 19.6~\textmu m$^2$. Under the example graded response the effective radius is 2.2~\textmu m and the rule needs about 79\,000 sites\chk{worked_case}. A square lattice of the same 62\,000 sites reaches each inclusion with probability 0.97, and a hexagonal lattice of that size reaches every one; a square lattice needs 80\,000 sites for that\chk{worked_lattice}.
+
+\paragraph{Two levels.} In the nested case the rim takes 0.32 and 0.42 of the sites for grains covering 0.02 and 0.10 of the field\chk{worked_two_level}. In 10\,000 simulated campaigns of this case, on designs a little short of maximal, the grain was found in 0.92, the inclusion was hit by the finest level in 0.92, and both in 0.85, the product of the two within 0.001\chk{two_level_product}.
+
 \input{trace/appendix_z}
 
 \end{document}
