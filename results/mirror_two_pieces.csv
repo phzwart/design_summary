@@ -1,0 +1,781 @@
+family,member,design,N,mu,hit,both
+polishing,7,hard core,317,0.0071611,0.05,0
+polishing,7,Sobol,317,0.0071611,0,0
+polishing,7,uniform,317,0.0071611,0,0
+polishing,7,hard core,1041,0.023516,0.025,0
+polishing,7,Sobol,1041,0.023516,0,0
+polishing,7,uniform,1041,0.023516,0.1,0
+polishing,7,hard core,3188.2,0.072023,0.075,0
+polishing,7,Sobol,3188.2,0.072023,0.075,0
+polishing,7,uniform,3188.2,0.072023,0.075,0
+polishing,7,hard core,8050.5,0.18186,0.175,0
+polishing,7,Sobol,8050.5,0.18186,0.2,0
+polishing,7,uniform,8050.5,0.18186,0.225,0.025
+polishing,12,hard core,317,0.013869,0.025,0
+polishing,12,Sobol,317,0.013869,0,0
+polishing,12,uniform,317,0.013869,0,0
+polishing,12,hard core,1041,0.045544,0,0
+polishing,12,Sobol,1041,0.045544,0,0
+polishing,12,uniform,1041,0.045544,0,0
+polishing,12,hard core,3188.2,0.13949,0.15,0
+polishing,12,Sobol,3188.2,0.13949,0.15,0
+polishing,12,uniform,3188.2,0.13949,0.125,0
+polishing,12,hard core,8050.5,0.35221,0.4,0
+polishing,12,Sobol,8050.5,0.35221,0.2,0
+polishing,12,uniform,8050.5,0.35221,0.15,0
+polishing,14,hard core,317,0.055494,0.025,0
+polishing,14,Sobol,317,0.055494,0.05,0
+polishing,14,uniform,317,0.055494,0.025,0
+polishing,14,hard core,1041,0.18224,0.125,0
+polishing,14,Sobol,1041,0.18224,0.225,0
+polishing,14,uniform,1041,0.18224,0.225,0
+polishing,14,hard core,3188.2,0.55813,0.325,0
+polishing,14,Sobol,3188.2,0.55813,0.475,0
+polishing,14,uniform,3188.2,0.55813,0.425,0.025
+polishing,14,hard core,8050.5,1.4093,0.775,0.2
+polishing,14,Sobol,8050.5,1.4093,0.775,0.225
+polishing,14,uniform,8050.5,1.4093,0.8,0.15
+polishing,29,hard core,317,0.12138,0.075,0
+polishing,29,Sobol,317,0.12138,0.175,0
+polishing,29,uniform,317,0.12138,0.1,0
+polishing,29,hard core,1041,0.3986,0.45,0
+polishing,29,Sobol,1041,0.3986,0.25,0
+polishing,29,uniform,1041,0.3986,0.3,0.025
+polishing,29,hard core,3188.2,1.2208,0.675,0.025
+polishing,29,Sobol,3188.2,1.2208,0.775,0.075
+polishing,29,uniform,3188.2,1.2208,0.575,0.025
+polishing,29,hard core,8050.5,3.0825,0.975,0.275
+polishing,29,Sobol,8050.5,3.0825,0.975,0.325
+polishing,29,uniform,8050.5,3.0825,0.975,0.15
+polishing,33,hard core,317,0.058139,0.1,0
+polishing,33,Sobol,317,0.058139,0.025,0
+polishing,33,uniform,317,0.058139,0.075,0
+polishing,33,hard core,1041,0.19092,0.175,0
+polishing,33,Sobol,1041,0.19092,0.175,0.025
+polishing,33,uniform,1041,0.19092,0.175,0
+polishing,33,hard core,3188.2,0.58473,0.45,0.025
+polishing,33,Sobol,3188.2,0.58473,0.375,0.075
+polishing,33,uniform,3188.2,0.58473,0.475,0.025
+polishing,33,hard core,8050.5,1.4765,0.75,0.275
+polishing,33,Sobol,8050.5,1.4765,0.75,0.275
+polishing,33,uniform,8050.5,1.4765,0.75,0.275
+polishing,41,hard core,317,0.35063,0.25,0
+polishing,41,Sobol,317,0.35063,0.475,0
+polishing,41,uniform,317,0.35063,0.25,0.025
+polishing,41,hard core,1041,1.1514,0.6,0.15
+polishing,41,Sobol,1041,1.1514,0.725,0.175
+polishing,41,uniform,1041,1.1514,0.725,0.125
+polishing,41,hard core,3188.2,3.5265,0.95,0.375
+polishing,41,Sobol,3188.2,3.5265,1,0.5
+polishing,41,uniform,3188.2,3.5265,0.975,0.55
+polishing,41,hard core,8050.5,8.9045,1,0.875
+polishing,41,Sobol,8050.5,8.9045,1,0.85
+polishing,41,uniform,8050.5,8.9045,1,0.825
+polishing,43,hard core,317,0.077411,0.075,0
+polishing,43,Sobol,317,0.077411,0.125,0
+polishing,43,uniform,317,0.077411,0.125,0
+polishing,43,hard core,1041,0.25421,0.175,0
+polishing,43,Sobol,1041,0.25421,0.175,0
+polishing,43,uniform,1041,0.25421,0.1,0.025
+polishing,43,hard core,3188.2,0.77857,0.525,0
+polishing,43,Sobol,3188.2,0.77857,0.5,0.05
+polishing,43,uniform,3188.2,0.77857,0.475,0.05
+polishing,43,hard core,8050.5,1.9659,0.925,0.175
+polishing,43,Sobol,8050.5,1.9659,0.825,0.2
+polishing,43,uniform,8050.5,1.9659,0.825,0.15
+mount and heat,0,hard core,317,0.71588,0.5,0.025
+mount and heat,0,Sobol,317,0.71588,0.45,0
+mount and heat,0,uniform,317,0.71588,0.65,0.075
+mount and heat,0,hard core,1041,2.3509,0.9,0.45
+mount and heat,0,Sobol,1041,2.3509,0.95,0.475
+mount and heat,0,uniform,1041,2.3509,0.925,0.55
+mount and heat,0,hard core,3188.2,7.2,1,1
+mount and heat,0,Sobol,3188.2,7.2,1,0.975
+mount and heat,0,uniform,3188.2,7.2,1,0.975
+mount and heat,0,hard core,8050.5,18.18,1,1
+mount and heat,0,Sobol,8050.5,18.18,1,1
+mount and heat,0,uniform,8050.5,18.18,1,1
+mount and heat,2,hard core,317,0.14572,0.1,0
+mount and heat,2,Sobol,317,0.14572,0.225,0.025
+mount and heat,2,uniform,317,0.14572,0.175,0
+mount and heat,2,hard core,1041,0.47852,0.375,0
+mount and heat,2,Sobol,1041,0.47852,0.425,0.05
+mount and heat,2,uniform,1041,0.47852,0.275,0.025
+mount and heat,2,hard core,3188.2,1.4655,0.925,0.2
+mount and heat,2,Sobol,3188.2,1.4655,0.825,0.25
+mount and heat,2,uniform,3188.2,1.4655,0.725,0.2
+mount and heat,2,hard core,8050.5,3.7006,0.975,0.725
+mount and heat,2,Sobol,8050.5,3.7006,1,0.725
+mount and heat,2,uniform,8050.5,3.7006,0.975,0.75
+mount and heat,3,hard core,317,0.72452,0.45,0.1
+mount and heat,3,Sobol,317,0.72452,0.625,0.15
+mount and heat,3,uniform,317,0.72452,0.625,0.1
+mount and heat,3,hard core,1041,2.3792,0.8,0.525
+mount and heat,3,Sobol,1041,2.3792,0.925,0.525
+mount and heat,3,uniform,1041,2.3792,0.925,0.5
+mount and heat,3,hard core,3188.2,7.2869,1,0.975
+mount and heat,3,Sobol,3188.2,7.2869,1,0.975
+mount and heat,3,uniform,3188.2,7.2869,1,0.975
+mount and heat,3,hard core,8050.5,18.4,1,1
+mount and heat,3,Sobol,8050.5,18.4,1,1
+mount and heat,3,uniform,8050.5,18.4,1,1
+mount and heat,4,hard core,317,0.67216,0.3,0.025
+mount and heat,4,Sobol,317,0.67216,0.35,0.1
+mount and heat,4,uniform,317,0.67216,0.5,0.15
+mount and heat,4,hard core,1041,2.2073,0.9,0.4
+mount and heat,4,Sobol,1041,2.2073,0.925,0.525
+mount and heat,4,uniform,1041,2.2073,0.85,0.45
+mount and heat,4,hard core,3188.2,6.7603,1,1
+mount and heat,4,Sobol,3188.2,6.7603,1,0.95
+mount and heat,4,uniform,3188.2,6.7603,1,0.875
+mount and heat,4,hard core,8050.5,17.07,1,1
+mount and heat,4,Sobol,8050.5,17.07,1,1
+mount and heat,4,uniform,8050.5,17.07,1,1
+mount and heat,5,hard core,317,0.18723,0.05,0
+mount and heat,5,Sobol,317,0.18723,0.1,0
+mount and heat,5,uniform,317,0.18723,0.15,0
+mount and heat,5,hard core,1041,0.61484,0.5,0.025
+mount and heat,5,Sobol,1041,0.61484,0.425,0.1
+mount and heat,5,uniform,1041,0.61484,0.6,0.05
+mount and heat,5,hard core,3188.2,1.8831,0.925,0.425
+mount and heat,5,Sobol,3188.2,1.8831,0.85,0.4
+mount and heat,5,uniform,3188.2,1.8831,0.85,0.45
+mount and heat,5,hard core,8050.5,4.7548,1,0.8
+mount and heat,5,Sobol,8050.5,4.7548,1,1
+mount and heat,5,uniform,8050.5,4.7548,1,0.825
+mount and heat,6,hard core,317,0.77625,0.575,0
+mount and heat,6,Sobol,317,0.77625,0.45,0.175
+mount and heat,6,uniform,317,0.77625,0.575,0.175
+mount and heat,6,hard core,1041,2.5491,0.95,0.575
+mount and heat,6,Sobol,1041,2.5491,0.95,0.625
+mount and heat,6,uniform,1041,2.5491,0.95,0.55
+mount and heat,6,hard core,3188.2,7.8072,1,1
+mount and heat,6,Sobol,3188.2,7.8072,1,0.975
+mount and heat,6,uniform,3188.2,7.8072,1,1
+mount and heat,6,hard core,8050.5,19.714,1,1
+mount and heat,6,Sobol,8050.5,19.714,1,1
+mount and heat,6,uniform,8050.5,19.714,1,1
+mount and heat,8,hard core,317,0.027964,0.05,0
+mount and heat,8,Sobol,317,0.027964,0.025,0
+mount and heat,8,uniform,317,0.027964,0,0
+mount and heat,8,hard core,1041,0.091832,0,0
+mount and heat,8,Sobol,1041,0.091832,0.1,0
+mount and heat,8,uniform,1041,0.091832,0.075,0
+mount and heat,8,hard core,3188.2,0.28125,0.375,0
+mount and heat,8,Sobol,3188.2,0.28125,0.275,0
+mount and heat,8,uniform,3188.2,0.28125,0.175,0
+mount and heat,8,hard core,8050.5,0.71017,0.55,0.1
+mount and heat,8,Sobol,8050.5,0.71017,0.525,0.075
+mount and heat,8,uniform,8050.5,0.71017,0.5,0.125
+mount and heat,9,hard core,317,1.0507,0.7,0.125
+mount and heat,9,Sobol,317,1.0507,0.725,0.3
+mount and heat,9,uniform,317,1.0507,0.7,0.225
+mount and heat,9,hard core,1041,3.4503,1,0.825
+mount and heat,9,Sobol,1041,3.4503,1,0.875
+mount and heat,9,uniform,1041,3.4503,0.975,0.65
+mount and heat,9,hard core,3188.2,10.567,1,1
+mount and heat,9,Sobol,3188.2,10.567,1,1
+mount and heat,9,uniform,3188.2,10.567,1,1
+mount and heat,9,hard core,8050.5,26.683,1,1
+mount and heat,9,Sobol,8050.5,26.683,1,1
+mount and heat,9,uniform,8050.5,26.683,1,1
+mount and heat,10,hard core,317,0.18728,0.075,0
+mount and heat,10,Sobol,317,0.18728,0.225,0
+mount and heat,10,uniform,317,0.18728,0.15,0
+mount and heat,10,hard core,1041,0.61502,0.425,0.075
+mount and heat,10,Sobol,1041,0.61502,0.5,0.05
+mount and heat,10,uniform,1041,0.61502,0.5,0.075
+mount and heat,10,hard core,3188.2,1.8836,0.9,0.475
+mount and heat,10,Sobol,3188.2,1.8836,0.875,0.5
+mount and heat,10,uniform,3188.2,1.8836,0.9,0.35
+mount and heat,10,hard core,8050.5,4.7562,0.975,0.875
+mount and heat,10,Sobol,8050.5,4.7562,1,0.875
+mount and heat,10,uniform,8050.5,4.7562,1,0.925
+mount and heat,11,hard core,317,0.83301,0.675,0.125
+mount and heat,11,Sobol,317,0.83301,0.65,0.2
+mount and heat,11,uniform,317,0.83301,0.4,0.15
+mount and heat,11,hard core,1041,2.7355,0.975,0.65
+mount and heat,11,Sobol,1041,2.7355,0.925,0.625
+mount and heat,11,uniform,1041,2.7355,0.975,0.475
+mount and heat,11,hard core,3188.2,8.3781,1,1
+mount and heat,11,Sobol,3188.2,8.3781,1,1
+mount and heat,11,uniform,3188.2,8.3781,1,0.975
+mount and heat,11,hard core,8050.5,21.155,1,1
+mount and heat,11,Sobol,8050.5,21.155,1,1
+mount and heat,11,uniform,8050.5,21.155,1,1
+mount and heat,12,hard core,317,0.67556,0.5,0.075
+mount and heat,12,Sobol,317,0.67556,0.6,0.025
+mount and heat,12,uniform,317,0.67556,0.525,0.075
+mount and heat,12,hard core,1041,2.2185,0.85,0.45
+mount and heat,12,Sobol,1041,2.2185,0.975,0.55
+mount and heat,12,uniform,1041,2.2185,0.8,0.475
+mount and heat,12,hard core,3188.2,6.7945,1,0.925
+mount and heat,12,Sobol,3188.2,6.7945,1,0.975
+mount and heat,12,uniform,3188.2,6.7945,1,0.825
+mount and heat,12,hard core,8050.5,17.156,1,1
+mount and heat,12,Sobol,8050.5,17.156,1,1
+mount and heat,12,uniform,8050.5,17.156,1,1
+mount and heat,13,hard core,317,0.69725,0.375,0.025
+mount and heat,13,Sobol,317,0.69725,0.7,0.125
+mount and heat,13,uniform,317,0.69725,0.475,0.025
+mount and heat,13,hard core,1041,2.2897,0.95,0.4
+mount and heat,13,Sobol,1041,2.2897,0.95,0.625
+mount and heat,13,uniform,1041,2.2897,0.95,0.475
+mount and heat,13,hard core,3188.2,7.0127,1,1
+mount and heat,13,Sobol,3188.2,7.0127,1,0.975
+mount and heat,13,uniform,3188.2,7.0127,1,0.95
+mount and heat,13,hard core,8050.5,17.707,1,1
+mount and heat,13,Sobol,8050.5,17.707,1,1
+mount and heat,13,uniform,8050.5,17.707,1,1
+mount and heat,14,hard core,317,0.76036,0.55,0.025
+mount and heat,14,Sobol,317,0.76036,0.775,0.15
+mount and heat,14,uniform,317,0.76036,0.625,0.125
+mount and heat,14,hard core,1041,2.497,0.95,0.725
+mount and heat,14,Sobol,1041,2.497,0.875,0.65
+mount and heat,14,uniform,1041,2.497,0.975,0.575
+mount and heat,14,hard core,3188.2,7.6474,1,0.975
+mount and heat,14,Sobol,3188.2,7.6474,1,0.975
+mount and heat,14,uniform,3188.2,7.6474,1,0.95
+mount and heat,14,hard core,8050.5,19.31,1,1
+mount and heat,14,Sobol,8050.5,19.31,1,1
+mount and heat,14,uniform,8050.5,19.31,1,1
+mount and heat,15,hard core,317,0.73017,0.5,0.05
+mount and heat,15,Sobol,317,0.73017,0.6,0.1
+mount and heat,15,uniform,317,0.73017,0.525,0.175
+mount and heat,15,hard core,1041,2.3978,0.925,0.5
+mount and heat,15,Sobol,1041,2.3978,0.875,0.55
+mount and heat,15,uniform,1041,2.3978,0.9,0.5
+mount and heat,15,hard core,3188.2,7.3437,1,0.925
+mount and heat,15,Sobol,3188.2,7.3437,1,1
+mount and heat,15,uniform,3188.2,7.3437,1,0.95
+mount and heat,15,hard core,8050.5,18.543,1,1
+mount and heat,15,Sobol,8050.5,18.543,1,1
+mount and heat,15,uniform,8050.5,18.543,1,1
+mount and heat,16,hard core,317,0.016306,0,0
+mount and heat,16,Sobol,317,0.016306,0,0
+mount and heat,16,uniform,317,0.016306,0.075,0
+mount and heat,16,hard core,1041,0.053548,0.05,0
+mount and heat,16,Sobol,1041,0.053548,0,0
+mount and heat,16,uniform,1041,0.053548,0.025,0
+mount and heat,16,hard core,3188.2,0.164,0.125,0
+mount and heat,16,Sobol,3188.2,0.164,0.1,0
+mount and heat,16,uniform,3188.2,0.164,0.15,0
+mount and heat,16,hard core,8050.5,0.41411,0.225,0.1
+mount and heat,16,Sobol,8050.5,0.41411,0.375,0
+mount and heat,16,uniform,8050.5,0.41411,0.425,0.025
+mount and heat,17,hard core,317,0.91983,0.625,0.125
+mount and heat,17,Sobol,317,0.91983,0.6,0.15
+mount and heat,17,uniform,317,0.91983,0.7,0.2
+mount and heat,17,hard core,1041,3.0206,0.975,0.725
+mount and heat,17,Sobol,1041,3.0206,1,0.75
+mount and heat,17,uniform,1041,3.0206,0.95,0.675
+mount and heat,17,hard core,3188.2,9.2512,1,1
+mount and heat,17,Sobol,3188.2,9.2512,1,1
+mount and heat,17,uniform,3188.2,9.2512,1,0.975
+mount and heat,17,hard core,8050.5,23.36,1,1
+mount and heat,17,Sobol,8050.5,23.36,1,1
+mount and heat,17,uniform,8050.5,23.36,1,1
+mount and heat,20,hard core,317,1.0772,0.625,0.25
+mount and heat,20,Sobol,317,1.0772,0.825,0.35
+mount and heat,20,uniform,317,1.0772,0.6,0.25
+mount and heat,20,hard core,1041,3.5376,0.975,0.85
+mount and heat,20,Sobol,1041,3.5376,0.975,0.825
+mount and heat,20,uniform,1041,3.5376,1,0.575
+mount and heat,20,hard core,3188.2,10.834,1,1
+mount and heat,20,Sobol,3188.2,10.834,1,1
+mount and heat,20,uniform,3188.2,10.834,1,1
+mount and heat,20,hard core,8050.5,27.358,1,1
+mount and heat,20,Sobol,8050.5,27.358,1,1
+mount and heat,20,uniform,8050.5,27.358,1,1
+mount and heat,21,hard core,317,0.027152,0,0
+mount and heat,21,Sobol,317,0.027152,0.025,0
+mount and heat,21,uniform,317,0.027152,0.025,0
+mount and heat,21,hard core,1041,0.089164,0.175,0
+mount and heat,21,Sobol,1041,0.089164,0.025,0
+mount and heat,21,uniform,1041,0.089164,0.075,0
+mount and heat,21,hard core,3188.2,0.27308,0.2,0
+mount and heat,21,Sobol,3188.2,0.27308,0.225,0.025
+mount and heat,21,uniform,3188.2,0.27308,0.3,0
+mount and heat,21,hard core,8050.5,0.68954,0.525,0.025
+mount and heat,21,Sobol,8050.5,0.68954,0.425,0.1
+mount and heat,21,uniform,8050.5,0.68954,0.475,0.025
+mount and heat,22,hard core,317,0.117,0.125,0.025
+mount and heat,22,Sobol,317,0.117,0.175,0
+mount and heat,22,uniform,317,0.117,0.05,0
+mount and heat,22,hard core,1041,0.3842,0.3,0.05
+mount and heat,22,Sobol,1041,0.3842,0.325,0.075
+mount and heat,22,uniform,1041,0.3842,0.275,0.075
+mount and heat,22,hard core,3188.2,1.1767,0.725,0.225
+mount and heat,22,Sobol,3188.2,1.1767,0.725,0.175
+mount and heat,22,uniform,3188.2,1.1767,0.725,0.1
+mount and heat,22,hard core,8050.5,2.9712,0.95,0.65
+mount and heat,22,Sobol,8050.5,2.9712,0.95,0.6
+mount and heat,22,uniform,8050.5,2.9712,0.9,0.4
+mount and heat,23,hard core,317,1.0168,0.7,0.15
+mount and heat,23,Sobol,317,1.0168,0.65,0.1
+mount and heat,23,uniform,317,1.0168,0.7,0.125
+mount and heat,23,hard core,1041,3.3391,0.925,0.725
+mount and heat,23,Sobol,1041,3.3391,1,0.75
+mount and heat,23,uniform,1041,3.3391,0.975,0.725
+mount and heat,23,hard core,3188.2,10.227,1,1
+mount and heat,23,Sobol,3188.2,10.227,1,1
+mount and heat,23,uniform,3188.2,10.227,1,0.975
+mount and heat,23,hard core,8050.5,25.823,1,1
+mount and heat,23,Sobol,8050.5,25.823,1,1
+mount and heat,23,uniform,8050.5,25.823,1,1
+mount and heat,24,hard core,317,0.11581,0.1,0
+mount and heat,24,Sobol,317,0.11581,0.075,0
+mount and heat,24,uniform,317,0.11581,0.125,0
+mount and heat,24,hard core,1041,0.38029,0.3,0
+mount and heat,24,Sobol,1041,0.38029,0.25,0.025
+mount and heat,24,uniform,1041,0.38029,0.275,0.05
+mount and heat,24,hard core,3188.2,1.1647,0.875,0.15
+mount and heat,24,Sobol,3188.2,1.1647,0.675,0.175
+mount and heat,24,uniform,3188.2,1.1647,0.825,0.225
+mount and heat,24,hard core,8050.5,2.941,0.925,0.625
+mount and heat,24,Sobol,8050.5,2.941,0.95,0.625
+mount and heat,24,uniform,8050.5,2.941,0.975,0.575
+mount and heat,25,hard core,317,0.074747,0.05,0
+mount and heat,25,Sobol,317,0.074747,0.05,0
+mount and heat,25,uniform,317,0.074747,0.075,0
+mount and heat,25,hard core,1041,0.24546,0.175,0
+mount and heat,25,Sobol,1041,0.24546,0.25,0.025
+mount and heat,25,uniform,1041,0.24546,0.175,0
+mount and heat,25,hard core,3188.2,0.75178,0.525,0.05
+mount and heat,25,Sobol,3188.2,0.75178,0.525,0.125
+mount and heat,25,uniform,3188.2,0.75178,0.6,0.15
+mount and heat,25,hard core,8050.5,1.8983,0.875,0.425
+mount and heat,25,Sobol,8050.5,1.8983,0.9,0.4
+mount and heat,25,uniform,8050.5,1.8983,0.95,0.325
+mount and heat,26,hard core,317,0.7235,0.625,0.175
+mount and heat,26,Sobol,317,0.7235,0.65,0.1
+mount and heat,26,uniform,317,0.7235,0.45,0.125
+mount and heat,26,hard core,1041,2.3759,0.975,0.5
+mount and heat,26,Sobol,1041,2.3759,0.95,0.425
+mount and heat,26,uniform,1041,2.3759,0.9,0.475
+mount and heat,26,hard core,3188.2,7.2766,1,0.95
+mount and heat,26,Sobol,3188.2,7.2766,1,0.975
+mount and heat,26,uniform,3188.2,7.2766,1,0.95
+mount and heat,26,hard core,8050.5,18.374,1,1
+mount and heat,26,Sobol,8050.5,18.374,1,1
+mount and heat,26,uniform,8050.5,18.374,1,1
+mount and heat,27,hard core,317,0.72115,0.4,0.075
+mount and heat,27,Sobol,317,0.72115,0.65,0.125
+mount and heat,27,uniform,317,0.72115,0.65,0.125
+mount and heat,27,hard core,1041,2.3682,0.975,0.4
+mount and heat,27,Sobol,1041,2.3682,0.975,0.625
+mount and heat,27,uniform,1041,2.3682,0.925,0.55
+mount and heat,27,hard core,3188.2,7.253,1,1
+mount and heat,27,Sobol,3188.2,7.253,1,0.975
+mount and heat,27,uniform,3188.2,7.253,1,1
+mount and heat,27,hard core,8050.5,18.314,1,1
+mount and heat,27,Sobol,8050.5,18.314,1,1
+mount and heat,27,uniform,8050.5,18.314,1,1
+mount and heat,28,hard core,317,0.67834,0.5,0.05
+mount and heat,28,Sobol,317,0.67834,0.55,0.05
+mount and heat,28,uniform,317,0.67834,0.5,0.1
+mount and heat,28,hard core,1041,2.2276,0.925,0.45
+mount and heat,28,Sobol,1041,2.2276,0.8,0.475
+mount and heat,28,uniform,1041,2.2276,0.975,0.575
+mount and heat,28,hard core,3188.2,6.8224,1,0.975
+mount and heat,28,Sobol,3188.2,6.8224,1,0.975
+mount and heat,28,uniform,3188.2,6.8224,1,0.9
+mount and heat,28,hard core,8050.5,17.227,1,1
+mount and heat,28,Sobol,8050.5,17.227,1,1
+mount and heat,28,uniform,8050.5,17.227,1,1
+mount and heat,29,hard core,317,0.22689,0.275,0
+mount and heat,29,Sobol,317,0.22689,0.175,0
+mount and heat,29,uniform,317,0.22689,0.125,0
+mount and heat,29,hard core,1041,0.74508,0.625,0.075
+mount and heat,29,Sobol,1041,0.74508,0.425,0.05
+mount and heat,29,uniform,1041,0.74508,0.525,0.05
+mount and heat,29,hard core,3188.2,2.2819,0.875,0.525
+mount and heat,29,Sobol,3188.2,2.2819,0.925,0.5
+mount and heat,29,uniform,3188.2,2.2819,0.95,0.525
+mount and heat,29,hard core,8050.5,5.762,1,0.925
+mount and heat,29,Sobol,8050.5,5.762,1,0.95
+mount and heat,29,uniform,8050.5,5.762,1,0.975
+mount and heat,30,hard core,317,0.77617,0.525,0.1
+mount and heat,30,Sobol,317,0.77617,0.475,0.025
+mount and heat,30,uniform,317,0.77617,0.525,0.1
+mount and heat,30,hard core,1041,2.5489,0.875,0.425
+mount and heat,30,Sobol,1041,2.5489,0.975,0.5
+mount and heat,30,uniform,1041,2.5489,0.925,0.525
+mount and heat,30,hard core,3188.2,7.8064,1,0.975
+mount and heat,30,Sobol,3188.2,7.8064,1,0.975
+mount and heat,30,uniform,3188.2,7.8064,1,0.95
+mount and heat,30,hard core,8050.5,19.712,1,1
+mount and heat,30,Sobol,8050.5,19.712,1,1
+mount and heat,30,uniform,8050.5,19.712,1,1
+mount and heat,31,hard core,317,0.14795,0.125,0
+mount and heat,31,Sobol,317,0.14795,0.075,0
+mount and heat,31,uniform,317,0.14795,0.1,0.025
+mount and heat,31,hard core,1041,0.48584,0.3,0.025
+mount and heat,31,Sobol,1041,0.48584,0.5,0.075
+mount and heat,31,uniform,1041,0.48584,0.275,0.025
+mount and heat,31,hard core,3188.2,1.488,0.7,0.225
+mount and heat,31,Sobol,3188.2,1.488,0.75,0.225
+mount and heat,31,uniform,3188.2,1.488,0.7,0.25
+mount and heat,31,hard core,8050.5,3.7572,1,0.625
+mount and heat,31,Sobol,8050.5,3.7572,1,0.675
+mount and heat,31,uniform,8050.5,3.7572,0.925,0.675
+mount and heat,32,hard core,317,0.93262,0.65,0.075
+mount and heat,32,Sobol,317,0.93262,0.525,0.1
+mount and heat,32,uniform,317,0.93262,0.55,0.075
+mount and heat,32,hard core,1041,3.0627,0.95,0.7
+mount and heat,32,Sobol,1041,3.0627,1,0.75
+mount and heat,32,uniform,1041,3.0627,1,0.675
+mount and heat,32,hard core,3188.2,9.3799,1,1
+mount and heat,32,Sobol,3188.2,9.3799,1,0.975
+mount and heat,32,uniform,3188.2,9.3799,1,1
+mount and heat,32,hard core,8050.5,23.685,1,1
+mount and heat,32,Sobol,8050.5,23.685,1,1
+mount and heat,32,uniform,8050.5,23.685,1,1
+mount and heat,33,hard core,317,0.75333,0.675,0.125
+mount and heat,33,Sobol,317,0.75333,0.625,0.125
+mount and heat,33,uniform,317,0.75333,0.45,0.05
+mount and heat,33,hard core,1041,2.4739,1,0.525
+mount and heat,33,Sobol,1041,2.4739,0.975,0.65
+mount and heat,33,uniform,1041,2.4739,0.95,0.425
+mount and heat,33,hard core,3188.2,7.5767,1,0.975
+mount and heat,33,Sobol,3188.2,7.5767,1,0.95
+mount and heat,33,uniform,3188.2,7.5767,1,0.9
+mount and heat,33,hard core,8050.5,19.132,1,1
+mount and heat,33,Sobol,8050.5,19.132,1,1
+mount and heat,33,uniform,8050.5,19.132,1,0.975
+mount and heat,34,hard core,317,0.15573,0.05,0
+mount and heat,34,Sobol,317,0.15573,0.175,0
+mount and heat,34,uniform,317,0.15573,0.175,0
+mount and heat,34,hard core,1041,0.5114,0.425,0.025
+mount and heat,34,Sobol,1041,0.5114,0.325,0.1
+mount and heat,34,uniform,1041,0.5114,0.325,0.025
+mount and heat,34,hard core,3188.2,1.5663,0.775,0.275
+mount and heat,34,Sobol,3188.2,1.5663,0.75,0.25
+mount and heat,34,uniform,3188.2,1.5663,0.825,0.15
+mount and heat,34,hard core,8050.5,3.9549,1,0.7
+mount and heat,34,Sobol,8050.5,3.9549,1,0.75
+mount and heat,34,uniform,8050.5,3.9549,0.95,0.675
+mount and heat,35,hard core,317,0.027057,0.025,0
+mount and heat,35,Sobol,317,0.027057,0.05,0
+mount and heat,35,uniform,317,0.027057,0,0
+mount and heat,35,hard core,1041,0.088853,0.125,0
+mount and heat,35,Sobol,1041,0.088853,0.125,0
+mount and heat,35,uniform,1041,0.088853,0.075,0
+mount and heat,35,hard core,3188.2,0.27213,0.2,0.025
+mount and heat,35,Sobol,3188.2,0.27213,0.225,0.025
+mount and heat,35,uniform,3188.2,0.27213,0.25,0.025
+mount and heat,35,hard core,8050.5,0.68714,0.425,0.025
+mount and heat,35,Sobol,8050.5,0.68714,0.45,0.075
+mount and heat,35,uniform,8050.5,0.68714,0.475,0.125
+mount and heat,36,hard core,317,0.69408,0.575,0.15
+mount and heat,36,Sobol,317,0.69408,0.475,0.05
+mount and heat,36,uniform,317,0.69408,0.45,0.075
+mount and heat,36,hard core,1041,2.2793,0.95,0.5
+mount and heat,36,Sobol,1041,2.2793,0.875,0.3
+mount and heat,36,uniform,1041,2.2793,0.85,0.45
+mount and heat,36,hard core,3188.2,6.9807,1,1
+mount and heat,36,Sobol,3188.2,6.9807,1,0.975
+mount and heat,36,uniform,3188.2,6.9807,1,0.975
+mount and heat,36,hard core,8050.5,17.627,1,1
+mount and heat,36,Sobol,8050.5,17.627,1,1
+mount and heat,36,uniform,8050.5,17.627,1,1
+mount and heat,37,hard core,317,0.52525,0.4,0.075
+mount and heat,37,Sobol,317,0.52525,0.325,0.025
+mount and heat,37,uniform,317,0.52525,0.375,0.05
+mount and heat,37,hard core,1041,1.7249,0.9,0.325
+mount and heat,37,Sobol,1041,1.7249,0.725,0.25
+mount and heat,37,uniform,1041,1.7249,0.7,0.275
+mount and heat,37,hard core,3188.2,5.2828,1,0.85
+mount and heat,37,Sobol,3188.2,5.2828,1,0.8
+mount and heat,37,uniform,3188.2,5.2828,0.975,0.775
+mount and heat,37,hard core,8050.5,13.339,1,1
+mount and heat,37,Sobol,8050.5,13.339,1,0.975
+mount and heat,37,uniform,8050.5,13.339,1,1
+mount and heat,38,hard core,317,0.11416,0.125,0
+mount and heat,38,Sobol,317,0.11416,0.075,0
+mount and heat,38,uniform,317,0.11416,0.075,0
+mount and heat,38,hard core,1041,0.3749,0.225,0.05
+mount and heat,38,Sobol,1041,0.3749,0.45,0.025
+mount and heat,38,uniform,1041,0.3749,0.25,0
+mount and heat,38,hard core,3188.2,1.1482,0.7,0.2
+mount and heat,38,Sobol,3188.2,1.1482,0.7,0.125
+mount and heat,38,uniform,3188.2,1.1482,0.7,0.125
+mount and heat,38,hard core,8050.5,2.8992,1,0.55
+mount and heat,38,Sobol,8050.5,2.8992,1,0.575
+mount and heat,38,uniform,8050.5,2.8992,1,0.45
+mount and heat,39,hard core,317,0.13015,0.075,0
+mount and heat,39,Sobol,317,0.13015,0.1,0
+mount and heat,39,uniform,317,0.13015,0.125,0
+mount and heat,39,hard core,1041,0.42739,0.325,0
+mount and heat,39,Sobol,1041,0.42739,0.375,0
+mount and heat,39,uniform,1041,0.42739,0.375,0.05
+mount and heat,39,hard core,3188.2,1.309,0.625,0.3
+mount and heat,39,Sobol,3188.2,1.309,0.825,0.35
+mount and heat,39,uniform,3188.2,1.309,0.65,0.3
+mount and heat,39,hard core,8050.5,3.3052,0.95,0.575
+mount and heat,39,Sobol,8050.5,3.3052,0.925,0.675
+mount and heat,39,uniform,8050.5,3.3052,0.9,0.625
+mount and heat,40,hard core,317,0.20773,0.15,0
+mount and heat,40,Sobol,317,0.20773,0.275,0.025
+mount and heat,40,uniform,317,0.20773,0.125,0
+mount and heat,40,hard core,1041,0.68216,0.45,0.025
+mount and heat,40,Sobol,1041,0.68216,0.6,0.025
+mount and heat,40,uniform,1041,0.68216,0.375,0.025
+mount and heat,40,hard core,3188.2,2.0892,0.9,0.5
+mount and heat,40,Sobol,3188.2,2.0892,0.925,0.375
+mount and heat,40,uniform,3188.2,2.0892,0.825,0.375
+mount and heat,40,hard core,8050.5,5.2754,1,0.8
+mount and heat,40,Sobol,8050.5,5.2754,1,0.825
+mount and heat,40,uniform,8050.5,5.2754,1,0.75
+mount and heat,42,hard core,317,0.057326,0.1,0
+mount and heat,42,Sobol,317,0.057326,0.05,0
+mount and heat,42,uniform,317,0.057326,0.025,0
+mount and heat,42,hard core,1041,0.18825,0.1,0
+mount and heat,42,Sobol,1041,0.18825,0.15,0
+mount and heat,42,uniform,1041,0.18825,0.325,0.025
+mount and heat,42,hard core,3188.2,0.57656,0.4,0.05
+mount and heat,42,Sobol,3188.2,0.57656,0.475,0.05
+mount and heat,42,uniform,3188.2,0.57656,0.525,0.05
+mount and heat,42,hard core,8050.5,1.4559,0.65,0.225
+mount and heat,42,Sobol,8050.5,1.4559,0.85,0.4
+mount and heat,42,uniform,8050.5,1.4559,0.825,0.325
+mount and heat,43,hard core,317,0.73411,0.6,0.075
+mount and heat,43,Sobol,317,0.73411,0.55,0.1
+mount and heat,43,uniform,317,0.73411,0.55,0.2
+mount and heat,43,hard core,1041,2.4108,0.825,0.375
+mount and heat,43,Sobol,1041,2.4108,0.95,0.5
+mount and heat,43,uniform,1041,2.4108,0.825,0.425
+mount and heat,43,hard core,3188.2,7.3834,1,0.95
+mount and heat,43,Sobol,3188.2,7.3834,1,0.975
+mount and heat,43,uniform,3188.2,7.3834,1,0.925
+mount and heat,43,hard core,8050.5,18.644,1,1
+mount and heat,43,Sobol,8050.5,18.644,1,1
+mount and heat,43,uniform,8050.5,18.644,1,1
+mount and heat,44,hard core,317,0.68533,0.45,0.1
+mount and heat,44,Sobol,317,0.68533,0.375,0.075
+mount and heat,44,uniform,317,0.68533,0.45,0.05
+mount and heat,44,hard core,1041,2.2506,0.925,0.6
+mount and heat,44,Sobol,1041,2.2506,0.875,0.625
+mount and heat,44,uniform,1041,2.2506,0.9,0.375
+mount and heat,44,hard core,3188.2,6.8927,1,1
+mount and heat,44,Sobol,3188.2,6.8927,1,0.975
+mount and heat,44,uniform,3188.2,6.8927,1,0.925
+mount and heat,44,hard core,8050.5,17.405,1,1
+mount and heat,44,Sobol,8050.5,17.405,1,1
+mount and heat,44,uniform,8050.5,17.405,1,1
+all sources,5,hard core,317,0.14999,0.175,0
+all sources,5,Sobol,317,0.14999,0.225,0
+all sources,5,uniform,317,0.14999,0.1,0
+all sources,5,hard core,1041,0.49254,0.375,0.075
+all sources,5,Sobol,1041,0.49254,0.425,0.05
+all sources,5,uniform,1041,0.49254,0.25,0.05
+all sources,5,hard core,3188.2,1.5085,0.825,0.325
+all sources,5,Sobol,3188.2,1.5085,0.725,0.25
+all sources,5,uniform,3188.2,1.5085,0.85,0.25
+all sources,5,hard core,8050.5,3.809,1,0.775
+all sources,5,Sobol,8050.5,3.809,0.975,0.675
+all sources,5,uniform,8050.5,3.809,0.975,0.525
+all sources,6,hard core,317,0.51197,0.4,0.05
+all sources,6,Sobol,317,0.51197,0.475,0.075
+all sources,6,uniform,317,0.51197,0.425,0.05
+all sources,6,hard core,1041,1.6813,0.95,0.375
+all sources,6,Sobol,1041,1.6813,0.825,0.25
+all sources,6,uniform,1041,1.6813,0.75,0.275
+all sources,6,hard core,3188.2,5.1492,1,0.85
+all sources,6,Sobol,3188.2,5.1492,1,0.875
+all sources,6,uniform,3188.2,5.1492,1,0.925
+all sources,6,hard core,8050.5,13.002,1,1
+all sources,6,Sobol,8050.5,13.002,1,0.975
+all sources,6,uniform,8050.5,13.002,1,1
+all sources,7,hard core,317,0.076013,0.05,0
+all sources,7,Sobol,317,0.076013,0.175,0
+all sources,7,uniform,317,0.076013,0.125,0
+all sources,7,hard core,1041,0.24962,0.225,0.025
+all sources,7,Sobol,1041,0.24962,0.25,0.025
+all sources,7,uniform,1041,0.24962,0.125,0
+all sources,7,hard core,3188.2,0.76451,0.525,0.05
+all sources,7,Sobol,3188.2,0.76451,0.6,0.025
+all sources,7,uniform,3188.2,0.76451,0.525,0.025
+all sources,7,hard core,8050.5,1.9304,0.925,0.25
+all sources,7,Sobol,8050.5,1.9304,0.95,0.35
+all sources,7,uniform,8050.5,1.9304,0.7,0.25
+all sources,9,hard core,317,0.055607,0.025,0
+all sources,9,Sobol,317,0.055607,0.075,0
+all sources,9,uniform,317,0.055607,0.05,0
+all sources,9,hard core,1041,0.18261,0.125,0
+all sources,9,Sobol,1041,0.18261,0.125,0
+all sources,9,uniform,1041,0.18261,0.075,0
+all sources,9,hard core,3188.2,0.55927,0.4,0.025
+all sources,9,Sobol,3188.2,0.55927,0.35,0.075
+all sources,9,uniform,3188.2,0.55927,0.575,0.125
+all sources,9,hard core,8050.5,1.4122,0.675,0.125
+all sources,9,Sobol,8050.5,1.4122,0.725,0.1
+all sources,9,uniform,8050.5,1.4122,0.775,0.1
+all sources,11,hard core,317,0.073897,0.1,0
+all sources,11,Sobol,317,0.073897,0.1,0
+all sources,11,uniform,317,0.073897,0.1,0
+all sources,11,hard core,1041,0.24267,0.175,0
+all sources,11,Sobol,1041,0.24267,0.125,0
+all sources,11,uniform,1041,0.24267,0.125,0.025
+all sources,11,hard core,3188.2,0.74323,0.525,0.025
+all sources,11,Sobol,3188.2,0.74323,0.625,0.075
+all sources,11,uniform,3188.2,0.74323,0.375,0.025
+all sources,11,hard core,8050.5,1.8767,0.875,0.25
+all sources,11,Sobol,8050.5,1.8767,0.85,0.325
+all sources,11,uniform,8050.5,1.8767,0.95,0.475
+all sources,13,hard core,317,0.0072556,0,0
+all sources,13,Sobol,317,0.0072556,0.025,0
+all sources,13,uniform,317,0.0072556,0.025,0
+all sources,13,hard core,1041,0.023827,0,0
+all sources,13,Sobol,1041,0.023827,0,0
+all sources,13,uniform,1041,0.023827,0.025,0
+all sources,13,hard core,3188.2,0.072973,0.025,0
+all sources,13,Sobol,3188.2,0.072973,0.075,0
+all sources,13,uniform,3188.2,0.072973,0.175,0
+all sources,13,hard core,8050.5,0.18426,0.1,0
+all sources,13,Sobol,8050.5,0.18426,0.2,0
+all sources,13,uniform,8050.5,0.18426,0.175,0
+all sources,15,hard core,317,0.54137,0.3,0.05
+all sources,15,Sobol,317,0.54137,0.45,0.025
+all sources,15,uniform,317,0.54137,0.4,0.025
+all sources,15,hard core,1041,1.7778,0.875,0.325
+all sources,15,Sobol,1041,1.7778,0.825,0.15
+all sources,15,uniform,1041,1.7778,0.8,0.225
+all sources,15,hard core,3188.2,5.4449,1,0.575
+all sources,15,Sobol,3188.2,5.4449,1,0.625
+all sources,15,uniform,3188.2,5.4449,1,0.775
+all sources,15,hard core,8050.5,13.749,1,0.925
+all sources,15,Sobol,8050.5,13.749,1,0.95
+all sources,15,uniform,8050.5,13.749,1,0.9
+all sources,18,hard core,317,0.03624,0.05,0
+all sources,18,Sobol,317,0.03624,0,0
+all sources,18,uniform,317,0.03624,0.05,0
+all sources,18,hard core,1041,0.11901,0.15,0
+all sources,18,Sobol,1041,0.11901,0.175,0
+all sources,18,uniform,1041,0.11901,0.05,0
+all sources,18,hard core,3188.2,0.36449,0.3,0
+all sources,18,Sobol,3188.2,0.36449,0.475,0.025
+all sources,18,uniform,3188.2,0.36449,0.275,0.025
+all sources,18,hard core,8050.5,0.92035,0.625,0.1
+all sources,18,Sobol,8050.5,0.92035,0.525,0.075
+all sources,18,uniform,8050.5,0.92035,0.6,0.075
+all sources,20,hard core,317,0.072858,0.1,0
+all sources,20,Sobol,317,0.072858,0.025,0
+all sources,20,uniform,317,0.072858,0.05,0
+all sources,20,hard core,1041,0.23926,0.15,0
+all sources,20,Sobol,1041,0.23926,0.225,0.025
+all sources,20,uniform,1041,0.23926,0.175,0.025
+all sources,20,hard core,3188.2,0.73277,0.5,0.075
+all sources,20,Sobol,3188.2,0.73277,0.675,0.05
+all sources,20,uniform,3188.2,0.73277,0.55,0.1
+all sources,20,hard core,8050.5,1.8503,0.875,0.275
+all sources,20,Sobol,8050.5,1.8503,0.85,0.325
+all sources,20,uniform,8050.5,1.8503,0.875,0.2
+all sources,23,hard core,317,0.35169,0.225,0.025
+all sources,23,Sobol,317,0.35169,0.25,0
+all sources,23,uniform,317,0.35169,0.3,0
+all sources,23,hard core,1041,1.1549,0.575,0.025
+all sources,23,Sobol,1041,1.1549,0.75,0.075
+all sources,23,uniform,1041,1.1549,0.725,0
+all sources,23,hard core,3188.2,3.5371,1,0.275
+all sources,23,Sobol,3188.2,3.5371,0.975,0.375
+all sources,23,uniform,3188.2,3.5371,0.925,0.3
+all sources,23,hard core,8050.5,8.9314,1,0.625
+all sources,23,Sobol,8050.5,8.9314,1,0.575
+all sources,23,uniform,8050.5,8.9314,1,0.625
+all sources,26,hard core,317,0.18417,0.15,0
+all sources,26,Sobol,317,0.18417,0.2,0
+all sources,26,uniform,317,0.18417,0.2,0.025
+all sources,26,hard core,1041,0.60479,0.575,0.075
+all sources,26,Sobol,1041,0.60479,0.375,0.05
+all sources,26,uniform,1041,0.60479,0.45,0.1
+all sources,26,hard core,3188.2,1.8523,0.825,0.35
+all sources,26,Sobol,3188.2,1.8523,0.8,0.325
+all sources,26,uniform,3188.2,1.8523,0.85,0.25
+all sources,26,hard core,8050.5,4.6771,1,0.85
+all sources,26,Sobol,8050.5,4.6771,0.975,0.875
+all sources,26,uniform,8050.5,4.6771,1,0.8
+all sources,28,hard core,317,0.15943,0.175,0
+all sources,28,Sobol,317,0.15943,0.15,0
+all sources,28,uniform,317,0.15943,0.175,0
+all sources,28,hard core,1041,0.52356,0.35,0.025
+all sources,28,Sobol,1041,0.52356,0.475,0
+all sources,28,uniform,1041,0.52356,0.3,0.05
+all sources,28,hard core,3188.2,1.6035,0.9,0.025
+all sources,28,Sobol,3188.2,1.6035,0.825,0.15
+all sources,28,uniform,3188.2,1.6035,0.85,0.1
+all sources,28,hard core,8050.5,4.049,0.975,0.05
+all sources,28,Sobol,8050.5,4.049,1,0.075
+all sources,28,uniform,8050.5,4.049,0.975,0.125
+all sources,31,hard core,317,0.010751,0,0
+all sources,31,Sobol,317,0.010751,0.05,0
+all sources,31,uniform,317,0.010751,0,0
+all sources,31,hard core,1041,0.035306,0.025,0
+all sources,31,Sobol,1041,0.035306,0.075,0
+all sources,31,uniform,1041,0.035306,0.05,0
+all sources,31,hard core,3188.2,0.10813,0.1,0
+all sources,31,Sobol,3188.2,0.10813,0.05,0
+all sources,31,uniform,3188.2,0.10813,0.05,0
+all sources,31,hard core,8050.5,0.27303,0.25,0.025
+all sources,31,Sobol,8050.5,0.27303,0.3,0
+all sources,31,uniform,8050.5,0.27303,0.15,0
+all sources,34,hard core,317,0.098498,0.125,0
+all sources,34,Sobol,317,0.098498,0.15,0
+all sources,34,uniform,317,0.098498,0.1,0
+all sources,34,hard core,1041,0.32346,0.325,0.025
+all sources,34,Sobol,1041,0.32346,0.25,0
+all sources,34,uniform,1041,0.32346,0.5,0
+all sources,34,hard core,3188.2,0.99065,0.65,0.175
+all sources,34,Sobol,3188.2,0.99065,0.725,0.25
+all sources,34,uniform,3188.2,0.99065,0.7,0.1
+all sources,34,hard core,8050.5,2.5014,0.875,0.5
+all sources,34,Sobol,8050.5,2.5014,0.95,0.575
+all sources,34,uniform,8050.5,2.5014,0.925,0.475
+all sources,35,hard core,317,0.62001,0.45,0.05
+all sources,35,Sobol,317,0.62001,0.5,0.075
+all sources,35,uniform,317,0.62001,0.375,0.05
+all sources,35,hard core,1041,2.0361,0.9,0.35
+all sources,35,Sobol,1041,2.0361,1,0.55
+all sources,35,uniform,1041,2.0361,0.875,0.525
+all sources,35,hard core,3188.2,6.2358,1,0.9
+all sources,35,Sobol,3188.2,6.2358,1,1
+all sources,35,uniform,3188.2,6.2358,1,0.925
+all sources,35,hard core,8050.5,15.746,1,1
+all sources,35,Sobol,8050.5,15.746,1,1
+all sources,35,uniform,8050.5,15.746,1,1
+all sources,36,hard core,317,0.15199,0.125,0
+all sources,36,Sobol,317,0.15199,0.175,0
+all sources,36,uniform,317,0.15199,0.125,0
+all sources,36,hard core,1041,0.49912,0.325,0
+all sources,36,Sobol,1041,0.49912,0.35,0
+all sources,36,uniform,1041,0.49912,0.525,0
+all sources,36,hard core,3188.2,1.5286,0.8,0
+all sources,36,Sobol,3188.2,1.5286,0.825,0
+all sources,36,uniform,3188.2,1.5286,0.875,0
+all sources,36,hard core,8050.5,3.8599,0.975,0.05
+all sources,36,Sobol,8050.5,3.8599,0.975,0
+all sources,36,uniform,8050.5,3.8599,1,0.075
+all sources,37,hard core,317,0.36693,0.25,0.05
+all sources,37,Sobol,317,0.36693,0.5,0.025
+all sources,37,uniform,317,0.36693,0.35,0.025
+all sources,37,hard core,1041,1.205,0.75,0.175
+all sources,37,Sobol,1041,1.205,0.75,0.225
+all sources,37,uniform,1041,1.205,0.675,0.175
+all sources,37,hard core,3188.2,3.6905,0.95,0.5
+all sources,37,Sobol,3188.2,3.6905,0.975,0.65
+all sources,37,uniform,3188.2,3.6905,0.95,0.55
+all sources,37,hard core,8050.5,9.3186,1,0.875
+all sources,37,Sobol,8050.5,9.3186,1,0.95
+all sources,37,uniform,8050.5,9.3186,1,0.875
+all sources,38,hard core,317,0.48025,0.35,0.025
+all sources,38,Sobol,317,0.48025,0.45,0.025
+all sources,38,uniform,317,0.48025,0.275,0.025
+all sources,38,hard core,1041,1.5771,0.875,0.25
+all sources,38,Sobol,1041,1.5771,0.85,0.275
+all sources,38,uniform,1041,1.5771,0.7,0.275
+all sources,38,hard core,3188.2,4.8301,1,0.65
+all sources,38,Sobol,3188.2,4.8301,1,0.75
+all sources,38,uniform,3188.2,4.8301,1,0.75
+all sources,38,hard core,8050.5,12.196,1,0.95
+all sources,38,Sobol,8050.5,12.196,1,0.975
+all sources,38,uniform,8050.5,12.196,1,1

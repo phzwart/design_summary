@@ -1,0 +1,182 @@
+design table of the mirror pair: largest relative deviation 0.020 over 12 entries
+least sag at supports 0.2800 L from the centre, theory 0.2797 L
+fast flux against the original evaluation: largest deviation 0.0048 of the largest flux
+0 polishing 0 peak 0.157 volumes 0.0438 0.0037 0.000116 pieces 1 1 3 s
+1 polishing 1 peak 0.869 volumes 0.0345 0.0102 0.001176 pieces 1 1 5 s
+2 polishing 2 peak 0.132 volumes 0.0288 0.0036 0.000106 pieces 1 1 3 s
+3 polishing 3 peak 0.832 volumes 0.0379 0.0093 0.000685 pieces 1 1 4 s
+4 polishing 4 peak 0.412 volumes 0.0732 0.0112 0.000607 pieces 1 1 5 s
+5 polishing 5 peak 0.441 volumes 0.0488 0.0086 0.000407 pieces 1 1 4 s
+6 polishing 6 peak 0.158 volumes 0.0699 0.0059 0.000073 pieces 1 1 4 s
+7 polishing 7 peak 0.282 volumes 0.1137 0.0169 0.000023 pieces 2 2 4 s
+8 polishing 8 peak 0.295 volumes 0.1000 0.0147 0.000435 pieces 1 1 4 s
+9 polishing 9 peak 0.134 volumes 0.1279 0.0130 0.000219 pieces 1 1 4 s
+10 polishing 10 peak 0.474 volumes 0.0608 0.0118 0.001166 pieces 1 1 5 s
+11 polishing 11 peak 0.894 volumes 0.0360 0.0105 0.001145 pieces 1 1 5 s
+12 polishing 12 peak 0.219 volumes 0.1256 0.0143 0.000044 pieces 3 3 4 s
+13 polishing 13 peak 0.890 volumes 0.0443 0.0131 0.001486 pieces 1 1 5 s
+14 polishing 14 peak 0.269 volumes 0.1304 0.0168 0.000175 pieces 2 2 4 s
+15 polishing 15 peak 0.899 volumes 0.0317 0.0093 0.001064 pieces 1 1 5 s
+16 polishing 16 peak 0.230 volumes 0.0887 0.0081 0.000120 pieces 1 1 3 s
+17 polishing 17 peak 0.891 volumes 0.0358 0.0100 0.000990 pieces 1 1 4 s
+18 polishing 18 peak 0.346 volumes 0.0672 0.0053 0.000103 pieces 1 1 3 s
+19 polishing 19 peak 0.888 volumes 0.0361 0.0096 0.000914 pieces 1 1 5 s
+20 polishing 20 peak 0.899 volumes 0.0335 0.0096 0.001079 pieces 1 1 4 s
+21 polishing 21 peak 0.217 volumes 0.0680 0.0096 0.000106 pieces 1 1 3 s
+22 polishing 22 peak 0.690 volumes 0.0580 0.0101 0.000716 pieces 1 1 5 s
+23 polishing 23 peak 0.850 volumes 0.0330 0.0085 0.000744 pieces 1 1 4 s
+24 polishing 24 peak 0.826 volumes 0.0352 0.0098 0.001022 pieces 1 1 5 s
+25 polishing 25 peak 0.897 volumes 0.0328 0.0090 0.000936 pieces 1 1 4 s
+26 polishing 26 peak 0.377 volumes 0.0456 0.0075 0.000474 pieces 1 1 4 s
+27 polishing 27 peak 0.892 volumes 0.0367 0.0109 0.001236 pieces 1 1 4 s
+28 polishing 28 peak 0.624 volumes 0.0569 0.0140 0.000550 pieces 1 1 4 s
+29 polishing 29 peak 0.203 volumes 0.1435 0.0220 0.000383 pieces 2 2 4 s
+30 polishing 30 peak 0.693 volumes 0.0496 0.0115 0.000658 pieces 1 1 4 s
+31 polishing 31 peak 0.521 volumes 0.0457 0.0032 0.000037 pieces 1 1 4 s
+32 polishing 32 peak 0.898 volumes 0.0327 0.0095 0.000987 pieces 1 1 5 s
+33 polishing 33 peak 0.130 volumes 0.0986 0.0171 0.000183 pieces 2 2 4 s
+34 polishing 34 peak 0.891 volumes 0.0387 0.0113 0.001200 pieces 1 1 5 s
+35 polishing 35 peak 0.866 volumes 0.0382 0.0102 0.000738 pieces 1 1 4 s
+36 polishing 36 peak 0.819 volumes 0.0344 0.0083 0.000600 pieces 1 1 4 s
+37 polishing 37 peak 0.436 volumes 0.0637 0.0086 0.000309 pieces 1 1 4 s
+38 polishing 38 peak 0.873 volumes 0.0355 0.0099 0.000935 pieces 1 1 4 s
+39 polishing 39 peak 0.811 volumes 0.0330 0.0055 0.000314 pieces 1 1 4 s
+40 polishing 40 peak 0.886 volumes 0.0334 0.0090 0.000884 pieces 1 1 4 s
+41 polishing 41 peak 0.134 volumes 0.1817 0.0329 0.001106 pieces 2 2 5 s
+42 polishing 42 peak 0.254 volumes 0.0456 0.0034 0.000034 pieces 1 1 3 s
+43 polishing 43 peak 0.090 volumes 0.1573 0.0252 0.000244 pieces 2 2 4 s
+44 polishing 44 peak 0.730 volumes 0.0410 0.0085 0.000495 pieces 1 1 3 s
+45 mount and heat 0 peak 0.359 volumes 0.1342 0.0260 0.002258 pieces 2 2 7 s
+46 mount and heat 1 peak 0.292 volumes 0.1710 0.0592 0.000797 pieces 1 1 4 s
+47 mount and heat 2 peak 0.354 volumes 0.1105 0.0161 0.000460 pieces 2 2 3 s
+48 mount and heat 3 peak 0.346 volumes 0.1580 0.0316 0.002286 pieces 2 2 7 s
+49 mount and heat 4 peak 0.346 volumes 0.1338 0.0263 0.002120 pieces 2 2 5 s
+50 mount and heat 5 peak 0.344 volumes 0.1402 0.0216 0.000591 pieces 2 2 3 s
+51 mount and heat 6 peak 0.361 volumes 0.1410 0.0277 0.002449 pieces 2 2 6 s
+52 mount and heat 7 peak 0.286 volumes 0.1523 0.0580 0.000762 pieces 1 1 4 s
+53 mount and heat 8 peak 0.266 volumes 0.1607 0.0187 0.000088 pieces 4 4 3 s
+54 mount and heat 9 peak 0.366 volumes 0.1693 0.0365 0.003314 pieces 2 2 7 s
+55 mount and heat 10 peak 0.356 volumes 0.0830 0.0076 0.000591 pieces 2 2 4 s
+56 mount and heat 11 peak 0.363 volumes 0.1447 0.0305 0.002628 pieces 2 2 7 s
+57 mount and heat 12 peak 0.338 volumes 0.1658 0.0341 0.002131 pieces 2 2 6 s
+58 mount and heat 13 peak 0.331 volumes 0.1584 0.0333 0.002200 pieces 2 2 6 s
+59 mount and heat 14 peak 0.349 volumes 0.1445 0.0284 0.002399 pieces 2 2 6 s
+60 mount and heat 15 peak 0.353 volumes 0.1383 0.0264 0.002303 pieces 2 2 7 s
+61 mount and heat 16 peak 0.240 volumes 0.1612 0.0159 0.000051 pieces 3 3 4 s
+62 mount and heat 17 peak 0.364 volumes 0.1534 0.0310 0.002902 pieces 2 2 7 s
+63 mount and heat 18 peak 0.349 volumes 0.1476 0.0587 0.004528 pieces 1 1 9 s
+64 mount and heat 19 peak 0.263 volumes 0.1275 0.0455 0.000710 pieces 1 1 4 s
+65 mount and heat 20 peak 0.379 volumes 0.1520 0.0316 0.003398 pieces 2 2 8 s
+66 mount and heat 21 peak 0.329 volumes 0.1375 0.0108 0.000086 pieces 2 2 4 s
+67 mount and heat 22 peak 0.354 volumes 0.0944 0.0134 0.000369 pieces 2 2 4 s
+68 mount and heat 23 peak 0.373 volumes 0.1541 0.0319 0.003208 pieces 2 2 7 s
+69 mount and heat 24 peak 0.290 volumes 0.1347 0.0180 0.000365 pieces 2 2 3 s
+70 mount and heat 25 peak 0.320 volumes 0.0534 0.0097 0.000236 pieces 2 2 3 s
+71 mount and heat 26 peak 0.358 volumes 0.1437 0.0270 0.002282 pieces 2 2 6 s
+72 mount and heat 27 peak 0.356 volumes 0.1381 0.0277 0.002275 pieces 2 2 6 s
+73 mount and heat 28 peak 0.341 volumes 0.1694 0.0339 0.002140 pieces 2 2 7 s
+74 mount and heat 29 peak 0.291 volumes 0.1306 0.0211 0.000716 pieces 2 2 4 s
+75 mount and heat 30 peak 0.354 volumes 0.1529 0.0310 0.002448 pieces 2 2 6 s
+76 mount and heat 31 peak 0.340 volumes 0.0807 0.0065 0.000467 pieces 2 2 4 s
+77 mount and heat 32 peak 0.372 volumes 0.1433 0.0302 0.002942 pieces 2 2 7 s
+78 mount and heat 33 peak 0.344 volumes 0.1725 0.0345 0.002376 pieces 2 2 7 s
+79 mount and heat 34 peak 0.340 volumes 0.0814 0.0128 0.000491 pieces 2 2 4 s
+80 mount and heat 35 peak 0.159 volumes 0.1231 0.0253 0.000085 pieces 3 3 4 s
+81 mount and heat 36 peak 0.342 volumes 0.1479 0.0308 0.002190 pieces 2 2 6 s
+82 mount and heat 37 peak 0.331 volumes 0.1609 0.0314 0.001657 pieces 2 2 5 s
+83 mount and heat 38 peak 0.278 volumes 0.1458 0.0237 0.000360 pieces 4 4 4 s
+84 mount and heat 39 peak 0.350 volumes 0.0913 0.0124 0.000411 pieces 2 2 3 s
+85 mount and heat 40 peak 0.309 volumes 0.1479 0.0226 0.000655 pieces 2 2 5 s
+86 mount and heat 41 peak 0.302 volumes 0.1402 0.0522 0.001208 pieces 1 1 6 s
+87 mount and heat 42 peak 0.338 volumes 0.0574 0.0066 0.000181 pieces 2 2 4 s
+88 mount and heat 43 peak 0.349 volumes 0.1570 0.0309 0.002316 pieces 2 2 7 s
+89 mount and heat 44 peak 0.349 volumes 0.1379 0.0269 0.002162 pieces 2 2 7 s
+90 all sources 0 peak 0.085 volumes 0.0512 0.0034 0.000081 pieces 1 1 3 s
+91 all sources 1 peak 0.197 volumes 0.0610 0.0107 0.000673 pieces 1 1 4 s
+92 all sources 2 peak 0.337 volumes 0.0860 0.0122 0.000184 pieces 1 1 3 s
+93 all sources 3 peak 0.114 volumes 0.0445 0.0077 0.000323 pieces 1 1 4 s
+94 all sources 4 peak 0.425 volumes 0.1051 0.0166 0.001300 pieces 1 1 5 s
+95 all sources 5 peak 0.214 volumes 0.1410 0.0401 0.000473 pieces 2 2 4 s
+96 all sources 6 peak 0.350 volumes 0.1447 0.0242 0.001615 pieces 2 2 6 s
+97 all sources 7 peak 0.209 volumes 0.1261 0.0168 0.000240 pieces 2 2 4 s
+98 all sources 8 peak 0.096 volumes 0.0732 0.0066 0.000166 pieces 1 1 4 s
+99 all sources 9 peak 0.227 volumes 0.0928 0.0110 0.000175 pieces 2 2 4 s
+100 all sources 10 peak 0.261 volumes 0.1119 0.0075 0.000073 pieces 1 1 4 s
+101 all sources 11 peak 0.333 volumes 0.0872 0.0109 0.000233 pieces 2 2 4 s
+102 all sources 12 peak 0.326 volumes 0.0708 0.0084 0.000153 pieces 1 1 4 s
+103 all sources 13 peak 0.330 volumes 0.0426 0.0057 0.000023 pieces 2 2 4 s
+104 all sources 14 peak 0.159 volumes 0.0826 0.0166 0.000545 pieces 1 1 4 s
+105 all sources 15 peak 0.368 volumes 0.1414 0.0257 0.001708 pieces 2 2 6 s
+106 all sources 16 peak 0.332 volumes 0.1058 0.0245 0.000621 pieces 1 1 4 s
+107 all sources 17 peak 0.132 volumes 0.0618 0.0100 0.000159 pieces 2 1 4 s
+108 all sources 18 peak 0.201 volumes 0.0917 0.0088 0.000114 pieces 2 2 3 s
+109 all sources 19 peak 0.377 volumes 0.1086 0.0152 0.000415 pieces 1 1 4 s
+110 all sources 20 peak 0.377 volumes 0.1023 0.0177 0.000230 pieces 2 2 4 s
+111 all sources 21 peak 0.258 volumes 0.0747 0.0108 0.000076 pieces 1 1 4 s
+112 all sources 22 peak 0.385 volumes 0.0937 0.0143 0.001333 pieces 1 1 5 s
+113 all sources 23 peak 0.356 volumes 0.1337 0.0226 0.001109 pieces 2 2 5 s
+114 all sources 24 peak 0.367 volumes 0.1143 0.0173 0.001262 pieces 1 1 5 s
+115 all sources 25 peak 0.357 volumes 0.0509 0.0077 0.000160 pieces 1 1 3 s
+116 all sources 26 peak 0.327 volumes 0.1430 0.0211 0.000581 pieces 3 3 4 s
+117 all sources 27 peak 0.343 volumes 0.0682 0.0089 0.000286 pieces 1 1 3 s
+118 all sources 28 peak 0.284 volumes 0.1268 0.0263 0.000503 pieces 2 2 4 s
+119 all sources 29 peak 0.257 volumes 0.0934 0.0112 0.000137 pieces 1 1 4 s
+120 all sources 30 peak 0.322 volumes 0.0415 0.0005 0.000004 pieces 1 1 3 s
+121 all sources 31 peak 0.344 volumes 0.0810 0.0029 0.000034 pieces 2 2 4 s
+122 all sources 32 peak 0.355 volumes 0.1047 0.0146 0.000411 pieces 1 1 3 s
+123 all sources 33 peak 0.203 volumes 0.0510 0.0062 0.000205 pieces 1 1 5 s
+124 all sources 34 peak 0.398 volumes 0.1144 0.0161 0.000311 pieces 2 2 4 s
+125 all sources 35 peak 0.378 volumes 0.1177 0.0220 0.001956 pieces 2 2 7 s
+126 all sources 36 peak 0.351 volumes 0.1199 0.0285 0.000479 pieces 2 2 4 s
+127 all sources 37 peak 0.343 volumes 0.1294 0.0223 0.001158 pieces 2 2 5 s
+128 all sources 38 peak 0.402 volumes 0.1172 0.0229 0.001515 pieces 2 2 5 s
+129 all sources 39 peak 0.404 volumes 0.1059 0.0179 0.001208 pieces 1 1 6 s
+130 all sources 40 peak 0.378 volumes 0.1199 0.0183 0.001265 pieces 1 1 4 s
+131 all sources 41 peak 0.375 volumes 0.0670 0.0085 0.000226 pieces 1 1 4 s
+132 all sources 42 peak 0.056 volumes 0.1236 0.0205 0.000883 pieces 1 1 4 s
+133 all sources 43 peak 0.156 volumes 0.0882 0.0135 0.000327 pieces 1 1 4 s
+134 all sources 44 peak 0.394 volumes 0.0891 0.0100 0.000083 pieces 1 1 3 s
+
+medians
+                peak_flux  volume_0.5  volume_0.7  volume_0.9
+family                                                       
+polishing        0.624310    0.045558    0.009778    0.000600
+mount and heat   0.344044    0.143709    0.027653    0.002120
+all sources      0.333365    0.093703    0.014350    0.000323
+
+smallest and largest volume at 0.9
+                     min       max
+family                            
+polishing       0.000023  0.001486
+mount and heat  0.000051  0.004528
+all sources     0.000004  0.001956
+
+largest relative standard error of a volume {0.5: 0.006, 0.7: 0.055, 0.9: 0.289}
+
+spread per actuator (standard deviation in the unit cube, median), level 0.9; a uniform spread gives 0.289
+                sd1_0.9  sd2_0.9  sd3_0.9  sd4_0.9  sd5_0.9  sd6_0.9
+family                                                              
+polishing         0.070    0.242    0.096    0.033    0.233    0.032
+mount and heat    0.069    0.247    0.093    0.234    0.284    0.424
+all sources       0.063    0.178    0.088    0.042    0.275    0.044
+
+split 0.9 sets
+                sum  size
+family                   
+polishing         7    45
+mount and heat   40    45
+all sources      18    45
+
+pieces, coarse against fine lattice
+pieces_fine     1   2  3  4
+pieces_coarse              
+1              69   0  0  0
+2               1  59  0  0
+3               0   0  4  0
+4               0   0  0  2
+
+largest flux on a face of the cube
+family
+polishing         19
+mount and heat    35
+all sources       36

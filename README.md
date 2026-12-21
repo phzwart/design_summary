@@ -86,6 +86,10 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `44_referee_checks.py` | Checks from stored results: signed error of mu_P, hybrid rule, optimal stage ratio, pistachio pieces and parents, microbialite budget | `referee_checks.csv` |
 | `45_ir_replay_variants.py` | Replay variants on the two infrared maps: piece recall, a ladder at the spot size, threshold quantiles | `ir_replay_variants.csv` |
 | `46_highdim_box_size.py` | Box-size check for the designs in four and six dimensions | `highdim_box_size.csv` |
+| `52_mirror_family.py` | Practical case in six dimensions: alignment of a focusing-mirror pair with six actuators, over three families of 45 mirror surfaces (polishing error, mount and heat load from a beam model, both); volume, extent and connected pieces of the regions above 0.5, 0.7 and 0.9 of the largest flux | `mirror_family.csv`, `mirror_family.npz` (surfaces, actuator errors, points of the regions), `mirror_pieces.csv` |
+| `53_mirror_hit_rates.py` | Hit rates of hard-core, Sobol and uniform designs of about 320 to 8050 sites on those regions, against the matched binomial from volume and pair term; scans that find both of two pieces; sites for a hit rate of 0.9; reads the tables of script 52 | `mirror_hit_rates.csv`, `mirror_hit_summary.csv`, `mirror_two_pieces.csv`, `mirror_budgets.csv` |
+
+Scripts 52 and 53 import `kb_optics.py`, the optics and the beam model of the mirror pair. They take about 5 and 20 minutes on two cores.
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 

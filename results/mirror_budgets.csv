@@ -1,0 +1,10 @@
+family,level,sites_q10,sites_median,sites_q90
+polishing,0.5,18.131,50.541,69.85
+polishing,0.7,136.61,235.48,425.4
+polishing,0.9,1989.1,3837.4,27936
+mount and heat,0.5,14.044,16.023,26.733
+mount and heat,0.7,55.611,83.268,202.27
+mount and heat,0.9,787.01,1085.9,11546
+all sources,0.5,17.451,24.573,45.096
+all sources,0.7,94.407,160.46,363.02
+all sources,0.9,1745,7126.2,29480
