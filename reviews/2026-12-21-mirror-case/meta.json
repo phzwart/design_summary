@@ -1,0 +1,11 @@
+{
+ "paper_id": "6fe8586f29074a0a742291be1903b18ed9414992",
+ "review": "2026-12-21-mirror-case",
+ "branch": "review/2026-12-21-mirror-case",
+ "base_commit": "ab971a6398c54fc292ac16b1108a8d404ba6a599",
+ "agent": "claude-opus-5-6 via Claude chat",
+ "author": "Peter Zwart",
+ "started": "2026-12-21T14:38:54-08:00",
+ "ended": "2026-12-21T15:19:47-08:00",
+ "compiled": "latexmk -pdf main.tex and supplement.tex, in a copy of jsr-paper"
+}

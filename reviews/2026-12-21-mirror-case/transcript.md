@@ -1,0 +1,14 @@
+### 14:30 author
+Expects the main pushback from referees to be that the practical examples are in two dimensions only. Has a simulated case in more dimensions: beamline optics with a pair of KB mirrors and a mock FEA.
+### 14:36 agent
+Proposed the four-actuator case for the main text and the six-actuator case for the supplement.
+### 14:36 author
+"I like the six actuator and FEA analysis to go to the main page."
+### 14:37 author
+Asked to "build the code repo and the data that we get in this repo as well as part of the whole record."
+### 14:38 agent
+Branch review/2026-12-21-mirror-case from ab971a6. The request covers files outside the paper's sources (simulations/, results/, README), which AGENTS.md section 4 otherwise excludes; done on the author's instruction. Began the optics module before this folder existed.
+### 14:39 author
+Asked whether AGENTS.md is followed. Answer: yes for the branch; the review folder was late and was written at this point.
+### 15:20 agent
+Ran scripts 52 and 53; committed code, tables and logs (e80582c, F1, F6) and the study table (5a906bb, F2). Findings F3 to F5 are left open for the text. No manuscript text was written: the request was for code and data.

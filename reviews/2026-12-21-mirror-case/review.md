@@ -1,0 +1,21 @@
+## Summary
+A practical case in six dimensions was added to the repository at the author's request: alignment of a focusing-mirror pair with six actuators, over 135 simulated mirror surfaces from polishing error, a beam model of mount and heat load, or both. The features are the nested regions above 0.5, 0.7 and 0.9 of the largest flux. Their hit rates under designs of about 320 to 8050 sites follow the matched binomial from volume and pair term within 0.008 as a mean per level and design size. The beam model splits the 0.9 region in 40 of 45 surfaces. Code, tables, logs and the study table changed; the manuscript text did not.
+
+## Action items
+- [x] `jsr-paper/main.tex:451` **Add the six-dimensional case, code and data.** Done in e80582c (F1).
+- [ ] `jsr-paper/main.tex:451` **Write the case into the Results, with one figure.** The author wants the six actuators and the beam model in the main text (F1).
+- [ ] `jsr-paper/main.tex:217` **State that volume, more than the arrangement of the sites, sets the hit rate here.** The three designs differ by 0.014 at 8050 sites (F3).
+- [ ] `general` **Use the split regions as the example of a hit that does not find every piece.** 0.88 against 0.65 (F4).
+- [ ] `jsr-paper/main.tex:451` **Keep the sentence for the site law and the rim.** The staged search was not run in six dimensions (F5).
+- [x] `jsr-paper/si/study_table.tex:52` **Regenerate the study table.** Done in 5a906bb (F2).
+- [x] `general` **Correct the reference of the mirror design table.** Done in e80582c (F6).
+
+## Feedback
+### Origin of the code
+kb_optics.py holds the optics and the beam model copied from the first author's package accbo (commit 6a0887a, private repository). This repository is public, so the branch makes that part public; nothing on stopping rules was taken over.
+### Limits of the case
+The surfaces are simulated, and the inputs of the beam model (clamp load, absorbed power) are central guesses. The published description of the mirrors mentions no bender. The largest flux lies on a face of the actuator range for 90 of 135 surfaces, so that the range cuts those regions. Features keep their orientation; the random shift of the design supplies the randomness. The smallest box is 2.6 minimum distances wide, where the periodic edge raises the site density to 1.03 against 0.85 in the largest. Volumes of the smallest regions carry a standard error of up to 29 %.
+### Checks
+The geometry reproduces twelve entries of the published table within 2 %; the fast flux agrees with the original evaluation within 0.5 % of the largest flux; the number of pieces agrees on two lattices for 134 of 135 surfaces, and the count of sites in the regions agrees with N|S| within 0.01 %. After the run of script 53, the print of the budget table was changed (rounding of the level column) and that block of the log printed again from the table.
+### Compilation
+main.tex and supplement.tex compile with latexmk -pdf in a copy; the tracked PDFs were not rebuilt.

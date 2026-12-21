@@ -1,0 +1,90 @@
+[
+ {
+  "id": "F1",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:451",
+  "quote": "Domains of three to six dimensions arise when a site is a mixture or a set of process conditions.",
+  "finding": "Every practical case of the paper is two-dimensional. A simulated case in six dimensions, alignment of a mirror pair with six actuators, is now in the repository; the matched binomial predicts its hit rates from volume and pair term within 0.008 as a mean per level and design size.",
+  "suggestion": "Write the case into the Results with one figure, as the author decided.",
+  "status": "edited",
+  "commits": [
+   "e80582c174abf13738ea7307fa81055d32d59fea"
+  ],
+  "receipts": [
+   "R1",
+   "R3",
+   "R4"
+  ]
+ },
+ {
+  "id": "F2",
+  "severity": "note",
+  "where": "jsr-paper/si/study_table.tex:52",
+  "quote": "",
+  "finding": "The table lacked scripts 47, 48 and 50.",
+  "suggestion": "Regenerated.",
+  "status": "edited",
+  "commits": [
+   "5a906bb31083a29d7df8bee64fee5c81955ac089"
+  ],
+  "receipts": [
+   "R7"
+  ]
+ },
+ {
+  "id": "F3",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:217",
+  "quote": "For elongated features $-\\ln(1-P)$ is the safe choice",
+  "finding": "In six dimensions the regions are strongly elongated and the arrangement of the sites matters little: at level 0.9 and 8050 sites hard-core, Sobol and uniform designs reach 0.876, 0.878 and 0.865, and the Poisson form is within 0.015 of the simulation in every mean. Volume sets the hit rate.",
+  "suggestion": "Say so when the case is written up; the text must not suggest a gain from spacing here.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R1",
+   "R4"
+  ]
+ },
+ {
+  "id": "F4",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "Mount and heat load split the 0.9 region in 40 of 45 surfaces. Over the 65 split regions, 8050 hard-core sites hit the region in 0.88 of scans and both of its two largest pieces in 0.65.",
+  "suggestion": "Use as the example of a hit that does not find every piece.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R5",
+   "R6"
+  ]
+ },
+ {
+  "id": "F5",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:451",
+  "quote": "These extensions are conjectures drawn from the derivations; beyond the hit probabilities they were not simulated.",
+  "finding": "The staged search was not run in six dimensions: contact neighbours need a Delaunay triangulation that does not fit in memory at these sizes. The new case supports the hit rates only.",
+  "suggestion": "Keep the sentence for the site law and the rim.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R2"
+  ]
+ },
+ {
+  "id": "F6",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The source package cites the design table of the mirrors as J. Synchrotron Rad. 29, 1097-1105. The paper is Nazaretski et al. (2022), 29, 1284-1291, doi:10.1107/S1600577522007056; its Table 1 agrees with the values used.",
+  "suggestion": "Corrected in kb_optics.py; correct it in the source package as well.",
+  "status": "edited",
+  "commits": [
+   "e80582c174abf13738ea7307fa81055d32d59fea"
+  ],
+  "receipts": [
+   "R8"
+  ]
+ }
+]

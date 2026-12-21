@@ -1,0 +1,8 @@
+{"id": "R1", "kind": "paper", "file": "jsr-paper/main.tex", "line": 451, "commit": "ab971a6398c54fc292ac16b1108a8d404ba6a599", "quote": "Domains of three to six dimensions arise when a site is a mixture or a set of process conditions."}
+{"id": "R2", "kind": "paper", "file": "jsr-paper/main.tex", "line": 451, "commit": "ab971a6398c54fc292ac16b1108a8d404ba6a599", "quote": "These extensions are conjectures drawn from the derivations; beyond the hit probabilities they were not simulated."}
+{"id": "R3", "kind": "paper", "file": "jsr-paper/main.tex", "line": 217, "commit": "ab971a6398c54fc292ac16b1108a8d404ba6a599", "quote": "For elongated features $-\\ln(1-P)$ is the safe choice"}
+{"id": "R4", "kind": "computation", "what": "hit rates against the matched binomial, means over 135 regions per level and N", "how": "simulations/53_mirror_hit_rates.py; results/mirror_hit_summary.csv", "result": "largest deviation 0.008; squared deviation over binomial variance 0.93 over 378 regions"}
+{"id": "R5", "kind": "computation", "what": "pieces of the 0.9 regions on two lattices", "how": "simulations/52_mirror_family.py; results/mirror_family.csv, column split", "result": "7 of 45 (polishing), 40 of 45 (mount and heat), 18 of 45 (all sources)"}
+{"id": "R6", "kind": "computation", "what": "scans that find the region, and both largest pieces, 65 split regions", "how": "simulations/53_mirror_hit_rates.py; results/mirror_two_pieces.csv", "result": "hard core, N = 8050: 0.880 and 0.649"}
+{"id": "R7", "kind": "computation", "what": "study table", "how": "python jsr-paper/si/make_study_table.py", "result": "51 scripts"}
+{"id": "R8", "kind": "source", "cite": "10.1107/S1600577522007056", "where": "title page and Table 1", "quote": "J. Synchrotron Rad. (2022). 29, 1284"}
