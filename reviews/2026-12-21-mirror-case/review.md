@@ -9,8 +9,11 @@ A practical case in six dimensions was added to the repository at the author's r
 - [ ] `jsr-paper/main.tex:451` **Keep the sentence for the site law and the rim.** The staged search was not run in six dimensions (F5).
 - [x] `jsr-paper/si/study_table.tex:52` **Regenerate the study table.** Done in 5a906bb (F2).
 - [x] `general` **Correct the reference of the mirror design table.** Done in e80582c (F6).
+- [ ] `general` **Decide where the climb levels belong.** Computed in 3a03b87; they concern optimisation more than reaching a feature (F7).
 
 ## Feedback
+### Level for a sure climb
+Above the highest saddle of the main peak the piece that holds it has no other peak, but a site can lie in another piece; the sure level is therefore the height of the highest competing peak. The level is by construction at most 1 minus the accepted loss. In 41 of 45 pairs of the beam-model family the second peak is within 1 % of the first, which reflects the symmetry of the surfaces. The climbs are free of noise, use exact gradients and know the largest flux; a campaign has none of these. Peaks missed by about 500 climbs per pair remain possible.
 ### Origin of the code
 kb_optics.py holds the optics and the beam model copied from the first author's package accbo (commit 6a0887a, private repository). This repository is public, so the branch makes that part public; nothing on stopping rules was taken over.
 ### Limits of the case

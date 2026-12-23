@@ -86,5 +86,21 @@
   "receipts": [
    "R8"
   ]
+ },
+ {
+  "id": "F7",
+  "severity": "note",
+  "where": "general",
+  "quote": "",
+  "finding": "A climb is sure to end within 5 % of the largest flux only from a start above 0.87 of it (median over 135 mirror pairs; 0.935 covers 90 % of them). Starts at 0.9 or more succeed in 0.98 to 1.00 of climbs, starts at 0.7 to 0.9 in 0.73 to 0.89. From random settings the median number of climbs for a chance of 0.9 is 2, 6 and 5 in the three families, and 73 for the worst pair.",
+  "suggestion": "Decide whether this belongs here or in the later work on optimisation; the coverage results stand without it.",
+  "status": "open",
+  "commits": [
+   "3a03b8752f2fdf84c27df8ba2a52640091cf9a66"
+  ],
+  "receipts": [
+   "R9",
+   "R10"
+  ]
  }
 ]

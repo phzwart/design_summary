@@ -12,3 +12,7 @@ Branch review/2026-12-21-mirror-case from ab971a6. The request covers files outs
 Asked whether AGENTS.md is followed. Answer: yes for the branch; the review folder was late and was written at this point.
 ### 15:20 agent
 Ran scripts 52 and 53; committed code, tables and logs (e80582c, F1, F6) and the study table (5a906bb, F2). Findings F3 to F5 are left open for the text. No manuscript text was written: the request was for code and data.
+### 2026-12-22 14:02 author
+Asked at what level set of a known target function it becomes easy to optimise to the maximum, and to compute it for the 135 mirror pairs.
+### 2026-12-22 17:45 agent
+Corrected the first answer (highest saddle): the sure level is the height of the highest competing peak. A first run merged shallow peaks and gave a level too low; the rule was changed so that every low end counts, a held-out check was added, and all pairs were run again. Committed as 3a03b87 (F7).
