@@ -1,6 +1,6 @@
 # Claims of the paper
 
-Written by `build_claims.py` from `claims.yaml`; do not edit. Quotes are verbatim from the LaTeX source of the paper ([`main.tex` at the quoted version](https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex), SHA-256 `d6b3f2354ea81587…`).
+Written by `build_claims.py` from `claims.yaml`; do not edit. Quotes are verbatim from the LaTeX source of the paper ([`main.tex` at the quoted version](https://raw.githubusercontent.com/phzwart/design_summary/2a373ba70b23409cef41d1eae863c72789395957/jsr-paper/main.tex), SHA-256 `19e65a2de3ca1800…`).
 
 ## Main claim
 
