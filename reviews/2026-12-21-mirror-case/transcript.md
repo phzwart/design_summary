@@ -32,3 +32,7 @@ Changed the abstract, the synopsis and the lead of Fig. 1 (2716ce3, F10).
 Wants the claims as micropublications, each pointing to the text with a verbatim quote through pygrits. Then: quotes from the cited papers too, only where a claim is built on the paper.
 ### 2026-12-23 12:46 agent
 Built jsr-paper/claims (2db7766, F11). Twelve papers stay open: their publishers cannot be reached from this session.
+### 2026-12-23 12:48 author
+Asked to quote Noack et al. (2021) from the open copy at eScholarship.
+### 2026-12-23 12:49 agent
+The passage was read through a page reader; the file itself cannot be downloaded here. Recorded as a candidate, not as a checked quote (547f766, F11).
