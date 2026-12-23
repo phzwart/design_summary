@@ -907,6 +907,34 @@ def gp_2d():
     num("0.08", t.xs("Poisson-disk").nn_cv.mean()); num("0.54", t.xs("uniform random").nn_cv.mean())
 
 
+@block("Section \\ref{M-sec:mirror} and Fig. \\ref{M-fig:mirror}: alignment of a mirror pair in six dimensions", "simulations/53_mirror_hit_rates.py", r"mirror_hit_summary\.csv")
+def mirror_case():
+    f = csv("mirror_family.csv"); s = csv("mirror_hit_summary.csv"); t = csv("mirror_two_pieces.csv"); b = csv("mirror_budgets.csv")
+    med = f.groupby("family")["volume_0.9"].median()
+    num("0.0006", med["polishing"], note="median volume, level 0.9"); num("0.0021", med["mount and heat"]); num("0.0003", med["all sources"])
+    sd = f[f.family == "polishing"][[f"sd{k}_0.9" for k in range(1, 7)]].median()
+    num("0.03", sd.min(), note="smallest median extent over actuators, polishing"); num("0.24", sd.max())
+    h = s[s.design == "hard core"]; num("0.008", (h.hit - h.matched_binomial).abs().max(), note="largest deviation of a mean over level and N")
+    num("317", h.N.min(), "int"); num("8050", h.N.max(), "int"); num("135", len(f), "int")
+    e = s[(s.level == 0.9) & (s.N == s.N.max())].set_index("design").hit
+    num("0.88", e["hard core"], note="hit rate, level 0.9, 8050 sites"); num("0.88", e["Sobol"]); num("0.86", e["uniform"])
+    m = b[b.family == "all sources"].set_index("level").sites_median
+    num("25", m[0.5], "int", note="median sites for a hit rate of 0.9"); num("160", m[0.7], "int"); num("7126", m[0.9], "int")
+    n = f.groupby("family").split.sum(); num("40", n["mount and heat"], "int", note="split regions"); num("65", n.sum(), "int")
+    q = t[(t.design == "hard core") & (t.N > 8000)]; num("0.88", q.hit.mean(), note="split regions: hit"); num("0.65", q.both.mean(), note="both pieces")
+
+
+@block("Section \\ref{si:mirror}: details of the mirror case", "simulations/52_mirror_family.py", r"mirror_family\.csv")
+def mirror_details():
+    f = csv("mirror_family.csv"); h = csv("mirror_hit_rates.csv"); g = h[(h.design == "hard core") & (h.level == 0.9)].groupby("box_edge")
+    num("0.055", (f["volume_se_0.7"]/f["volume_0.7"]).max(), note="relative standard error"); num("0.29", (f["volume_se_0.9"]/f["volume_0.9"]).max())
+    num("134", (f.pieces_coarse == f.pieces_fine).sum(), "int"); n = f.groupby("family").split.sum()
+    num("7", n["polishing"], "int"); num("40", n["mount and heat"], "int"); num("18", n["all sources"], "int")
+    for v, w in zip(("317", "1041", "3188", "8050"), g.N.mean()): num(v, w, "int", note="sites")
+    G = g.G.mean(); num("0.69", G.iloc[0]); num("0.92", G.iloc[-1]); num("90", f.peak_on_face.sum(), "int")
+    d = g.N.mean()/G.index.values**6; num("1.03", d.iloc[0], note="site density"); num("0.85", d.iloc[-1])
+
+
 # ---------------------------------------------------------------- report
 
 UNTRACED = []

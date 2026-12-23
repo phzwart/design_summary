@@ -172,6 +172,46 @@ def levels_si():
     return fig
 
 
+def mirror():
+    """Alignment of a mirror pair in six dimensions: one split landscape, volumes, hit rates, scans that find both pieces."""
+    import kb_optics as KB
+    fam = pd.read_csv(RES / "mirror_family.csv"); hit = pd.read_csv(RES / "mirror_hit_rates.csv"); two = pd.read_csv(RES / "mirror_two_pieces.csv")
+    with np.load(RES / "mirror_family.npz") as z: Z = {k: z[k] for k in ("height_h", "height_v", "gain", "offset")}
+    names = {"polishing": "polish-\ning", "mount and heat": "mount,\nheat", "all sources": "all\nsources"}
+    fig, (a, b, c, d) = plt.subplots(1, 4, figsize=(ps.COL2, 1.9), gridspec_kw=dict(left=0.055, right=0.995, top=0.86, bottom=0.2, wspace=0.5, width_ratios=[1, 1.25, 1, 1]))
+    i = int(np.flatnonzero((fam.family == "mount and heat") & (fam.member == 23))[0]); r = fam.iloc[i]          # one landscape
+    f = KB.Flux(dict(hh=Z["height_h"][i], hv=Z["height_v"][i], act=dict(gain=Z["gain"][i], offset=Z["offset"][i])))
+    g = np.linspace(0, 1, 161); X, Y = np.meshgrid(g, g); U = np.tile([r[f"peak_u{k}"] for k in range(1, 7)], (X.size, 1))
+    U[:, 3], U[:, 5] = X.ravel(), Y.ravel(); F = f(U).reshape(X.shape) / r.peak_flux
+    a.contourf(X, Y, F, levels=[0.5, 0.7, 0.9, 1.01], colors=ps.LEVELS)
+    a.contour(X, Y, F, levels=[0.5, 0.7, 0.9], colors=ps.INK, linewidths=0.4)
+    a.set(xlim=(0, 1), ylim=(0, 1), xlabel="pitch, second mirror", ylabel="bending, second mirror"); a.set_xticks([0, .5, 1]); a.set_yticks([0, .5, 1])
+    for sp in ("top", "right"): a.spines[sp].set_visible(True)
+    a.legend(handles=[plt.Rectangle((0, 0), 1, 1, fc=k, ec=ps.INK, lw=0.4) for k in ps.LEVELS], labels=["0.5", "0.7", "0.9"], title="level", loc="lower center", bbox_to_anchor=(0.5, 1.0),
+             ncol=3, columnspacing=0.8, handletextpad=0.4, handlelength=0.9, handleheight=0.9, borderaxespad=0.1)
+    rng = np.random.default_rng(0)                                                                               # volumes
+    for x, n in enumerate(names):
+        for k, lev in enumerate((0.5, 0.7, 0.9)):
+            v = fam.loc[fam.family == n, f"volume_{lev}"].values; xs = x + (k - 1)*0.27
+            b.plot(xs + rng.uniform(-.09, .09, len(v)), v, "o", ms=1.6, mew=0.2, mec=ps.INK, color=ps.LEVELS[k], zorder=2)
+            b.plot([xs - .12, xs + .12], [np.median(v)]*2, color=ps.INK, lw=1.4, zorder=3)
+    b.set_yscale("log"); b.set_ylim(2e-6, 0.4); log_ticks(b, "y", [1e-5, 1e-4, 1e-3, 1e-2, 1e-1], ["$10^{-5}$", "$10^{-4}$", "$10^{-3}$", "$10^{-2}$", "$10^{-1}$"])
+    b.set_xticks(range(3)); b.set_xticklabels(names.values()); b.set_ylabel("share of the domain"); b.set_xlim(-.5, 2.5)
+    h = hit[(hit.design == "hard core") & (hit.level == 0.9)]                                                    # hit rates
+    for (n, col, mk) in zip(names, (ps.CAT["blue"], ps.CAT["vermillion"], ps.CAT["green"]), "os^"):
+        m = h[h.family == n].groupby("box_edge")[["N", "hit", "matched_binomial"]].mean()
+        c.plot(m.N, m.matched_binomial, color=col, lw=1); c.plot(m.N, m.hit, mk, color=col, ms=3.8, label=n)
+    c.legend(loc="lower right", bbox_to_anchor=(1.04, 0), handlelength=0.8, handletextpad=0.3, labelspacing=0.2, borderaxespad=0); c.set_ylabel("hit rate, level 0.9")
+    t = two[two.design == "hard core"].groupby(two.N.round())[["hit", "both"]].mean()                            # pieces
+    d.plot(t.index, t.hit, "o-", color=ps.INK, label="region hit"); d.plot(t.index, t.both, "s--", color=ps.CAT["vermillion"], label="both pieces hit")
+    d.legend(loc="lower center", bbox_to_anchor=(0.45, 1.0), handlelength=1.6, labelspacing=0.15, borderaxespad=0.1); d.set_ylabel("share of scans")
+    for q in (c, d):
+        q.set_xscale("log"); q.set_xlim(240, 11000); q.set_ylim(0, 1.03); q.set_yticks([0, .25, .5, .75, 1]); log_ticks(q, "x", [300, 1000, 3000, 8000], ["300", "1000", "3000", "8000"]); q.set_xlabel("sites")
+    for q, l in zip((a, b, c, d), "abcd"): ps.letter(q, l, dx=-0.14, dy=1.04)
+    fig.savefig("mirror_alignment.png")
+    return fig
+
+
 FIGS = {"curves": curves, "cost": cost, "gp": gp, "levels_si": levels_si}
 
 
@@ -544,7 +584,7 @@ def maps():
     return fig
 
 
-FIGS.update(staged=staged, sizeshape=sizeshape, maps=maps, pistachio_aromatic_si=pistachio_aromatic_si)
+FIGS.update(staged=staged, sizeshape=sizeshape, maps=maps, mirror=mirror, pistachio_aromatic_si=pistachio_aromatic_si)
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or list(FIGS)):

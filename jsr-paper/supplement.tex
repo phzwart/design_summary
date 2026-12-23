@@ -220,6 +220,17 @@ In one dimension, with a squared-exponential kernel of length scale 1/16 and 100
 
 \paragraph{Two levels.} In the nested case the rim takes 0.32 and 0.42 of the sites for grains covering 0.02 and 0.10 of the field\chk{worked_two_level}. In 10\,000 simulated campaigns of this case, on designs a little short of maximal, the grain was found in 0.92, the inclusion was hit by the finest level in 0.92, and both in 0.85, the product of the two within 0.001\chk{two_level_product}.
 
+\section{Alignment of a mirror pair in six dimensions}
+\label{si:mirror}
+
+\paragraph{Optics.} Each mirror is a one-dimensional pupil propagated coherently to the focus and blurred by the demagnified source; the flux through the round pinhole follows from the two focal profiles. Lengths, distances, incidence angle, source sizes and slope errors are those of the published design (Nazaretski \emph{et al.}, 2022), and the model reproduces twelve entries of its design table within 2\,\%. The published description mentions no bender. The two moments of the bender added here act as defocus and as a cubic term of the pupil phase. Each actuator carries an offset and a gain error, each with a standard deviation of 3\,\%.
+
+\paragraph{Mirror surfaces.} Polishing error is a random height profile with a power-law spectrum and a slope error of 1 to 30 times the specification. Mount and heat load come from a finite-difference model of an elastic beam on two supports, with gravity, clamps and absorbed power; its inputs are drawn around central guesses, by 2\,\% for the section of the mirror and 50\,\% for clamp load and absorbed power, so that the model supplies a spread of plausible surfaces for no mirror in particular. In that family the polishing error stays at specification. The third family sums both, with the full range of polishing error, and adds a metrology error of 50~nrad in slope.
+
+\paragraph{Regions and designs.} The volume of each region was estimated from four pairs of scrambled Sobol nets with 2048 settings per mirror, all pairs of settings evaluated; its relative standard error was at most 0.055 at level 0.7 and reached 0.29 for the smallest regions of level 0.9. Pieces were counted on two lattices, and a region was called split if both gave two or more pieces with at least 1\,\% of its volume each; the numbers agreed for 134 of the 135 pairs. Split regions of level 0.9 numbered 7, 40 and 18 of 45 in the three families. The designs were drawn by random sequential addition in periodic boxes 2.6 to 4.6 minimum distances wide, four per size, with 317, 1041, 3188 and 8050 sites on average, and 40 random shifts per mirror pair. The mean of $G$ over the regions of level 0.9 rose with the number of sites, from 0.69 to 0.92\chk{mirror_details}.
+
+\paragraph{Limits of the case.} The largest flux lies on a face of the actuator range for 90 of the 135 pairs, where the range cuts the region. The regions keep their orientation, and the random shift of the design supplies the randomness. In the smallest box the periodic boundary raises the site density to 1.03 per $\rP^6$, against 0.85 in the largest\chk{mirror_details}. A staged search was not run in six dimensions, since the contact neighbours of designs of this size are out of reach of the triangulation used in the plane.
+
 \input{trace/appendix_z}
 
 \end{document}
