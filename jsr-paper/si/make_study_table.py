@@ -19,8 +19,10 @@ def esc(x):
     return x
 
 
+SKIP = {"54_mirror_ascent_levels.py"}          # kept in the repository for later work, not a study of this paper
 rows = []
 for f in sorted((ROOT / "simulations").glob("[0-9][0-9]_*.py")):
+    if f.name in SKIP: continue
     src = f.read_text()
     doc = ast.get_docstring(ast.parse(src)) or ""
     first = " ".join(doc.split("\n\n")[0].split())
