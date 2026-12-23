@@ -15,6 +15,8 @@ A practical case in six dimensions was added to the repository at the author's r
 - [x] `general` **State the main claim for the sites and the features.** Done in 2716ce3 (F10).
 - [ ] `general` **Read the claims in `jsr-paper/claims/CLAIMS.md`.** Wording, role and basis were set by the agent; built in 2db7766 (F11).
 - [ ] `general` **Supply the 12 cited papers still open in `jsr-paper/claims/sources.yaml`.** A claim built on a paper needs its passage (F11).
+- [x] `jsr-paper/main.tex:80` **Cite the kernel papers alone for the spread of variance-selected sites.** The review stays as an example of use at synchrotrons; done in 2a373ba (F12).
+- [ ] `jsr-paper/main.tex:438` **Choose an original source for the covariance kernel as a prior.** The sentence cites the review for it (F13).
 
 ## Feedback
 ### Level for a sure climb

@@ -40,3 +40,7 @@ The passage was read through a page reader; the file itself cannot be downloaded
 Self-avoidance under variance steering is well known and not due to Noack et al. (2021); agreed to take the review as the result that is reinterpreted, with the kernel literature as support.
 ### 2026-12-23 12:53 agent
 Done in 9033c43 (F11). Linked as mp:qualifies: the review gives the same reason for its gain, and the paper disputes none of its numbers.
+### 2026-12-23 14:52 author
+Keeps the citation of Noack et al. (2021) at the start of the introduction, as "a great example that people are using this nowadays at the synchrotron". Rule for the paper: "We cite original ideas from original papers." Asked to push to the review branch.
+### 2026-12-23 14:55 agent
+Kept the first citation; removed the second one in the same paragraph, which credited the review with the spread of variance-selected sites (2a373ba, F12). A similar case in the Discussion is left open for the choice of a source (F13).

@@ -170,5 +170,34 @@
   "receipts": [
    "R15"
   ]
+ },
+ {
+  "id": "F12",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:80",
+  "quote": "greedy selection by posterior variance spreads the sites quasi-uniformly \\cite{noack2021,demarchi2005,santin2017,wenzel2021}",
+  "finding": "The review was cited first for the spread of variance-selected sites, an idea that is not its own.",
+  "suggestion": "Cite the kernel papers alone there; keep the review in the first sentence of the paragraph, as an example of present use at synchrotrons.",
+  "status": "edited",
+  "commits": [
+   "2a373ba70b23409cef41d1eae863c72789395957",
+   "49aa7d383f78f8df2106ca0aa8c41b564d62b099"
+  ],
+  "receipts": [
+   "R16"
+  ]
+ },
+ {
+  "id": "F13",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:438",
+  "quote": "a covariance kernel in Gaussian-process acquisition \\cite{noack2021}",
+  "finding": "The covariance kernel as a prior is credited to the review, while sampling theorem and compressed sensing in the same sentence are credited to original papers.",
+  "suggestion": "Cite an original source for the kernel as a prior; the author is to choose it.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R17"
+  ]
  }
 ]
