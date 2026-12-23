@@ -8,7 +8,8 @@
   "suggestion": "Write the case into the Results with one figure, as the author decided.",
   "status": "edited",
   "commits": [
-   "e80582c174abf13738ea7307fa81055d32d59fea"
+   "e80582c174abf13738ea7307fa81055d32d59fea",
+   "42de93512ff4f8df7ddb64b296bc4c97612f83f7"
   ],
   "receipts": [
    "R1",
@@ -38,8 +39,10 @@
   "quote": "For elongated features $-\\ln(1-P)$ is the safe choice",
   "finding": "In six dimensions the regions are strongly elongated and the arrangement of the sites matters little: at level 0.9 and 8050 sites hard-core, Sobol and uniform designs reach 0.876, 0.878 and 0.865, and the Poisson form is within 0.015 of the simulation in every mean. Volume sets the hit rate.",
   "suggestion": "Say so when the case is written up; the text must not suggest a gain from spacing here.",
-  "status": "open",
-  "commits": [],
+  "status": "edited",
+  "commits": [
+   "42de93512ff4f8df7ddb64b296bc4c97612f83f7"
+  ],
   "receipts": [
    "R1",
    "R4"
@@ -52,8 +55,10 @@
   "quote": "",
   "finding": "Mount and heat load split the 0.9 region in 40 of 45 surfaces. Over the 65 split regions, 8050 hard-core sites hit the region in 0.88 of scans and both of its two largest pieces in 0.65.",
   "suggestion": "Use as the example of a hit that does not find every piece.",
-  "status": "open",
-  "commits": [],
+  "status": "edited",
+  "commits": [
+   "42de93512ff4f8df7ddb64b296bc4c97612f83f7"
+  ],
   "receipts": [
    "R5",
    "R6"
@@ -65,8 +70,8 @@
   "where": "jsr-paper/main.tex:451",
   "quote": "These extensions are conjectures drawn from the derivations; beyond the hit probabilities they were not simulated.",
   "finding": "The staged search was not run in six dimensions: contact neighbours need a Delaunay triangulation that does not fit in memory at these sizes. The new case supports the hit rates only.",
-  "suggestion": "Keep the sentence for the site law and the rim.",
-  "status": "open",
+  "suggestion": "Sentence kept; Section S14 states that the staged search was not run.",
+  "status": "discussed",
   "commits": [],
   "receipts": [
    "R2"
@@ -93,14 +98,29 @@
   "where": "general",
   "quote": "",
   "finding": "A climb is sure to end within 5 % of the largest flux only from a start above 0.87 of it (median over 135 mirror pairs; 0.935 covers 90 % of them). Starts at 0.9 or more succeed in 0.98 to 1.00 of climbs, starts at 0.7 to 0.9 in 0.73 to 0.89. From random settings the median number of climbs for a chance of 0.9 is 2, 6 and 5 in the three families, and 73 for the worst pair.",
-  "suggestion": "Decide whether this belongs here or in the later work on optimisation; the coverage results stand without it.",
-  "status": "open",
+  "suggestion": "Kept out of the paper, for the later work on stopping, as the author agreed.",
+  "status": "discussed",
   "commits": [
    "3a03b8752f2fdf84c27df8ba2a52640091cf9a66"
   ],
   "receipts": [
    "R9",
    "R10"
+  ]
+ },
+ {
+  "id": "F8",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:72",
+  "quote": "We apply these insights to synthetic experiments from real experimental data",
+  "finding": "With Section 3.6 the abstract, the roadmap of the Introduction, the paragraph on three to six dimensions, the scope list and the Conclusions no longer cover the paper.",
+  "suggestion": "One clause or sentence in each.",
+  "status": "edited",
+  "commits": [
+   "812e2dac071a52daeb3bf4d236c2a2bf10b6967b"
+  ],
+  "receipts": [
+   "R11"
   ]
  }
 ]

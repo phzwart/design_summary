@@ -16,3 +16,7 @@ Ran scripts 52 and 53; committed code, tables and logs (e80582c, F1, F6) and the
 Asked at what level set of a known target function it becomes easy to optimise to the maximum, and to compute it for the 135 mirror pairs.
 ### 2026-12-22 17:17 agent
 Corrected the first answer (highest saddle): the sure level is the height of the highest competing peak. A first run merged shallow peaks and gave a level too low; the rule was changed so that every low end counts, a held-out check was added, and all pairs were run again. Committed as 3a03b87 (F7).
+### 2026-12-22 18:04 author
+"Make it so": write the mirror case into the Results and leave the climb levels for the stopping paper.
+### 2026-12-22 18:09 agent
+New Section 3.6, Figure 7 and Section S14 (42de935, F1, F3, F4); conforming edits elsewhere (812e2da, F8, wording proposed). F5 and F7 closed as discussed. Trace passes; compiles.

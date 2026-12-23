@@ -8,3 +8,4 @@
 {"id": "R8", "kind": "source", "cite": "10.1107/S1600577522007056", "where": "title page and Table 1", "quote": "J. Synchrotron Rad. (2022). 29, 1284"}
 {"id": "R9", "kind": "computation", "what": "sure levels and climbs", "how": "simulations/54_mirror_ascent_levels.py; results/mirror_ascent_levels.csv, results/mirror_climbs.csv", "result": "5 % level: median 0.867, 90 % quantile 0.935, largest 0.950"}
 {"id": "R10", "kind": "computation", "what": "level from one half of the climbs tested on the other half", "how": "simulations/54_mirror_ascent_levels.py; results/mirror_climb_ends.npz", "result": "1, 5, 10 %: 0 of 6390, 1 of 8571, 2 of 9618 starts above the level end low"}
+{"id": "R11", "kind": "paper", "file": "jsr-paper/main.tex", "line": 72, "commit": "ab971a6398c54fc292ac16b1108a8d404ba6a599", "quote": "We apply these insights to synthetic experiments from real experimental data"}
