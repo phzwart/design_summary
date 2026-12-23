@@ -24,3 +24,7 @@ New Section 3.6, Figure 7 and Section S14 (42de935, F1, F3, F4); conforming edit
 The climb levels are not needed in this paper, but the property deserves a single sentence; asked for its name.
 ### 2026-12-22 22:45 agent
 Merge tree (Carr, Snoeyink & Axen, 2003). One sentence at the end of Section 3.6 (025c811, F9); script 54 left out of the study table (d609055, F7).
+### 2026-12-23 12:38 author
+Asked for the main claim, the main argument, the side arguments and the side observations of the paper, as a basis for a machine-readable record of its claims. Agreed to word the main claim as the geometry of the sites and the features.
+### 2026-12-23 12:41 agent
+Changed the abstract, the synopsis and the lead of Fig. 1 (2716ce3, F10).

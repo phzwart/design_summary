@@ -12,6 +12,7 @@ A practical case in six dimensions was added to the repository at the author's r
 - [x] `general` **Decide where the climb levels belong.** Computed in 3a03b87; they concern optimisation more than reaching a feature (F7).
 - [x] `jsr-paper/main.tex:72` **Mention the case once in the abstract, Introduction, Discussion, scope and Conclusions.** Done in 812e2da (F8); worded by the agent, to be read by the author.
 - [x] `general` **Name the merge tree in one sentence, and take script 54 out of the study table.** Done in 025c811 and d609055 (F9, F7).
+- [x] `general` **State the main claim for the sites and the features.** Done in 2716ce3 (F10).
 
 ## Feedback
 ### Level for a sure climb

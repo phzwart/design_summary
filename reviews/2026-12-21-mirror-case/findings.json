@@ -139,5 +139,21 @@
    "R12",
    "R13"
   ]
+ },
+ {
+  "id": "F10",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:72",
+  "quote": "The geometry of these sites influences the cost of a campaign and what it can discover",
+  "finding": "The main claim named the sites alone, while Section 3.6 finds that feature volume sets the hit rate and the arrangement of the sites adds little.",
+  "suggestion": "Name the sites and the features.",
+  "status": "edited",
+  "commits": [
+   "2716ce329310b0764e987af3f9a27e8f89e453bd"
+  ],
+  "receipts": [
+   "R14",
+   "R4"
+  ]
  }
 ]
