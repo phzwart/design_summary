@@ -863,8 +863,10 @@
     "ref:rasmussen2006",
     "ref:santin2017",
     "ref:wenzel2021",
-    "ref:johnson1990",
-    "ref:noack2021"
+    "ref:johnson1990"
+   ],
+   "qualifies": [
+    "evi:src.noack2021"
    ],
    "supports": [
     "claim:main",
@@ -1257,6 +1259,14 @@
    ],
    "supports": [
     "claim:maps"
+   ]
+  },
+  {
+   "@id": "evi:src.noack2021",
+   "@type": "mp:ReferencedStatement",
+   "statement": "On the infrared map used here, sites chosen by posterior variance gave a lower reconstruction error than random or grid sampling, which the review puts down to the clusters that random points form.",
+   "referencedBy": [
+    "ref:noack2021"
    ]
   },
   {

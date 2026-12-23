@@ -109,18 +109,23 @@ def build():
             if k in node: node[k] = list(dict.fromkeys(node[k]))
         for k in c.get("cites", []):
             assert k in doi, k; refs[k] = doi[k]; node.setdefault("referencedBy", []).append("ref:" + k)
+        for k in c.get("reframes", []):
+            assert k in doi, k; refs[k] = doi[k]; node.setdefault("qualifies", []).append("evi:src." + k)
         if c.get("supports"): node["supports"] = ["claim:" + k for k in c["supports"]]
-        if c.get("limits"): node["qualifies"] = ["claim:" + k for k in c["limits"]]
+        if c.get("limits"): node["qualifies"] = node.get("qualifies", []) + ["claim:" + k for k in c["limits"]]
         mp.append(node)
     S = yaml.safe_load((HERE / "sources.yaml").read_text()); assert set(S) == set(refs), set(S) ^ set(refs)
     seen = 0
     for k, s in S.items():
         used = ["claim:" + c["id"] for c in C if k in c.get("cites", [])]; e = "evi:src." + k
+        if "result" in s:
+            assert not used, f"{k}: a paper that is reframed cannot support a claim"
+            mp.append({"@id": e, "@type": "mp:ReferencedStatement", "statement": s["result"], "referencedBy": ["ref:" + k]})
         if "quote" in s:
             seen += check_source(k, s)
             grits.append({"@id": e, "@type": "prov:Entity", "plan": "plan:claims", "how": "quote", "agent": AGENT, "summary": s["via"], "source": {"uri": s["uri"], "sha256": s["sha256"]},
                           "target": {"hasSource": s["uri"], "selector": {"@type": "oa:TextQuoteSelector", "exact": s["quote"]}}})
-            mp.append({"@id": e, "@type": "mp:ReferencedStatement", "statement": s["quote"], "referencedBy": ["ref:" + k], "supports": used})
+            if "result" not in s: mp.append({"@id": e, "@type": "mp:ReferencedStatement", "statement": s["quote"], "referencedBy": ["ref:" + k], "supports": used})
         else:
             grits.append({"@id": e, "@type": "prov:Entity", "plan": "plan:claims", "how": "unknown", "agent": AGENT, "summary": (f"Candidate passage, not yet compared with the file at {s['uri']}: \"{s['candidate']}\". " if "candidate" in s
                           else "Passage still to be quoted. ") + "Needed: " + s["needs"]})
@@ -164,13 +169,13 @@ def readable(C, rows, src, S):
         out += [f"## {title}", ""]
         for c in (c for c in C if c["role"] == r):
             out += [f"### {c['id']}", "", c["text"], "", f"*Known by:* {', '.join(c['basis'])}." + (f" *Supports:* {', '.join(c['supports'])}." if c.get("supports") else "")
-                    + (f" *Limits:* {', '.join(c['limits'])}." if c.get("limits") else ""), ""]
+                    + (f" *Limits:* {', '.join(c['limits'])}." if c.get("limits") else "") + (f" *Reads in a new light:* {', '.join(c['reframes'])}." if c.get("reframes") else ""), ""]
             for tag, lab in (("q", "Quote"), ("c", "Caveat")):
                 for q, line, sec in by.get((c["id"], tag), []): out += [f"> **{lab}**, {sec}, line {line}:", ">", "> ```latex", "> " + q, "> ```", ""]
             foot = ([f"number checks {', '.join('`' + b + '`' for b in c['checks'])}"] if c.get("checks") else []) + ([f"references {', '.join(c['cites'])}"] if c.get("cites") else [])
             if foot: out += ["Backed by " + "; ".join(foot) + ".", ""]
     out += ["## Papers on which a claim is built", "", "| Paper | Claim | What it has to say | Passage |", "|---|---|---|---|"]
-    for k, s in S.items(): out.append(f"| {k} | {', '.join(c['id'] for c in C if k in c.get('cites', []))} | {s['needs']} | " + (f"\"{s['quote']}\" ([source]({s['uri']}))" if "quote" in s else f"to confirm: \"{s['candidate']}\" ([source]({s['uri']}))" if "candidate" in s else "open") + " |")
+    for k, s in S.items(): out.append(f"| {k} | {', '.join([c['id'] for c in C if k in c.get('cites', [])] + [c['id'] + ' (reframed)' for c in C if k in c.get('reframes', [])])} | {s['needs']}{' Result: ' + s['result'] if 'result' in s else ''} | " + (f"\"{s['quote']}\" ([source]({s['uri']}))" if "quote" in s else f"to confirm: \"{s['candidate']}\" ([source]({s['uri']}))" if "candidate" in s else "open") + " |")
     return "\n".join(out) + "\n"
 
 

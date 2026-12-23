@@ -6,6 +6,7 @@
 # caveats: verbatim passages of main.tex that qualify the claim
 # checks:  blocks of trace/trace_numbers.py that recompute its numbers; data and scripts are taken from there
 # cites:   papers on which the claim is built, keys of references.bib, each with an entry in sources.yaml;  supports / limits: other claims
+# reframes: papers whose reported result the claim reads in a new light, without disputing it; they do not support the claim
 - id: main
   role: main
   basis: [proven, simulated, measured]
@@ -123,7 +124,8 @@
   caveats:
     - "These results hold for a fixed kernel, with the length scale taken as known."
   checks: [gp_maxvar, gp_2d, gp_noise]
-  cites: [rasmussen2006, santin2017, wenzel2021, johnson1990, noack2021]
+  cites: [rasmussen2006, santin2017, wenzel2021, johnson1990]
+  reframes: [noack2021]
   supports: [main, prior]
 - id: detection
   role: side

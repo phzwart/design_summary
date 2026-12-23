@@ -232,7 +232,7 @@ Backed by number checks `free_sampler_exact`, `free_sampler_bound`; references k
 
 Steering by the posterior variance of a Gaussian process with a fixed kernel amounts to a design fixed in advance, with sites spread nearly as in a hard-core pattern.
 
-*Known by:* simulated, cited. *Supports:* main, prior.
+*Known by:* simulated, cited. *Supports:* main, prior. *Reads in a new light:* noack2021.
 
 > **Quote**, What geometry guarantees and what a model adds, line 455:
 >
@@ -252,7 +252,7 @@ Steering by the posterior variance of a Gaussian process with a fixed kernel amo
 > These results hold for a fixed kernel, with the length scale taken as known.
 > ```
 
-Backed by number checks `gp_maxvar`, `gp_2d`, `gp_noise`; references rasmussen2006, santin2017, wenzel2021, johnson1990, noack2021.
+Backed by number checks `gp_maxvar`, `gp_2d`, `gp_noise`; references rasmussen2006, santin2017, wenzel2021, johnson1990.
 
 ### detection
 
@@ -450,5 +450,5 @@ Backed by references carr2003.
 | stone1975 | prior | The same bound, in the general theory of search. | open |
 | rasmussen2006 | variance | The posterior variance depends on the measured positions and not on the measured values. | open |
 | johnson1990 | variance | The link between kernel-optimal and maximin designs. | open |
-| noack2021 | variance | Early sites of the reviewed campaigns spread over empty space, and the advantage over random sampling is put down to the clusters of random points. | to confirm: "the latter tends to form measurement-point clusters, whereas GP sampling is inherently self-avoiding" ([source](https://escholarship.org/content/qt4z5380qs/qt4z5380qs.pdf)) |
+| noack2021 | variance (reframed) | The result that the claim reads as geometry. Self-avoidance under variance steering is older and rests on santin2017, wenzel2021 and johnson1990. Result: On the infrared map used here, sites chosen by posterior variance gave a lower reconstruction error than random or grid sampling, which the review puts down to the clusters that random points form. | to confirm: "the latter tends to form measurement-point clusters, whereas GP sampling is inherently self-avoiding" ([source](https://escholarship.org/content/qt4z5380qs/qt4z5380qs.pdf)) |
 | carr2003 | merge-tree | The tree of nested components over the levels of a function (join tree, merge tree). | open |
