@@ -2,6 +2,7 @@
 # needs:  what the paper has to say for the claim to stand
 # quote:  verbatim, under 15 words, one per paper; checked against the copy in sources/ (kept out of git)
 # uri, sha256: where that copy came from and the hash of its bytes;  via: how it was obtained
+# candidate: a passage read through a page reader, not yet compared with the file; it counts as open until it is.
 # An entry without a quote is open: the full text has not been read for this record.
 santin2017:
   needs: Greedy selection at the largest posterior variance (the power function) spreads the sites evenly.
@@ -49,5 +50,8 @@ johnson1990:
   needs: The link between kernel-optimal and maximin designs.
 noack2021:
   needs: Early sites of the reviewed campaigns spread over empty space, and the advantage over random sampling is put down to the clusters of random points.
+  candidate: the latter tends to form measurement-point clusters, whereas GP sampling is inherently self-avoiding
+  where: Section 3.2, page 14 of the manuscript; Section 3.1, page 10, has the matching passage on points spreading over empty space
+  uri: https://escholarship.org/content/qt4z5380qs/qt4z5380qs.pdf
 carr2003:
   needs: The tree of nested components over the levels of a function (join tree, merge tree).

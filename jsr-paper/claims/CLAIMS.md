@@ -450,5 +450,5 @@ Backed by references carr2003.
 | stone1975 | prior | The same bound, in the general theory of search. | open |
 | rasmussen2006 | variance | The posterior variance depends on the measured positions and not on the measured values. | open |
 | johnson1990 | variance | The link between kernel-optimal and maximin designs. | open |
-| noack2021 | variance | Early sites of the reviewed campaigns spread over empty space, and the advantage over random sampling is put down to the clusters of random points. | open |
+| noack2021 | variance | Early sites of the reviewed campaigns spread over empty space, and the advantage over random sampling is put down to the clusters of random points. | to confirm: "the latter tends to form measurement-point clusters, whereas GP sampling is inherently self-avoiding" ([source](https://escholarship.org/content/qt4z5380qs/qt4z5380qs.pdf)) |
 | carr2003 | merge-tree | The tree of nested components over the levels of a function (join tree, merge tree). | open |

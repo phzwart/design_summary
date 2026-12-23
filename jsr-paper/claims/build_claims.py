@@ -122,7 +122,8 @@ def build():
                           "target": {"hasSource": s["uri"], "selector": {"@type": "oa:TextQuoteSelector", "exact": s["quote"]}}})
             mp.append({"@id": e, "@type": "mp:ReferencedStatement", "statement": s["quote"], "referencedBy": ["ref:" + k], "supports": used})
         else:
-            grits.append({"@id": e, "@type": "prov:Entity", "plan": "plan:claims", "how": "unknown", "agent": AGENT, "summary": "Passage still to be quoted. Needed: " + s["needs"]})
+            grits.append({"@id": e, "@type": "prov:Entity", "plan": "plan:claims", "how": "unknown", "agent": AGENT, "summary": (f"Candidate passage, not yet compared with the file at {s['uri']}: \"{s['candidate']}\". " if "candidate" in s
+                          else "Passage still to be quoted. ") + "Needed: " + s["needs"]})
     print(sum("quote" in s for s in S.values()), "of", len(S), "papers built on are quoted;", seen, "checked against a local copy")
     for k, d in refs.items(): mp.append({"@id": "ref:" + k, "@type": "mp:Reference", "citation": k, **({"sameAs": "https://doi.org/" + d} if d else {})})
     mp += [{"@id": f"gms:role-{k}", "@type": "skos:Concept", "prefLabel": v, "inScheme": "gms:roles"} for k, v in ROLES.items()]
@@ -169,7 +170,7 @@ def readable(C, rows, src, S):
             foot = ([f"number checks {', '.join('`' + b + '`' for b in c['checks'])}"] if c.get("checks") else []) + ([f"references {', '.join(c['cites'])}"] if c.get("cites") else [])
             if foot: out += ["Backed by " + "; ".join(foot) + ".", ""]
     out += ["## Papers on which a claim is built", "", "| Paper | Claim | What it has to say | Passage |", "|---|---|---|---|"]
-    for k, s in S.items(): out.append(f"| {k} | {', '.join(c['id'] for c in C if k in c.get('cites', []))} | {s['needs']} | " + (f"\"{s['quote']}\" ([source]({s['uri']}))" if "quote" in s else "open") + " |")
+    for k, s in S.items(): out.append(f"| {k} | {', '.join(c['id'] for c in C if k in c.get('cites', []))} | {s['needs']} | " + (f"\"{s['quote']}\" ([source]({s['uri']}))" if "quote" in s else f"to confirm: \"{s['candidate']}\" ([source]({s['uri']}))" if "candidate" in s else "open") + " |")
     return "\n".join(out) + "\n"
 
 

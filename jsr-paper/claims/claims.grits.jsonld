@@ -2337,7 +2337,7 @@
    "plan": "plan:claims",
    "how": "unknown",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
-   "summary": "Passage still to be quoted. Needed: Early sites of the reviewed campaigns spread over empty space, and the advantage over random sampling is put down to the clusters of random points."
+   "summary": "Candidate passage, not yet compared with the file at https://escholarship.org/content/qt4z5380qs/qt4z5380qs.pdf: \"the latter tends to form measurement-point clusters, whereas GP sampling is inherently self-avoiding\". Needed: Early sites of the reviewed campaigns spread over empty space, and the advantage over random sampling is put down to the clusters of random points."
   },
   {
    "@id": "evi:src.carr2003",
