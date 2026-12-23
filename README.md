@@ -88,8 +88,9 @@ The report is AI-assisted: derivations, simulation code, literature search and d
 | `46_highdim_box_size.py` | Box-size check for the designs in four and six dimensions | `highdim_box_size.csv` |
 | `52_mirror_family.py` | Practical case in six dimensions: alignment of a focusing-mirror pair with six actuators, over three families of 45 mirror surfaces (polishing error, mount and heat load from a beam model, both); volume, extent and connected pieces of the regions above 0.5, 0.7 and 0.9 of the largest flux | `mirror_family.csv`, `mirror_family.npz` (surfaces, actuator errors, points of the regions), `mirror_pieces.csv` |
 | `53_mirror_hit_rates.py` | Hit rates of hard-core, Sobol and uniform designs of about 320 to 8050 sites on those regions, against the matched binomial from volume and pair term; scans that find both of two pieces; sites for a hit rate of 0.9; reads the tables of script 52 | `mirror_hit_rates.csv`, `mirror_hit_summary.csv`, `mirror_two_pieces.csv`, `mirror_budgets.csv` |
+| `54_mirror_ascent_levels.py` | Level of flux above which a hill climb reaches the largest flux of a mirror pair: merge tree on a lattice (`54_merge_tree.c`, compiled by the script with gcc), climbs with exact gradients from about 500 starts per mirror pair, second-highest peak, highest saddle, and the held-out check of the level; reads the tables of script 52 | `mirror_ascent_levels.csv`, `mirror_climbs.csv`, `mirror_peaks.csv`, `mirror_climb_ends.npz` |
 
-Scripts 52 and 53 import `kb_optics.py`, the optics and the beam model of the mirror pair. They take about 5 and 20 minutes on two cores.
+Scripts 52 to 54 import `kb_optics.py`, the optics and the beam model of the mirror pair. They take about 5, 20 and 80 minutes on two cores.
 
 Each script writes into the current folder, so run it from the folder that should receive the tables:
 
