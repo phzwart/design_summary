@@ -36,3 +36,7 @@ Built jsr-paper/claims (2db7766, F11). Twelve papers stay open: their publishers
 Asked to quote Noack et al. (2021) from the open copy at eScholarship.
 ### 2026-12-23 12:49 agent
 The passage was read through a page reader; the file itself cannot be downloaded here. Recorded as a candidate, not as a checked quote (547f766, F11).
+### 2026-12-23 12:52 author
+Self-avoidance under variance steering is well known and not due to Noack et al. (2021); agreed to take the review as the result that is reinterpreted, with the kernel literature as support.
+### 2026-12-23 12:53 agent
+Done in 9033c43 (F11). Linked as mp:qualifies: the review gives the same reason for its gain, and the paper disputes none of its numbers.
