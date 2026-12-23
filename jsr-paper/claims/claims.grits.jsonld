@@ -1,0 +1,2351 @@
+{
+ "@context": {
+  "prov": "http://www.w3.org/ns/prov#",
+  "oa": "http://www.w3.org/ns/oa#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "xsd": "http://www.w3.org/2001/XMLSchema#",
+  "schema": "http://schema.org/",
+  "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  "pplan": "http://purl.org/net/p-plan#",
+  "grits": "https://phzwart.github.io/pygrits/ns#",
+  "plan": {
+   "@id": "grits:plan",
+   "@type": "@id"
+  },
+  "used": {
+   "@id": "prov:used",
+   "@type": "@id",
+   "@container": "@list"
+  },
+  "generated": {
+   "@id": "prov:generated",
+   "@type": "@id",
+   "@container": "@list"
+  },
+  "agent": {
+   "@id": "prov:wasAttributedTo"
+  },
+  "performed_by": {
+   "@id": "prov:wasAssociatedWith"
+  },
+  "source": {
+   "@id": "prov:hadPrimarySource"
+  },
+  "target": {
+   "@id": "oa:hasTarget"
+  },
+  "hasSource": {
+   "@id": "oa:hasSource",
+   "@type": "@id"
+  },
+  "selector": {
+   "@id": "oa:hasSelector"
+  },
+  "exact": {
+   "@id": "oa:exact"
+  },
+  "prefix": {
+   "@id": "oa:prefix"
+  },
+  "suffix": {
+   "@id": "oa:suffix"
+  },
+  "start": {
+   "@id": "oa:start",
+   "@type": "xsd:nonNegativeInteger"
+  },
+  "end": {
+   "@id": "oa:end",
+   "@type": "xsd:nonNegativeInteger"
+  },
+  "conformsTo": {
+   "@id": "dcterms:conformsTo",
+   "@type": "@id"
+  },
+  "value": {
+   "@id": "rdf:value"
+  },
+  "summary": {
+   "@id": "dcterms:description"
+  },
+  "name": {
+   "@id": "schema:name"
+  },
+  "how": {
+   "@id": "grits:how"
+  },
+  "kind": {
+   "@id": "grits:kind"
+  },
+  "rationale": {
+   "@id": "grits:rationale"
+  },
+  "result": {
+   "@id": "grits:result"
+  },
+  "payload": {
+   "@id": "grits:payloadSchema",
+   "@type": "@id"
+  },
+  "payload_ref": {
+   "@id": "grits:payloadRef"
+  },
+  "content_hash": {
+   "@id": "grits:contentHash"
+  },
+  "prompt_digest": {
+   "@id": "grits:promptDigest"
+  },
+  "schema_digest": {
+   "@id": "grits:schemaDigest"
+  },
+  "uri": {
+   "@id": "@id"
+  },
+  "sha256": {
+   "@id": "grits:sha256"
+  },
+  "media_type": {
+   "@id": "dcterms:format"
+  },
+  "plan_step": {
+   "@id": "pplan:correspondsToStep",
+   "@type": "@id"
+  },
+  "plan_variable": {
+   "@id": "pplan:correspondsToVariable",
+   "@type": "@id"
+  },
+  "started_at": {
+   "@id": "prov:startedAtTime",
+   "@type": "xsd:dateTime"
+  },
+  "ended_at": {
+   "@id": "prov:endedAtTime",
+   "@type": "xsd:dateTime"
+  }
+ },
+ "@graph": [
+  {
+   "@id": "plan:claims",
+   "@type": "prov:Plan",
+   "name": "Claims of the paper, quoted from its source",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "prompt_digest": "e3402506748fd20dbb674ca8eb7fb6b14e29aa75121b267521c8becee8585ff1",
+   "schema_digest": "e1c54ac8a388c820f0e34131f5ab3613eb9d181751cc74c7919f02cece991769"
+  },
+  {
+   "@id": "evi:main.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The geometry of the measured sites and of the features sought sets what a campaign finds, what it spends and what it can rule out. Each of these numbers is available before the first measurement, so that a campaign can be planned and budgeted from them.",
+     "prefix": "]{figures/design_overview.png}\n\\caption{",
+     "suffix": " (a) Reaching a feature. One Poisson-dis"
+    }
+   }
+  },
+  {
+   "@id": "evi:main.q2",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Geometry thus plays a large part in mapping and search campaigns, and its effect can be computed before a campaign starts and read from its outcome.",
+     "prefix": " the sample (Section~\\ref{sec:limits}). ",
+     "suffix": "\n\n\\appendix\n\\setcounter{table}{0}\n\\secti"
+    }
+   }
+  },
+  {
+   "@id": "act:main",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:main.q1",
+    "evi:main.q2"
+   ],
+   "generated": [
+    "claim:main"
+   ]
+  },
+  {
+   "@id": "claim:main",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "The geometry of the measurement sites and of the features sought sets what a mapping or search campaign can find, what it costs and what it can rule out, and this can be computed before the first measurement.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "data:results-design_overview_miss_probabilities.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/design_overview_miss_probabilities.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/design_overview_miss_probabilities.csv",
+    "sha256": "c469a0fc0ace5b04d913f7d512f9eef592b7736aec8a7d3dcb89f8f015288a43"
+   }
+  },
+  {
+   "@id": "script:simulations-10_overview_figure.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/10_overview_figure.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/10_overview_figure.py",
+    "sha256": "07e2b36a6100d799a11f9303a3c428cc1efc80a22a5778dd69c4fa539401180e"
+   }
+  },
+  {
+   "@id": "evi:hit.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The probability that a set of measurement sites reaches a feature can be stated before the measurement, from the site density, the minimum site distance and two numbers for the feature, its area and its pair correlation average.",
+     "prefix": ".\n\\end{itemize}\n\n\\section{Conclusions}\n\n",
+     "suffix": " A finite probe enters as a dilation of "
+    }
+   }
+  },
+  {
+   "@id": "evi:hit.c1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The pair correlation was taken from the simulated designs, and a closed form for $G$ is available only in limiting cases.",
+     "prefix": "cs at a given dwell is left open.\n\\item ",
+     "suffix": " The numbers scaled by $\\rP$ belong to d"
+    }
+   }
+  },
+  {
+   "@id": "act:hit",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:hit.q1"
+   ],
+   "generated": [
+    "claim:hit"
+   ]
+  },
+  {
+   "@id": "claim:hit",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "The chance that a set of sites reaches a feature follows from the site density, the minimum site distance and two numbers for the feature, its volume and its pair correlation average.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "data:results-logs-01_balls_d1_to_3.txt",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/logs/01_balls_d1_to_3.txt",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/logs/01_balls_d1_to_3.txt",
+    "sha256": "c47459ef581ba0ed823d6ac3e9be11af50c12b016c5f801250518a3c1b63def3"
+   }
+  },
+  {
+   "@id": "script:simulations-01_balls_d1_to_3.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/01_balls_d1_to_3.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/01_balls_d1_to_3.py",
+    "sha256": "d744e45c6b2e38845831003ccea146d82f4eba1bdd32c1e5c6c6f60e6b847019"
+   }
+  },
+  {
+   "@id": "data:results-pfind_approximations_hardcore.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/pfind_approximations_hardcore.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/pfind_approximations_hardcore.csv",
+    "sha256": "04c7bee0f97e3f53c5016142ca7b67cb55c8b091bf158721b18ae8e2201e796e"
+   }
+  },
+  {
+   "@id": "data:results-highdim_pfind_approximations.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/highdim_pfind_approximations.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/highdim_pfind_approximations.csv",
+    "sha256": "197c7924452418814579551bea56725eb4e46879858ed44bff792e4d9eed9d53"
+   }
+  },
+  {
+   "@id": "data:results-disc_union_shapes.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/disc_union_shapes.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/disc_union_shapes.csv",
+    "sha256": "5562429e6cbce8a52dbb8626ea4005a041840767cfecef1964504f0593b7d9d7"
+   }
+  },
+  {
+   "@id": "script:simulations-05_disc_union_shapes.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/05_disc_union_shapes.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/05_disc_union_shapes.py",
+    "sha256": "b43d8b92aeb8f5b10d621f7a585a36e4b6f3f60134af67579ec79770faf4655e"
+   }
+  },
+  {
+   "@id": "evi:probe.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "A finite probe enters as a dilation of the feature and a graded response as a weight.",
+     "prefix": " area and its pair correlation average. ",
+     "suffix": " For nested features a staged search at "
+    }
+   }
+  },
+  {
+   "@id": "evi:probe.c1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The probe response was set by two stated points and tested for disc probes on disc inclusions in two dimensions.",
+     "prefix": "capes (Section~\\ref{sec:mirror}).\n\\item ",
+     "suffix": " Deriving the response from the beam pro"
+    }
+   }
+  },
+  {
+   "@id": "act:probe",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:probe.q1"
+   ],
+   "generated": [
+    "claim:probe"
+   ]
+  },
+  {
+   "@id": "claim:probe",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "A probe of finite width acts as an enlarged feature, and a graded response as a weight on it.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "data:results-probe_width_checks.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/probe_width_checks.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/probe_width_checks.csv",
+    "sha256": "af07665ce93f77af81ab217c6d06bba0ca02894672692da80e0e029abe509e32"
+   }
+  },
+  {
+   "@id": "script:simulations-08_probe_width.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/08_probe_width.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/08_probe_width.py",
+    "sha256": "f3492619d4bc70c4f8efd954d028c53ca3eed7d5e8e58b0c3711828b095273d6"
+   }
+  },
+  {
+   "@id": "data:results-overlap_response_effective_radius.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/overlap_response_effective_radius.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/overlap_response_effective_radius.csv",
+    "sha256": "3500c730b7ed6739b63c6b2c31e3e184c5349a07563e5a2cb37a4051b7d9246d"
+   }
+  },
+  {
+   "@id": "script:simulations-09_overlap_response.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/09_overlap_response.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/09_overlap_response.py",
+    "sha256": "f6ed0110408f17423f4299ab159cb4e7cde711aa686b649011212b41cca1cf85"
+   }
+  },
+  {
+   "@id": "evi:staged.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "For nested features a staged search at the contact neighbours of hits on a hierarchical design kept the detection probability of the full finest level at one thirty-fourth of its sites in the synthetic case",
+     "prefix": "ture and a graded response as a weight. ",
+     "suffix": ", and its cost follows from the area rat"
+    }
+   }
+  },
+  {
+   "@id": "evi:staged.q2",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Refining each shape one level finer than its index found the innermost shape in 98.3\\,\\% of campaigns with 191 sites, against 99.0\\,\\% with all 6446 sites of the finest level.",
+     "prefix": "r four choices of the threshold $t(l)$. ",
+     "suffix": " A single design of 191 sites would find"
+    }
+   }
+  },
+  {
+   "@id": "evi:staged.c1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The staged search was run for one family of hierarchies, one domain size and one inclusion per domain, with every selected site measured.",
+     "prefix": "ed by random sequential addition.\n\\item ",
+     "suffix": "\n\\item The bound for free placement was "
+    }
+   }
+  },
+  {
+   "@id": "act:staged",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:staged.q1",
+    "evi:staged.q2"
+   ],
+   "generated": [
+    "claim:staged"
+   ]
+  },
+  {
+   "@id": "claim:staged",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "For nested features, a staged search around hits keeps the detection probability of the finest level at a small share of its sites, one thirty-fourth in the synthetic case.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "data:results-staged_nested_search.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/staged_nested_search.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/staged_nested_search.csv",
+    "sha256": "72a9167a9f6a8095fc6fd151fea474e5432212b2874183f9156b3ce301c8fdcc"
+   }
+  },
+  {
+   "@id": "script:simulations-12_staged_nested_search.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/12_staged_nested_search.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/12_staged_nested_search.py",
+    "sha256": "95dab46154a7aabfb5d2136337104a0117bbe6b4d0db2f8d68642d0d2ff8e260"
+   }
+  },
+  {
+   "@id": "data:results-logs-12_staged_nested_search.txt",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/logs/12_staged_nested_search.txt",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/logs/12_staged_nested_search.txt",
+    "sha256": "90df3a70803c1a8bfa12a8d199e8dd57f397df72455989f5930bb64489680bc9"
+   }
+  },
+  {
+   "@id": "evi:cost.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "its cost follows from the area ratios of the nesting and from a band of rim sites around each shape",
+     "prefix": "of its sites in the synthetic case, and ",
+     "suffix": ". On measured maps, these laws predicted"
+    }
+   }
+  },
+  {
+   "@id": "evi:cost.q2",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "the measured number of sites lay within 0.05 of the law in relative terms, with one rim constant, 0.80, fitted to all eight combinations together",
+     "prefix": "t disc was found in every campaign, and ",
+     "suffix": ". The site law is therefore an empirical"
+    }
+   }
+  },
+  {
+   "@id": "evi:cost.c1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "On measured maps, these laws predicted the cost only in terms of area, as the band form overpredicted the rim by 1.30 and 1.18",
+     "prefix": " a band of rim sites around each shape. ",
+     "suffix": "; a level that covers much of the field "
+    }
+   }
+  },
+  {
+   "@id": "act:cost",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:cost.q1",
+    "evi:cost.q2"
+   ],
+   "generated": [
+    "claim:cost"
+   ]
+  },
+  {
+   "@id": "claim:cost",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "The cost of a staged search follows from the area ratios of the nested levels and a band of rim sites along each boundary.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "data:results-staged_search_ratio_law.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/staged_search_ratio_law.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/staged_search_ratio_law.csv",
+    "sha256": "2b441b577c426e22fc1f5e9e9ca9d7c0dfde3a5f788dc45fbffa0003b76e933d"
+   }
+  },
+  {
+   "@id": "script:simulations-21_staged_search_ratio_law.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/21_staged_search_ratio_law.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/21_staged_search_ratio_law.py",
+    "sha256": "8e8c1cc6e7362a6f48f1f6f24c623cd1731fb7500af82df45a74640c56bec0cb"
+   }
+  },
+  {
+   "@id": "data:results-rim_sine_levels.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/rim_sine_levels.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/rim_sine_levels.csv",
+    "sha256": "a2fde7ea8de6322ef552dbe86474b56efc4406d4c04e2f0941f3070ce9a47e0a"
+   }
+  },
+  {
+   "@id": "data:results-rim_sine_summary.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/rim_sine_summary.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/rim_sine_summary.csv",
+    "sha256": "6237b89a7efdccce0c0c2c23a50f5c1846bda7f95abd0f233bfe246b7b6049c7"
+   }
+  },
+  {
+   "@id": "script:simulations-25_rim_sine_benchmark.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/25_rim_sine_benchmark.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/25_rim_sine_benchmark.py",
+    "sha256": "611716d6ee54a9006f10d8fd98d763e90d21e65915e8519b755845c2dfe892d7"
+   }
+  },
+  {
+   "@id": "data:results-rim_band_area_sine.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/rim_band_area_sine.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/rim_band_area_sine.csv",
+    "sha256": "f18ba8b2115ad2742ce19be670dd1f1aece69adbc330bc2686196a1f3ccd34f8"
+   }
+  },
+  {
+   "@id": "data:results-rim_band_area_maps.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/rim_band_area_maps.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/rim_band_area_maps.csv",
+    "sha256": "824a96194b3e53244750d0732e543b39e6d01a9992fd912188a7e53a2e4ee48f"
+   }
+  },
+  {
+   "@id": "script:simulations-40_rim_band_area.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/40_rim_band_area.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/40_rim_band_area.py",
+    "sha256": "ccf39a6b47ff33ae95cf5ea170360a2c82551249ee57c86698e8bbd86762bdf0"
+   }
+  },
+  {
+   "@id": "evi:absence.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "A scan without a hit bounds the number of features that remain, at three divided by the hit probability for 95\\,\\% confidence.",
+     "prefix": "high flux of a mirror pair are reached. ",
+     "suffix": " These numbers are the reference against"
+    }
+   }
+  },
+  {
+   "@id": "evi:absence.c1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "For features that may cluster, which a Poisson-disk design misses together more often, the limit is read from the chance of no hit measured on the design",
+     "prefix": "\\% confidence\\chk{null_scan_exclusion}. ",
+     "suffix": ", which raised it from 13 to 15 or 16 di"
+    }
+   }
+  },
+  {
+   "@id": "act:absence",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:absence.q1"
+   ],
+   "generated": [
+    "claim:absence"
+   ]
+  },
+  {
+   "@id": "claim:absence",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "A scan without a hit bounds the number of features that can remain, at three divided by the hit probability for 95 % confidence.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "data:results-null_scan_by_number_present.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/null_scan_by_number_present.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/null_scan_by_number_present.csv",
+    "sha256": "35686c8dc0b7f91a10e9e5ed5f6fb9aaf0d064802a0e77e57b722bd532645d62"
+   }
+  },
+  {
+   "@id": "script:simulations-22_null_scan_by_number_present.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/22_null_scan_by_number_present.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/22_null_scan_by_number_present.py",
+    "sha256": "c8ef6cfa32243df2f4fd102d88b7ab5bc8ec6c4a7213b52a37fda6a347110992"
+   }
+  },
+  {
+   "@id": "data:results-null_scan_independent_designs.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/null_scan_independent_designs.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/null_scan_independent_designs.csv",
+    "sha256": "a3421f7609dba91e521e52c9c8d606cda5593652281918da130994cd6ff615bb"
+   }
+  },
+  {
+   "@id": "script:simulations-39_null_scan_independent_designs.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/39_null_scan_independent_designs.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/39_null_scan_independent_designs.py",
+    "sha256": "b2257f11a0e8101af236bae1e64755ab920102517260b14c19df182c80e20a38"
+   }
+  },
+  {
+   "@id": "data:results-hit_curves_by_dimension.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/hit_curves_by_dimension.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/hit_curves_by_dimension.csv",
+    "sha256": "8d55424d912da5f088f24031b60fac419cbab1132e4fe390265c80d36eb4ec57"
+   }
+  },
+  {
+   "@id": "data:results-null_scan_exclusion.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/null_scan_exclusion.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/null_scan_exclusion.csv",
+    "sha256": "4626cfc0596d5bb9df5ba7e240626b044abd3951071430919c609c54ce578386"
+   }
+  },
+  {
+   "@id": "script:simulations-19_null_scan_exclusion.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/19_null_scan_exclusion.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/19_null_scan_exclusion.py",
+    "sha256": "67359066fb88554a3ca1c2842ca71c664e0b5d85a050fddac92b3ab319449d74"
+   }
+  },
+  {
+   "@id": "data:results-absence_neff_limits.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/absence_neff_limits.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/absence_neff_limits.csv",
+    "sha256": "8b52d7ca0f0503da6c937dd3612a1ba2a14d563a099a801e53fc6073d97f50db"
+   }
+  },
+  {
+   "@id": "data:results-absence_neff.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/absence_neff.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/absence_neff.csv",
+    "sha256": "77aa82719d5c91980e9538c10a8263508cd58248e094459d5f0abf5427953d35"
+   }
+  },
+  {
+   "@id": "script:simulations-48_absence_neff.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/48_absence_neff.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/48_absence_neff.py",
+    "sha256": "cf43012a0eba081ba09d2d01ff23a00d61f1f7eea02613be4c29af7c8a7c4d4d"
+   }
+  },
+  {
+   "@id": "evi:plan.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "They combine into a procedure whose inputs are the sizes of the features sought, nested or single, the probability with which each is to be found, the probe radius, and the expected number of pieces and kind of boundary at each level; its output is a design and its budget.",
+     "prefix": "n needs the results above in one place. ",
+     "suffix": "\n\\begin{enumerate}\n\\item \\emph{Spacing.}"
+    }
+   }
+  },
+  {
+   "@id": "evi:plan.c1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The minimum distance of a design and the ladder of a staged search are set for a feature scale known in advance, from earlier measurements, a survey scan or knowledge of the sample.",
+     "prefix": "nd its members as the next level.\n\\item ",
+     "suffix": " Without that knowledge the hit curves a"
+    }
+   }
+  },
+  {
+   "@id": "act:plan",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:plan.q1"
+   ],
+   "generated": [
+    "claim:plan"
+   ]
+  },
+  {
+   "@id": "claim:plan",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Feature sizes and a target probability can be turned into a design, a number of sites and a budget.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "script:simulations-17_hit_curves_figure.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/17_hit_curves_figure.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/17_hit_curves_figure.py",
+    "sha256": "da27f7089dac8a4125e0e9c77af357e7c51f8a97e17487909148c4c4a99c684c"
+   }
+  },
+  {
+   "@id": "data:results-shape_series_hit_curves.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/shape_series_hit_curves.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/shape_series_hit_curves.csv",
+    "sha256": "04ca09cf7aad82eecd8b09a4dfcedff106bd53a9419a19790364415ef15d48e8"
+   }
+  },
+  {
+   "@id": "script:simulations-36_shape_series_hit_curves.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/36_shape_series_hit_curves.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/36_shape_series_hit_curves.py",
+    "sha256": "d02fa9255dbd6b9f93ac8b13729346747f567513718c7a583e5690ec1aff60dc"
+   }
+  },
+  {
+   "@id": "data:results-worked_case_two_level.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/worked_case_two_level.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/worked_case_two_level.csv",
+    "sha256": "7f483f642e33c3d64e039adf463d9d6ae4c7ea08f2fec453a64cde3501e15565"
+   }
+  },
+  {
+   "@id": "script:simulations-41_worked_case_lattices.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/41_worked_case_lattices.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/41_worked_case_lattices.py",
+    "sha256": "0c84c6586f26f4bde93c8e4042435771959457d4fe1d537f95d351b069d5d01a"
+   }
+  },
+  {
+   "@id": "evi:maps.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "it measured a quarter of the sites of its finest level and reached 0.99 of the sites that lie in level 3 and 0.78 of its five pieces, the pieces missed being a few pixels across",
+     "prefix": "dder serves as a check of the geometry: ",
+     "suffix": " (Table~\\ref{tab:maps}; supporting infor"
+    }
+   }
+  },
+  {
+   "@id": "evi:maps.c1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The replays therefore test the geometry of the search with detection at a site taken as certain, and the area ratios of the levels follow from the chosen quantiles.",
+     "prefix": "ch a campaign does not have in advance. ",
+     "suffix": " A campaign has to fix such thresholds b"
+    }
+   }
+  },
+  {
+   "@id": "act:maps",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:maps.q1"
+   ],
+   "generated": [
+    "claim:maps"
+   ]
+  },
+  {
+   "@id": "claim:maps",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Replayed on three measured infrared maps, the staged search measured a quarter of the sites or fewer and reached nearly all sites of the innermost level on the two maps where this was scored.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "data:results-ir_map_levels.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/ir_map_levels.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_map_levels.csv",
+    "sha256": "44efe8d3923305753a9a909b32a1428a4246189c5f3f14ce8089322299e4fb4f"
+   }
+  },
+  {
+   "@id": "data:results-ir_map_staged_replay_summary.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/ir_map_staged_replay_summary.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_map_staged_replay_summary.csv",
+    "sha256": "d26afcdc7ad8739afbb449129f84a4450804186a9474799ef15e2f1b79ee3222"
+   }
+  },
+  {
+   "@id": "script:simulations-24_ir_map_staged_replay.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/24_ir_map_staged_replay.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/24_ir_map_staged_replay.py",
+    "sha256": "95c5157480ea7ebb4739187578164a66d850ba0acc4c4208dd0bdb5a51612362"
+   }
+  },
+  {
+   "@id": "data:results-ir_replay_variants.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/ir_replay_variants.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_replay_variants.csv",
+    "sha256": "ef4ec0d82cd4c0e44e8a00b98df9a34e5ab519698900d722daaffa8a1ad5adf0"
+   }
+  },
+  {
+   "@id": "script:simulations-45_ir_replay_variants.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/45_ir_replay_variants.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/45_ir_replay_variants.py",
+    "sha256": "2d91cb4e52531537f1f1114a07b801d47af311764ef8baa0b7466915fb3e698e"
+   }
+  },
+  {
+   "@id": "data:results-ir_colony_levels.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/ir_colony_levels.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_colony_levels.csv",
+    "sha256": "feb7f12208856f307e751269455540908a62b0d15311765801cb50ea81eb8a65"
+   }
+  },
+  {
+   "@id": "data:results-ir_colony_staged_replay_summary.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/ir_colony_staged_replay_summary.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_colony_staged_replay_summary.csv",
+    "sha256": "b03d434ba5267a3b95de676c173450b3e26555526f6b541e049af97ae9fff2bd"
+   }
+  },
+  {
+   "@id": "script:simulations-30_ir_colony_staged_replay.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/30_ir_colony_staged_replay.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/30_ir_colony_staged_replay.py",
+    "sha256": "f3317dff8f253401850363d70bdbb95ea0a02b041b40098d8fa29dfc85e97b04"
+   }
+  },
+  {
+   "@id": "data:results-ir_pistachio_hiposa_components_summary.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/ir_pistachio_hiposa_components_summary.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_pistachio_hiposa_components_summary.csv",
+    "sha256": "32d9288392e522cbc188a598c67b0ee03d3925c7978cd2eafc8c511366e27385"
+   }
+  },
+  {
+   "@id": "data:results-detection_size_shape.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/detection_size_shape.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/detection_size_shape.csv",
+    "sha256": "d8f2689ca956c24164902f945f28489a9224b37ed7b28a45f18fbbd7f4de4d1e"
+   }
+  },
+  {
+   "@id": "data:results-ir_pistachio_lignin_levels.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/ir_pistachio_lignin_levels.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_pistachio_lignin_levels.csv",
+    "sha256": "0b701c5798b83ab9efc78513b9f24af76f5c2fca60f84ee7c59445795f3253c6"
+   }
+  },
+  {
+   "@id": "script:simulations-35_ir_pistachio_hiposa_components.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/35_ir_pistachio_hiposa_components.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/35_ir_pistachio_hiposa_components.py",
+    "sha256": "aed7cf0a454c45edaf08794111d47eb9ca50dbb4f1336c337c257d48677ca8a2"
+   }
+  },
+  {
+   "@id": "evi:mirror.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The matched binomial, given the volume and $G$ of each region, returned the simulated hit rate within 0.008 as a mean over the 135 pairs at every level and number of sites",
+     "prefix": " shifted at random over each landscape. ",
+     "suffix": " (Fig.~\\ref{fig:mirror}c). At 8050 sites"
+    }
+   }
+  },
+  {
+   "@id": "evi:mirror.c1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Three families of 45 simulated pairs give the spread of their sizes: polishing error, mount and heat load from a beam model, and the sum of both with metrology error",
+     "prefix": "r can deliver (Fig.~\\ref{fig:mirror}a). ",
+     "suffix": " (supporting information, Section S14).\n"
+    }
+   }
+  },
+  {
+   "@id": "act:mirror",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:mirror.q1"
+   ],
+   "generated": [
+    "claim:mirror"
+   ]
+  },
+  {
+   "@id": "claim:mirror",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "In a simulated mirror alignment with six actuators, the predicted hit rates agree with the simulated ones within 0.008 as a mean over 135 mirror pairs.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "data:results-mirror_family.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/mirror_family.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/e80582c174abf13738ea7307fa81055d32d59fea/results/mirror_family.csv",
+    "sha256": "653b7e1055b7454a6dc35b0d1518026570a05ca5e977e2f0de7d4d6728b8e00b"
+   }
+  },
+  {
+   "@id": "data:results-mirror_hit_summary.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/mirror_hit_summary.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/e80582c174abf13738ea7307fa81055d32d59fea/results/mirror_hit_summary.csv",
+    "sha256": "28963ffb03b39fdd226f5fc607fcd57c3371345f66ac112dfefdba3866a17071"
+   }
+  },
+  {
+   "@id": "data:results-mirror_two_pieces.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/mirror_two_pieces.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/e80582c174abf13738ea7307fa81055d32d59fea/results/mirror_two_pieces.csv",
+    "sha256": "3fc7898f2d600ba96821d74d7464840d1dbaa5b50cc888b033668a84b79eb7a4"
+   }
+  },
+  {
+   "@id": "data:results-mirror_budgets.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/mirror_budgets.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/e80582c174abf13738ea7307fa81055d32d59fea/results/mirror_budgets.csv",
+    "sha256": "62e9f7c4e46dcd6d33801634ba42301f3920e846baef9c61ecf05c0bacf475bc"
+   }
+  },
+  {
+   "@id": "script:simulations-53_mirror_hit_rates.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/53_mirror_hit_rates.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/e80582c174abf13738ea7307fa81055d32d59fea/simulations/53_mirror_hit_rates.py",
+    "sha256": "e52c65730935a50db5b9d43191612a8104f7b015ce36d53fb58d682514468fd7"
+   }
+  },
+  {
+   "@id": "evi:prior.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Until the first hit every measurement returns nothing, so that a strategy which reacts to its measurements follows one fixed sequence of sites up to that point, and the covered share of the domain cannot exceed $\\min(1, N|S|/V)$.",
+     "prefix": "detection \\cite{koopman1956,stone1975}. ",
+     "suffix": " The bound is the union bound on the cov"
+    }
+   }
+  },
+  {
+   "@id": "evi:prior.q2",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Every saving below the coverage limit is thus paid for by a prior, as a consequence of the bound for free placement.",
+     "prefix": "n-process acquisition \\cite{noack2021}. ",
+     "suffix": "\n\nA campaign steered by posterior varian"
+    }
+   }
+  },
+  {
+   "@id": "evi:prior.c1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The bound for free placement was tested on fixed sequences of sites; a sampler steered by measured values was not simulated",
+     "prefix": "ith every selected site measured.\n\\item ",
+     "suffix": ", and Section~\\ref{sec:limits} rests on "
+    }
+   }
+  },
+  {
+   "@id": "act:prior",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:prior.q1",
+    "evi:prior.q2"
+   ],
+   "generated": [
+    "claim:prior"
+   ]
+  },
+  {
+   "@id": "claim:prior",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Until its first hit no strategy reaches a feature more often than the share of the domain its sites cover, so a saving below that limit rests on a prior about the sample.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "data:results-free_sampler_bound_exact.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/free_sampler_bound_exact.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/free_sampler_bound_exact.csv",
+    "sha256": "dc4dcc025fa4eaf50c1823ac231ad84a687d92d6c4c0029195a4d21f6596893c"
+   }
+  },
+  {
+   "@id": "script:simulations-42_free_sampler_bound_exact.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/42_free_sampler_bound_exact.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/42_free_sampler_bound_exact.py",
+    "sha256": "2ffb88237959ee165dad9a4274ca1259db61e6004c8124a99f2f80686ea76be5"
+   }
+  },
+  {
+   "@id": "data:results-free_sampler_bound.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/free_sampler_bound.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/free_sampler_bound.csv",
+    "sha256": "b67ff5fd32fa3240192a3ef304cc9879c50c1816d3fa3285ea89e3bb14302efc"
+   }
+  },
+  {
+   "@id": "script:simulations-20_free_sampler_bound_and_levels.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/20_free_sampler_bound_and_levels.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/20_free_sampler_bound_and_levels.py",
+    "sha256": "146bf4694a53c444e0828acb884e5b9aaf2f529dc67117216a85a18623a72d04"
+   }
+  },
+  {
+   "@id": "evi:variance.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "A campaign steered by posterior variance under a fixed kernel is a design fixed in advance",
+     "prefix": "uence of the bound for free placement.\n\n",
+     "suffix": " \\cite{rasmussen2006} (Section~\\ref{sec:"
+    }
+   }
+  },
+  {
+   "@id": "evi:variance.q2",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Acquisition by variance alone thus places sites close to a hard-core pattern",
+     "prefix": "05 for uniform random sites\\chk{gp_2d}. ",
+     "suffix": ", as the link between kernel-optimal and"
+    }
+   }
+  },
+  {
+   "@id": "evi:variance.c1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "These results hold for a fixed kernel, with the length scale taken as known.",
+     "prefix": "ar it understates the chance of a miss. ",
+     "suffix": "\n\n\\subsection{Context and scope}\n\nThe st"
+    }
+   }
+  },
+  {
+   "@id": "act:variance",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:variance.q1",
+    "evi:variance.q2"
+   ],
+   "generated": [
+    "claim:variance"
+   ]
+  },
+  {
+   "@id": "claim:variance",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Steering by the posterior variance of a Gaussian process with a fixed kernel amounts to a design fixed in advance, with sites spread nearly as in a hard-core pattern.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "data:results-gp_maxvar_transition_summary.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/gp_maxvar_transition_summary.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/gp_maxvar_transition_summary.csv",
+    "sha256": "66743d6ac39444e5e7130ad232d1bbbd890ced836c74875ee3f96f2d47621e5d"
+   }
+  },
+  {
+   "@id": "script:simulations-18_gp_max_variance_sites.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/18_gp_max_variance_sites.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/18_gp_max_variance_sites.py",
+    "sha256": "5957541eb00f8692d19b0345ce4550697c5eb1f3c70280a9a5eeaa75faca387e"
+   }
+  },
+  {
+   "@id": "data:results-gp_2d_matern_pattern.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/gp_2d_matern_pattern.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/gp_2d_matern_pattern.csv",
+    "sha256": "dbd74cb9989d58626c03a17436b5f7eb3121478c7894e479bf56ce0c3e7aaeba"
+   }
+  },
+  {
+   "@id": "script:simulations-43_gp_noise_and_2d.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/43_gp_noise_and_2d.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/43_gp_noise_and_2d.py",
+    "sha256": "4843aeeb360b744313f34fef20ee5f2aa27d0391453d24ef1d22d668f1ecdb6d"
+   }
+  },
+  {
+   "@id": "data:results-gp_noise_first_repeat.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/gp_noise_first_repeat.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/gp_noise_first_repeat.csv",
+    "sha256": "551186e09df65ba5ac50fe67ecddcf4f373abd7a2392dfc4f876f94590430c0f"
+   }
+  },
+  {
+   "@id": "evi:detection.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "A staged search therefore pays only where the triggering levels detect almost surely, and the dwell at those levels has to be set for that.",
+     "prefix": "ion, Section S9)\\chk{capped_detection}. ",
+     "suffix": "\n\n\\paragraph{Cost of the staged search a"
+    }
+   }
+  },
+  {
+   "@id": "act:detection",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:detection.q1"
+   ],
+   "generated": [
+    "claim:detection"
+   ]
+  },
+  {
+   "@id": "claim:detection",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "A staged search pays only where the levels that trigger refinement detect almost surely.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "data:results-capped_detection_formula_check.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/capped_detection_formula_check.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/capped_detection_formula_check.csv",
+    "sha256": "490de8b4ac2f1b0e1dc7982abbb76218059cc44f6417b0d38f7f336e1622aad7"
+   }
+  },
+  {
+   "@id": "data:results-staged_search_capped_detection.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/staged_search_capped_detection.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/staged_search_capped_detection.csv",
+    "sha256": "62badfab3583294aef237e8d5ef25812d1d2ca2ffa9af56c1fee7b3ee307f330"
+   }
+  },
+  {
+   "@id": "data:results-logs-31_staged_search_capped_detection.txt",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/logs/31_staged_search_capped_detection.txt",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/logs/31_staged_search_capped_detection.txt",
+    "sha256": "029f95a50f262106f529cf3581706553893b6c0ad8cf8ac0505021c11532d33a"
+   }
+  },
+  {
+   "@id": "script:simulations-31_staged_search_capped_detection.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/31_staged_search_capped_detection.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/31_staged_search_capped_detection.py",
+    "sha256": "8ee20a519f26211d2379c7f0550366f5b2a938971f17e66ef1f35519a5af0cb2"
+   }
+  },
+  {
+   "@id": "evi:outer-level.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "a level that covers much of the field reduced the saving to about fourfold",
+     "prefix": "overpredicted the rim by 1.30 and 1.18; ",
+     "suffix": ". In six dimensions volume and pair corr"
+    }
+   }
+  },
+  {
+   "@id": "evi:outer-level.q2",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Level 1 covers 0.60 of the map and the area ratios are small, 1.7 to 3.3, so that the area terms alone allow a saving of 7.0; the rim, 0.44 of the sites measured, halves it again",
+     "prefix": "c hierarchy, follows from the site law. ",
+     "suffix": " (Section~\\ref{sec:rim})\\chk{ir_replay}."
+    }
+   }
+  },
+  {
+   "@id": "act:outer-level",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:outer-level.q1",
+    "evi:outer-level.q2"
+   ],
+   "generated": [
+    "claim:outer-level"
+   ]
+  },
+  {
+   "@id": "claim:outer-level",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "The saving of a staged search shrinks when the outer level covers much of the field.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "evi:dimension.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "A growing share of a region lies near its surface as $d$ rises, so the saving of a staged search is expected to shrink with dimension.",
+     "prefix": "dth and the site density of the design. ",
+     "suffix": " These extensions are conjectures drawn "
+    }
+   }
+  },
+  {
+   "@id": "evi:dimension.c1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "These extensions are conjectures drawn from the derivations; beyond the hit probabilities they were not simulated.",
+     "prefix": "h is expected to shrink with dimension. ",
+     "suffix": " A mixture space is also a simplex with "
+    }
+   }
+  },
+  {
+   "@id": "act:dimension",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:dimension.q1"
+   ],
+   "generated": [
+    "claim:dimension"
+   ]
+  },
+  {
+   "@id": "claim:dimension",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "The saving of a staged search is expected to shrink as the dimension of the domain rises.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "evi:lattice.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "for a single level a randomly offset lattice is the more economical design",
+     "prefix": "ted radius\\chk{worked_lattice}, so that ",
+     "suffix": " (supporting information, Section S13). "
+    }
+   }
+  },
+  {
+   "@id": "evi:lattice.c1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The Poisson-disk design earns its place where levels nest at a ratio of the campaign's choosing, where a periodic structure of the sample could alias with a lattice, and where the randomisation behind the limit after a scan without a hit is to come from the design.",
+     "prefix": " (supporting information, Section S13). ",
+     "suffix": "\n\nThe nested case carries the larger gai"
+    }
+   }
+  },
+  {
+   "@id": "act:lattice",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:lattice.q1"
+   ],
+   "generated": [
+    "claim:lattice"
+   ]
+  },
+  {
+   "@id": "claim:lattice",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "For a single level, a randomly offset lattice needs fewer sites than a Poisson-disk design.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "data:results-worked_case_lattices.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/worked_case_lattices.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/worked_case_lattices.csv",
+    "sha256": "16ee0e6c74ffc1f804a00ab1fd327cfd71803cbd633bb936e465606b77f33dd9"
+   }
+  },
+  {
+   "@id": "evi:streak.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "a disc is found with probability 0.9 once its area reaches 1.6\\,$\\rP^2$, a thin tube bent at random only at 3.1\\,$\\rP^2$",
+     "prefix": " with it the area that a feature needs: ",
+     "suffix": " (Fig.~\\ref{fig:sizeshape}b). Setting th"
+    }
+   }
+  },
+  {
+   "@id": "act:streak",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:streak.q1"
+   ],
+   "generated": [
+    "claim:streak"
+   ]
+  },
+  {
+   "@id": "claim:streak",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "A thin bent streak needs about twice the area of a disc to be found with probability 0.9.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "data:results-ir_pistachio_hiposa_components_bins.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/ir_pistachio_hiposa_components_bins.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_pistachio_hiposa_components_bins.csv",
+    "sha256": "456ced28c5fcfd3cbe318c83159eb6eb9944454a4d8d1750fcf022d337dfd76e"
+   }
+  },
+  {
+   "@id": "script:simulations-38_detection_size_shape_figure.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/38_detection_size_shape_figure.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/38_detection_size_shape_figure.py",
+    "sha256": "9f53c1b2eae30bfe3d723bfed36fdedc652f01d8aec12b21c7544fd3a636abba"
+   }
+  },
+  {
+   "@id": "evi:ratio-four.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "the cost per unit of logarithmic ratio is lowest near an area ratio of 4 per stage, a halving of the minimum distance",
+     "prefix": "ual stage ratios minimise the cost, and ",
+     "suffix": " (Appendix~\\ref{app:formulas}; supportin"
+    }
+   }
+  },
+  {
+   "@id": "act:ratio-four",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:ratio-four.q1"
+   ],
+   "generated": [
+    "claim:ratio-four"
+   ]
+  },
+  {
+   "@id": "claim:ratio-four",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "The cheapest step between levels is an area ratio near 4, a halving of the minimum distance.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "data:results-referee_checks.csv",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "results/referee_checks.csv",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/referee_checks.csv",
+    "sha256": "36d0c1d992aedfd903834a4278b533d468091928ce5f9f7c5f93f2b51c32d201"
+   }
+  },
+  {
+   "@id": "script:simulations-44_referee_checks.py",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "summary": "simulations/44_referee_checks.py",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/44_referee_checks.py",
+    "sha256": "aa9ae7bc498a20bedc1c0c7fe94818174585a3ac23e3542195365cf1dfac1a03"
+   }
+  },
+  {
+   "@id": "evi:ragged.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "A boundary that turns or is ragged within a few minimum distances bounds less band than its length implies, and both forms then overstate the rim",
+     "prefix": "eighbours of that site\\chk{rim_closed}. ",
+     "suffix": " (Table~\\ref{tab:rimconst})\\chk{rim_band"
+    }
+   }
+  },
+  {
+   "@id": "act:ragged",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:ragged.q1"
+   ],
+   "generated": [
+    "claim:ragged"
+   ]
+  },
+  {
+   "@id": "claim:ragged",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "A ragged boundary costs fewer rim sites than its length suggests.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "evi:crowding.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Smaller pieces were found more often than an isolated piece of the same area, since the search refines around every piece it finds",
+     "prefix": "issed were specks of one or two pixels. ",
+     "suffix": " (Fig.~\\ref{fig:maps}c--e; supporting in"
+    }
+   }
+  },
+  {
+   "@id": "act:crowding",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:crowding.q1"
+   ],
+   "generated": [
+    "claim:crowding"
+   ]
+  },
+  {
+   "@id": "claim:crowding",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Small pieces with neighbours are found more often than isolated pieces of the same area.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "evi:volume.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "For regions this elongated $G$ lies near one, so that the volume sets the hit rate and the arrangement of the sites adds little",
+     "prefix": " net and 0.86 for uniform random sites. ",
+     "suffix": "\\chk{mirror_case}.\n\nA plan for this sear"
+    }
+   }
+  },
+  {
+   "@id": "act:volume",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:volume.q1"
+   ],
+   "generated": [
+    "claim:volume"
+   ]
+  },
+  {
+   "@id": "claim:volume",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "For the elongated regions of the six-dimensional case the volume sets the hit rate, and the arrangement of the sites adds little.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "evi:pieces.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "On these, 8050 sites hit the region in 0.88 of the scans and both of its two largest pieces in 0.65",
+     "prefix": "nt and heat load, and in 65 of all 135. ",
+     "suffix": " (Fig.~\\ref{fig:mirror}d)\\chk{mirror_cas"
+    }
+   }
+  },
+  {
+   "@id": "act:pieces",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:pieces.q1"
+   ],
+   "generated": [
+    "claim:pieces"
+   ]
+  },
+  {
+   "@id": "claim:pieces",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "A hit on a region does not show that all its pieces were found.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "evi:merge-tree.q1",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The way such pieces nest and join as the level is lowered is known as the merge tree of the response",
+     "prefix": "he volume of the smallest piece sought. ",
+     "suffix": " \\cite{carr2003}; it fixes which pieces "
+    }
+   }
+  },
+  {
+   "@id": "evi:merge-tree.q2",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "sha256": "d6b3f2354ea815874de076cd8882480a23a63c75b5a4d8382b5e0971b7949a6b"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "it fixes which pieces a staged search can reach from a hit at an outer level, and above the second-highest peak a single piece remains, with a single maximum",
+     "prefix": "e tree of the response \\cite{carr2003}; ",
+     "suffix": ".\n\n\\subsection{Sites chosen by posterior"
+    }
+   }
+  },
+  {
+   "@id": "act:merge-tree",
+   "@type": "prov:Activity",
+   "plan": "plan:claims",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:merge-tree.q1",
+    "evi:merge-tree.q2"
+   ],
+   "generated": [
+    "claim:merge-tree"
+   ]
+  },
+  {
+   "@id": "claim:merge-tree",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "The merge tree of the response fixes how pieces nest over the levels, and with it which pieces a staged search can reach from a hit further out.",
+   "rationale": "Restates the quoted passages in one plain sentence."
+  },
+  {
+   "@id": "evi:src.santin2017",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "preprint, PDF",
+   "source": {
+    "uri": "https://arxiv.org/pdf/1612.02672v1",
+    "sha256": "74fee63e34f518cec4b3e03383b54dee5dd074d1c721cafa6beaddea593e4595"
+   },
+   "target": {
+    "hasSource": "https://arxiv.org/pdf/1612.02672v1",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "the points selected by the algorithm are asymptotically uniformly distributed"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.wenzel2021",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "preprint, PDF",
+   "source": {
+    "uri": "https://arxiv.org/pdf/1911.04352v1",
+    "sha256": "5ff36eeb1f868d30b7ee22f89de0d21ffbbd1599fcb808ad235fd3bee6062fbb"
+   },
+   "target": {
+    "hasSource": "https://arxiv.org/pdf/1911.04352v1",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "combining the first two results we prove that the selected points are asymptotically uniform"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.nazaretski2022",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "text of the article as served by PubMed; the hash is that of the text",
+   "source": {
+    "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9455213/",
+    "sha256": "f64ac5db260efbf89080f20e28fd7ef3b6e6513bf7658996528eb424a6bbf24b"
+   },
+   "target": {
+    "hasSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9455213/",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The key instrument parameters for the developed nano-KB system are summarized in Table 1"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.richardson2026",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "text of the article as served by PubMed; the hash is that of the text",
+   "source": {
+    "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13662981/",
+    "sha256": "f1ceaf559703a98638ec37ceade8a9a0c2cc9e249bb459a2541dddc35ca71844"
+   },
+   "target": {
+    "hasSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13662981/",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Two sections, one control and one from the salinity treated sample"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.chiu2013",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "unknown",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Passage still to be quoted. Needed: The hit probability of a set as the capacity functional, its expansion in factorial moments, and the dilation by a footprint."
+  },
+  {
+   "@id": "evi:src.torquato1990",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "unknown",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Passage still to be quoted. Needed: The pair moment as an integral of the pair correlation over a region."
+  },
+  {
+   "@id": "evi:src.rankin1955",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "unknown",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Passage still to be quoted. Needed: The bound on the number of points at a mutual distance that a ball can hold."
+  },
+  {
+   "@id": "evi:src.schneider2013",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "unknown",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Passage still to be quoted. Needed: The Steiner formula for the volume of a dilated convex body."
+  },
+  {
+   "@id": "evi:src.hanley1983",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "unknown",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Passage still to be quoted. Needed: The rule of three for a zero count."
+  },
+  {
+   "@id": "evi:src.joagdev1983",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "unknown",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Passage still to be quoted. Needed: Counts of independent sites in disjoint sets are negatively associated, so that joint misses are at most the product."
+  },
+  {
+   "@id": "evi:src.koopman1956",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "unknown",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Passage still to be quoted. Needed: The detection bound of a search before its first detection."
+  },
+  {
+   "@id": "evi:src.stone1975",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "unknown",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Passage still to be quoted. Needed: The same bound, in the general theory of search."
+  },
+  {
+   "@id": "evi:src.rasmussen2006",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "unknown",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Passage still to be quoted. Needed: The posterior variance depends on the measured positions and not on the measured values."
+  },
+  {
+   "@id": "evi:src.johnson1990",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "unknown",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Passage still to be quoted. Needed: The link between kernel-optimal and maximin designs."
+  },
+  {
+   "@id": "evi:src.noack2021",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "unknown",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Passage still to be quoted. Needed: Early sites of the reviewed campaigns spread over empty space, and the advantage over random sampling is put down to the clusters of random points."
+  },
+  {
+   "@id": "evi:src.carr2003",
+   "@type": "prov:Entity",
+   "plan": "plan:claims",
+   "how": "unknown",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Passage still to be quoted. Needed: The tree of nested components over the levels of a function (join tree, merge tree)."
+  }
+ ]
+}

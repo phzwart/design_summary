@@ -1,0 +1,53 @@
+# Papers on which a claim is built, with the passage that carries it. Papers cited as background are not listed.
+# needs:  what the paper has to say for the claim to stand
+# quote:  verbatim, under 15 words, one per paper; checked against the copy in sources/ (kept out of git)
+# uri, sha256: where that copy came from and the hash of its bytes;  via: how it was obtained
+# An entry without a quote is open: the full text has not been read for this record.
+santin2017:
+  needs: Greedy selection at the largest posterior variance (the power function) spreads the sites evenly.
+  quote: the points selected by the algorithm are asymptotically uniformly distributed
+  uri: https://arxiv.org/pdf/1612.02672v1
+  sha256: 74fee63e34f518cec4b3e03383b54dee5dd074d1c721cafa6beaddea593e4595
+  via: preprint, PDF
+wenzel2021:
+  needs: The same for a wider class of greedy selection rules.
+  quote: combining the first two results we prove that the selected points are asymptotically uniform
+  uri: https://arxiv.org/pdf/1911.04352v1
+  sha256: 5ff36eeb1f868d30b7ee22f89de0d21ffbbd1599fcb808ad235fd3bee6062fbb
+  via: preprint, PDF
+nazaretski2022:
+  needs: The design parameters of the mirror pair that the simulation uses.
+  quote: The key instrument parameters for the developed nano-KB system are summarized in Table 1
+  uri: https://pmc.ncbi.nlm.nih.gov/articles/PMC9455213/
+  sha256: f64ac5db260efbf89080f20e28fd7ef3b6e6513bf7658996528eb424a6bbf24b
+  via: text of the article as served by PubMed; the hash is that of the text
+richardson2026:
+  needs: The infrared map of a control section of pistachio stem.
+  quote: Two sections, one control and one from the salinity treated sample
+  uri: https://pmc.ncbi.nlm.nih.gov/articles/PMC13662981/
+  sha256: f1ceaf559703a98638ec37ceade8a9a0c2cc9e249bb459a2541dddc35ca71844
+  via: text of the article as served by PubMed; the hash is that of the text
+chiu2013:
+  needs: The hit probability of a set as the capacity functional, its expansion in factorial moments, and the dilation by a footprint.
+torquato1990:
+  needs: The pair moment as an integral of the pair correlation over a region.
+rankin1955:
+  needs: The bound on the number of points at a mutual distance that a ball can hold.
+schneider2013:
+  needs: The Steiner formula for the volume of a dilated convex body.
+hanley1983:
+  needs: The rule of three for a zero count.
+joagdev1983:
+  needs: Counts of independent sites in disjoint sets are negatively associated, so that joint misses are at most the product.
+koopman1956:
+  needs: The detection bound of a search before its first detection.
+stone1975:
+  needs: The same bound, in the general theory of search.
+rasmussen2006:
+  needs: The posterior variance depends on the measured positions and not on the measured values.
+johnson1990:
+  needs: The link between kernel-optimal and maximin designs.
+noack2021:
+  needs: Early sites of the reviewed campaigns spread over empty space, and the advantage over random sampling is put down to the clusters of random points.
+carr2003:
+  needs: The tree of nested components over the levels of a function (join tree, merge tree).

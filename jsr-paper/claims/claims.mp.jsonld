@@ -1,0 +1,1418 @@
+{
+ "@context": {
+  "mp": "http://purl.org/mp/",
+  "prov": "http://www.w3.org/ns/prov#",
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "schema": "http://schema.org/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "gms": "https://github.com/phzwart/design_summary/tree/main/jsr-paper/claims#",
+  "name": "schema:name",
+  "statement": "mp:statement",
+  "value": "mp:value",
+  "citation": "mp:citation",
+  "prefLabel": "skos:prefLabel",
+  "role": {
+   "@id": "gms:role",
+   "@type": "@id"
+  },
+  "basis": {
+   "@id": "gms:basis",
+   "@type": "@id"
+  },
+  "inScheme": {
+   "@id": "skos:inScheme",
+   "@type": "@id"
+  },
+  "sameAs": {
+   "@id": "owl:sameAs",
+   "@type": "@id"
+  },
+  "wasDerivedFrom": {
+   "@id": "prov:wasDerivedFrom",
+   "@type": "@id"
+  },
+  "argues": {
+   "@id": "mp:argues",
+   "@type": "@id"
+  },
+  "hasSupportGraphElement": {
+   "@id": "mp:hasSupportGraphElement",
+   "@type": "@id"
+  },
+  "supports": {
+   "@id": "mp:supports",
+   "@type": "@id"
+  },
+  "qualifies": {
+   "@id": "mp:qualifies",
+   "@type": "@id"
+  },
+  "qualifiedBy": {
+   "@id": "mp:qualifiedBy",
+   "@type": "@id"
+  },
+  "represents": {
+   "@id": "mp:represents",
+   "@type": "@id"
+  },
+  "supportedByData": {
+   "@id": "mp:supportedByData",
+   "@type": "@id"
+  },
+  "supportedByMethod": {
+   "@id": "mp:supportedByMethod",
+   "@type": "@id"
+  },
+  "referencedBy": {
+   "@id": "mp:referencedBy",
+   "@type": "@id"
+  }
+ },
+ "@graph": [
+  {
+   "@id": "mpub:design-summary",
+   "@type": "mp:Micropublication",
+   "name": "The geometry of mapping and search in probe-based imaging",
+   "argues": "claim:main",
+   "hasSupportGraphElement": [
+    "claim:hit",
+    "claim:probe",
+    "claim:staged",
+    "claim:cost",
+    "claim:absence",
+    "claim:plan",
+    "claim:maps",
+    "claim:mirror",
+    "claim:prior",
+    "claim:variance",
+    "claim:detection",
+    "claim:outer-level",
+    "claim:dimension",
+    "claim:lattice",
+    "claim:streak",
+    "claim:ratio-four",
+    "claim:ragged",
+    "claim:crowding",
+    "claim:volume",
+    "claim:pieces",
+    "claim:merge-tree"
+   ],
+   "wasDerivedFrom": "https://raw.githubusercontent.com/phzwart/design_summary/2716ce329310b0764e987af3f9a27e8f89e453bd/jsr-paper/main.tex"
+  },
+  {
+   "@id": "evi:main.q1",
+   "value": "The geometry of the measured sites and of the features sought sets what a campaign finds, what it spends and what it can rule out. Each of these numbers is available before the first measurement, so that a campaign can be planned and budgeted from them.",
+   "@type": "mp:ArticleText",
+   "represents": "claim:main"
+  },
+  {
+   "@id": "evi:main.q2",
+   "value": "Geometry thus plays a large part in mapping and search campaigns, and its effect can be computed before a campaign starts and read from its outcome.",
+   "@type": "mp:ArticleText",
+   "represents": "claim:main"
+  },
+  {
+   "@id": "data:results-design_overview_miss_probabilities.csv",
+   "@type": "mp:Data",
+   "name": "results/design_overview_miss_probabilities.csv"
+  },
+  {
+   "@id": "script:simulations-10_overview_figure.py",
+   "@type": "mp:Method",
+   "name": "simulations/10_overview_figure.py"
+  },
+  {
+   "@id": "claim:main",
+   "@type": "mp:Claim",
+   "statement": "The geometry of the measurement sites and of the features sought sets what a mapping or search campaign can find, what it costs and what it can rule out, and this can be computed before the first measurement.",
+   "role": "gms:role-main",
+   "basis": [
+    "gms:basis-proven",
+    "gms:basis-simulated",
+    "gms:basis-measured"
+   ],
+   "supportedByData": [
+    "data:results-design_overview_miss_probabilities.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-10_overview_figure.py"
+   ]
+  },
+  {
+   "@id": "evi:hit.q1",
+   "value": "The probability that a set of measurement sites reaches a feature can be stated before the measurement, from the site density, the minimum site distance and two numbers for the feature, its area and its pair correlation average.",
+   "@type": "mp:ArticleText",
+   "represents": "claim:hit"
+  },
+  {
+   "@id": "evi:hit.c1",
+   "statement": "The pair correlation was taken from the simulated designs, and a closed form for $G$ is available only in limiting cases.",
+   "@type": "mp:Qualifier"
+  },
+  {
+   "@id": "data:results-logs-01_balls_d1_to_3.txt",
+   "@type": "mp:Data",
+   "name": "results/logs/01_balls_d1_to_3.txt"
+  },
+  {
+   "@id": "script:simulations-01_balls_d1_to_3.py",
+   "@type": "mp:Method",
+   "name": "simulations/01_balls_d1_to_3.py"
+  },
+  {
+   "@id": "data:results-pfind_approximations_hardcore.csv",
+   "@type": "mp:Data",
+   "name": "results/pfind_approximations_hardcore.csv"
+  },
+  {
+   "@id": "data:results-highdim_pfind_approximations.csv",
+   "@type": "mp:Data",
+   "name": "results/highdim_pfind_approximations.csv"
+  },
+  {
+   "@id": "data:results-disc_union_shapes.csv",
+   "@type": "mp:Data",
+   "name": "results/disc_union_shapes.csv"
+  },
+  {
+   "@id": "script:simulations-05_disc_union_shapes.py",
+   "@type": "mp:Method",
+   "name": "simulations/05_disc_union_shapes.py"
+  },
+  {
+   "@id": "claim:hit",
+   "@type": "mp:Statement",
+   "statement": "The chance that a set of sites reaches a feature follows from the site density, the minimum site distance and two numbers for the feature, its volume and its pair correlation average.",
+   "role": "gms:role-step",
+   "basis": [
+    "gms:basis-proven",
+    "gms:basis-simulated"
+   ],
+   "qualifiedBy": [
+    "evi:hit.c1"
+   ],
+   "supportedByData": [
+    "data:results-logs-01_balls_d1_to_3.txt",
+    "data:results-pfind_approximations_hardcore.csv",
+    "data:results-highdim_pfind_approximations.csv",
+    "data:results-disc_union_shapes.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-01_balls_d1_to_3.py",
+    "script:simulations-05_disc_union_shapes.py"
+   ],
+   "referencedBy": [
+    "ref:chiu2013",
+    "ref:torquato1990",
+    "ref:rankin1955"
+   ],
+   "supports": [
+    "claim:main"
+   ]
+  },
+  {
+   "@id": "evi:probe.q1",
+   "value": "A finite probe enters as a dilation of the feature and a graded response as a weight.",
+   "@type": "mp:ArticleText",
+   "represents": "claim:probe"
+  },
+  {
+   "@id": "evi:probe.c1",
+   "statement": "The probe response was set by two stated points and tested for disc probes on disc inclusions in two dimensions.",
+   "@type": "mp:Qualifier"
+  },
+  {
+   "@id": "data:results-probe_width_checks.csv",
+   "@type": "mp:Data",
+   "name": "results/probe_width_checks.csv"
+  },
+  {
+   "@id": "script:simulations-08_probe_width.py",
+   "@type": "mp:Method",
+   "name": "simulations/08_probe_width.py"
+  },
+  {
+   "@id": "data:results-overlap_response_effective_radius.csv",
+   "@type": "mp:Data",
+   "name": "results/overlap_response_effective_radius.csv"
+  },
+  {
+   "@id": "script:simulations-09_overlap_response.py",
+   "@type": "mp:Method",
+   "name": "simulations/09_overlap_response.py"
+  },
+  {
+   "@id": "claim:probe",
+   "@type": "mp:Statement",
+   "statement": "A probe of finite width acts as an enlarged feature, and a graded response as a weight on it.",
+   "role": "gms:role-step",
+   "basis": [
+    "gms:basis-proven",
+    "gms:basis-simulated"
+   ],
+   "qualifiedBy": [
+    "evi:probe.c1"
+   ],
+   "supportedByData": [
+    "data:results-probe_width_checks.csv",
+    "data:results-overlap_response_effective_radius.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-08_probe_width.py",
+    "script:simulations-09_overlap_response.py"
+   ],
+   "referencedBy": [
+    "ref:chiu2013",
+    "ref:schneider2013"
+   ],
+   "supports": [
+    "claim:hit"
+   ]
+  },
+  {
+   "@id": "evi:staged.q1",
+   "value": "For nested features a staged search at the contact neighbours of hits on a hierarchical design kept the detection probability of the full finest level at one thirty-fourth of its sites in the synthetic case",
+   "@type": "mp:ArticleText",
+   "represents": "claim:staged"
+  },
+  {
+   "@id": "evi:staged.q2",
+   "value": "Refining each shape one level finer than its index found the innermost shape in 98.3\\,\\% of campaigns with 191 sites, against 99.0\\,\\% with all 6446 sites of the finest level.",
+   "@type": "mp:ArticleText",
+   "represents": "claim:staged"
+  },
+  {
+   "@id": "evi:staged.c1",
+   "statement": "The staged search was run for one family of hierarchies, one domain size and one inclusion per domain, with every selected site measured.",
+   "@type": "mp:Qualifier"
+  },
+  {
+   "@id": "data:results-staged_nested_search.csv",
+   "@type": "mp:Data",
+   "name": "results/staged_nested_search.csv"
+  },
+  {
+   "@id": "script:simulations-12_staged_nested_search.py",
+   "@type": "mp:Method",
+   "name": "simulations/12_staged_nested_search.py"
+  },
+  {
+   "@id": "data:results-logs-12_staged_nested_search.txt",
+   "@type": "mp:Data",
+   "name": "results/logs/12_staged_nested_search.txt"
+  },
+  {
+   "@id": "claim:staged",
+   "@type": "mp:Statement",
+   "statement": "For nested features, a staged search around hits keeps the detection probability of the finest level at a small share of its sites, one thirty-fourth in the synthetic case.",
+   "role": "gms:role-step",
+   "basis": [
+    "gms:basis-simulated"
+   ],
+   "qualifiedBy": [
+    "evi:staged.c1"
+   ],
+   "supportedByData": [
+    "data:results-staged_nested_search.csv",
+    "data:results-logs-12_staged_nested_search.txt"
+   ],
+   "supportedByMethod": [
+    "script:simulations-12_staged_nested_search.py"
+   ],
+   "supports": [
+    "claim:main"
+   ]
+  },
+  {
+   "@id": "evi:cost.q1",
+   "value": "its cost follows from the area ratios of the nesting and from a band of rim sites around each shape",
+   "@type": "mp:ArticleText",
+   "represents": "claim:cost"
+  },
+  {
+   "@id": "evi:cost.q2",
+   "value": "the measured number of sites lay within 0.05 of the law in relative terms, with one rim constant, 0.80, fitted to all eight combinations together",
+   "@type": "mp:ArticleText",
+   "represents": "claim:cost"
+  },
+  {
+   "@id": "evi:cost.c1",
+   "statement": "On measured maps, these laws predicted the cost only in terms of area, as the band form overpredicted the rim by 1.30 and 1.18",
+   "@type": "mp:Qualifier"
+  },
+  {
+   "@id": "data:results-staged_search_ratio_law.csv",
+   "@type": "mp:Data",
+   "name": "results/staged_search_ratio_law.csv"
+  },
+  {
+   "@id": "script:simulations-21_staged_search_ratio_law.py",
+   "@type": "mp:Method",
+   "name": "simulations/21_staged_search_ratio_law.py"
+  },
+  {
+   "@id": "data:results-rim_sine_levels.csv",
+   "@type": "mp:Data",
+   "name": "results/rim_sine_levels.csv"
+  },
+  {
+   "@id": "data:results-rim_sine_summary.csv",
+   "@type": "mp:Data",
+   "name": "results/rim_sine_summary.csv"
+  },
+  {
+   "@id": "script:simulations-25_rim_sine_benchmark.py",
+   "@type": "mp:Method",
+   "name": "simulations/25_rim_sine_benchmark.py"
+  },
+  {
+   "@id": "data:results-rim_band_area_sine.csv",
+   "@type": "mp:Data",
+   "name": "results/rim_band_area_sine.csv"
+  },
+  {
+   "@id": "data:results-rim_band_area_maps.csv",
+   "@type": "mp:Data",
+   "name": "results/rim_band_area_maps.csv"
+  },
+  {
+   "@id": "script:simulations-40_rim_band_area.py",
+   "@type": "mp:Method",
+   "name": "simulations/40_rim_band_area.py"
+  },
+  {
+   "@id": "claim:cost",
+   "@type": "mp:Statement",
+   "statement": "The cost of a staged search follows from the area ratios of the nested levels and a band of rim sites along each boundary.",
+   "role": "gms:role-step",
+   "basis": [
+    "gms:basis-simulated"
+   ],
+   "qualifiedBy": [
+    "evi:cost.c1"
+   ],
+   "supportedByData": [
+    "data:results-staged_search_ratio_law.csv",
+    "data:results-rim_sine_levels.csv",
+    "data:results-rim_sine_summary.csv",
+    "data:results-rim_band_area_sine.csv",
+    "data:results-rim_band_area_maps.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-21_staged_search_ratio_law.py",
+    "script:simulations-25_rim_sine_benchmark.py",
+    "script:simulations-40_rim_band_area.py"
+   ],
+   "supports": [
+    "claim:main"
+   ]
+  },
+  {
+   "@id": "evi:absence.q1",
+   "value": "A scan without a hit bounds the number of features that remain, at three divided by the hit probability for 95\\,\\% confidence.",
+   "@type": "mp:ArticleText",
+   "represents": "claim:absence"
+  },
+  {
+   "@id": "evi:absence.c1",
+   "statement": "For features that may cluster, which a Poisson-disk design misses together more often, the limit is read from the chance of no hit measured on the design",
+   "@type": "mp:Qualifier"
+  },
+  {
+   "@id": "data:results-null_scan_by_number_present.csv",
+   "@type": "mp:Data",
+   "name": "results/null_scan_by_number_present.csv"
+  },
+  {
+   "@id": "script:simulations-22_null_scan_by_number_present.py",
+   "@type": "mp:Method",
+   "name": "simulations/22_null_scan_by_number_present.py"
+  },
+  {
+   "@id": "data:results-null_scan_independent_designs.csv",
+   "@type": "mp:Data",
+   "name": "results/null_scan_independent_designs.csv"
+  },
+  {
+   "@id": "script:simulations-39_null_scan_independent_designs.py",
+   "@type": "mp:Method",
+   "name": "simulations/39_null_scan_independent_designs.py"
+  },
+  {
+   "@id": "data:results-hit_curves_by_dimension.csv",
+   "@type": "mp:Data",
+   "name": "results/hit_curves_by_dimension.csv"
+  },
+  {
+   "@id": "data:results-null_scan_exclusion.csv",
+   "@type": "mp:Data",
+   "name": "results/null_scan_exclusion.csv"
+  },
+  {
+   "@id": "script:simulations-19_null_scan_exclusion.py",
+   "@type": "mp:Method",
+   "name": "simulations/19_null_scan_exclusion.py"
+  },
+  {
+   "@id": "data:results-absence_neff_limits.csv",
+   "@type": "mp:Data",
+   "name": "results/absence_neff_limits.csv"
+  },
+  {
+   "@id": "data:results-absence_neff.csv",
+   "@type": "mp:Data",
+   "name": "results/absence_neff.csv"
+  },
+  {
+   "@id": "script:simulations-48_absence_neff.py",
+   "@type": "mp:Method",
+   "name": "simulations/48_absence_neff.py"
+  },
+  {
+   "@id": "claim:absence",
+   "@type": "mp:Statement",
+   "statement": "A scan without a hit bounds the number of features that can remain, at three divided by the hit probability for 95 % confidence.",
+   "role": "gms:role-step",
+   "basis": [
+    "gms:basis-proven",
+    "gms:basis-simulated"
+   ],
+   "qualifiedBy": [
+    "evi:absence.c1"
+   ],
+   "supportedByData": [
+    "data:results-null_scan_by_number_present.csv",
+    "data:results-null_scan_independent_designs.csv",
+    "data:results-hit_curves_by_dimension.csv",
+    "data:results-null_scan_exclusion.csv",
+    "data:results-absence_neff_limits.csv",
+    "data:results-absence_neff.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-22_null_scan_by_number_present.py",
+    "script:simulations-39_null_scan_independent_designs.py",
+    "script:simulations-19_null_scan_exclusion.py",
+    "script:simulations-48_absence_neff.py"
+   ],
+   "referencedBy": [
+    "ref:hanley1983",
+    "ref:joagdev1983"
+   ],
+   "supports": [
+    "claim:main"
+   ]
+  },
+  {
+   "@id": "evi:plan.q1",
+   "value": "They combine into a procedure whose inputs are the sizes of the features sought, nested or single, the probability with which each is to be found, the probe radius, and the expected number of pieces and kind of boundary at each level; its output is a design and its budget.",
+   "@type": "mp:ArticleText",
+   "represents": "claim:plan"
+  },
+  {
+   "@id": "evi:plan.c1",
+   "statement": "The minimum distance of a design and the ladder of a staged search are set for a feature scale known in advance, from earlier measurements, a survey scan or knowledge of the sample.",
+   "@type": "mp:Qualifier"
+  },
+  {
+   "@id": "script:simulations-17_hit_curves_figure.py",
+   "@type": "mp:Method",
+   "name": "simulations/17_hit_curves_figure.py"
+  },
+  {
+   "@id": "data:results-shape_series_hit_curves.csv",
+   "@type": "mp:Data",
+   "name": "results/shape_series_hit_curves.csv"
+  },
+  {
+   "@id": "script:simulations-36_shape_series_hit_curves.py",
+   "@type": "mp:Method",
+   "name": "simulations/36_shape_series_hit_curves.py"
+  },
+  {
+   "@id": "data:results-worked_case_two_level.csv",
+   "@type": "mp:Data",
+   "name": "results/worked_case_two_level.csv"
+  },
+  {
+   "@id": "script:simulations-41_worked_case_lattices.py",
+   "@type": "mp:Method",
+   "name": "simulations/41_worked_case_lattices.py"
+  },
+  {
+   "@id": "claim:plan",
+   "@type": "mp:Statement",
+   "statement": "Feature sizes and a target probability can be turned into a design, a number of sites and a budget.",
+   "role": "gms:role-step",
+   "basis": [
+    "gms:basis-simulated"
+   ],
+   "qualifiedBy": [
+    "evi:plan.c1"
+   ],
+   "supportedByData": [
+    "data:results-hit_curves_by_dimension.csv",
+    "data:results-shape_series_hit_curves.csv",
+    "data:results-worked_case_two_level.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-17_hit_curves_figure.py",
+    "script:simulations-36_shape_series_hit_curves.py",
+    "script:simulations-41_worked_case_lattices.py"
+   ],
+   "supports": [
+    "claim:main"
+   ]
+  },
+  {
+   "@id": "evi:maps.q1",
+   "value": "it measured a quarter of the sites of its finest level and reached 0.99 of the sites that lie in level 3 and 0.78 of its five pieces, the pieces missed being a few pixels across",
+   "@type": "mp:ArticleText",
+   "represents": "claim:maps"
+  },
+  {
+   "@id": "evi:maps.c1",
+   "statement": "The replays therefore test the geometry of the search with detection at a site taken as certain, and the area ratios of the levels follow from the chosen quantiles.",
+   "@type": "mp:Qualifier"
+  },
+  {
+   "@id": "data:results-ir_map_levels.csv",
+   "@type": "mp:Data",
+   "name": "results/ir_map_levels.csv"
+  },
+  {
+   "@id": "data:results-ir_map_staged_replay_summary.csv",
+   "@type": "mp:Data",
+   "name": "results/ir_map_staged_replay_summary.csv"
+  },
+  {
+   "@id": "script:simulations-24_ir_map_staged_replay.py",
+   "@type": "mp:Method",
+   "name": "simulations/24_ir_map_staged_replay.py"
+  },
+  {
+   "@id": "data:results-ir_replay_variants.csv",
+   "@type": "mp:Data",
+   "name": "results/ir_replay_variants.csv"
+  },
+  {
+   "@id": "script:simulations-45_ir_replay_variants.py",
+   "@type": "mp:Method",
+   "name": "simulations/45_ir_replay_variants.py"
+  },
+  {
+   "@id": "data:results-ir_colony_levels.csv",
+   "@type": "mp:Data",
+   "name": "results/ir_colony_levels.csv"
+  },
+  {
+   "@id": "data:results-ir_colony_staged_replay_summary.csv",
+   "@type": "mp:Data",
+   "name": "results/ir_colony_staged_replay_summary.csv"
+  },
+  {
+   "@id": "script:simulations-30_ir_colony_staged_replay.py",
+   "@type": "mp:Method",
+   "name": "simulations/30_ir_colony_staged_replay.py"
+  },
+  {
+   "@id": "data:results-ir_pistachio_hiposa_components_summary.csv",
+   "@type": "mp:Data",
+   "name": "results/ir_pistachio_hiposa_components_summary.csv"
+  },
+  {
+   "@id": "data:results-detection_size_shape.csv",
+   "@type": "mp:Data",
+   "name": "results/detection_size_shape.csv"
+  },
+  {
+   "@id": "data:results-ir_pistachio_lignin_levels.csv",
+   "@type": "mp:Data",
+   "name": "results/ir_pistachio_lignin_levels.csv"
+  },
+  {
+   "@id": "script:simulations-35_ir_pistachio_hiposa_components.py",
+   "@type": "mp:Method",
+   "name": "simulations/35_ir_pistachio_hiposa_components.py"
+  },
+  {
+   "@id": "claim:maps",
+   "@type": "mp:Statement",
+   "statement": "Replayed on three measured infrared maps, the staged search measured a quarter of the sites or fewer and reached nearly all sites of the innermost level on the two maps where this was scored.",
+   "role": "gms:role-evidence",
+   "basis": [
+    "gms:basis-measured",
+    "gms:basis-simulated"
+   ],
+   "qualifiedBy": [
+    "evi:maps.c1"
+   ],
+   "supportedByData": [
+    "data:results-ir_map_levels.csv",
+    "data:results-ir_map_staged_replay_summary.csv",
+    "data:results-ir_replay_variants.csv",
+    "data:results-ir_colony_levels.csv",
+    "data:results-ir_colony_staged_replay_summary.csv",
+    "data:results-ir_pistachio_hiposa_components_summary.csv",
+    "data:results-detection_size_shape.csv",
+    "data:results-ir_pistachio_lignin_levels.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-24_ir_map_staged_replay.py",
+    "script:simulations-45_ir_replay_variants.py",
+    "script:simulations-30_ir_colony_staged_replay.py",
+    "script:simulations-35_ir_pistachio_hiposa_components.py"
+   ],
+   "referencedBy": [
+    "ref:richardson2026"
+   ],
+   "supports": [
+    "claim:staged"
+   ]
+  },
+  {
+   "@id": "evi:mirror.q1",
+   "value": "The matched binomial, given the volume and $G$ of each region, returned the simulated hit rate within 0.008 as a mean over the 135 pairs at every level and number of sites",
+   "@type": "mp:ArticleText",
+   "represents": "claim:mirror"
+  },
+  {
+   "@id": "evi:mirror.c1",
+   "statement": "Three families of 45 simulated pairs give the spread of their sizes: polishing error, mount and heat load from a beam model, and the sum of both with metrology error",
+   "@type": "mp:Qualifier"
+  },
+  {
+   "@id": "data:results-mirror_family.csv",
+   "@type": "mp:Data",
+   "name": "results/mirror_family.csv"
+  },
+  {
+   "@id": "data:results-mirror_hit_summary.csv",
+   "@type": "mp:Data",
+   "name": "results/mirror_hit_summary.csv"
+  },
+  {
+   "@id": "data:results-mirror_two_pieces.csv",
+   "@type": "mp:Data",
+   "name": "results/mirror_two_pieces.csv"
+  },
+  {
+   "@id": "data:results-mirror_budgets.csv",
+   "@type": "mp:Data",
+   "name": "results/mirror_budgets.csv"
+  },
+  {
+   "@id": "script:simulations-53_mirror_hit_rates.py",
+   "@type": "mp:Method",
+   "name": "simulations/53_mirror_hit_rates.py"
+  },
+  {
+   "@id": "claim:mirror",
+   "@type": "mp:Statement",
+   "statement": "In a simulated mirror alignment with six actuators, the predicted hit rates agree with the simulated ones within 0.008 as a mean over 135 mirror pairs.",
+   "role": "gms:role-evidence",
+   "basis": [
+    "gms:basis-simulated"
+   ],
+   "qualifiedBy": [
+    "evi:mirror.c1"
+   ],
+   "supportedByData": [
+    "data:results-mirror_family.csv",
+    "data:results-mirror_hit_summary.csv",
+    "data:results-mirror_two_pieces.csv",
+    "data:results-mirror_budgets.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-53_mirror_hit_rates.py"
+   ],
+   "referencedBy": [
+    "ref:nazaretski2022"
+   ],
+   "supports": [
+    "claim:hit"
+   ]
+  },
+  {
+   "@id": "evi:prior.q1",
+   "value": "Until the first hit every measurement returns nothing, so that a strategy which reacts to its measurements follows one fixed sequence of sites up to that point, and the covered share of the domain cannot exceed $\\min(1, N|S|/V)$.",
+   "@type": "mp:ArticleText",
+   "represents": "claim:prior"
+  },
+  {
+   "@id": "evi:prior.q2",
+   "value": "Every saving below the coverage limit is thus paid for by a prior, as a consequence of the bound for free placement.",
+   "@type": "mp:ArticleText",
+   "represents": "claim:prior"
+  },
+  {
+   "@id": "evi:prior.c1",
+   "statement": "The bound for free placement was tested on fixed sequences of sites; a sampler steered by measured values was not simulated",
+   "@type": "mp:Qualifier"
+  },
+  {
+   "@id": "data:results-free_sampler_bound_exact.csv",
+   "@type": "mp:Data",
+   "name": "results/free_sampler_bound_exact.csv"
+  },
+  {
+   "@id": "script:simulations-42_free_sampler_bound_exact.py",
+   "@type": "mp:Method",
+   "name": "simulations/42_free_sampler_bound_exact.py"
+  },
+  {
+   "@id": "data:results-free_sampler_bound.csv",
+   "@type": "mp:Data",
+   "name": "results/free_sampler_bound.csv"
+  },
+  {
+   "@id": "script:simulations-20_free_sampler_bound_and_levels.py",
+   "@type": "mp:Method",
+   "name": "simulations/20_free_sampler_bound_and_levels.py"
+  },
+  {
+   "@id": "claim:prior",
+   "@type": "mp:Statement",
+   "statement": "Until its first hit no strategy reaches a feature more often than the share of the domain its sites cover, so a saving below that limit rests on a prior about the sample.",
+   "role": "gms:role-side",
+   "basis": [
+    "gms:basis-proven"
+   ],
+   "qualifiedBy": [
+    "evi:prior.c1"
+   ],
+   "supportedByData": [
+    "data:results-free_sampler_bound_exact.csv",
+    "data:results-free_sampler_bound.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-42_free_sampler_bound_exact.py",
+    "script:simulations-20_free_sampler_bound_and_levels.py"
+   ],
+   "referencedBy": [
+    "ref:koopman1956",
+    "ref:stone1975"
+   ],
+   "supports": [
+    "claim:main"
+   ]
+  },
+  {
+   "@id": "evi:variance.q1",
+   "value": "A campaign steered by posterior variance under a fixed kernel is a design fixed in advance",
+   "@type": "mp:ArticleText",
+   "represents": "claim:variance"
+  },
+  {
+   "@id": "evi:variance.q2",
+   "value": "Acquisition by variance alone thus places sites close to a hard-core pattern",
+   "@type": "mp:ArticleText",
+   "represents": "claim:variance"
+  },
+  {
+   "@id": "evi:variance.c1",
+   "statement": "These results hold for a fixed kernel, with the length scale taken as known.",
+   "@type": "mp:Qualifier"
+  },
+  {
+   "@id": "data:results-gp_maxvar_transition_summary.csv",
+   "@type": "mp:Data",
+   "name": "results/gp_maxvar_transition_summary.csv"
+  },
+  {
+   "@id": "script:simulations-18_gp_max_variance_sites.py",
+   "@type": "mp:Method",
+   "name": "simulations/18_gp_max_variance_sites.py"
+  },
+  {
+   "@id": "data:results-gp_2d_matern_pattern.csv",
+   "@type": "mp:Data",
+   "name": "results/gp_2d_matern_pattern.csv"
+  },
+  {
+   "@id": "script:simulations-43_gp_noise_and_2d.py",
+   "@type": "mp:Method",
+   "name": "simulations/43_gp_noise_and_2d.py"
+  },
+  {
+   "@id": "data:results-gp_noise_first_repeat.csv",
+   "@type": "mp:Data",
+   "name": "results/gp_noise_first_repeat.csv"
+  },
+  {
+   "@id": "claim:variance",
+   "@type": "mp:Statement",
+   "statement": "Steering by the posterior variance of a Gaussian process with a fixed kernel amounts to a design fixed in advance, with sites spread nearly as in a hard-core pattern.",
+   "role": "gms:role-side",
+   "basis": [
+    "gms:basis-simulated",
+    "gms:basis-cited"
+   ],
+   "qualifiedBy": [
+    "evi:variance.c1"
+   ],
+   "supportedByData": [
+    "data:results-gp_maxvar_transition_summary.csv",
+    "data:results-gp_2d_matern_pattern.csv",
+    "data:results-gp_noise_first_repeat.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-18_gp_max_variance_sites.py",
+    "script:simulations-43_gp_noise_and_2d.py"
+   ],
+   "referencedBy": [
+    "ref:rasmussen2006",
+    "ref:santin2017",
+    "ref:wenzel2021",
+    "ref:johnson1990",
+    "ref:noack2021"
+   ],
+   "supports": [
+    "claim:main",
+    "claim:prior"
+   ]
+  },
+  {
+   "@id": "evi:detection.q1",
+   "value": "A staged search therefore pays only where the triggering levels detect almost surely, and the dwell at those levels has to be set for that.",
+   "@type": "mp:ArticleText",
+   "represents": "claim:detection"
+  },
+  {
+   "@id": "data:results-capped_detection_formula_check.csv",
+   "@type": "mp:Data",
+   "name": "results/capped_detection_formula_check.csv"
+  },
+  {
+   "@id": "data:results-staged_search_capped_detection.csv",
+   "@type": "mp:Data",
+   "name": "results/staged_search_capped_detection.csv"
+  },
+  {
+   "@id": "data:results-logs-31_staged_search_capped_detection.txt",
+   "@type": "mp:Data",
+   "name": "results/logs/31_staged_search_capped_detection.txt"
+  },
+  {
+   "@id": "script:simulations-31_staged_search_capped_detection.py",
+   "@type": "mp:Method",
+   "name": "simulations/31_staged_search_capped_detection.py"
+  },
+  {
+   "@id": "claim:detection",
+   "@type": "mp:Statement",
+   "statement": "A staged search pays only where the levels that trigger refinement detect almost surely.",
+   "role": "gms:role-side",
+   "basis": [
+    "gms:basis-simulated"
+   ],
+   "supportedByData": [
+    "data:results-capped_detection_formula_check.csv",
+    "data:results-staged_search_capped_detection.csv",
+    "data:results-logs-31_staged_search_capped_detection.txt"
+   ],
+   "supportedByMethod": [
+    "script:simulations-31_staged_search_capped_detection.py"
+   ],
+   "qualifies": [
+    "claim:staged"
+   ]
+  },
+  {
+   "@id": "evi:outer-level.q1",
+   "value": "a level that covers much of the field reduced the saving to about fourfold",
+   "@type": "mp:ArticleText",
+   "represents": "claim:outer-level"
+  },
+  {
+   "@id": "evi:outer-level.q2",
+   "value": "Level 1 covers 0.60 of the map and the area ratios are small, 1.7 to 3.3, so that the area terms alone allow a saving of 7.0; the rim, 0.44 of the sites measured, halves it again",
+   "@type": "mp:ArticleText",
+   "represents": "claim:outer-level"
+  },
+  {
+   "@id": "claim:outer-level",
+   "@type": "mp:Statement",
+   "statement": "The saving of a staged search shrinks when the outer level covers much of the field.",
+   "role": "gms:role-side",
+   "basis": [
+    "gms:basis-measured",
+    "gms:basis-simulated"
+   ],
+   "supportedByData": [
+    "data:results-ir_map_levels.csv",
+    "data:results-ir_map_staged_replay_summary.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-24_ir_map_staged_replay.py"
+   ],
+   "qualifies": [
+    "claim:staged"
+   ]
+  },
+  {
+   "@id": "evi:dimension.q1",
+   "value": "A growing share of a region lies near its surface as $d$ rises, so the saving of a staged search is expected to shrink with dimension.",
+   "@type": "mp:ArticleText",
+   "represents": "claim:dimension"
+  },
+  {
+   "@id": "evi:dimension.c1",
+   "statement": "These extensions are conjectures drawn from the derivations; beyond the hit probabilities they were not simulated.",
+   "@type": "mp:Qualifier"
+  },
+  {
+   "@id": "claim:dimension",
+   "@type": "mp:Statement",
+   "statement": "The saving of a staged search is expected to shrink as the dimension of the domain rises.",
+   "role": "gms:role-side",
+   "basis": [
+    "gms:basis-conjectured"
+   ],
+   "qualifiedBy": [
+    "evi:dimension.c1"
+   ],
+   "qualifies": [
+    "claim:staged"
+   ]
+  },
+  {
+   "@id": "evi:lattice.q1",
+   "value": "for a single level a randomly offset lattice is the more economical design",
+   "@type": "mp:ArticleText",
+   "represents": "claim:lattice"
+  },
+  {
+   "@id": "evi:lattice.c1",
+   "statement": "The Poisson-disk design earns its place where levels nest at a ratio of the campaign's choosing, where a periodic structure of the sample could alias with a lattice, and where the randomisation behind the limit after a scan without a hit is to come from the design.",
+   "@type": "mp:Qualifier"
+  },
+  {
+   "@id": "data:results-worked_case_lattices.csv",
+   "@type": "mp:Data",
+   "name": "results/worked_case_lattices.csv"
+  },
+  {
+   "@id": "claim:lattice",
+   "@type": "mp:Statement",
+   "statement": "For a single level, a randomly offset lattice needs fewer sites than a Poisson-disk design.",
+   "role": "gms:role-observation",
+   "basis": [
+    "gms:basis-proven",
+    "gms:basis-simulated"
+   ],
+   "qualifiedBy": [
+    "evi:lattice.c1"
+   ],
+   "supportedByData": [
+    "data:results-worked_case_lattices.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-41_worked_case_lattices.py"
+   ],
+   "qualifies": [
+    "claim:plan"
+   ]
+  },
+  {
+   "@id": "evi:streak.q1",
+   "value": "a disc is found with probability 0.9 once its area reaches 1.6\\,$\\rP^2$, a thin tube bent at random only at 3.1\\,$\\rP^2$",
+   "@type": "mp:ArticleText",
+   "represents": "claim:streak"
+  },
+  {
+   "@id": "data:results-ir_pistachio_hiposa_components_bins.csv",
+   "@type": "mp:Data",
+   "name": "results/ir_pistachio_hiposa_components_bins.csv"
+  },
+  {
+   "@id": "script:simulations-38_detection_size_shape_figure.py",
+   "@type": "mp:Method",
+   "name": "simulations/38_detection_size_shape_figure.py"
+  },
+  {
+   "@id": "claim:streak",
+   "@type": "mp:Statement",
+   "statement": "A thin bent streak needs about twice the area of a disc to be found with probability 0.9.",
+   "role": "gms:role-observation",
+   "basis": [
+    "gms:basis-simulated"
+   ],
+   "supportedByData": [
+    "data:results-detection_size_shape.csv",
+    "data:results-ir_pistachio_hiposa_components_bins.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-38_detection_size_shape_figure.py"
+   ],
+   "supports": [
+    "claim:hit"
+   ]
+  },
+  {
+   "@id": "evi:ratio-four.q1",
+   "value": "the cost per unit of logarithmic ratio is lowest near an area ratio of 4 per stage, a halving of the minimum distance",
+   "@type": "mp:ArticleText",
+   "represents": "claim:ratio-four"
+  },
+  {
+   "@id": "data:results-referee_checks.csv",
+   "@type": "mp:Data",
+   "name": "results/referee_checks.csv"
+  },
+  {
+   "@id": "script:simulations-44_referee_checks.py",
+   "@type": "mp:Method",
+   "name": "simulations/44_referee_checks.py"
+  },
+  {
+   "@id": "claim:ratio-four",
+   "@type": "mp:Statement",
+   "statement": "The cheapest step between levels is an area ratio near 4, a halving of the minimum distance.",
+   "role": "gms:role-observation",
+   "basis": [
+    "gms:basis-proven",
+    "gms:basis-simulated"
+   ],
+   "supportedByData": [
+    "data:results-referee_checks.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-44_referee_checks.py"
+   ],
+   "supports": [
+    "claim:plan"
+   ]
+  },
+  {
+   "@id": "evi:ragged.q1",
+   "value": "A boundary that turns or is ragged within a few minimum distances bounds less band than its length implies, and both forms then overstate the rim",
+   "@type": "mp:ArticleText",
+   "represents": "claim:ragged"
+  },
+  {
+   "@id": "claim:ragged",
+   "@type": "mp:Statement",
+   "statement": "A ragged boundary costs fewer rim sites than its length suggests.",
+   "role": "gms:role-observation",
+   "basis": [
+    "gms:basis-simulated",
+    "gms:basis-measured"
+   ],
+   "supportedByData": [
+    "data:results-rim_band_area_sine.csv",
+    "data:results-rim_band_area_maps.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-40_rim_band_area.py"
+   ],
+   "qualifies": [
+    "claim:cost"
+   ]
+  },
+  {
+   "@id": "evi:crowding.q1",
+   "value": "Smaller pieces were found more often than an isolated piece of the same area, since the search refines around every piece it finds",
+   "@type": "mp:ArticleText",
+   "represents": "claim:crowding"
+  },
+  {
+   "@id": "claim:crowding",
+   "@type": "mp:Statement",
+   "statement": "Small pieces with neighbours are found more often than isolated pieces of the same area.",
+   "role": "gms:role-observation",
+   "basis": [
+    "gms:basis-measured",
+    "gms:basis-simulated"
+   ],
+   "supportedByData": [
+    "data:results-referee_checks.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-44_referee_checks.py"
+   ],
+   "supports": [
+    "claim:staged"
+   ]
+  },
+  {
+   "@id": "evi:volume.q1",
+   "value": "For regions this elongated $G$ lies near one, so that the volume sets the hit rate and the arrangement of the sites adds little",
+   "@type": "mp:ArticleText",
+   "represents": "claim:volume"
+  },
+  {
+   "@id": "claim:volume",
+   "@type": "mp:Statement",
+   "statement": "For the elongated regions of the six-dimensional case the volume sets the hit rate, and the arrangement of the sites adds little.",
+   "role": "gms:role-observation",
+   "basis": [
+    "gms:basis-simulated"
+   ],
+   "supportedByData": [
+    "data:results-mirror_family.csv",
+    "data:results-mirror_hit_summary.csv",
+    "data:results-mirror_two_pieces.csv",
+    "data:results-mirror_budgets.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-53_mirror_hit_rates.py"
+   ],
+   "supports": [
+    "claim:hit"
+   ]
+  },
+  {
+   "@id": "evi:pieces.q1",
+   "value": "On these, 8050 sites hit the region in 0.88 of the scans and both of its two largest pieces in 0.65",
+   "@type": "mp:ArticleText",
+   "represents": "claim:pieces"
+  },
+  {
+   "@id": "claim:pieces",
+   "@type": "mp:Statement",
+   "statement": "A hit on a region does not show that all its pieces were found.",
+   "role": "gms:role-observation",
+   "basis": [
+    "gms:basis-simulated"
+   ],
+   "supportedByData": [
+    "data:results-mirror_family.csv",
+    "data:results-mirror_hit_summary.csv",
+    "data:results-mirror_two_pieces.csv",
+    "data:results-mirror_budgets.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-53_mirror_hit_rates.py"
+   ],
+   "qualifies": [
+    "claim:plan"
+   ]
+  },
+  {
+   "@id": "evi:merge-tree.q1",
+   "value": "The way such pieces nest and join as the level is lowered is known as the merge tree of the response",
+   "@type": "mp:ArticleText",
+   "represents": "claim:merge-tree"
+  },
+  {
+   "@id": "evi:merge-tree.q2",
+   "value": "it fixes which pieces a staged search can reach from a hit at an outer level, and above the second-highest peak a single piece remains, with a single maximum",
+   "@type": "mp:ArticleText",
+   "represents": "claim:merge-tree"
+  },
+  {
+   "@id": "claim:merge-tree",
+   "@type": "mp:Statement",
+   "statement": "The merge tree of the response fixes how pieces nest over the levels, and with it which pieces a staged search can reach from a hit further out.",
+   "role": "gms:role-observation",
+   "basis": [
+    "gms:basis-cited"
+   ],
+   "referencedBy": [
+    "ref:carr2003"
+   ],
+   "supports": [
+    "claim:pieces"
+   ]
+  },
+  {
+   "@id": "evi:src.santin2017",
+   "@type": "mp:ReferencedStatement",
+   "statement": "the points selected by the algorithm are asymptotically uniformly distributed",
+   "referencedBy": [
+    "ref:santin2017"
+   ],
+   "supports": [
+    "claim:variance"
+   ]
+  },
+  {
+   "@id": "evi:src.wenzel2021",
+   "@type": "mp:ReferencedStatement",
+   "statement": "combining the first two results we prove that the selected points are asymptotically uniform",
+   "referencedBy": [
+    "ref:wenzel2021"
+   ],
+   "supports": [
+    "claim:variance"
+   ]
+  },
+  {
+   "@id": "evi:src.nazaretski2022",
+   "@type": "mp:ReferencedStatement",
+   "statement": "The key instrument parameters for the developed nano-KB system are summarized in Table 1",
+   "referencedBy": [
+    "ref:nazaretski2022"
+   ],
+   "supports": [
+    "claim:mirror"
+   ]
+  },
+  {
+   "@id": "evi:src.richardson2026",
+   "@type": "mp:ReferencedStatement",
+   "statement": "Two sections, one control and one from the salinity treated sample",
+   "referencedBy": [
+    "ref:richardson2026"
+   ],
+   "supports": [
+    "claim:maps"
+   ]
+  },
+  {
+   "@id": "ref:chiu2013",
+   "@type": "mp:Reference",
+   "citation": "chiu2013",
+   "sameAs": "https://doi.org/10.1002/9781118658222"
+  },
+  {
+   "@id": "ref:torquato1990",
+   "@type": "mp:Reference",
+   "citation": "torquato1990",
+   "sameAs": "https://doi.org/10.1103/physreva.41.2059"
+  },
+  {
+   "@id": "ref:rankin1955",
+   "@type": "mp:Reference",
+   "citation": "rankin1955",
+   "sameAs": "https://doi.org/10.1017/s2040618500033219"
+  },
+  {
+   "@id": "ref:schneider2013",
+   "@type": "mp:Reference",
+   "citation": "schneider2013",
+   "sameAs": "https://doi.org/10.1017/cbo9781139003858"
+  },
+  {
+   "@id": "ref:hanley1983",
+   "@type": "mp:Reference",
+   "citation": "hanley1983",
+   "sameAs": "https://doi.org/10.1001/jama.1983.03330370053031"
+  },
+  {
+   "@id": "ref:joagdev1983",
+   "@type": "mp:Reference",
+   "citation": "joagdev1983",
+   "sameAs": "https://doi.org/10.1214/aos/1176346079"
+  },
+  {
+   "@id": "ref:richardson2026",
+   "@type": "mp:Reference",
+   "citation": "richardson2026",
+   "sameAs": "https://doi.org/10.1186/s13007-026-01572-z"
+  },
+  {
+   "@id": "ref:nazaretski2022",
+   "@type": "mp:Reference",
+   "citation": "nazaretski2022",
+   "sameAs": "https://doi.org/10.1107/S1600577522007056"
+  },
+  {
+   "@id": "ref:koopman1956",
+   "@type": "mp:Reference",
+   "citation": "koopman1956",
+   "sameAs": "https://doi.org/10.1287/opre.4.5.503"
+  },
+  {
+   "@id": "ref:stone1975",
+   "@type": "mp:Reference",
+   "citation": "stone1975",
+   "sameAs": "https://doi.org/10.1016/S0076-5392(08)X6033-3"
+  },
+  {
+   "@id": "ref:rasmussen2006",
+   "@type": "mp:Reference",
+   "citation": "rasmussen2006",
+   "sameAs": "https://doi.org/10.7551/mitpress/3206.001.0001"
+  },
+  {
+   "@id": "ref:santin2017",
+   "@type": "mp:Reference",
+   "citation": "santin2017"
+  },
+  {
+   "@id": "ref:wenzel2021",
+   "@type": "mp:Reference",
+   "citation": "wenzel2021",
+   "sameAs": "https://doi.org/10.1016/j.jat.2020.105508"
+  },
+  {
+   "@id": "ref:johnson1990",
+   "@type": "mp:Reference",
+   "citation": "johnson1990",
+   "sameAs": "https://doi.org/10.1016/0378-3758(90)90122-b"
+  },
+  {
+   "@id": "ref:noack2021",
+   "@type": "mp:Reference",
+   "citation": "noack2021",
+   "sameAs": "https://doi.org/10.1038/s42254-021-00345-y"
+  },
+  {
+   "@id": "ref:carr2003",
+   "@type": "mp:Reference",
+   "citation": "carr2003",
+   "sameAs": "https://doi.org/10.1016/S0925-7721(02)00093-7"
+  },
+  {
+   "@id": "gms:role-main",
+   "@type": "skos:Concept",
+   "prefLabel": "Main claim",
+   "inScheme": "gms:roles"
+  },
+  {
+   "@id": "gms:role-step",
+   "@type": "skos:Concept",
+   "prefLabel": "Main argument",
+   "inScheme": "gms:roles"
+  },
+  {
+   "@id": "gms:role-evidence",
+   "@type": "skos:Concept",
+   "prefLabel": "Evidence",
+   "inScheme": "gms:roles"
+  },
+  {
+   "@id": "gms:role-side",
+   "@type": "skos:Concept",
+   "prefLabel": "Side arguments",
+   "inScheme": "gms:roles"
+  },
+  {
+   "@id": "gms:role-observation",
+   "@type": "skos:Concept",
+   "prefLabel": "Side observations",
+   "inScheme": "gms:roles"
+  },
+  {
+   "@id": "gms:basis-proven",
+   "@type": "skos:Concept",
+   "prefLabel": "proven",
+   "inScheme": "gms:bases"
+  },
+  {
+   "@id": "gms:basis-simulated",
+   "@type": "skos:Concept",
+   "prefLabel": "simulated",
+   "inScheme": "gms:bases"
+  },
+  {
+   "@id": "gms:basis-measured",
+   "@type": "skos:Concept",
+   "prefLabel": "measured",
+   "inScheme": "gms:bases"
+  },
+  {
+   "@id": "gms:basis-cited",
+   "@type": "skos:Concept",
+   "prefLabel": "cited",
+   "inScheme": "gms:bases"
+  },
+  {
+   "@id": "gms:basis-conjectured",
+   "@type": "skos:Concept",
+   "prefLabel": "conjectured",
+   "inScheme": "gms:bases"
+  }
+ ]
+}

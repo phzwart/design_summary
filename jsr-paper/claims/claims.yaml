@@ -1,0 +1,220 @@
+# Claims of the paper, curated by hand. build_claims.py turns this file into the two graphs and the readable table.
+# text:    the claim in one plain sentence
+# role:    main | step (of the main argument) | evidence | side (argument) | observation
+# basis:   how it is known: proven | simulated | measured | cited | conjectured
+# quotes:  verbatim passages of main.tex that state the claim, LaTeX as in the source; each must occur exactly once
+# caveats: verbatim passages of main.tex that qualify the claim
+# checks:  blocks of trace/trace_numbers.py that recompute its numbers; data and scripts are taken from there
+# cites:   papers on which the claim is built, keys of references.bib, each with an entry in sources.yaml;  supports / limits: other claims
+- id: main
+  role: main
+  basis: [proven, simulated, measured]
+  text: The geometry of the measurement sites and of the features sought sets what a mapping or search campaign can find, what it costs and what it can rule out, and this can be computed before the first measurement.
+  quotes:
+    - "The geometry of the measured sites and of the features sought sets what a campaign finds, what it spends and what it can rule out. Each of these numbers is available before the first measurement, so that a campaign can be planned and budgeted from them."
+    - "Geometry thus plays a large part in mapping and search campaigns, and its effect can be computed before a campaign starts and read from its outcome."
+  checks: [figure_overview]
+- id: hit
+  role: step
+  basis: [proven, simulated]
+  text: The chance that a set of sites reaches a feature follows from the site density, the minimum site distance and two numbers for the feature, its volume and its pair correlation average.
+  quotes:
+    - "The probability that a set of measurement sites reaches a feature can be stated before the measurement, from the site density, the minimum site distance and two numbers for the feature, its area and its pair correlation average."
+  caveats:
+    - "The pair correlation was taken from the simulated designs, and a closed form for $G$ is available only in limiting cases."
+  checks: [exact_ranges, table_balls, disc_union_shapes]
+  cites: [chiu2013, torquato1990, rankin1955]
+  supports: [main]
+- id: probe
+  role: step
+  basis: [proven, simulated]
+  text: A probe of finite width acts as an enlarged feature, and a graded response as a weight on it.
+  quotes:
+    - "A finite probe enters as a dilation of the feature and a graded response as a weight."
+  caveats:
+    - "The probe response was set by two stated points and tested for disc probes on disc inclusions in two dimensions."
+  checks: [probe_width, table_effective_radius]
+  cites: [chiu2013, schneider2013]
+  supports: [hit]
+- id: staged
+  role: step
+  basis: [simulated]
+  text: For nested features, a staged search around hits keeps the detection probability of the finest level at a small share of its sites, one thirty-fourth in the synthetic case.
+  quotes:
+    - "For nested features a staged search at the contact neighbours of hits on a hierarchical design kept the detection probability of the full finest level at one thirty-fourth of its sites in the synthetic case"
+    - 'Refining each shape one level finer than its index found the innermost shape in 98.3\,\% of campaigns with 191 sites, against 99.0\,\% with all 6446 sites of the finest level.'
+  caveats:
+    - "The staged search was run for one family of hierarchies, one domain size and one inclusion per domain, with every selected site measured."
+  checks: [table_staged, staged_setup]
+  supports: [main]
+- id: cost
+  role: step
+  basis: [simulated]
+  text: The cost of a staged search follows from the area ratios of the nested levels and a band of rim sites along each boundary.
+  quotes:
+    - "its cost follows from the area ratios of the nesting and from a band of rim sites around each shape"
+    - "the measured number of sites lay within 0.05 of the law in relative terms, with one rim constant, 0.80, fitted to all eight combinations together"
+  caveats:
+    - "On measured maps, these laws predicted the cost only in terms of area, as the band form overpredicted the rim by 1.30 and 1.18"
+  checks: [ratio_law, rim_sine, rim_band]
+  supports: [main]
+- id: absence
+  role: step
+  basis: [proven, simulated]
+  text: A scan without a hit bounds the number of features that can remain, at three divided by the hit probability for 95 % confidence.
+  quotes:
+    - 'A scan without a hit bounds the number of features that remain, at three divided by the hit probability for 95\,\% confidence.'
+  caveats:
+    - "For features that may cluster, which a Poisson-disk design misses together more often, the limit is read from the chance of no hit measured on the design"
+  checks: [null_scan_by_number, null_scan_independent, null_scan_exclusion, absence_neff]
+  cites: [hanley1983, joagdev1983]
+  supports: [main]
+- id: plan
+  role: step
+  basis: [simulated]
+  text: Feature sizes and a target probability can be turned into a design, a number of sites and a budget.
+  quotes:
+    - "They combine into a procedure whose inputs are the sizes of the features sought, nested or single, the probability with which each is to be found, the probe radius, and the expected number of pieces and kind of boundary at each level; its output is a design and its budget."
+  caveats:
+    - "The minimum distance of a design and the ladder of a staged search are set for a feature scale known in advance, from earlier measurements, a survey scan or knowledge of the sample."
+  checks: [recipe, worked_case, worked_two_level]
+  supports: [main]
+- id: maps
+  role: evidence
+  basis: [measured, simulated]
+  text: Replayed on three measured infrared maps, the staged search measured a quarter of the sites or fewer and reached nearly all sites of the innermost level on the two maps where this was scored.
+  quotes:
+    - "it measured a quarter of the sites of its finest level and reached 0.99 of the sites that lie in level 3 and 0.78 of its five pieces, the pieces missed being a few pixels across"
+  caveats:
+    - "The replays therefore test the geometry of the search with detection at a site taken as certain, and the area ratios of the levels follow from the chosen quantiles."
+  checks: [ir_replay, ir_variants, ir_colony, ir_pistachio]
+  cites: [richardson2026]
+  supports: [staged]
+- id: mirror
+  role: evidence
+  basis: [simulated]
+  text: In a simulated mirror alignment with six actuators, the predicted hit rates agree with the simulated ones within 0.008 as a mean over 135 mirror pairs.
+  quotes:
+    - "The matched binomial, given the volume and $G$ of each region, returned the simulated hit rate within 0.008 as a mean over the 135 pairs at every level and number of sites"
+  caveats:
+    - "Three families of 45 simulated pairs give the spread of their sizes: polishing error, mount and heat load from a beam model, and the sum of both with metrology error"
+  checks: [mirror_case]
+  cites: [nazaretski2022]
+  supports: [hit]
+- id: prior
+  role: side
+  basis: [proven]
+  text: Until its first hit no strategy reaches a feature more often than the share of the domain its sites cover, so a saving below that limit rests on a prior about the sample.
+  quotes:
+    - 'Until the first hit every measurement returns nothing, so that a strategy which reacts to its measurements follows one fixed sequence of sites up to that point, and the covered share of the domain cannot exceed $\min(1, N|S|/V)$.'
+    - "Every saving below the coverage limit is thus paid for by a prior, as a consequence of the bound for free placement."
+  caveats:
+    - "The bound for free placement was tested on fixed sequences of sites; a sampler steered by measured values was not simulated"
+  checks: [free_sampler_exact, free_sampler_bound]
+  cites: [koopman1956, stone1975]
+  supports: [main]
+- id: variance
+  role: side
+  basis: [simulated, cited]
+  text: Steering by the posterior variance of a Gaussian process with a fixed kernel amounts to a design fixed in advance, with sites spread nearly as in a hard-core pattern.
+  quotes:
+    - "A campaign steered by posterior variance under a fixed kernel is a design fixed in advance"
+    - "Acquisition by variance alone thus places sites close to a hard-core pattern"
+  caveats:
+    - "These results hold for a fixed kernel, with the length scale taken as known."
+  checks: [gp_maxvar, gp_2d, gp_noise]
+  cites: [rasmussen2006, santin2017, wenzel2021, johnson1990, noack2021]
+  supports: [main, prior]
+- id: detection
+  role: side
+  basis: [simulated]
+  text: A staged search pays only where the levels that trigger refinement detect almost surely.
+  quotes:
+    - "A staged search therefore pays only where the triggering levels detect almost surely, and the dwell at those levels has to be set for that."
+  checks: [capped_detection]
+  limits: [staged]
+- id: outer-level
+  role: side
+  basis: [measured, simulated]
+  text: The saving of a staged search shrinks when the outer level covers much of the field.
+  quotes:
+    - "a level that covers much of the field reduced the saving to about fourfold"
+    - "Level 1 covers 0.60 of the map and the area ratios are small, 1.7 to 3.3, so that the area terms alone allow a saving of 7.0; the rim, 0.44 of the sites measured, halves it again"
+  checks: [ir_replay]
+  limits: [staged]
+- id: dimension
+  role: side
+  basis: [conjectured]
+  text: The saving of a staged search is expected to shrink as the dimension of the domain rises.
+  quotes:
+    - "A growing share of a region lies near its surface as $d$ rises, so the saving of a staged search is expected to shrink with dimension."
+  caveats:
+    - "These extensions are conjectures drawn from the derivations; beyond the hit probabilities they were not simulated."
+  limits: [staged]
+- id: lattice
+  role: observation
+  basis: [proven, simulated]
+  text: For a single level, a randomly offset lattice needs fewer sites than a Poisson-disk design.
+  quotes:
+    - "for a single level a randomly offset lattice is the more economical design"
+  caveats:
+    - "The Poisson-disk design earns its place where levels nest at a ratio of the campaign's choosing, where a periodic structure of the sample could alias with a lattice, and where the randomisation behind the limit after a scan without a hit is to come from the design."
+  checks: [worked_lattice]
+  limits: [plan]
+- id: streak
+  role: observation
+  basis: [simulated]
+  text: A thin bent streak needs about twice the area of a disc to be found with probability 0.9.
+  quotes:
+    - 'a disc is found with probability 0.9 once its area reaches 1.6\,$\rP^2$, a thin tube bent at random only at 3.1\,$\rP^2$'
+  checks: [size_shape]
+  supports: [hit]
+- id: ratio-four
+  role: observation
+  basis: [proven, simulated]
+  text: The cheapest step between levels is an area ratio near 4, a halving of the minimum distance.
+  quotes:
+    - "the cost per unit of logarithmic ratio is lowest near an area ratio of 4 per stage, a halving of the minimum distance"
+  checks: [optimal_ratio]
+  supports: [plan]
+- id: ragged
+  role: observation
+  basis: [simulated, measured]
+  text: A ragged boundary costs fewer rim sites than its length suggests.
+  quotes:
+    - "A boundary that turns or is ragged within a few minimum distances bounds less band than its length implies, and both forms then overstate the rim"
+  checks: [rim_band]
+  limits: [cost]
+- id: crowding
+  role: observation
+  basis: [measured, simulated]
+  text: Small pieces with neighbours are found more often than isolated pieces of the same area.
+  quotes:
+    - "Smaller pieces were found more often than an isolated piece of the same area, since the search refines around every piece it finds"
+  checks: [pist_pieces]
+  supports: [staged]
+- id: volume
+  role: observation
+  basis: [simulated]
+  text: For the elongated regions of the six-dimensional case the volume sets the hit rate, and the arrangement of the sites adds little.
+  quotes:
+    - "For regions this elongated $G$ lies near one, so that the volume sets the hit rate and the arrangement of the sites adds little"
+  checks: [mirror_case]
+  supports: [hit]
+- id: pieces
+  role: observation
+  basis: [simulated]
+  text: A hit on a region does not show that all its pieces were found.
+  quotes:
+    - "On these, 8050 sites hit the region in 0.88 of the scans and both of its two largest pieces in 0.65"
+  checks: [mirror_case]
+  limits: [plan]
+- id: merge-tree
+  role: observation
+  basis: [cited]
+  text: The merge tree of the response fixes how pieces nest over the levels, and with it which pieces a staged search can reach from a hit further out.
+  quotes:
+    - "The way such pieces nest and join as the level is lowered is known as the merge tree of the response"
+    - "it fixes which pieces a staged search can reach from a hit at an outer level, and above the second-highest peak a single piece remains, with a single maximum"
+  cites: [carr2003]
+  supports: [pieces]
