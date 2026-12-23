@@ -20,3 +20,7 @@ Corrected the first answer (highest saddle): the sure level is the height of the
 "Make it so": write the mirror case into the Results and leave the climb levels for the stopping paper.
 ### 2026-12-22 18:09 agent
 New Section 3.6, Figure 7 and Section S14 (42de935, F1, F3, F4); conforming edits elsewhere (812e2da, F8, wording proposed). F5 and F7 closed as discussed. Trace passes; compiles.
+### 2026-12-22 22:38 author
+The climb levels are not needed in this paper, but the property deserves a single sentence; asked for its name.
+### 2026-12-22 22:45 agent
+Merge tree (Carr, Snoeyink & Axen, 2003). One sentence at the end of Section 3.6 (025c811, F9); script 54 left out of the study table (d609055, F7).

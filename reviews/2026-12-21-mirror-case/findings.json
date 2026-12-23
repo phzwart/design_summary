@@ -101,7 +101,8 @@
   "suggestion": "Kept out of the paper, for the later work on stopping, as the author agreed.",
   "status": "discussed",
   "commits": [
-   "3a03b8752f2fdf84c27df8ba2a52640091cf9a66"
+   "3a03b8752f2fdf84c27df8ba2a52640091cf9a66",
+   "d6090555478bac4d2b99d235b3dec2b10831d275"
   ],
   "receipts": [
    "R9",
@@ -121,6 +122,22 @@
   ],
   "receipts": [
    "R11"
+  ]
+ },
+ {
+  "id": "F9",
+  "severity": "note",
+  "where": "jsr-paper/main.tex:417",
+  "quote": "The target probability is then set per piece, with the volume of the smallest piece sought.",
+  "finding": "The nesting of the pieces over the levels has an established name, the merge tree (join tree of the superlevel sets), and a standard reference.",
+  "suggestion": "One sentence with the reference.",
+  "status": "edited",
+  "commits": [
+   "025c811522ea577dfe1dbde1d500aecc6b7efba6"
+  ],
+  "receipts": [
+   "R12",
+   "R13"
   ]
  }
 ]

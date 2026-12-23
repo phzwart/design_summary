@@ -6,6 +6,6 @@
  "agent": "claude-opus-5-6 via Claude chat",
  "author": "Peter Zwart",
  "started": "2026-12-21T14:38:54-08:00",
- "ended": "2026-12-22T18:09:04-08:00",
+ "ended": "2026-12-22T22:39:38-08:00",
  "compiled": "latexmk -pdf main.tex and supplement.tex, in a copy of jsr-paper"
 }
