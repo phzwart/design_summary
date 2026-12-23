@@ -12,3 +12,4 @@
 {"id": "R12", "kind": "paper", "file": "jsr-paper/main.tex", "line": 417, "commit": "32f149b637c257253d4052c631a292b14a636419", "quote": "The target probability is then set per piece, with the volume of the smallest piece sought."}
 {"id": "R13", "kind": "source", "cite": "10.1016/S0925-7721(02)00093-7", "where": "read in the technical report version, UBC TR-99-09, Introduction", "quote": "we will see components of level sets"}
 {"id": "R14", "kind": "paper", "file": "jsr-paper/main.tex", "line": 72, "commit": "518fb031d64749c3ec00832ec58f4f873c47c8eb", "quote": "The geometry of these sites influences the cost of a campaign and what it can discover"}
+{"id": "R15", "kind": "computation", "what": "claims graph: quotes against the paper and the cited papers, pygrits validation, join of both graphs", "how": "python jsr-paper/claims/build_claims.py --check", "result": "22 claims, 29 quotes and 12 caveats found verbatim, 1957 triples; 4 of 16 papers quoted"}

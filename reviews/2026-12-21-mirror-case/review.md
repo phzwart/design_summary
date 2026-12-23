@@ -13,6 +13,8 @@ A practical case in six dimensions was added to the repository at the author's r
 - [x] `jsr-paper/main.tex:72` **Mention the case once in the abstract, Introduction, Discussion, scope and Conclusions.** Done in 812e2da (F8); worded by the agent, to be read by the author.
 - [x] `general` **Name the merge tree in one sentence, and take script 54 out of the study table.** Done in 025c811 and d609055 (F9, F7).
 - [x] `general` **State the main claim for the sites and the features.** Done in 2716ce3 (F10).
+- [ ] `general` **Read the claims in `jsr-paper/claims/CLAIMS.md`.** Wording, role and basis were set by the agent; built in 2db7766 (F11).
+- [ ] `general` **Supply the 12 cited papers still open in `jsr-paper/claims/sources.yaml`.** A claim built on a paper needs its passage (F11).
 
 ## Feedback
 ### Level for a sure climb

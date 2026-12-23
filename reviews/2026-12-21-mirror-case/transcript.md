@@ -28,3 +28,7 @@ Merge tree (Carr, Snoeyink & Axen, 2003). One sentence at the end of Section 3.6
 Asked for the main claim, the main argument, the side arguments and the side observations of the paper, as a basis for a machine-readable record of its claims. Agreed to word the main claim as the geometry of the sites and the features.
 ### 2026-12-23 12:41 agent
 Changed the abstract, the synopsis and the lead of Fig. 1 (2716ce3, F10).
+### 2026-12-23 12:41 author
+Wants the claims as micropublications, each pointing to the text with a verbatim quote through pygrits. Then: quotes from the cited papers too, only where a claim is built on the paper.
+### 2026-12-23 12:46 agent
+Built jsr-paper/claims (2db7766, F11). Twelve papers stay open: their publishers cannot be reached from this session.

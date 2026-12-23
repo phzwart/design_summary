@@ -155,5 +155,20 @@
    "R14",
    "R4"
   ]
+ },
+ {
+  "id": "F11",
+  "severity": "note",
+  "where": "general",
+  "quote": "",
+  "finding": "The argument of the paper is recorded as data: 22 claims, 29 quotes and 12 caveats found verbatim in main.tex, linked to the number checks, data and scripts. Of 57 cited papers, 16 carry a claim; 4 are quoted from their text, 12 are open because the full text could not be reached.",
+  "suggestion": "Read the plain wording, role and basis of each claim in jsr-paper/claims/CLAIMS.md; supply the 12 papers.",
+  "status": "edited",
+  "commits": [
+   "2db77668e7399a121d875c5ccb372851cafa2513"
+  ],
+  "receipts": [
+   "R15"
+  ]
  }
 ]
