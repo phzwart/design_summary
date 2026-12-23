@@ -44,3 +44,7 @@ Done in 9033c43 (F11). Linked as mp:qualifies: the review gives the same reason 
 Keeps the citation of Noack et al. (2021) at the start of the introduction, as "a great example that people are using this nowadays at the synchrotron". Rule for the paper: "We cite original ideas from original papers." Asked to push to the review branch.
 ### 2026-12-23 14:55 agent
 Kept the first citation; removed the second one in the same paragraph, which credited the review with the spread of variance-selected sites (2a373ba, F12). A similar case in the Discussion is left open for the choice of a source (F13).
+### 2026-12-23 14:55 author
+Asked to put the open citation on the to-do list, since it depends on a pygrits session.
+### 2026-12-23 14:57 agent
+F13 left open for that session; the check of all other citations added as F14.

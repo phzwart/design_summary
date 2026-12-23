@@ -199,5 +199,16 @@
   "receipts": [
    "R17"
   ]
+ },
+ {
+  "id": "F14",
+  "severity": "note",
+  "where": "general",
+  "quote": "",
+  "finding": "The author's rule, original ideas from original papers, has been applied to the citations of Noack et al. (2021) only.",
+  "suggestion": "Go through the other citations in a pygrits session, with the passage of each source in hand.",
+  "status": "open",
+  "commits": [],
+  "receipts": []
  }
 ]
