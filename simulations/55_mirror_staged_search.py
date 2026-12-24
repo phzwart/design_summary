@@ -36,7 +36,8 @@ from scipy.stats import qmc
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import kb_optics as KB
 
-SEED, SHIFTS, N_PATTERN = 20261223, 24, 8
+SEED = 20261223
+SHIFTS, N_PATTERN = 24, 8
 SOBOL, PRODUCT = (7, 10, 13, 16), (11, 32, 90, 256)
 RADII = (1.1, 1.25, 1.5, 2.0)
 STRATEGIES = {'matched': (1, 2), 'matched+': (1, 2, 2), 'slack': (1, 1, 2)}

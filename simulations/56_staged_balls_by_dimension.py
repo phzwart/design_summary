@@ -5,7 +5,7 @@ before it. The design is a scrambled Sobol sequence, levels of 2^7, 2^10 and 2^1
 on average in the ball it has to find (a hit rate near 0.95) and 24 in the ball it refines. All of D_0 is measured; at
 level l the sites within c s_l of a hit in S_l are measured, repeated until no new hit appears, s_l = N_l^(-1/d).
 
-By volume alone the staged search costs 128 + 24 + 24 = 176 sites in any dimension, against 8192 for the single design.
+By volume alone the staged search costs 128 + 24 + 24 = 176 sites in any dimension (the sites of a level inside its ball).
 The rim adds the sites within reach of the hits. A site at x is measured if a hit lies within c s_l, and the mean number
 of such hits is the site density times the volume of the overlap of two balls, B(x, c s_l) and S_l. With independent
 sites a stage then costs
@@ -14,7 +14,8 @@ sites a stage then costs
 dilated ball, m [1 + c (v_d / m)^(1/d)]^d sites with m = 24 inside and v_d the volume of the unit ball.
 
 The single design that finds S_3 equally often is read from the same sequences: the share of scans in which one of the
-first n points lies in S_3.
+first n points lies in S_3. The saving is that number over the sites of the staged search, with a 95 % interval from
+1000 bootstrap samples of the scans; saving_by_volume_alone divides the same number by 176.
 
 Writes staged_balls_by_dimension.csv in the current directory.
 """
@@ -27,7 +28,8 @@ from scipy.spatial import cKDTree
 from scipy.special import gamma, betainc
 from scipy.stats import qmc
 
-SEED, SCANS, M, RADII = 20261224, 2000, (7, 10, 13), (0.75, 1.0, 1.25, 1.5, 2.0)
+SEED = 20261224
+SCANS, M, RADII = 2000, (7, 10, 13), (0.75, 1.0, 1.25, 1.5, 2.0)
 N = [2**m for m in M]; VOL = [3/128, 3/1024, 3/8192]
 vd = lambda d: np.pi**(d/2)/gamma(d/2 + 1)
 
@@ -77,6 +79,13 @@ if __name__ == '__main__':
     T['predicted_sites'] = [128 + stage_sites(int(d), c, 1) + stage_sites(int(d), c, 2) for d, c in zip(T.d, T.c)]
     T['dilated_ball_bound'] = 128 + 2*m*(1 + T.c*(vd(T.d)/m)**(1/T.d))**T.d
     T['single_same_rate'] = [np.quantile(D['first'][(D.d == d) & (D.c == c)], f, method='inverted_cdf') for d, c, f in zip(T.d, T.c, T.found)]
-    T['saving'] = T.single_same_rate/T.sites; T['saving_by_volume_alone'] = 8192/176
+    T['saving'] = T.single_same_rate/T.sites; T['saving_by_volume_alone'] = T.single_same_rate/176
+    rng = np.random.default_rng(SEED); lo, hi = [], []; T['sites_se'] = D.groupby(['d', 'c']).sites.sem().values
+    for d, c in zip(T.d, T.c):
+        g = D[(D.d == d) & (D.c == c)]; a, b, w = g.sites.values.astype(float), g.found.values, g['first'].values; r = []
+        for _ in range(1000):
+            k = rng.integers(len(a), size=len(a)); r.append(np.sort(w[k])[max(int(np.ceil(b[k].mean()*len(a) - 1e-9)) - 1, 0)]/a[k].mean())
+        q = np.quantile(r, (.025, .975)); lo.append(q[0]); hi.append(q[1])
+    T['saving_low'], T['saving_high'] = lo, hi
     T.to_csv('staged_balls_by_dimension.csv', index=False, float_format='%.5g')
     pd.set_option('display.width', 220); print(f'{SCANS} scans per dimension'); print(T.round(3).to_string(index=False)); print(round(time.time() - t0), 's')

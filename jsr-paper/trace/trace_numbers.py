@@ -935,6 +935,23 @@ def mirror_details():
     d = g.N.mean()/G.index.values**6; num("1.03", d.iloc[0], note="site density"); num("0.85", d.iloc[-1])
 
 
+@block("Section \\ref{M-sec:dimension} and Fig. \\ref{M-fig:dimension}: staged search on nested balls by dimension", "simulations/56_staged_balls_by_dimension.py", r"staged_balls_by_dimension\.csv")
+def staged_dimension():
+    t = csv("staged_balls_by_dimension.csv"); t = t[t.c == 1.25].set_index("d")
+    num("176", 128 + 24 + 24, "int", note="coarsest level and the sites inside the two balls refined"); num("191", t.sites[2]); num("509", t.sites[6])
+    num("29", t.saving[2], note="saving, d = 2"); num("12", t.saving[6], note="saving, d = 6")
+    num("32", t.saving_by_volume_alone[2], note="saving from volumes alone, d = 2"); num("35", t.saving_by_volume_alone[6])
+    num("4", 100*(t.predicted_sites/t.sites - 1).abs().max(), "le", note="largest deviation of the predicted number of sites, per cent")
+
+
+@block("Section \\ref{si:nested}: nested balls by dimension, details", "simulations/56_staged_balls_by_dimension.py", r"staged_balls_by_dimension\.csv")
+def staged_dimension_details():
+    t = csv("staged_balls_by_dimension.csv").set_index(["c", "d"])
+    num("0.97", t.found[1.25, 2]); num("0.93", t.found[1.25, 6]); num("1.00", t.full_design_finds[1.25, 2]); num("0.98", t.full_design_finds[1.25, 6])
+    num("0.59", t.found[1.0, 6]); num("984", t.sites[1.5, 6]); num("0.93", t.found[1.5, 6])
+    num("8", 100*(t.predicted_sites/t.sites - 1).abs()[1.5].max(), "le", note="largest deviation of the predicted number of sites at 1.5 spacings, per cent")
+
+
 # ---------------------------------------------------------------- report
 
 UNTRACED = []

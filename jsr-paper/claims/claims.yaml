@@ -45,7 +45,7 @@
     - "For nested features a staged search at the contact neighbours of hits on a hierarchical design kept the detection probability of the full finest level at one thirty-fourth of its sites in the synthetic case"
     - 'Refining each shape one level finer than its index found the innermost shape in 98.3\,\% of campaigns with 191 sites, against 99.0\,\% with all 6446 sites of the finest level.'
   caveats:
-    - "The staged search was run for one family of hierarchies, one domain size and one inclusion per domain, with every selected site measured."
+    - "The staged search on synthetic inclusions was run for one family of hierarchies in the plane and for nested balls in two to six dimensions, with one domain size and one inclusion per domain, and with every selected site measured."
   checks: [table_staged, staged_setup]
   supports: [main]
 - id: cost
@@ -146,12 +146,14 @@
   limits: [staged]
 - id: dimension
   role: side
-  basis: [conjectured]
-  text: The saving of a staged search is expected to shrink as the dimension of the domain rises.
+  basis: [simulated]
+  text: The volume ratios of the nested shapes set the ideal saving of a staged search, and the rim takes a share of it that grows with the dimension of the domain.
   quotes:
-    - "A growing share of a region lies near its surface as $d$ rises, so the saving of a staged search is expected to shrink with dimension."
+    - 'The volume ratios thus set the ideal saving, and the rim takes a share that grows with $d$, one form of the curse of dimensionality \cite{bellman1957}.'
+    - 'This overlap volume predicts the number of sites within 4\,\% in every dimension, with no fitted constant'
   caveats:
-    - "These extensions are conjectures drawn from the derivations; beyond the hit probabilities they were not simulated."
+    - "The staged search on synthetic inclusions was run for one family of hierarchies in the plane and for nested balls in two to six dimensions, with one domain size and one inclusion per domain, and with every selected site measured."
+  checks: [staged_dimension]
   limits: [staged]
 - id: lattice
   role: observation

@@ -172,6 +172,22 @@ def levels_si():
     return fig
 
 
+def dimension():
+    """Staged search on nested balls by dimension: sites against the overlap-volume prediction (a), saving (b)."""
+    t = pd.read_csv(RES / "staged_balls_by_dimension.csv"); t = t[np.isclose(t.c, 1.25)]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(ps.COL1, 1.95), gridspec_kw=dict(left=0.14, right=0.99, top=0.9, bottom=0.19, wspace=0.42))
+    a.axhline(176, color=ps.GREY, lw=0.8, ls="--", label="volumes alone")
+    a.plot(t.d, t.predicted_sites, "-", color=ps.INK, lw=1, label="with the rim")
+    a.errorbar(t.d, t.sites, yerr=1.96*t.sites_se, fmt="o", color=ps.CAT["blue"], ms=3.8, lw=0.8, label="simulated")
+    a.set_ylim(0, 690); a.set_yticks([0, 200, 400, 600]); a.set_ylabel("sites measured"); a.legend(loc="upper left", handletextpad=0.5, labelspacing=0.2)
+    b.plot(t.d, t.saving_by_volume_alone, "--", color=ps.GREY, lw=0.8)
+    b.errorbar(t.d, t.saving, yerr=[t.saving - t.saving_low, t.saving_high - t.saving], fmt="o", color=ps.CAT["blue"], ms=3.8, lw=0.8)
+    b.set_ylim(0, 45); b.set_yticks([0, 10, 20, 30, 40]); b.set_ylabel("saving, fold")
+    for q, l in zip((a, b), "ab"): q.set_xticks(range(2, 7)); q.set_xlim(1.6, 6.4); q.set_xlabel("dimension $d$"); ps.letter(q, l, dx=-0.3, dy=1.03)
+    fig.savefig("staged_search_dimension.png")
+    return fig
+
+
 def mirror():
     """Alignment of a mirror pair in six dimensions: one split landscape, volumes, hit rates, scans that find both pieces."""
     import kb_optics as KB
@@ -212,7 +228,7 @@ def mirror():
     return fig
 
 
-FIGS = {"curves": curves, "cost": cost, "gp": gp, "levels_si": levels_si}
+FIGS = {"curves": curves, "cost": cost, "dimension": dimension, "gp": gp, "levels_si": levels_si}
 
 
 # ---------------------------------------------------------------------------------------------------------------
