@@ -20,6 +20,8 @@ A practical case in six dimensions was added to the repository at the author's r
 - [ ] `general` **Check every citation of an idea against its original paper, in a pygrits session.** The author's rule is to cite original ideas from original papers; only the citations of Noack et al. (2021) were checked (F14).
 - [x] `jsr-paper/main.tex:451` **Replace the conjecture on staged search in higher dimensions by the new result.** Section 3.2, Fig. 6 and Appendix A; done in e614c92 (F15).
 - [x] `general` **Add the staged search in six dimensions to the mirror case.** Sections 3.6 and S14; done in c1a0a47 (F16).
+- [x] `general` **Name the staged search and its saving in the abstract.** Done in baba6c7 (F17).
+- [ ] `general` **Decide where the search-then-climb result belongs.** Computed in 8786ace, not in the paper (F18).
 
 ## Feedback
 ### Level for a sure climb

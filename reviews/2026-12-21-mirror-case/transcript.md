@@ -60,3 +60,7 @@ Scripts 55 and 56 run and committed (f8cafba, F15). A first test on a six-dimens
 "Okay, shove it into the paper": the volume argument with a small figure and the formula in the appendix, the staged result in the mirror section with Sobol only, one line on the product design in the supplement. Calls the effect "one angle of the curse of dimensionality".
 ### 2026-12-23 16:40 agent
 Done in e614c92 (F15) and c1a0a47 (F16). Corrected before writing: the saving from volumes alone is now taken against a single design of the same find rate (32 to 40 fold), where the summary in the session gave 47. Bellman (1957) and Sobol' (1967) added as original sources.
+### 2026-12-23 17:05 author
+Yes to a sentence on the staged search in the abstract. Asks what the staged search gives if success is a site in the largest region before the zeroth Betti number changes, "so that a local optimizer will find the minimum".
+### 2026-12-23 17:20 agent
+Abstract changed (baba6c7, F17). Script 57 run and committed (8786ace, F18); nothing of it is in the paper.

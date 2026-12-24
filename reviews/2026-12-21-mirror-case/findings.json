@@ -246,5 +246,35 @@
   "receipts": [
    "R20"
   ]
+ },
+ {
+  "id": "F17",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The abstract did not mention the staged search or its saving in six dimensions.",
+  "suggestion": "One sentence after the list of applications.",
+  "status": "edited",
+  "commits": [
+   "baba6c7adb88c383927c709a06c45afd633fd511"
+  ],
+  "receipts": [
+   "R20"
+  ]
+ },
+ {
+  "id": "F18",
+  "severity": "note",
+  "where": "general",
+  "quote": "",
+  "finding": "With the largest one-piece region around the highest peak as the target, the staged search keeps a fivefold saving; with a climb from the best measured site as the test, few sites suffice and staging adds two- to threefold.",
+  "suggestion": "Keep for the paper on stopping, unless the author wants a sentence here.",
+  "status": "discussed",
+  "commits": [
+   "8786aceac0e3cec98ca13a8e5e5baa7d173894c8"
+  ],
+  "receipts": [
+   "R23"
+  ]
  }
 ]
