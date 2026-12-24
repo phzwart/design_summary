@@ -19,7 +19,7 @@ def esc(x):
     return x
 
 
-SKIP = {"54_mirror_ascent_levels.py"}          # kept in the repository for later work, not a study of this paper
+SKIP = {"54_mirror_ascent_levels.py", "57_mirror_search_then_climb.py"}   # kept in the repository for later work, not studies of this paper
 rows = []
 for f in sorted((ROOT / "simulations").glob("[0-9][0-9]_*.py")):
     if f.name in SKIP: continue
