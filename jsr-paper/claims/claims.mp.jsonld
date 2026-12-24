@@ -99,7 +99,7 @@
     "claim:pieces",
     "claim:merge-tree"
    ],
-   "wasDerivedFrom": "https://raw.githubusercontent.com/phzwart/design_summary/82e95a96da8e6a22047627c90823c397d4d560e1/jsr-paper/main.tex"
+   "wasDerivedFrom": "https://raw.githubusercontent.com/phzwart/design_summary/4235708039139a890ec7bf9d151ef7c708ca902f/jsr-paper/main.tex"
   },
   {
    "@id": "evi:main.q1",
@@ -1003,30 +1003,25 @@
   },
   {
    "@id": "evi:searching.q1",
-   "value": "In a search that ends with a hill climb the feature is the region of attraction of the maximum, and a site has to land on its slopes.",
+   "value": "their shares of the domain set the number of sites that places at least one in each",
    "@type": "mp:ArticleText",
    "represents": "claim:searching"
   },
   {
    "@id": "evi:searching.q2",
-   "value": "Among the first eight points of a set at least one reached the top in 0.97 of the sets, against 0.93 predicted for independent points of the same share.",
+   "value": "a median of 41 sites gives a chance of 0.9 to have one in each",
    "@type": "mp:ArticleText",
    "represents": "claim:searching"
   },
   {
    "@id": "evi:searching.c1",
-   "statement": "These climbs followed a response free of noise; with counting noise the slopes that can be followed shrink, and $b$ with them.",
+   "statement": "Assigning a site to its region takes a climb or knowledge of the merge tree, and the measurements of the climbs add to the budget.",
    "@type": "mp:Qualifier"
   },
   {
    "@id": "data:results-mirror_basins_sobol.csv",
    "@type": "mp:Data",
    "name": "results/mirror_basins_sobol.csv"
-  },
-  {
-   "@id": "data:results-mirror_climb_costs.csv",
-   "@type": "mp:Data",
-   "name": "results/mirror_climb_costs.csv"
   },
   {
    "@id": "script:simulations-59_mirror_basins_sobol.py",
@@ -1036,7 +1031,7 @@
   {
    "@id": "claim:searching",
    "@type": "mp:Statement",
-   "statement": "A search that ends with a hill climb follows the same geometry as a map, with the region of attraction of the maximum as the feature; its share of the domain sets the number of starts.",
+   "statement": "The regions of attraction of the maxima are features in the sense of the paper, and their shares of the domain, known from a family of landscapes, set the number of sites that places at least one in each.",
    "role": "gms:role-side",
    "basis": [
     "gms:basis-proven",
@@ -1046,9 +1041,7 @@
     "evi:searching.c1"
    ],
    "supportedByData": [
-    "data:results-mirror_basins_sobol.csv",
-    "data:results-mirror_climb_costs.csv",
-    "data:results-mirror_family.csv"
+    "data:results-mirror_basins_sobol.csv"
    ],
    "supportedByMethod": [
     "script:simulations-59_mirror_basins_sobol.py"
