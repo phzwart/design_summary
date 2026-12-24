@@ -1,0 +1,102 @@
+share of random starts that reach the top, and measurements per climb
+                    b  climb_cost  climb_cost_median
+family                                              
+polishing       0.689     380.658            309.167
+mount and heat  0.426     329.406            296.178
+all sources     0.375     356.506            327.522
+
+climbs for a chance of 0.9, per mirror pair: median and largest
+                median   max
+family                      
+polishing          2.0  18.0
+mount and heat     6.0  13.0
+all sources        6.0  78.0
+
+all pairs
+                   plan  reached  measurements
+        1 random climbs    0.497       355.523
+        2 random climbs    0.656       711.046
+        3 random climbs    0.753      1066.569
+        4 random climbs    0.816      1422.092
+        6 random climbs    0.890      2133.138
+        8 random climbs    0.930      2844.184
+       12 random climbs    0.966      4266.276
+       16 random climbs    0.981      5688.369
+   best of 1, one climb    0.505       349.309
+   best of 2, one climb    0.519       289.770
+   best of 4, one climb    0.556       255.386
+   best of 8, one climb    0.595       239.198
+  best of 16, one climb    0.642       227.226
+  best of 32, one climb    0.686       225.492
+  best of 64, one climb    0.733       243.369
+ best of 128, one climb    0.844       292.287
+ best of 256, one climb    0.883       404.758
+ best of 512, one climb    0.914       649.289
+best of 1024, one climb    0.945      1149.691
+
+polishing
+                   plan  reached  measurements
+        1 random climbs    0.689       380.658
+        2 random climbs    0.782       761.316
+        3 random climbs    0.836      1141.973
+        4 random climbs    0.871      1522.631
+        6 random climbs    0.916      2283.947
+        8 random climbs    0.943      3045.262
+       12 random climbs    0.972      4567.894
+       16 random climbs    0.985      6090.525
+   best of 1, one climb    0.690       365.479
+   best of 2, one climb    0.714       285.789
+   best of 4, one climb    0.733       246.115
+   best of 8, one climb    0.757       225.819
+  best of 16, one climb    0.787       213.429
+  best of 32, one climb    0.820       212.515
+  best of 64, one climb    0.851       229.521
+ best of 128, one climb    0.878       278.381
+ best of 256, one climb    0.905       393.042
+ best of 512, one climb    0.925       637.567
+best of 1024, one climb    0.938      1137.099
+
+mount and heat
+                   plan  reached  measurements
+        1 random climbs    0.426       329.406
+        2 random climbs    0.621       658.811
+        3 random climbs    0.744       988.217
+        4 random climbs    0.824      1317.622
+        6 random climbs    0.913      1976.434
+        8 random climbs    0.955      2635.245
+       12 random climbs    0.986      3952.867
+       16 random climbs    0.995      5270.490
+   best of 1, one climb    0.447       326.728
+   best of 2, one climb    0.446       278.208
+   best of 4, one climb    0.490       245.206
+   best of 8, one climb    0.548       230.201
+  best of 16, one climb    0.599       220.478
+  best of 32, one climb    0.642       219.690
+  best of 64, one climb    0.703       239.698
+ best of 128, one climb    0.895       289.491
+ best of 256, one climb    0.942       400.808
+ best of 512, one climb    0.970       647.445
+best of 1024, one climb    0.982      1148.464
+
+all sources
+                   plan  reached  measurements
+        1 random climbs    0.375       356.506
+        2 random climbs    0.564       713.011
+        3 random climbs    0.678      1069.517
+        4 random climbs    0.753      1426.023
+        6 random climbs    0.842      2139.034
+        8 random climbs    0.891      2852.045
+       12 random climbs    0.940      4278.068
+       16 random climbs    0.962      5704.091
+   best of 1, one climb    0.379       355.720
+   best of 2, one climb    0.397       305.314
+   best of 4, one climb    0.445       274.837
+   best of 8, one climb    0.479       261.575
+  best of 16, one climb    0.540       247.770
+  best of 32, one climb    0.595       244.273
+  best of 64, one climb    0.644       260.887
+ best of 128, one climb    0.759       308.989
+ best of 256, one climb    0.803       420.425
+ best of 512, one climb    0.847       662.855
+best of 1024, one climb    0.915      1163.509
+139 s

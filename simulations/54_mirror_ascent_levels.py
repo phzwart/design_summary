@@ -53,8 +53,9 @@ def value_grad(f, u):
     return (a*I[1]).sum(1, dtype=float), np.stack(G, 1).astype(float)
 
 
-def climb(f, x, peak, iters=1500, step=0.03):
-    """Ascent from many starts at once, inside the cube; the flux of a climb never falls. Returns ends and values."""
+def climb(f, x, peak, iters=1500, step=0.03, trace=None):
+    """Ascent from many starts at once, inside the cube; the flux of a climb never falls. Returns ends and values.
+    A list given as trace receives the running climbs and their flux after every step."""
     x = x.astype(float).copy(); n = len(x); y, g = value_grad(f, x); y /= peak; g /= peak
     H = np.tile(np.eye(6)*0.01, (n, 1, 1)); live = np.ones(n, bool); calm = np.zeros(n, int); trust = np.full(n, step)
     for _ in range(iters):
@@ -71,6 +72,7 @@ def climb(f, x, peak, iters=1500, step=0.03):
         gain = yn[up] - y[j]; x[j] = xn[up]; y[j] = yn[up]; g[j] = gn[up]
         trust[j] = np.minimum(step, trust[j]*2); w = k[~up]; trust[w] = np.maximum(np.abs(d[~up]).max(1), 1e-9)/4; H[w] = np.eye(6)*0.01
         calm[j] = np.where(gain < 1e-7, calm[j] + 1, 0); live[k] = (calm[k] < 5) & (trust[k] > 1e-6)
+        if trace is not None: trace.append((k, y[k].copy()))
     return x, y, live
 
 

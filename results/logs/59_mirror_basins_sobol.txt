@@ -1,0 +1,30 @@
+of 64 Sobol points, mean over the mirror pairs
+                 count  highest  largest  top_maxima  maxima_per_set   same  var_over_binomial
+polishing       44.350    0.674    0.694       1.178           5.529  0.638              0.498
+mount and heat  27.592    0.184    0.206       3.733          11.010  0.145              0.436
+all sources     23.907    0.270    0.329       1.689           9.978  0.209              0.360
+all pairs       31.950    0.376    0.410       2.200           8.839  0.331              0.418
+
+count that climbs to the top, quantiles over the pairs
+                 0.0   0.1   0.5   0.9   1.0
+family                                      
+polishing        7.8  11.1  55.2  64.0  64.0
+mount and heat  12.6  16.6  22.2  53.9  64.0
+all sources      2.1   8.1  22.6  38.0  63.5
+
+chance that at least one of the first n points climbs to the top, Sobol and independent
+hit_2             0.668
+independent_2     0.659
+hit_4             0.875
+independent_4     0.819
+hit_8             0.967
+independent_8     0.932
+hit_16            0.994
+independent_16    0.982
+hit_32            0.998
+independent_32    0.996
+hit_64            0.998
+independent_64    0.999
+
+pairs whose most common maximum is at the top: 98 of 135
+168 s
