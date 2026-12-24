@@ -154,6 +154,17 @@
     - "The largest flux, which defines the levels, was taken as known; a campaign has to estimate it, from a model of the mirrors or from the scan itself"
   checks: [mirror_staged]
   supports: [staged]
+- id: searching
+  role: side
+  basis: [proven, simulated]
+  text: A search that ends with a hill climb follows the same geometry as a map, with the region of attraction of the maximum as the feature; its share of the domain sets the number of starts.
+  quotes:
+    - "In a search that ends with a hill climb the feature is the region of attraction of the maximum, and a site has to land on its slopes."
+    - "Among the first eight points of a set at least one reached the top in 0.97 of the sets, against 0.93 predicted for independent points of the same share."
+  caveats:
+    - "These climbs followed a response free of noise; with counting noise the slopes that can be followed shrink, and $b$ with them."
+  checks: [mirror_climbs, six_starts]
+  supports: [main]
 - id: dimension
   role: side
   basis: [simulated]
