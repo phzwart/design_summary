@@ -144,6 +144,16 @@
     - "Level 1 covers 0.60 of the map and the area ratios are small, 1.7 to 3.3, so that the area terms alone allow a saving of 7.0; the rim, 0.44 of the sites measured, halves it again"
   checks: [ir_replay]
   limits: [staged]
+- id: mirror-staged
+  role: evidence
+  basis: [simulated]
+  text: In the simulated mirror alignment, a staged search in six dimensions hits the region of high flux as often as a single Sobol design of six times as many sites.
+  quotes:
+    - "It hit the region of level 0.9 in 0.86 of the scans with 1279 sites on average, against 0.88 for all 8192 sites, and a single Sobol design needs six times as many sites for the same rate."
+  caveats:
+    - "The largest flux, which defines the levels, was taken as known; a campaign has to estimate it, from a model of the mirrors or from the scan itself"
+  checks: [mirror_staged]
+  supports: [staged]
 - id: dimension
   role: side
   basis: [simulated]

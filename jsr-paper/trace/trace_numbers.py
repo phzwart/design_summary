@@ -952,6 +952,34 @@ def staged_dimension_details():
     num("8", 100*(t.predicted_sites/t.sites - 1).abs()[1.5].max(), "le", note="largest deviation of the predicted number of sites at 1.5 spacings, per cent")
 
 
+def _mirror_staged(t, design, variant, c=None):
+    t = t[(t.design == design) & (t.variant == variant) & (t.rule == ("full" if c is None else "radius"))]
+    return (t if c is None else t[np.isclose(t.c, c)])[["sites", "found", "in_S1"]].mean()
+
+
+def _single_sites(f, rate):
+    f = np.sort(f.drop(columns=["family", "member"]).values.ravel())
+    return f[int(np.ceil(rate*len(f) - 1e-9)) - 1]
+
+
+@block("Section \\ref{M-sec:mirror}: staged search on the mirror pair", "simulations/55_mirror_staged_search.py", r"mirror_staged_search\.csv")
+def mirror_staged():
+    t, f = csv("mirror_staged_search.csv"), csv("mirror_first_hit.csv")
+    m = _mirror_staged(t, "Sobol", "matched", 1.25); one = _single_sites(f, m.found)
+    num("0.86", m.found); num("1279", m.sites); num("0.88", _mirror_staged(t, "Sobol", "all of D2").found, note="all 8192 sites")
+    num("six times", round(one/m.sites) == 6, "text", note="single design with the same rate over the staged search: %.2f" % (one/m.sites))
+    num("0.60", 1 - m.in_S1/m.sites, note="share of sites outside the region of level 0.5")
+
+
+@block("Section \\ref{si:mirror}: staged search on the mirror pair, details", "simulations/55_mirror_staged_search.py", r"mirror_staged_search\.csv")
+def mirror_staged_details():
+    t, f = csv("mirror_staged_search.csv"), csv("mirror_first_hit.csv")
+    num("7665", _single_sites(f, _mirror_staged(t, "Sobol", "matched", 1.25).found), "int", note="single design with the same rate")
+    m = _mirror_staged(t, "Sobol", "slack", 1.1); num("0.98", m.found); num("4676", m.sites)
+    num("39\\,922", _single_sites(f, m.found) == 39922, "text", note="single design with the same rate: %d" % _single_sites(f, m.found))
+    num("0.71", _mirror_staged(t, "product", "all of D2").found, note="outer product, all 8100 sites")
+
+
 # ---------------------------------------------------------------- report
 
 UNTRACED = []
