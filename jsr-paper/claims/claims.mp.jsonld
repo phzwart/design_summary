@@ -88,6 +88,7 @@
     "claim:detection",
     "claim:outer-level",
     "claim:mirror-staged",
+    "claim:searching",
     "claim:dimension",
     "claim:lattice",
     "claim:streak",
@@ -98,7 +99,7 @@
     "claim:pieces",
     "claim:merge-tree"
    ],
-   "wasDerivedFrom": "https://raw.githubusercontent.com/phzwart/design_summary/baba6c7adb88c383927c709a06c45afd633fd511/jsr-paper/main.tex"
+   "wasDerivedFrom": "https://raw.githubusercontent.com/phzwart/design_summary/82e95a96da8e6a22047627c90823c397d4d560e1/jsr-paper/main.tex"
   },
   {
    "@id": "evi:main.q1",
@@ -998,6 +999,62 @@
    ],
    "supports": [
     "claim:staged"
+   ]
+  },
+  {
+   "@id": "evi:searching.q1",
+   "value": "In a search that ends with a hill climb the feature is the region of attraction of the maximum, and a site has to land on its slopes.",
+   "@type": "mp:ArticleText",
+   "represents": "claim:searching"
+  },
+  {
+   "@id": "evi:searching.q2",
+   "value": "Among the first eight points of a set at least one reached the top in 0.97 of the sets, against 0.93 predicted for independent points of the same share.",
+   "@type": "mp:ArticleText",
+   "represents": "claim:searching"
+  },
+  {
+   "@id": "evi:searching.c1",
+   "statement": "These climbs followed a response free of noise; with counting noise the slopes that can be followed shrink, and $b$ with them.",
+   "@type": "mp:Qualifier"
+  },
+  {
+   "@id": "data:results-mirror_basins_sobol.csv",
+   "@type": "mp:Data",
+   "name": "results/mirror_basins_sobol.csv"
+  },
+  {
+   "@id": "data:results-mirror_climb_costs.csv",
+   "@type": "mp:Data",
+   "name": "results/mirror_climb_costs.csv"
+  },
+  {
+   "@id": "script:simulations-59_mirror_basins_sobol.py",
+   "@type": "mp:Method",
+   "name": "simulations/59_mirror_basins_sobol.py"
+  },
+  {
+   "@id": "claim:searching",
+   "@type": "mp:Statement",
+   "statement": "A search that ends with a hill climb follows the same geometry as a map, with the region of attraction of the maximum as the feature; its share of the domain sets the number of starts.",
+   "role": "gms:role-side",
+   "basis": [
+    "gms:basis-proven",
+    "gms:basis-simulated"
+   ],
+   "qualifiedBy": [
+    "evi:searching.c1"
+   ],
+   "supportedByData": [
+    "data:results-mirror_basins_sobol.csv",
+    "data:results-mirror_climb_costs.csv",
+    "data:results-mirror_family.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-59_mirror_basins_sobol.py"
+   ],
+   "supports": [
+    "claim:main"
    ]
   },
   {
