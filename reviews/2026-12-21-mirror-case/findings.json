@@ -282,7 +282,7 @@
   "severity": "major",
   "where": "general",
   "quote": "",
-  "finding": "With a hill climb at the end, the feature to hit is the region of attraction of the maximum, a third to two thirds of the domain in the mirror case, and the geometry of the paper gives the number of starts.",
+  "finding": "With a hill climb at the end, the feature to hit is the region of attraction of the maximum, a third to two thirds of the domain in the mirror case, and the geometry of the paper gives the number of starts. Superseded in part by F20: the paper keeps the geometry of the regions, the search goes elsewhere.",
   "suggestion": "Result in Section 3.6, new Section 4.2 in the Discussion, details in Section S14.",
   "status": "edited",
   "commits": [
@@ -293,6 +293,22 @@
   "receipts": [
    "R24",
    "R25"
+  ]
+ },
+ {
+  "id": "F20",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The cost of climbs and the choice of starts belong to a separate paper; a family of landscapes gives the regions of attraction and the number of sites that places one in each.",
+  "suggestion": "Remove the climbs from Section 3.6, shorten Section 4.2, keep the regions in Section S14.",
+  "status": "edited",
+  "commits": [
+   "7064cc7a79ebe0cbe1b75a18359b5a43e4b4adb0",
+   "4235708039139a890ec7bf9d151ef7c708ca902f"
+  ],
+  "receipts": [
+   "R26"
   ]
  }
 ]

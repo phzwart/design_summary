@@ -70,3 +70,7 @@ On the number of starts that a basin of one third needs: "this is really critica
 Asks how many starting points of an initial Sobol set connect back to the same maximum.
 ### 2026-12-23 17:35 agent
 Computed (438451f) and written (82e95a9, F19). A first run merged all maxima through a wrongly scaled threshold and was discarded. The safe level (F18) stays out of the paper.
+### 2026-12-23 17:46 author
+The search for the maximum is "definitely the next thing that we need to look at, but that goes somewhere else. This is about the geometry of mapping mainly." From a family of prior trees the basins can be mapped, with the number of points needed to identify the individual basins.
+### 2026-12-23 18:00 agent
+Basins and points computed (7064cc7); Section 4.2 shortened to them and the climbs removed from Section 3.6 (4235708, F20). Script 58 stays in the repository, outside the study table.
