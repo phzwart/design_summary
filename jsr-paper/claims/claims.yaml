@@ -157,13 +157,13 @@
 - id: searching
   role: side
   basis: [proven, simulated]
-  text: A search that ends with a hill climb follows the same geometry as a map, with the region of attraction of the maximum as the feature; its share of the domain sets the number of starts.
+  text: The regions of attraction of the maxima are features in the sense of the paper, and their shares of the domain, known from a family of landscapes, set the number of sites that places at least one in each.
   quotes:
-    - "In a search that ends with a hill climb the feature is the region of attraction of the maximum, and a site has to land on its slopes."
-    - "Among the first eight points of a set at least one reached the top in 0.97 of the sets, against 0.93 predicted for independent points of the same share."
+    - "their shares of the domain set the number of sites that places at least one in each"
+    - "a median of 41 sites gives a chance of 0.9 to have one in each"
   caveats:
-    - "These climbs followed a response free of noise; with counting noise the slopes that can be followed shrink, and $b$ with them."
-  checks: [mirror_climbs, six_starts]
+    - "Assigning a site to its region takes a climb or knowledge of the merge tree, and the measurements of the climbs add to the budget."
+  checks: [mirror_basins]
   supports: [main]
 - id: dimension
   role: side

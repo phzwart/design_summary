@@ -980,30 +980,19 @@ def mirror_staged_details():
     num("0.71", _mirror_staged(t, "product", "all of D2").found, note="outer product, all 8100 sites")
 
 
-@block("Section \\ref{M-sec:mirror}: hill climbs on the mirror pair", "simulations/59_mirror_basins_sobol.py", r"mirror_basins_sobol\.csv")
-def mirror_climbs():
-    d = csv("mirror_basins_sobol.csv"); c = csv("mirror_climb_costs.csv"); v = csv("mirror_family.csv"); b = d.groupby("family").b.mean()
-    num("0.69", b["polishing"], note="share of Sobol points that climb to the top"); num("0.43", b["mount and heat"]); num("0.37", b["all sources"])
-    k = b/v.groupby("family")["volume_0.9"].median(); num("hundreds of times", 100 < k.min(), "text", note="share over the median volume of level 0.9: %.0f to %.0f" % (k.min(), k.max()))
-    num("0.97", d.hit_8.mean(), note="at least one of eight Sobol points"); num("0.93", d.independent_8.mean())
-    num("360", 10*round(c.climb_cost.mean()/10), "int", note="measurements per climb: %.0f" % c.climb_cost.mean())
-    num("0.89", (1 - (1 - c.b)**6).mean(), note="six random climbs"); num("2133", 6*c.climb_cost.mean())
-    num("0.91", c.reached_512.mean(), note="best of 512, one climb"); num("649", 512 + c.cost_512.mean())
+@block("Section \\ref{M-sec:searching}: regions of attraction on the mirror pair", "simulations/59_mirror_basins_sobol.py", r"mirror_basins_sobol\.csv")
+def mirror_basins():
+    d = csv("mirror_basins_sobol.csv")
+    num("5.3", d["basins_0.05"].mean(), note="regions of at least 0.05 of the domain"); num("0.90", d["covered_0.05"].mean(), note="share they cover")
+    num("41", d["points_0.05"].median(), "int", note="median sites for a chance of 0.9 to have one in each")
 
 
-@block("Section \\ref{M-sec:searching}: starts for a region of one third of the domain", "simulations/59_mirror_basins_sobol.py", r"mirror_basins_sobol\.csv")
-def six_starts():
-    num("six starts", int(np.ceil(np.log(0.1)/np.log(2/3))) == 6, "text", note="ln(0.1)/ln(2/3) = %.2f" % (np.log(0.1)/np.log(2/3)))
-    c = csv("mirror_climb_costs.csv"); r = (512 + c.cost_512.mean())/(6*c.climb_cost.mean())
-    num("a third", abs(r - 1/3) < 0.04, "text", note="measurements, scan and one climb over six random climbs: %.2f" % r)
-
-
-@block("Section \\ref{si:mirror}: hill climbs, details", "simulations/59_mirror_basins_sobol.py", r"mirror_basins_sobol\.csv")
-def mirror_climb_details():
-    d = csv("mirror_basins_sobol.csv"); m = d.groupby("family").maxima_per_set.mean()
-    num("5.5", m["polishing"], note="maxima reached by a set"); num("11.0", m["mount and heat"]); num("10.0", m["all sources"])
-    k = d[d.b.between(0.02, 0.98)]; num("0.42", (k.count_var/(64*k.b*(1 - k.b))).mean(), note="variance of the count over the binomial variance")
-    num("0.03", d.b.min()); num("1", d.b.max(), "int")
+@block("Section \\ref{si:mirror}: regions of attraction, details", "simulations/59_mirror_basins_sobol.py", r"mirror_basins_sobol\.csv")
+def mirror_basin_details():
+    d = csv("mirror_basins_sobol.csv"); g = d.groupby("family"); n = g["basins_0.05"].mean(); m = g["points_0.05"].median()
+    for a, b, f in (("3.0", "11", "polishing"), ("7.2", "45", "mount and heat"), ("5.8", "44", "all sources")): num(a, n[f], note="regions, " + f); num(b, m[f], "int", note="sites, " + f)
+    num("66", d["points_0.05"].max(), "int"); num("82", d["points_0.02"].median(), "int", note="regions of at least 0.02")
+    num("0.90", d["all_0.05_32"].mean(), note="Sobol sets of 32 with a point in every region"); num("0.80", d["product_0.05_32"].mean())
 
 
 # ---------------------------------------------------------------- report
