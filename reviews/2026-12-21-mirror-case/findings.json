@@ -217,14 +217,33 @@
   "where": "jsr-paper/main.tex:451",
   "quote": "A growing share of a region lies near its surface as $d$ rises, so the saving of a staged search is expected to shrink with dimension. These extensions are conjectures drawn from the derivations; beyond the hit probabilities they were not simulated.",
   "finding": "The staged search is now simulated in two to six dimensions (nested balls) and on the mirror case. The saving shrinks with dimension as expected, and the overlap volume of two balls predicts the sites spent.",
-  "suggestion": "Replace the conjecture by the result and decide where the volume argument goes; text not written yet.",
-  "status": "open",
+  "suggestion": "Replace the conjecture by the result: a paragraph and Fig. 6 in Section 3.2, the formula in Appendix A, details in Section S9.",
+  "status": "edited",
   "commits": [
-   "f8cafbaf68c1d6c230b0cac276eff633f739de65"
+   "f8cafbaf68c1d6c230b0cac276eff633f739de65",
+   "e614c92074bce689eaca02c2d6c094d3fc6d5faf"
   ],
   "receipts": [
    "R18",
    "R19",
+   "R20",
+   "R21",
+   "R22"
+  ]
+ },
+ {
+  "id": "F16",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The mirror case held no staged search, though its regions are nested; Section S14 gave the triangulation as the reason. A search radius with a KD-tree removes that obstacle.",
+  "suggestion": "One paragraph in Section 3.6 with Sobol levels, details and the product design in Section S14, half a sentence in the Conclusions.",
+  "status": "edited",
+  "commits": [
+   "c1a0a475f2a85f7b0f539abd49438f147db48c30",
+   "e5d1fd6e344975f7e3cf914252aea11a076ae880"
+  ],
+  "receipts": [
    "R20"
   ]
  }

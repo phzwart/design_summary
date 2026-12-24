@@ -56,3 +56,7 @@ The efficiency gains should follow from volumes, "volumes of spheres and how tha
 No Poisson disk in six dimensions: "We need to run Sobol", and with Poisson disk an outer product between independent patterns.
 ### 2026-12-23 16:17 agent
 Scripts 55 and 56 run and committed (f8cafba, F15). A first test on a six-dimensional hard-core design was discarded. No manuscript text written; the two studies stay out of the study table until the text refers to them.
+### 2026-12-23 16:18 author
+"Okay, shove it into the paper": the volume argument with a small figure and the formula in the appendix, the staged result in the mirror section with Sobol only, one line on the product design in the supplement. Calls the effect "one angle of the curse of dimensionality".
+### 2026-12-23 16:40 agent
+Done in e614c92 (F15) and c1a0a47 (F16). Corrected before writing: the saving from volumes alone is now taken against a single design of the same find rate (32 to 40 fold), where the summary in the session gave 47. Bellman (1957) and Sobol' (1967) added as original sources.
