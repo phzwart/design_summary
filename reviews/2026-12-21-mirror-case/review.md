@@ -18,6 +18,7 @@ A practical case in six dimensions was added to the repository at the author's r
 - [x] `jsr-paper/main.tex:80` **Cite the kernel papers alone for the spread of variance-selected sites.** The review stays as an example of use at synchrotrons; done in 2a373ba (F12).
 - [ ] `jsr-paper/main.tex:438` **Choose an original source for the covariance kernel as a prior.** The sentence cites the review for it. Candidate: Sacks et al. (1989), not yet checked; left for a pygrits session (F13).
 - [ ] `general` **Check every citation of an idea against its original paper, in a pygrits session.** The author's rule is to cite original ideas from original papers; only the citations of Noack et al. (2021) were checked (F14).
+- [ ] `jsr-paper/main.tex:451` **Replace the conjecture on staged search in higher dimensions by the new result.** The data are in results/, the text waits for the author (F15).
 
 ## Feedback
 ### Level for a sure climb

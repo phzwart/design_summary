@@ -48,3 +48,11 @@ Kept the first citation; removed the second one in the same paragraph, which cre
 Asked to put the open citation on the to-do list, since it depends on a pygrits session.
 ### 2026-12-23 14:57 agent
 F13 left open for that session; the check of all other citations added as F14.
+### 2026-12-23 14:57 author
+Asked for the staged search in six dimensions on the mirror case, level by level with a KD-tree, and for a summary to discuss.
+### 2026-12-23 15:11 author
+The efficiency gains should follow from volumes, "volumes of spheres and how that changes with dimension"; "it's actually important to mention this."
+### 2026-12-23 15:17 author
+No Poisson disk in six dimensions: "We need to run Sobol", and with Poisson disk an outer product between independent patterns.
+### 2026-12-23 16:17 agent
+Scripts 55 and 56 run and committed (f8cafba, F15). A first test on a six-dimensional hard-core design was discarded. No manuscript text written; the two studies stay out of the study table until the text refers to them.

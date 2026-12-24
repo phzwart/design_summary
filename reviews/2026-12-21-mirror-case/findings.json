@@ -210,5 +210,22 @@
   "status": "open",
   "commits": [],
   "receipts": []
+ },
+ {
+  "id": "F15",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:451",
+  "quote": "A growing share of a region lies near its surface as $d$ rises, so the saving of a staged search is expected to shrink with dimension. These extensions are conjectures drawn from the derivations; beyond the hit probabilities they were not simulated.",
+  "finding": "The staged search is now simulated in two to six dimensions (nested balls) and on the mirror case. The saving shrinks with dimension as expected, and the overlap volume of two balls predicts the sites spent.",
+  "suggestion": "Replace the conjecture by the result and decide where the volume argument goes; text not written yet.",
+  "status": "open",
+  "commits": [
+   "f8cafbaf68c1d6c230b0cac276eff633f739de65"
+  ],
+  "receipts": [
+   "R18",
+   "R19",
+   "R20"
+  ]
  }
 ]
