@@ -22,6 +22,8 @@ A practical case in six dimensions was added to the repository at the author's r
 - [x] `general` **Add the staged search in six dimensions to the mirror case.** Sections 3.6 and S14; done in c1a0a47 (F16).
 - [x] `general` **Name the staged search and its saving in the abstract.** Done in baba6c7 (F17).
 - [ ] `general` **Decide where the search-then-climb result belongs.** Computed in 8786ace, not in the paper (F18).
+- [x] `general` **Turn the mapping argument into a searching argument.** Sections 3.6, 4.2 and S14; done in 82e95a9 (F19).
+- [ ] `general` **Trace the origin of starting a climb from the best points of a sample.** Rinnooy Kan and Timmer (1987) credit Becker and Lago (1970); the paper makes no claim on it, and the source was not seen (F14).
 
 ## Feedback
 ### Level for a sure climb
@@ -33,4 +35,4 @@ The surfaces are simulated, and the inputs of the beam model (clamp load, absorb
 ### Checks
 The geometry reproduces twelve entries of the published table within 2 %; the fast flux agrees with the original evaluation within 0.5 % of the largest flux; the number of pieces agrees on two lattices for 134 of 135 surfaces, and the count of sites in the regions agrees with N|S| within 0.01 %. After the run of script 53, the print of the budget table was changed (rounding of the level column) and that block of the log printed again from the table.
 ### Compilation
-main.tex (17 pages) and supplement.tex (21 pages) compile with latexmk -pdf in a copy; the number trace passes (550 numbers, 0 failed); the tracked PDFs were not rebuilt.
+main.tex (17 pages) and supplement.tex (22 pages) compile with latexmk -pdf in a copy; the number trace passes (569 numbers, 0 failed); the tracked PDFs were not rebuilt.

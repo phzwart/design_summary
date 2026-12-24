@@ -276,5 +276,23 @@
   "receipts": [
    "R23"
   ]
+ },
+ {
+  "id": "F19",
+  "severity": "major",
+  "where": "general",
+  "quote": "",
+  "finding": "With a hill climb at the end, the feature to hit is the region of attraction of the maximum, a third to two thirds of the domain in the mirror case, and the geometry of the paper gives the number of starts.",
+  "suggestion": "Result in Section 3.6, new Section 4.2 in the Discussion, details in Section S14.",
+  "status": "edited",
+  "commits": [
+   "438451f91fe9da81b56bd53d0ca38dc9b8d43f3a",
+   "82e95a96da8e6a22047627c90823c397d4d560e1",
+   "82f71a021d22b43248e345bbcdb5c4dc499c108f"
+  ],
+  "receipts": [
+   "R24",
+   "R25"
+  ]
  }
 ]

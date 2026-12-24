@@ -64,3 +64,9 @@ Done in e614c92 (F15) and c1a0a47 (F16). Corrected before writing: the saving fr
 Yes to a sentence on the staged search in the abstract. Asks what the staged search gives if success is a site in the largest region before the zeroth Betti number changes, "so that a local optimizer will find the minimum".
 ### 2026-12-23 17:20 agent
 Abstract changed (baba6c7, F17). Script 57 run and committed (8786ace, F18); nothing of it is in the paper.
+### 2026-12-23 17:14 author
+On the number of starts that a basin of one third needs: "this is really critical, so we need to put this into the discussion, because this turns the mapping argument into a searching argument." This revises the earlier choice to leave the climbs for the stopping paper.
+### 2026-12-23 17:15 author
+Asks how many starting points of an initial Sobol set connect back to the same maximum.
+### 2026-12-23 17:35 agent
+Computed (438451f) and written (82e95a9, F19). A first run merged all maxima through a wrongly scaled threshold and was discarded. The safe level (F18) stays out of the paper.
