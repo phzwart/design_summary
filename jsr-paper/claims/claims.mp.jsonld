@@ -87,6 +87,7 @@
     "claim:variance",
     "claim:detection",
     "claim:outer-level",
+    "claim:mirror-staged",
     "claim:dimension",
     "claim:lattice",
     "claim:streak",
@@ -97,7 +98,7 @@
     "claim:pieces",
     "claim:merge-tree"
    ],
-   "wasDerivedFrom": "https://raw.githubusercontent.com/phzwart/design_summary/2a373ba70b23409cef41d1eae863c72789395957/jsr-paper/main.tex"
+   "wasDerivedFrom": "https://raw.githubusercontent.com/phzwart/design_summary/c1a0a475f2a85f7b0f539abd49438f147db48c30/jsr-paper/main.tex"
   },
   {
    "@id": "evi:main.q1",
@@ -283,7 +284,7 @@
   },
   {
    "@id": "evi:staged.c1",
-   "statement": "The staged search was run for one family of hierarchies, one domain size and one inclusion per domain, with every selected site measured.",
+   "statement": "The staged search on synthetic inclusions was run for one family of hierarchies in the plane and for nested balls in two to six dimensions, with one domain size and one inclusion per domain, and with every selected site measured.",
    "@type": "mp:Qualifier"
   },
   {
@@ -952,26 +953,96 @@
    ]
   },
   {
+   "@id": "evi:mirror-staged.q1",
+   "value": "It hit the region of level 0.9 in 0.86 of the scans with 1279 sites on average, against 0.88 for all 8192 sites, and a single Sobol design needs six times as many sites for the same rate.",
+   "@type": "mp:ArticleText",
+   "represents": "claim:mirror-staged"
+  },
+  {
+   "@id": "evi:mirror-staged.c1",
+   "statement": "The largest flux, which defines the levels, was taken as known; a campaign has to estimate it, from a model of the mirrors or from the scan itself",
+   "@type": "mp:Qualifier"
+  },
+  {
+   "@id": "data:results-mirror_staged_search.csv",
+   "@type": "mp:Data",
+   "name": "results/mirror_staged_search.csv"
+  },
+  {
+   "@id": "data:results-mirror_first_hit.csv",
+   "@type": "mp:Data",
+   "name": "results/mirror_first_hit.csv"
+  },
+  {
+   "@id": "script:simulations-55_mirror_staged_search.py",
+   "@type": "mp:Method",
+   "name": "simulations/55_mirror_staged_search.py"
+  },
+  {
+   "@id": "claim:mirror-staged",
+   "@type": "mp:Statement",
+   "statement": "In the simulated mirror alignment, a staged search in six dimensions hits the region of high flux as often as a single Sobol design of six times as many sites.",
+   "role": "gms:role-evidence",
+   "basis": [
+    "gms:basis-simulated"
+   ],
+   "qualifiedBy": [
+    "evi:mirror-staged.c1"
+   ],
+   "supportedByData": [
+    "data:results-mirror_staged_search.csv",
+    "data:results-mirror_first_hit.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-55_mirror_staged_search.py"
+   ],
+   "supports": [
+    "claim:staged"
+   ]
+  },
+  {
    "@id": "evi:dimension.q1",
-   "value": "A growing share of a region lies near its surface as $d$ rises, so the saving of a staged search is expected to shrink with dimension.",
+   "value": "The volume ratios thus set the ideal saving, and the rim takes a share that grows with $d$, one form of the curse of dimensionality \\cite{bellman1957}.",
+   "@type": "mp:ArticleText",
+   "represents": "claim:dimension"
+  },
+  {
+   "@id": "evi:dimension.q2",
+   "value": "This overlap volume predicts the number of sites within 4\\,\\% in every dimension, with no fitted constant",
    "@type": "mp:ArticleText",
    "represents": "claim:dimension"
   },
   {
    "@id": "evi:dimension.c1",
-   "statement": "These extensions are conjectures drawn from the derivations; beyond the hit probabilities they were not simulated.",
+   "statement": "The staged search on synthetic inclusions was run for one family of hierarchies in the plane and for nested balls in two to six dimensions, with one domain size and one inclusion per domain, and with every selected site measured.",
    "@type": "mp:Qualifier"
+  },
+  {
+   "@id": "data:results-staged_balls_by_dimension.csv",
+   "@type": "mp:Data",
+   "name": "results/staged_balls_by_dimension.csv"
+  },
+  {
+   "@id": "script:simulations-56_staged_balls_by_dimension.py",
+   "@type": "mp:Method",
+   "name": "simulations/56_staged_balls_by_dimension.py"
   },
   {
    "@id": "claim:dimension",
    "@type": "mp:Statement",
-   "statement": "The saving of a staged search is expected to shrink as the dimension of the domain rises.",
+   "statement": "The volume ratios of the nested shapes set the ideal saving of a staged search, and the rim takes a share of it that grows with the dimension of the domain.",
    "role": "gms:role-side",
    "basis": [
-    "gms:basis-conjectured"
+    "gms:basis-simulated"
    ],
    "qualifiedBy": [
     "evi:dimension.c1"
+   ],
+   "supportedByData": [
+    "data:results-staged_balls_by_dimension.csv"
+   ],
+   "supportedByMethod": [
+    "script:simulations-56_staged_balls_by_dimension.py"
    ],
    "qualifies": [
     "claim:staged"

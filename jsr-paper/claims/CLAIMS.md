@@ -1,6 +1,6 @@
 # Claims of the paper
 
-Written by `build_claims.py` from `claims.yaml`; do not edit. Quotes are verbatim from the LaTeX source of the paper ([`main.tex` at the quoted version](https://raw.githubusercontent.com/phzwart/design_summary/2a373ba70b23409cef41d1eae863c72789395957/jsr-paper/main.tex), SHA-256 `19e65a2de3ca1800…`).
+Written by `build_claims.py` from `claims.yaml`; do not edit. Quotes are verbatim from the LaTeX source of the paper ([`main.tex` at the quoted version](https://raw.githubusercontent.com/phzwart/design_summary/c1a0a475f2a85f7b0f539abd49438f147db48c30/jsr-paper/main.tex), SHA-256 `51aee9e30dc41195…`).
 
 ## Main claim
 
@@ -16,7 +16,7 @@ The geometry of the measurement sites and of the features sought sets what a map
 > The geometry of the measured sites and of the features sought sets what a campaign finds, what it spends and what it can rule out. Each of these numbers is available before the first measurement, so that a campaign can be planned and budgeted from them.
 > ```
 
-> **Quote**, Conclusions, line 482:
+> **Quote**, Conclusions, line 497:
 >
 > ```latex
 > Geometry thus plays a large part in mapping and search campaigns, and its effect can be computed before a campaign starts and read from its outcome.
@@ -32,13 +32,13 @@ The chance that a set of sites reaches a feature follows from the site density, 
 
 *Known by:* proven, simulated. *Supports:* main.
 
-> **Quote**, Conclusions, line 482:
+> **Quote**, Conclusions, line 497:
 >
 > ```latex
 > The probability that a set of measurement sites reaches a feature can be stated before the measurement, from the site density, the minimum site distance and two numbers for the feature, its area and its pair correlation average.
 > ```
 
-> **Caveat**, Context and scope, line 475:
+> **Caveat**, Context and scope, line 490:
 >
 > ```latex
 > The pair correlation was taken from the simulated designs, and a closed form for $G$ is available only in limiting cases.
@@ -52,13 +52,13 @@ A probe of finite width acts as an enlarged feature, and a graded response as a 
 
 *Known by:* proven, simulated. *Supports:* hit.
 
-> **Quote**, Conclusions, line 482:
+> **Quote**, Conclusions, line 497:
 >
 > ```latex
 > A finite probe enters as a dilation of the feature and a graded response as a weight.
 > ```
 
-> **Caveat**, Context and scope, line 474:
+> **Caveat**, Context and scope, line 489:
 >
 > ```latex
 > The probe response was set by two stated points and tested for disc probes on disc inclusions in two dimensions.
@@ -72,7 +72,7 @@ For nested features, a staged search around hits keeps the detection probability
 
 *Known by:* simulated. *Supports:* main.
 
-> **Quote**, Conclusions, line 482:
+> **Quote**, Conclusions, line 497:
 >
 > ```latex
 > For nested features a staged search at the contact neighbours of hits on a hierarchical design kept the detection probability of the full finest level at one thirty-fourth of its sites in the synthetic case
@@ -84,10 +84,10 @@ For nested features, a staged search around hits keeps the detection probability
 > Refining each shape one level finer than its index found the innermost shape in 98.3\,\% of campaigns with 191 sites, against 99.0\,\% with all 6446 sites of the finest level.
 > ```
 
-> **Caveat**, Context and scope, line 476:
+> **Caveat**, Context and scope, line 491:
 >
 > ```latex
-> The staged search was run for one family of hierarchies, one domain size and one inclusion per domain, with every selected site measured.
+> The staged search on synthetic inclusions was run for one family of hierarchies in the plane and for nested balls in two to six dimensions, with one domain size and one inclusion per domain, and with every selected site measured.
 > ```
 
 Backed by number checks `table_staged`, `staged_setup`.
@@ -98,7 +98,7 @@ The cost of a staged search follows from the area ratios of the nested levels an
 
 *Known by:* simulated. *Supports:* main.
 
-> **Quote**, Conclusions, line 482:
+> **Quote**, Conclusions, line 497:
 >
 > ```latex
 > its cost follows from the area ratios of the nesting and from a band of rim sites around each shape
@@ -110,7 +110,7 @@ The cost of a staged search follows from the area ratios of the nested levels an
 > the measured number of sites lay within 0.05 of the law in relative terms, with one rim constant, 0.80, fitted to all eight combinations together
 > ```
 
-> **Caveat**, Conclusions, line 482:
+> **Caveat**, Conclusions, line 497:
 >
 > ```latex
 > On measured maps, these laws predicted the cost only in terms of area, as the band form overpredicted the rim by 1.30 and 1.18
@@ -124,13 +124,13 @@ A scan without a hit bounds the number of features that can remain, at three div
 
 *Known by:* proven, simulated. *Supports:* main.
 
-> **Quote**, Conclusions, line 482:
+> **Quote**, Conclusions, line 497:
 >
 > ```latex
 > A scan without a hit bounds the number of features that remain, at three divided by the hit probability for 95\,\% confidence.
 > ```
 
-> **Caveat**, A scan without a hit, line 362:
+> **Caveat**, A scan without a hit, line 375:
 >
 > ```latex
 > For features that may cluster, which a Poisson-disk design misses together more often, the limit is read from the chance of no hit measured on the design
@@ -144,13 +144,13 @@ Feature sizes and a target probability can be turned into a design, a number of 
 
 *Known by:* simulated. *Supports:* main.
 
-> **Quote**, A planning procedure, line 433:
+> **Quote**, A planning procedure, line 448:
 >
 > ```latex
 > They combine into a procedure whose inputs are the sizes of the features sought, nested or single, the probability with which each is to be found, the probe radius, and the expected number of pieces and kind of boundary at each level; its output is a design and its budget.
 > ```
 
-> **Caveat**, Context and scope, line 472:
+> **Caveat**, Context and scope, line 487:
 >
 > ```latex
 > The minimum distance of a design and the ladder of a staged search are set for a feature scale known in advance, from earlier measurements, a survey scan or knowledge of the sample.
@@ -166,13 +166,13 @@ Replayed on three measured infrared maps, the staged search measured a quarter o
 
 *Known by:* measured, simulated. *Supports:* staged.
 
-> **Quote**, A measured map, line 369:
+> **Quote**, A measured map, line 382:
 >
 > ```latex
 > it measured a quarter of the sites of its finest level and reached 0.99 of the sites that lie in level 3 and 0.78 of its five pieces, the pieces missed being a few pixels across
 > ```
 
-> **Caveat**, A measured map, line 367:
+> **Caveat**, A measured map, line 380:
 >
 > ```latex
 > The replays therefore test the geometry of the search with detection at a site taken as certain, and the area ratios of the levels follow from the chosen quantiles.
@@ -186,19 +186,39 @@ In a simulated mirror alignment with six actuators, the predicted hit rates agre
 
 *Known by:* simulated. *Supports:* hit.
 
-> **Quote**, A case in six dimensions, line 415:
+> **Quote**, A case in six dimensions, line 428:
 >
 > ```latex
 > The matched binomial, given the volume and $G$ of each region, returned the simulated hit rate within 0.008 as a mean over the 135 pairs at every level and number of sites
 > ```
 
-> **Caveat**, A case in six dimensions, line 407:
+> **Caveat**, A case in six dimensions, line 420:
 >
 > ```latex
 > Three families of 45 simulated pairs give the spread of their sizes: polishing error, mount and heat load from a beam model, and the sum of both with metrology error
 > ```
 
 Backed by number checks `mirror_case`; references nazaretski2022.
+
+### mirror-staged
+
+In the simulated mirror alignment, a staged search in six dimensions hits the region of high flux as often as a single Sobol design of six times as many sites.
+
+*Known by:* simulated. *Supports:* staged.
+
+> **Quote**, A case in six dimensions, line 432:
+>
+> ```latex
+> It hit the region of level 0.9 in 0.86 of the scans with 1279 sites on average, against 0.88 for all 8192 sites, and a single Sobol design needs six times as many sites for the same rate.
+> ```
+
+> **Caveat**, A case in six dimensions, line 432:
+>
+> ```latex
+> The largest flux, which defines the levels, was taken as known; a campaign has to estimate it, from a model of the mirrors or from the scan itself
+> ```
+
+Backed by number checks `mirror_staged`.
 
 ## Side arguments
 
@@ -214,13 +234,13 @@ Until its first hit no strategy reaches a feature more often than the share of t
 > Until the first hit every measurement returns nothing, so that a strategy which reacts to its measurements follows one fixed sequence of sites up to that point, and the covered share of the domain cannot exceed $\min(1, N|S|/V)$.
 > ```
 
-> **Quote**, What geometry guarantees and what a model adds, line 453:
+> **Quote**, What geometry guarantees and what a model adds, line 468:
 >
 > ```latex
 > Every saving below the coverage limit is thus paid for by a prior, as a consequence of the bound for free placement.
 > ```
 
-> **Caveat**, Context and scope, line 477:
+> **Caveat**, Context and scope, line 492:
 >
 > ```latex
 > The bound for free placement was tested on fixed sequences of sites; a sampler steered by measured values was not simulated
@@ -234,19 +254,19 @@ Steering by the posterior variance of a Gaussian process with a fixed kernel amo
 
 *Known by:* simulated, cited. *Supports:* main, prior. *Reads in a new light:* noack2021.
 
-> **Quote**, What geometry guarantees and what a model adds, line 455:
+> **Quote**, What geometry guarantees and what a model adds, line 470:
 >
 > ```latex
 > A campaign steered by posterior variance under a fixed kernel is a design fixed in advance
 > ```
 
-> **Quote**, Sites chosen by posterior variance, line 422:
+> **Quote**, Sites chosen by posterior variance, line 437:
 >
 > ```latex
 > Acquisition by variance alone thus places sites close to a hard-core pattern
 > ```
 
-> **Caveat**, What geometry guarantees and what a model adds, line 457:
+> **Caveat**, What geometry guarantees and what a model adds, line 472:
 >
 > ```latex
 > These results hold for a fixed kernel, with the length scale taken as known.
@@ -274,13 +294,13 @@ The saving of a staged search shrinks when the outer level covers much of the fi
 
 *Known by:* measured, simulated. *Limits:* staged.
 
-> **Quote**, Conclusions, line 482:
+> **Quote**, Conclusions, line 497:
 >
 > ```latex
 > a level that covers much of the field reduced the saving to about fourfold
 > ```
 
-> **Quote**, A measured map, line 371:
+> **Quote**, A measured map, line 384:
 >
 > ```latex
 > Level 1 covers 0.60 of the map and the area ratios are small, 1.7 to 3.3, so that the area terms alone allow a saving of 7.0; the rim, 0.44 of the sites measured, halves it again
@@ -290,21 +310,29 @@ Backed by number checks `ir_replay`.
 
 ### dimension
 
-The saving of a staged search is expected to shrink as the dimension of the domain rises.
+The volume ratios of the nested shapes set the ideal saving of a staged search, and the rim takes a share of it that grows with the dimension of the domain.
 
-*Known by:* conjectured. *Limits:* staged.
+*Known by:* simulated. *Limits:* staged.
 
-> **Quote**, Context and scope, line 466:
+> **Quote**, Nested features and staged search, line 332:
 >
 > ```latex
-> A growing share of a region lies near its surface as $d$ rises, so the saving of a staged search is expected to shrink with dimension.
+> The volume ratios thus set the ideal saving, and the rim takes a share that grows with $d$, one form of the curse of dimensionality \cite{bellman1957}.
 > ```
 
-> **Caveat**, Context and scope, line 466:
+> **Quote**, Nested features and staged search, line 332:
 >
 > ```latex
-> These extensions are conjectures drawn from the derivations; beyond the hit probabilities they were not simulated.
+> This overlap volume predicts the number of sites within 4\,\% in every dimension, with no fitted constant
 > ```
+
+> **Caveat**, Context and scope, line 491:
+>
+> ```latex
+> The staged search on synthetic inclusions was run for one family of hierarchies in the plane and for nested balls in two to six dimensions, with one domain size and one inclusion per domain, and with every selected site measured.
+> ```
+
+Backed by number checks `staged_dimension`.
 
 ## Side observations
 
@@ -314,13 +342,13 @@ For a single level, a randomly offset lattice needs fewer sites than a Poisson-d
 
 *Known by:* proven, simulated. *Limits:* plan.
 
-> **Quote**, A planning procedure, line 442:
+> **Quote**, A planning procedure, line 457:
 >
 > ```latex
 > for a single level a randomly offset lattice is the more economical design
 > ```
 
-> **Caveat**, A planning procedure, line 442:
+> **Caveat**, A planning procedure, line 457:
 >
 > ```latex
 > The Poisson-disk design earns its place where levels nest at a ratio of the campaign's choosing, where a periodic structure of the sample could alias with a lattice, and where the randomisation behind the limit after a scan without a hit is to come from the design.
@@ -362,7 +390,7 @@ A ragged boundary costs fewer rim sites than its length suggests.
 
 *Known by:* simulated, measured. *Limits:* cost.
 
-> **Quote**, The rim, line 337:
+> **Quote**, The rim, line 350:
 >
 > ```latex
 > A boundary that turns or is ragged within a few minimum distances bounds less band than its length implies, and both forms then overstate the rim
@@ -376,7 +404,7 @@ Small pieces with neighbours are found more often than isolated pieces of the sa
 
 *Known by:* measured, simulated. *Supports:* staged.
 
-> **Quote**, A measured map, line 373:
+> **Quote**, A measured map, line 386:
 >
 > ```latex
 > Smaller pieces were found more often than an isolated piece of the same area, since the search refines around every piece it finds
@@ -390,7 +418,7 @@ For the elongated regions of the six-dimensional case the volume sets the hit ra
 
 *Known by:* simulated. *Supports:* hit.
 
-> **Quote**, A case in six dimensions, line 415:
+> **Quote**, A case in six dimensions, line 428:
 >
 > ```latex
 > For regions this elongated $G$ lies near one, so that the volume sets the hit rate and the arrangement of the sites adds little
@@ -404,7 +432,7 @@ A hit on a region does not show that all its pieces were found.
 
 *Known by:* simulated. *Limits:* plan.
 
-> **Quote**, A case in six dimensions, line 417:
+> **Quote**, A case in six dimensions, line 430:
 >
 > ```latex
 > On these, 8050 sites hit the region in 0.88 of the scans and both of its two largest pieces in 0.65
@@ -418,13 +446,13 @@ The merge tree of the response fixes how pieces nest over the levels, and with i
 
 *Known by:* cited. *Supports:* pieces.
 
-> **Quote**, A case in six dimensions, line 417:
+> **Quote**, A case in six dimensions, line 430:
 >
 > ```latex
 > The way such pieces nest and join as the level is lowered is known as the merge tree of the response
 > ```
 
-> **Quote**, A case in six dimensions, line 417:
+> **Quote**, A case in six dimensions, line 430:
 >
 > ```latex
 > it fixes which pieces a staged search can reach from a hit at an outer level, and above the second-highest peak a single piece remains, with a single maximum
