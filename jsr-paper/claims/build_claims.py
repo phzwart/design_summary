@@ -133,7 +133,7 @@ def build():
     for k, d in refs.items(): mp.append({"@id": "ref:" + k, "@type": "mp:Reference", "citation": k, **({"sameAs": "https://doi.org/" + d} if d else {})})
     mp += [{"@id": f"gms:role-{k}", "@type": "skos:Concept", "prefLabel": v, "inScheme": "gms:roles"} for k, v in ROLES.items()]
     mp += [{"@id": f"gms:basis-{k}", "@type": "skos:Concept", "prefLabel": k, "inScheme": "gms:bases"} for k in BASIS]
-    mp.insert(0, {"@id": "mpub:design-summary", "@type": "mp:Micropublication", "name": "The geometry of mapping and search in probe-based imaging",
+    mp.insert(0, {"@id": "mpub:design-summary", "@type": "mp:Micropublication", "name": "The geometry of mapping in probe-based imaging",
                   "argues": "claim:main", "hasSupportGraphElement": ["claim:" + c["id"] for c in C if c["role"] != "main"], "wasDerivedFrom": src["uri"]})
     ref = lambda i: {"@id": i, "@type": "@id"}
     ctx = {"mp": "http://purl.org/mp/", "prov": "http://www.w3.org/ns/prov#", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "http://schema.org/",

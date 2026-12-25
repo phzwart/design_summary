@@ -1,6 +1,6 @@
 # jsr-paper
 
-Working directory for the manuscript "Detection limits and staged search for nested features in probe-based imaging", aimed at Journal of Synchrotron Radiation.
+Working directory for the manuscript "The geometry of mapping in probe-based imaging", aimed at Journal of Applied Crystallography (directory name kept from the earlier target).
 
 | File | Holds |
 | --- | --- |
