@@ -159,8 +159,6 @@ Box sides were 3000, 80 and 16 $\rP$ in one to three dimensions and 8.3, 5.25 an
 \section{Reaching a feature: further tests}
 \label{si:inside}
 
-\paragraph{Balls.} Table~\ref{tab:si:balls} gives the largest errors of the approximations to the find probability of a ball by dimension\chk{table_balls}.
-
 \begin{table}[tp]
 \centering
 \caption{Largest absolute error of approximations to the find probability of a ball on Poisson-disk designs, over all radii up to $\rP$ and all measured shares. The hybrid rule uses the exact two-term series up to $\rP$ in one dimension and up to $0.577\,\rP$ otherwise, and the matched binomial beyond.\protect\chk{table_balls}\protect\chk{hybrid_rule}}
@@ -176,7 +174,7 @@ Hybrid rule & 0.0005 & 0.048 & 0.040 & 0.031 & 0.027 & 0.023 \\
 \end{tabular}
 \end{table}
 
-\paragraph{Balls.} In one dimension the two-term form holds up to $\rP$, since an interval shorter than $2\rP$ holds two sites at most, and in two dimensions the three-term form holds up to $\rP/\sqrt{2}$. In $d = 1$ to 3 the largest deviation from the two-term identity was 2.9 standard errors over all radii in its range\chk{exact_ranges}. A ball of radius $\rP$ always holds a site of a maximal design; the designs simulated here come within a few per cent of maximal, and a ball holds one of their sites with certainty only above their measured coverage radius (Section~\ref{si:simdetails}).
+\paragraph{Balls.} Table~\ref{tab:si:balls} gives the largest errors of the approximations by dimension\chk{table_balls}. In one dimension the two-term form holds up to $\rP$, since an interval shorter than $2\rP$ holds two sites at most, and in two dimensions the three-term form holds up to $\rP/\sqrt{2}$. In $d = 1$ to 3 the largest deviation from the two-term identity was 2.9 standard errors over all radii in its range\chk{exact_ranges}. A ball of radius $\rP$ always holds a site of a maximal design; the designs simulated here come within a few per cent of maximal, and a ball holds one of their sites with certainty only above their measured coverage radius (Section~\ref{si:simdetails}).
 
 For measured shares up to 0.2 the error of the matched binomial stayed below 0.002. Every error above 0.02 was an underestimate, with every site measured and at radii of 0.65 to 0.95~$\rP$ in two dimensions, where the design comes close to covering the domain: a ball beyond the coverage radius always holds a site, while a binomial with a fractional number of trials keeps a chance of none. Thinning removes the covering and the error with it, and where the error remains it lies on the safe side for a plan. The hybrid rule, which keeps the exact series inside its range, erred by at most 0.048 in two dimensions and by 0.0005 in one, where every radius below $\rP$ lies in the exact range. In one dimension the hit curve of the saturated design also follows from the gap distribution of random sequential adsorption (R\'enyi, 1958; Evans, 1993), which the simulation reproduced within 1.9 standard errors at 13 radii\chk{one_dimensional_closed_form}.
 
