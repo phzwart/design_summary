@@ -325,5 +325,20 @@
   "receipts": [
    "R27"
   ]
+ },
+ {
+  "id": "F22",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The section on searching read like the opening of the stopping paper.",
+  "suggestion": "Two sentences in the scope section, the formula in Appendix A, the numbers in Section S14.",
+  "status": "edited",
+  "commits": [
+   "d2f737ed5ebfd58dfd033ea158bda6d156d952f0"
+  ],
+  "receipts": [
+   "R26"
+  ]
  }
 ]

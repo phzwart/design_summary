@@ -78,3 +78,9 @@ Basins and points computed (7064cc7); Section 4.2 shortened to them and the clim
 Asked for a new title now that the search is left to separate work; agreed to "The geometry of mapping in probe-based imaging".
 ### 2026-12-25 14:03 agent
 Title changed (96699be, F21).
+### 2026-12-25 14:14 author
+Agreed to cut the searching section to two sentences, with the formula moved to the appendix.
+### 2026-12-25 14:17 agent
+Done (d2f737e, F22).
+### 2026-12-25 14:15 author
+Asks whether every single figure earns its place.

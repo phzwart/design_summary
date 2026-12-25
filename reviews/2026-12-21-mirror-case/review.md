@@ -26,6 +26,7 @@ A practical case in six dimensions was added to the repository at the author's r
 - [ ] `general` **Trace the origin of starting a climb from the best points of a sample.** Rinnooy Kan and Timmer (1987) credit Becker and Lago (1970); the paper makes no claim on it, and the source was not seen (F14).
 - [x] `general` **Limit the searching argument to its geometry.** Section 4.2 shortened, climbs removed from Section 3.6; done in 4235708 (F20).
 - [x] `jsr-paper/main.tex:49` **Take search out of the title.** Done in 96699be, with the short title, the supporting information and the paper README (F21).
+- [x] `general` **Cut the searching section to two sentences.** Done in d2f737e (F22).
 
 ## Feedback
 ### Level for a sure climb
