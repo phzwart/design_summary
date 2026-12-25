@@ -748,7 +748,7 @@ def optimal_ratio():
     num("3.9", c["optimal_area_ratio_kappa0.8"], note="kappa = 0.80")
 
 
-@block("Section \\ref{M-sec:rim} and Table \\ref{M-tab:rimconst}: rim as the new sites in an outer band", "simulations/40_rim_band_area.py", r"rim_band_area_maps\.csv")
+@block("Section \\ref{M-sec:rim} and Table \\ref{tab:si:rimconst}: rim as the new sites in an outer band", "simulations/40_rim_band_area.py", r"rim_band_area_maps\.csv")
 def rim_band():
     S = csv("rim_band_area_sine.csv"); M = csv("rim_band_area_maps.csv")
     res, unr = S[S.wavelength_over_distance >= 8], S[S.wavelength_over_distance < 2]
