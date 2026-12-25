@@ -12,8 +12,8 @@
   basis: [proven, simulated, measured]
   text: The geometry of the measurement sites and of the features sought sets what a mapping or search campaign can find, what it costs and what it can rule out, and this can be computed before the first measurement.
   quotes:
-    - "The geometry of the measured sites and of the features sought sets what a campaign finds, what it spends and what it can rule out. Each of these numbers is available before the first measurement, so that a campaign can be planned and budgeted from them."
-    - "Geometry thus plays a large part in mapping and search campaigns, and its effect can be computed before a campaign starts and read from its outcome."
+    - "The geometry of the measured sites and of the features sought sets what a campaign finds, what it spends and what it can rule out."
+    - "Geometry thus plays a large part in mapping and search campaigns, and its effect can be read from their outcome."
   checks: [figure_overview]
 - id: hit
   role: step
@@ -22,7 +22,7 @@
   quotes:
     - "The probability that a set of measurement sites reaches a feature can be stated before the measurement, from the site density, the minimum site distance and two numbers for the feature, its area and its pair correlation average."
   caveats:
-    - "The pair correlation was taken from the simulated designs, and a closed form for $G$ is available only in limiting cases."
+    - "The pair correlation was taken from the simulated designs, which are saturated by random sequential addition."
   checks: [exact_ranges, table_balls, disc_union_shapes]
   cites: [chiu2013, torquato1990, rankin1955]
   supports: [main]
@@ -45,7 +45,7 @@
     - "For nested features a staged search at the contact neighbours of hits on a hierarchical design kept the detection probability of the full finest level at one thirty-fourth of its sites in the synthetic case"
     - 'Refining each shape one level finer than its index found the innermost shape in 98.3\,\% of campaigns with 191 sites, against 99.0\,\% with all 6446 sites of the finest level.'
   caveats:
-    - "The staged search on synthetic inclusions was run for one family of hierarchies in the plane and for nested balls in two to six dimensions, with one domain size and one inclusion per domain, and with every selected site measured."
+    - "The staged search on synthetic inclusions was run with one domain size and one inclusion per domain."
   checks: [table_staged, staged_setup]
   supports: [main]
 - id: cost
@@ -108,9 +108,9 @@
   text: Until its first hit no strategy reaches a feature more often than the share of the domain its sites cover, so a saving below that limit rests on a prior about the sample.
   quotes:
     - 'Until the first hit every measurement returns nothing, so that a strategy which reacts to its measurements follows one fixed sequence of sites up to that point, and the covered share of the domain cannot exceed $\min(1, N|S|/V)$.'
-    - "Every saving below the coverage limit is thus paid for by a prior, as a consequence of the bound for free placement."
+    - "Every saving below the coverage limit is thus paid for by a prior."
   caveats:
-    - "The bound for free placement was tested on fixed sequences of sites; a sampler steered by measured values was not simulated"
+    - "A sampler steered by measured values was not simulated."
   checks: [free_sampler_exact, free_sampler_bound]
   cites: [koopman1956, stone1975]
   supports: [main]
@@ -119,7 +119,7 @@
   basis: [simulated, cited]
   text: Steering by the posterior variance of a Gaussian process with a fixed kernel amounts to a design fixed in advance, with sites spread nearly as in a hard-core pattern.
   quotes:
-    - "A campaign steered by posterior variance under a fixed kernel is a design fixed in advance"
+    - "Steering by a Gaussian process with a fixed kernel places sites by geometry before the model has resolved the sample"
     - "Acquisition by variance alone thus places sites close to a hard-core pattern"
   caveats:
     - "These results hold for a fixed kernel, with the length scale taken as known."
@@ -172,7 +172,7 @@
     - 'The volume ratios thus set the ideal saving, and the rim takes a share that grows with $d$, one form of the curse of dimensionality \cite{bellman1957}.'
     - 'This overlap volume predicts the number of sites within 4\,\% in every dimension, with no fitted constant'
   caveats:
-    - "The staged search on synthetic inclusions was run for one family of hierarchies in the plane and for nested balls in two to six dimensions, with one domain size and one inclusion per domain, and with every selected site measured."
+    - "The staged search on synthetic inclusions was run with one domain size and one inclusion per domain."
   checks: [staged_dimension]
   limits: [staged]
 - id: lattice
@@ -239,6 +239,6 @@
   text: The merge tree of the response fixes how pieces nest over the levels, and with it which pieces a staged search can reach from a hit further out.
   quotes:
     - "The way such pieces nest and join as the level is lowered is known as the merge tree of the response"
-    - "it fixes which pieces a staged search can reach from a hit at an outer level, and above the second-highest peak a single piece remains, with a single maximum"
+    - "it fixes which pieces a staged search can reach from a hit at an outer level"
   cites: [carr2003]
   supports: [pieces]

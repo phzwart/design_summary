@@ -99,17 +99,17 @@
     "claim:pieces",
     "claim:merge-tree"
    ],
-   "wasDerivedFrom": "https://raw.githubusercontent.com/phzwart/design_summary/1af9e887886d5d079a17b432b685b635eabade8e/jsr-paper/main.tex"
+   "wasDerivedFrom": "https://raw.githubusercontent.com/phzwart/design_summary/1c6e716e58b8cbdf72591ec7a6981ec9d6d40b8c/jsr-paper/main.tex"
   },
   {
    "@id": "evi:main.q1",
-   "value": "The geometry of the measured sites and of the features sought sets what a campaign finds, what it spends and what it can rule out. Each of these numbers is available before the first measurement, so that a campaign can be planned and budgeted from them.",
+   "value": "The geometry of the measured sites and of the features sought sets what a campaign finds, what it spends and what it can rule out.",
    "@type": "mp:ArticleText",
    "represents": "claim:main"
   },
   {
    "@id": "evi:main.q2",
-   "value": "Geometry thus plays a large part in mapping and search campaigns, and its effect can be computed before a campaign starts and read from its outcome.",
+   "value": "Geometry thus plays a large part in mapping and search campaigns, and its effect can be read from their outcome.",
    "@type": "mp:ArticleText",
    "represents": "claim:main"
   },
@@ -148,7 +148,7 @@
   },
   {
    "@id": "evi:hit.c1",
-   "statement": "The pair correlation was taken from the simulated designs, and a closed form for $G$ is available only in limiting cases.",
+   "statement": "The pair correlation was taken from the simulated designs, which are saturated by random sequential addition.",
    "@type": "mp:Qualifier"
   },
   {
@@ -285,7 +285,7 @@
   },
   {
    "@id": "evi:staged.c1",
-   "statement": "The staged search on synthetic inclusions was run for one family of hierarchies in the plane and for nested balls in two to six dimensions, with one domain size and one inclusion per domain, and with every selected site measured.",
+   "statement": "The staged search on synthetic inclusions was run with one domain size and one inclusion per domain.",
    "@type": "mp:Qualifier"
   },
   {
@@ -742,13 +742,13 @@
   },
   {
    "@id": "evi:prior.q2",
-   "value": "Every saving below the coverage limit is thus paid for by a prior, as a consequence of the bound for free placement.",
+   "value": "Every saving below the coverage limit is thus paid for by a prior.",
    "@type": "mp:ArticleText",
    "represents": "claim:prior"
   },
   {
    "@id": "evi:prior.c1",
-   "statement": "The bound for free placement was tested on fixed sequences of sites; a sampler steered by measured values was not simulated",
+   "statement": "A sampler steered by measured values was not simulated.",
    "@type": "mp:Qualifier"
   },
   {
@@ -800,7 +800,7 @@
   },
   {
    "@id": "evi:variance.q1",
-   "value": "A campaign steered by posterior variance under a fixed kernel is a design fixed in advance",
+   "value": "Steering by a Gaussian process with a fixed kernel places sites by geometry before the model has resolved the sample",
    "@type": "mp:ArticleText",
    "represents": "claim:variance"
   },
@@ -1058,7 +1058,7 @@
   },
   {
    "@id": "evi:dimension.c1",
-   "statement": "The staged search on synthetic inclusions was run for one family of hierarchies in the plane and for nested balls in two to six dimensions, with one domain size and one inclusion per domain, and with every selected site measured.",
+   "statement": "The staged search on synthetic inclusions was run with one domain size and one inclusion per domain.",
    "@type": "mp:Qualifier"
   },
   {
@@ -1313,7 +1313,7 @@
   },
   {
    "@id": "evi:merge-tree.q2",
-   "value": "it fixes which pieces a staged search can reach from a hit at an outer level, and above the second-highest peak a single piece remains, with a single maximum",
+   "value": "it fixes which pieces a staged search can reach from a hit at an outer level",
    "@type": "mp:ArticleText",
    "represents": "claim:merge-tree"
   },
