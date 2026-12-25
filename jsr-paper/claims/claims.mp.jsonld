@@ -99,7 +99,7 @@
     "claim:pieces",
     "claim:merge-tree"
    ],
-   "wasDerivedFrom": "https://raw.githubusercontent.com/phzwart/design_summary/96699bedbae35e4d4c66f9b365e9c36bcddb7f28/jsr-paper/main.tex"
+   "wasDerivedFrom": "https://raw.githubusercontent.com/phzwart/design_summary/d2f737ed5ebfd58dfd033ea158bda6d156d952f0/jsr-paper/main.tex"
   },
   {
    "@id": "evi:main.q1",
@@ -1003,19 +1003,13 @@
   },
   {
    "@id": "evi:searching.q1",
-   "value": "their shares of the domain set the number of sites that places at least one in each",
-   "@type": "mp:ArticleText",
-   "represents": "claim:searching"
-  },
-  {
-   "@id": "evi:searching.q2",
-   "value": "a median of 41 sites gives a chance of 0.9 to have one in each",
+   "value": "a family of simulated landscapes gives the number of sites that places one in each region",
    "@type": "mp:ArticleText",
    "represents": "claim:searching"
   },
   {
    "@id": "evi:searching.c1",
-   "statement": "Assigning a site to its region takes a climb or knowledge of the merge tree, and the measurements of the climbs add to the budget.",
+   "statement": "The search itself, with the choice of its starts and the cost of its climbs, is left to separate work.",
    "@type": "mp:Qualifier"
   },
   {
@@ -1031,7 +1025,7 @@
   {
    "@id": "claim:searching",
    "@type": "mp:Statement",
-   "statement": "The regions of attraction of the maxima are features in the sense of the paper, and their shares of the domain, known from a family of landscapes, set the number of sites that places at least one in each.",
+   "statement": "The regions of attraction of the maxima are features in the sense of the paper, and a family of landscapes gives the number of sites that places one in each.",
    "role": "gms:role-side",
    "basis": [
     "gms:basis-proven",
