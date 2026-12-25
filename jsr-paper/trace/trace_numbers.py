@@ -980,16 +980,11 @@ def mirror_staged_details():
     num("0.71", _mirror_staged(t, "product", "all of D2").found, note="outer product, all 8100 sites")
 
 
-@block("Section \\ref{M-sec:searching}: regions of attraction on the mirror pair", "simulations/59_mirror_basins_sobol.py", r"mirror_basins_sobol\.csv")
-def mirror_basins():
-    d = csv("mirror_basins_sobol.csv")
-    num("5.3", d["basins_0.05"].mean(), note="regions of at least 0.05 of the domain"); num("0.90", d["covered_0.05"].mean(), note="share they cover")
-    num("41", d["points_0.05"].median(), "int", note="median sites for a chance of 0.9 to have one in each")
-
-
 @block("Section \\ref{si:mirror}: regions of attraction, details", "simulations/59_mirror_basins_sobol.py", r"mirror_basins_sobol\.csv")
 def mirror_basin_details():
     d = csv("mirror_basins_sobol.csv"); g = d.groupby("family"); n = g["basins_0.05"].mean(); m = g["points_0.05"].median()
+    num("5.3", d["basins_0.05"].mean(), note="regions of at least 0.05 of the domain"); num("0.90", d["covered_0.05"].mean(), note="share they cover")
+    num("41", d["points_0.05"].median(), "int", note="median sites for a chance of 0.9 to have one in each")
     for a, b, f in (("3.0", "11", "polishing"), ("7.2", "45", "mount and heat"), ("5.8", "44", "all sources")): num(a, n[f], note="regions, " + f); num(b, m[f], "int", note="sites, " + f)
     num("66", d["points_0.05"].max(), "int"); num("82", d["points_0.02"].median(), "int", note="regions of at least 0.02")
     num("0.90", d["all_0.05_32"].mean(), note="Sobol sets of 32 with a point in every region"); num("0.80", d["product_0.05_32"].mean())

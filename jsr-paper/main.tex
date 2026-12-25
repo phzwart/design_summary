@@ -471,13 +471,6 @@ A campaign steered by posterior variance under a fixed kernel is a design fixed 
 
 Once the measured values enter, a Gaussian process adds an estimate of the signal at unmeasured positions, whose error falls with the local fill distance, the coverage radius of the sites near a point, at a rate set by the kernel \cite{kanagawa2018,wendland2004}. The accuracy of a Gaussian-process map thus rests on the same geometry, with the smoothness of the signal on the scale of the kernel as its prior. Steering toward a threshold measures where the posterior interval straddles it, in a band along the boundary whose width is, to first order, the posterior standard deviation over the local gradient: the rim of Section~\ref{sec:rim}, widened where the gradient is soft, a case taken up in work on accountable mapping \cite{zwart2026accountable}. A step at the edge of an inclusion, with no signal outside the footprint, lies outside the space of a continuous kernel; for such a feature the coverage limit governs, and a small posterior variance near it understates the chance of a miss. These results hold for a fixed kernel, with the length scale taken as known.
 
-\subsection{From mapping to searching}
-\label{sec:searching}
-
-The geometry extends to campaigns that seek the best setting. With a hill climb at the end, the feature to hit is the region of attraction of a maximum, the set of settings from which the climb ends there \cite{rinnooykan1987}. A family of simulated landscapes supplies these regions before the campaign, as it supplied the regions of high flux for the mirror pair (Section~\ref{sec:mirror}), and their shares of the domain set the number of sites that places at least one in each. For $k$ regions with shares $b_1, \dots, b_k$, $N$ independent sites do so with probability close to $\prod_i [1-(1-b_i)^N]$. The landscapes of the mirror pairs held 5.3 regions of at least 0.05 of the domain on average, which together covered 0.90 of it, and a median of 41 sites gives a chance of 0.9 to have one in each (supporting information, Section S14)\chk{mirror_basins}.
-
-Assigning a site to its region takes a climb or knowledge of the merge tree, and the measurements of the climbs add to the budget. The search for the maximum itself, with the choice of its starts and the cost of its climbs, is the next step and is left to separate work.
-
 \subsection{Context and scope}
 
 The staged search draws on practice and on several literatures. In its two-level form the time saved follows the area left out \cite{gjorup2026}, which is the area term of the site law. In adaptive cluster sampling \cite{thompson1990} the sites spent on the rim of a cluster are known as edge units \cite{brown2008}. Multi-stage refinement and tree searches over a hierarchy are analysed for sparse signals in noise and for rare events \cite{haupt2011,davenport2012,wang2021,meinshausen2009}, with population estimates and noise limits as their aim. The present combination adds nested shapes as targets on a hierarchical space-filling design, with the detection probability of each stage taken from geometry. Detection on regular grids with false negatives has been treated for circular hot spots in two dimensions \cite{sego2007}; the present results extend that treatment to hard-core designs, to higher dimensions, to shapes and to probes.
@@ -487,6 +480,8 @@ Sites are the currency of this account. In acquisition point by point a raster a
 
 Domains of three to six dimensions arise when a site is a mixture or a set of process conditions. The hit probabilities of Section~\ref{sec:inside} cover them directly, as tested on instrument settings in six dimensions (Section~\ref{sec:mirror}). The bound for free placement holds in any dimension, and the limit after a scan without a hit rests on the hit probability and on the binomial comparison, which was tested in two dimensions. The cost of a staged search follows from volume ratios and the overlap volume of the rim, as tested on nested balls (Section~\ref{sec:dimension}); the rim constant of the site law belongs to the plane. A mixture space is also a simplex with borders, outside the periodic domains used here.
 
+
+The same geometry applies to a search for the best setting, where the feature to hit is the region of attraction of a maximum, the set of settings from which a hill climb ends there \cite{rinnooykan1987}, and a family of simulated landscapes gives the number of sites that places one in each region (Appendix~\ref{app:formulas}; supporting information, Section S14). The search itself, with the choice of its starts and the cost of its climbs, is left to separate work.
 
 A reader who applies these results needs their scope, which rests on the following assumptions.
 \begin{itemize}
@@ -529,6 +524,11 @@ Number of sites of a hard-core design that a ball of radius $r$ can hold \cite{r
 \binom{h}{2}\rP^2 \le \sum_{i<j}|x_i - x_j|^2 = h\sum_i |x_i - \bar x|^2 \le h\sum_i |x_i - x_0|^2 \le h^2 r^2 ,
 \end{equation}
 so that a ball with $r < \rP\sqrt{(h-1)/(2h)}$ holds at most $h-1$ sites, in any dimension; the radius is reached by a regular simplex for $h \le d+1$. For $h = 2$ and 3 this gives $0.5\,\rP$ and $0.577\,\rP$. In one dimension an interval of half-length $r < \rP$ holds two sites at most, and in two dimensions a disc of radius $r < \rP/\sqrt{2}$ holds three at most.
+
+At least one of $N$ independent uniform sites in each of $k$ disjoint regions that hold shares $\beta_1, \dots, \beta_k$ of the domain; the counts in disjoint sets are negatively associated \cite{joagdev1983}, so that the product is an upper bound, close for the numbers of sites used here:
+\begin{equation}
+P_{\mathrm{all}} \le \prod_{i=1}^{k} \left[1 - (1-\beta_i)^N\right] .
+\end{equation}
 
 Probe of footprint $B$ centred on site $x$, the standard identity for a dilation \cite{chiu2013}:
 \begin{equation}
