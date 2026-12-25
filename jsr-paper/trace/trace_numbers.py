@@ -193,7 +193,7 @@ def figure_overview_parameters():
 
 # ---------------------------------------------------------------- Results 3.4 and 3.5
 
-@block("Section \\ref{M-sec:found}: number found among several inclusions", "simulations/03_number_found_among_n.py", r"_tail_binom")
+@block("Section \\ref{M-sec:outside}: number found among several inclusions", "simulations/03_number_found_among_n.py", r"_tail_binom")
 def number_found():
     f = csv("found_count_vs_binomial.csv")
     se = np.sqrt(f.X_disjoint_tail_binom * (1 - f.X_disjoint_tail_binom) / f.campaigns)
@@ -386,7 +386,7 @@ def null_scan_check():
     num("14", (~testable).sum(), "int", note="combinations that cannot test the limit")
     num("null_scan_check", np.allclose(stored.excess_se.values, excess), "text", note="stored table equals the recomputation")
 
-@block("Sections \\ref{M-sec:found} and \\ref{si:pairs}: joint miss probability of two discs against the product", "simulations/27_pair_miss_covariance.py",
+@block("Sections \\ref{M-sec:outside} and \\ref{si:pairs}: joint miss probability of two discs against the product", "simulations/27_pair_miss_covariance.py",
        r"pair_miss_summary\.csv")
 def pair_miss():
     S = csv("pair_miss_summary.csv")
