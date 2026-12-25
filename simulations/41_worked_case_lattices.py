@@ -78,28 +78,28 @@ print(T.round(4).to_string(index=False))
 
 # ---------------------------------------------------------------- two-level search
 RG, R_INC = 20.0 + 0.5, 2.5
-r0 = RG / FRAC
-rf = R_INC / FRAC
-nlev = int(np.ceil(2 * np.log(r0 / rf) / np.log(2)))
-radii = [r0 / np.sqrt(2) ** j for j in range(nlev + 1)]
-radii[-1] = rf
+single = RHO * V / (R_INC / FRAC) ** 2                          # single level that finds an inclusion with pd_hit(FRAC)
 out = []
-for phi in (0.02, 0.05, 0.1, 0.2):
-    G = phi * V / (np.pi * 20.0 ** 2)
-    n0 = RHO * V / r0 ** 2
-    inside = phi * RHO * V / rf ** 2 - phi * n0               # new sites inside the grains, levels 1 .. last
-    rim = 0.0
-    for j in range(1, len(radii)):
-        r = radii[j]
-        dens_new = RHO * (1 / r ** 2 - 1 / radii[j - 1] ** 2)
-        w = 1.27 * r
-        rim += G * 1.04 * dens_new * (w * 2 * np.pi * 20.0 + np.pi * w ** 2)  # s / (1 - 1/k^2) = 0.52 / 0.50
-    total = n0 + inside + rim
-    single = RHO * V / rf ** 2
-    out.append(dict(grain_share=phi, grains=G, levels=len(radii), coarse=n0, inside=inside, rim=rim, staged=total,
-                    single=single, saving=single / total, hit_grain=pd_hit(FRAC), hit_inclusion_given_grain=pd_hit(FRAC)))
+for frac in (FRAC, 0.80):                                       # dilated radius over the minimum distance, at both levels
+    r0, rf = RG / frac, R_INC / frac
+    nlev = int(np.ceil(2 * np.log(r0 / rf) / np.log(2)))
+    radii = [r0 / np.sqrt(2) ** j for j in range(nlev + 1)]
+    radii[-1] = rf
+    for phi in (0.02, 0.05, 0.1, 0.2):
+        G = phi * V / (np.pi * 20.0 ** 2)
+        n0 = RHO * V / r0 ** 2
+        inside = phi * RHO * V / rf ** 2 - phi * n0               # new sites inside the grains, levels 1 .. last
+        rim = 0.0
+        for j in range(1, len(radii)):
+            r = radii[j]
+            dens_new = RHO * (1 / r ** 2 - 1 / radii[j - 1] ** 2)
+            w = 1.27 * r
+            rim += G * 1.04 * dens_new * (w * 2 * np.pi * 20.0 + np.pi * w ** 2)  # s / (1 - 1/k^2) = 0.52 / 0.50
+        total = n0 + inside + rim
+        out.append(dict(radius_over_distance=frac, grain_share=phi, grains=G, levels=len(radii), coarse=n0, inside=inside, rim=rim,
+                        staged=total, single=single, saving=single / total, hit_grain=pd_hit(frac), hit_inclusion_given_grain=pd_hit(frac)))
 T2 = pd.DataFrame(out)
 T2.to_csv("worked_case_two_level.csv", index=False)
 print(T2.round(3).to_string(index=False))
-print(f"null result in physical units: -ln(0.05)/N for N = {RHO * V / rf ** 2:.0f}: "
-      f"{-np.log(0.05) / (RHO / rf ** 2):.1f} um^2 per mm^2 of field")
+print(f"null result in physical units: -ln(0.05)/N for N = {single:.0f}: "
+      f"{-np.log(0.05) * V / single:.1f} um^2 per mm^2 of field")

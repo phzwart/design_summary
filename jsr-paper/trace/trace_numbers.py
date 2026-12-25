@@ -499,10 +499,8 @@ def worked_case():
 
     num("0.93", h.loc[0.75], note="hit probability at 0.75 r_P")
     num("at most one", int(np.floor(np.log(0.05) / np.log(1 - h.loc[0.75]))) == 1, "text", note="n_max at 95 % confidence")
-    num("0.87", h.loc[0.75] ** 2, note="two levels at 0.75 r_P: product of the level probabilities")
     num("0.965", h.loc[0.8], note="hit probability at 0.8 r_P")
     num("0.93", h.loc[0.8] ** 2, note="two levels at 0.8 r_P")
-    num("14", 100 * ((0.8 / 0.75) ** 2 - 1), "int", note="more sites per level at 0.8 against 0.75 r_P, per cent")
 
 
 @block("Figures \\ref{M-fig:sizeshape} and \\ref{M-fig:maps}e: size, shape and neighbours", "simulations/38_detection_size_shape_figure.py",
@@ -820,14 +818,14 @@ def two_level_product():
 
 @block("Section \\ref{M-sec:procedure}: worked case, two levels", "simulations/41_worked_case_lattices.py", r"worked_case_two_level\.csv")
 def worked_two_level():
-    t = csv("worked_case_two_level.csv").set_index("grain_share")
-    num("27", 20.5 / 0.75, "int", note="coarsest minimum distance, micrometres")
-    num("920", abs(t.coarse.iloc[0] - 920) < 10, "text", note="coarsest level: %.0f sites" % t.coarse.iloc[0])
-    num("3100", abs(t.staged[0.02] - 3100) < 50, "text", note="grains cover 0.02: %.0f sites" % t.staged[0.02])
-    num("12\\,000", abs(t.staged[0.10] - 12000) < 100, "text", note="grains cover 0.10: %.0f sites" % t.staged[0.10])
-    num("twentyfold", round(t.saving[0.02]) == 20, "text", note="saving %.1f" % t.saving[0.02])
-    num("fivefold", round(t.saving[0.10]) == 5, "text", note="saving %.1f" % t.saving[0.10])
-    num("0.32", t.rim[0.02] / t.staged[0.02], note="rim share, 0.02"); num("0.42", t.rim[0.10] / t.staged[0.10], note="rim share, 0.10")
+    t = csv("worked_case_two_level.csv"); t = t[t.radius_over_distance == 0.8].set_index("grain_share")
+    num("26", 20.5 / 0.8, "int", note="coarsest minimum distance, micrometres"); num("3.1", 2.5 / 0.8, note="finest minimum distance, micrometres")
+    num("1040", abs(t.coarse.iloc[0] - 1040) < 10, "text", note="coarsest level: %.0f sites" % t.coarse.iloc[0])
+    num("3500", abs(t.staged[0.02] - 3500) < 50, "text", note="grains cover 0.02: %.0f sites" % t.staged[0.02])
+    num("13\\,200", abs(t.staged[0.10] - 13200) < 50, "text", note="grains cover 0.10: %.0f sites" % t.staged[0.10])
+    num("18", t.saving[0.02], note="single level of equal find probability over the staged search")
+    num("4.7", t.saving[0.10])
+    num("0.30", t.rim[0.02] / t.staged[0.02], note="rim share, 0.02"); num("0.40", t.rim[0.10] / t.staged[0.10], note="rim share, 0.10")
 
 
 @block("Section \\ref{M-sec:simulations}: coverage radius of the designs", "simulations/47_coverage_radius.py",
