@@ -72,7 +72,7 @@
   {
    "@id": "mpub:design-summary",
    "@type": "mp:Micropublication",
-   "name": "The geometry of mapping and search in probe-based imaging",
+   "name": "The geometry of mapping in probe-based imaging",
    "argues": "claim:main",
    "hasSupportGraphElement": [
     "claim:hit",
@@ -99,7 +99,7 @@
     "claim:pieces",
     "claim:merge-tree"
    ],
-   "wasDerivedFrom": "https://raw.githubusercontent.com/phzwart/design_summary/4235708039139a890ec7bf9d151ef7c708ca902f/jsr-paper/main.tex"
+   "wasDerivedFrom": "https://raw.githubusercontent.com/phzwart/design_summary/96699bedbae35e4d4c66f9b365e9c36bcddb7f28/jsr-paper/main.tex"
   },
   {
    "@id": "evi:main.q1",
