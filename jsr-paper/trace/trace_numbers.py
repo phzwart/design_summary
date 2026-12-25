@@ -247,7 +247,7 @@ def staged_setup():
             ROWS[-1]["ok"] = abs(v - 6450) < 5 and ROWS[-1]["in_tex"]
 
 
-@block("Table \\ref{M-tab:staged}a and Section \\ref{M-sec:staged}: staged search, point probe", "simulations/12_staged_nested_search.py",
+@block("Table \\ref{M-tab:staged} and Section \\ref{M-sec:staged}: staged search, point probe", "simulations/12_staged_nested_search.py",
        r"staged_nested_search\.csv")
 def table_staged():
     s = csv("staged_nested_search.csv")
@@ -267,7 +267,7 @@ def table_staged():
     num("0.7", 100 * (1 - r.P_find_level2), note="campaigns in which the coarsest level missed the outer shape, per cent")
 
 
-@block("Table \\ref{M-tab:staged}b and Section \\ref{M-sec:staged}: staged search with a finite probe", "simulations/13_staged_search_finite_probe.py",
+@block("Table \\ref{tab:si:stagedprobe} and Section \\ref{M-sec:staged}: staged search with a finite probe", "simulations/13_staged_search_finite_probe.py",
        r"staged_search_finite_probe\.csv")
 def table_staged_probe():
     p = csv("staged_search_finite_probe.csv")

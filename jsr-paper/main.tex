@@ -246,7 +246,7 @@ Nested inclusions measured with one design follow from the results for a single 
 
 The nesting becomes useful when each level found directs the measurements for the next. A single design that finds the innermost shape needs of order $V/|S_M|$ sites in a domain of volume $V$. A search that refines only inside the level already found needs of order $V/|S_1| + |S_1|/|S_2| + \dots + |S_{M-1}|/|S_M|$ sites, the sum of the ratios, with a further term for the sites on the rim of each shape.
 
-Figure~\ref{fig:staged} follows one campaign through the four levels of the hierarchical design, and Table~\ref{tab:staged}a gives the outcome of 2000 campaigns for four choices of the threshold $t(l)$. Refining each shape one level finer than its index found the innermost shape in 98.3\,\% of campaigns with 191 sites, against 99.0\,\% with all 6446 sites of the finest level. A single design of 191 sites would find it in 5.6\,\% of campaigns.
+Figure~\ref{fig:staged} follows one campaign through the four levels of the hierarchical design, and Table~\ref{tab:staged} gives the outcome of 2000 campaigns for four choices of the threshold $t(l)$. Refining each shape one level finer than its index found the innermost shape in 98.3\,\% of campaigns with 191 sites, against 99.0\,\% with all 6446 sites of the finest level. A single design of 191 sites would find it in 5.6\,\% of campaigns.
 
 \begin{widefigure}
 \includegraphics[width=\textwidth]{figures/staged_search_example.png}
@@ -256,10 +256,9 @@ Figure~\ref{fig:staged} follows one campaign through the four levels of the hier
 
 \begin{widetable}
 \centering
-\caption{Staged search for the innermost of three nested shapes. (a) Point probe, 2000 campaigns. (b) Disc probe with the example response, strategy of the fourth row of (a), 1020 campaigns per probe; probe radius in units of the coarsest $\rP$, against unions of discs of radius 0.42, 0.18 and 0.07 $\rP$ in the three shapes; its first row repeats the strategy of (a) on these campaigns, hence the small differences from (a). The last column is the one-term detection probability of a single design with the same number of sites.\protect\chk{table_staged}\protect\chk{table_staged_probe}}
+\caption{Staged search for the innermost of three nested shapes. Point probe, 2000 campaigns. The last column is the one-term detection probability of a single design with the same number of sites.\protect\chk{table_staged}}
 \label{tab:staged}
 
-{\raggedright (a)\par}\vskip 2pt
 \begin{tabular}{lccccc}
 \toprule
 Strategy & Finest & Sites & Innermost & Sites & Single design, \\
@@ -273,23 +272,11 @@ Outer shape refined at every level & 2 & $165 \pm 13$ & 0.45 & 10$\times$ & 0.04
 Outer shape refined at every level & 3 & $313 \pm 42$ & 0.983 & 21$\times$ & 0.092 \\
 \bottomrule
 \end{tabular}
-
-\vskip 8pt{\raggedright (b)\par}\vskip 2pt
-\begin{tabular}{lccccc}
-\toprule
-Probe radius & Sites & Innermost & Full & Sites & Single design, \\
- & measured & found & level 3 & saved & equal budget \\
-\midrule
-Point probe & $191 \pm 14$ & 0.980 & 0.988 & 34$\times$ & 0.056 \\
-0.05 & $196 \pm 14$ & 0.996 & 1.000 & 33$\times$ & 0.079 \\
-0.20 & $213 \pm 14$ & 0.999 & 1.000 & 30$\times$ & 0.146 \\
-\bottomrule
-\end{tabular}
 \end{widetable}
 
 For the strategy that refines one level finer, the loss against the full grid has one source, a miss at a coarser level: the outer shape was missed by $D_0$ in 0.7\,\% of campaigns. Refining level $l$ only inside shape $l$ adds a second loss, 0.37 against 0.45 for all of level 2, since the refinement spreads through hits alone (supporting information, Section S9). The detection probability of the staged search is therefore bounded by the hit probability of each shape at the level where it must first be hit, which the preceding sections supply.
 
-A probe of finite width fits the same rule (Table~\ref{tab:staged}b): a wider probe raised the detection at every stage at the cost of some further sites around the dilated shapes, and the saving in sites stayed near thirty.
+A probe of finite width fits the same rule: a wider probe raised the detection at every stage at the cost of some further sites around the dilated shapes, and the saving in sites stayed near thirty (supporting information, Section S9)\chk{table_staged_probe}.
 
 A weak signal changes the account more than a wide probe. With every site measured, a detector that reports a feature at a site with probability $q < 1$, as a trace element at short dwell or a weak band would, lowered the share of campaigns that found the innermost shape on the full finest level to 0.70 and 0.41 for $q = 0.5$ and 0.25, and that of the staged search to 0.36 and 0.06: a refinement starts only where a site of the triggering level detects, and the losses compound over the gates (supporting information, Section S9)\chk{capped_detection}. A staged search therefore pays only where the triggering levels detect almost surely, and the dwell at those levels has to be set for that.
 

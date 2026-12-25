@@ -199,7 +199,23 @@ Level & Area & Hit probability & Prediction & Deepest level reached & Reach of n
 \end{tabular}
 \end{table}
 
-\paragraph{Staged search.} The number of sites varied by 7\,\% between campaigns: the coarse level is a constant, and the refinement scales with the size of what is found. With level $l$ refined inside shape $l$, sites of the level inside the innermost shape that no hit reaches as a contact neighbour stay unmeasured, which is the reason to refine one level finer (Table~\ref{M-tab:staged}a of the paper). For the probes of Table~\ref{M-tab:staged}b, the ratio of the find probability to that of a single design of equal budget fell from 18 (0.980 against 0.056) to 7 (0.999 against 0.146), since the wider probe helps the single design as well.
+\paragraph{Staged search.} The number of sites varied by 7\,\% between campaigns: the coarse level is a constant, and the refinement scales with the size of what is found. With level $l$ refined inside shape $l$, sites of the level inside the innermost shape that no hit reaches as a contact neighbour stay unmeasured, which is the reason to refine one level finer (Table~\ref{M-tab:staged} of the paper). Table~\ref{tab:si:stagedprobe} gives the outcome with a disc probe. The ratio of the find probability to that of a single design of equal budget fell from 18 (0.980 against 0.056) to 7 (0.999 against 0.146), since the wider probe helps the single design as well.
+
+\begin{table}[tp]
+\centering
+\caption{Staged search for the innermost of three nested shapes with a disc probe and the example response, each shape refined one level finer than its index, 1020 campaigns per probe. Probe radius in units of the coarsest $\rP$, against unions of discs of radius 0.42, 0.18 and 0.07 $\rP$ in the three shapes; the first row repeats the strategy of the paper on these campaigns, hence the small differences. The last column is the one-term detection probability of a single design with the same number of sites.\protect\chk{table_staged_probe}}
+\label{tab:si:stagedprobe}
+\begin{tabular}{lccccc}
+\toprule
+Probe radius & Sites & Innermost & Full & Sites & Single design, \\
+ & measured & found & level 3 & saved & equal budget \\
+\midrule
+Point probe & $191 \pm 14$ & 0.980 & 0.988 & 34$\times$ & 0.056 \\
+0.05 & $196 \pm 14$ & 0.996 & 1.000 & 33$\times$ & 0.079 \\
+0.20 & $213 \pm 14$ & 0.999 & 1.000 & 30$\times$ & 0.146 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Nested balls by dimension.} The balls had volumes of 3/128, 3/1024 and 3/8192 of a periodic unit cube, each placed uniformly inside the ball before it, so that each level puts three sites on average in the ball it has to find. Every scan drew a new scrambled Sobol sequence, and its first 128, 1024 and 8192 points were the levels. The site spacing of a level with $N$ sites is $N^{-1/d}$. The single design with the same find rate was read from the same sequences, as the number of points at which the share of scans with a point in the innermost ball reaches the find rate of the staged search. That rate fell from 0.97 in two dimensions to 0.93 in six, against 1.00 and 0.98 for all 8192 sites. At a search radius of 1.0 spacings the search broke off early, with a find rate of 0.59 in six dimensions; at 1.5 spacings it took 984 sites there for a find rate of 0.93, and the overlap volume gave the number of sites within 8\,\%\chk{staged_dimension_details}.
 
