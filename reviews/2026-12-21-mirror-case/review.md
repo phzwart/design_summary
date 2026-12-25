@@ -29,6 +29,25 @@ A practical case in six dimensions was added to the repository at the author's r
 - [x] `general` **Cut the searching section to two sentences.** Done in d2f737e (F22).
 - [x] `general` **Cut Fig. 5 to two panels.** Done in 1af9e88 (F23).
 - [ ] `general` **Decide on the other figure panels.** Proposed: drop 8d and 9b, move 7b and 7e to the supporting information, move the scale bar in Fig. 4, show the staged search in Fig. 8.
+- [x] `general` **Say once in the introduction and once in the conclusions that the numbers precede the measurement.** Done in 48713fc (F24).
+- [x] `general` **Prior: cut from the introduction, shortened in the discussion.** Done in 945f9a1 (F25).
+- [x] `general` **Limit after a scan without a hit: cut from the discussion.** Done in 6b6912a (F26).
+- [x] `general` **Steering by variance as a fixed design: said once, in Section 3.7.** Done in 3ad2440 (F27).
+- [x] `general` **Several features missed together: merged into Section 3.4.** Done in 544b905 (F28).
+- [x] `general` **Earlier literature: overlap between introduction and discussion removed.** Done in 034cf61 (F29).
+- [x] `general` **Accuracy of a Gaussian-process map and steering to a threshold: removed.** Done in d076676 (F30).
+- [x] `general` **Conformal thresholds: reduced to a pointer.** Done in 7e75c07 (F31).
+- [x] `general` **Merge tree: the statement on a single maximum removed.** Done in 04c2425 (F32).
+- [x] `general` **Higher dimensions in the discussion: one sentence.** Done in b15c68b (F33).
+- [x] `general` **Time of a staged search: formula moved to Appendix A.** Done in 0393f0f (F34).
+- [x] `general` **Table of approximation errors moved to Section S8.** Done in 7bf3d65 (F35).
+- [x] `general` **Staged search with a finite probe: table moved to Section S9.** Done in 9f27aa6 (F36).
+- [x] `general` **Rim forms against measured rims: table moved to Section S3.** Done in 904b315 (F37).
+- [x] `general` **Nested worked case: only the plan that meets the target.** Done in 70f35d1 (F38).
+- [x] `general` **Scope: four assumptions in place of seven.** Done in 3933240 (F39).
+- [x] `general` **Level ratio stated for each study.** Done in afb16c9 (F40).
+- [ ] `general` **Symbols that Table 1 lists and the main text does not use.** Appendix only: c_D, n_max, N_full, N_staged, t_d, t_f, t_m, t_r, n_s. Supporting information only: alpha_l, n_eff.
+- [ ] `general` **Reference and acknowledgement for the microbialite map.** A note still prints in Section 3.5.
 
 ## Feedback
 ### Level for a sure climb
@@ -40,4 +59,4 @@ The surfaces are simulated, and the inputs of the beam model (clamp load, absorb
 ### Checks
 The geometry reproduces twelve entries of the published table within 2 %; the fast flux agrees with the original evaluation within 0.5 % of the largest flux; the number of pieces agrees on two lattices for 134 of 135 surfaces, and the count of sites in the regions agrees with N|S| within 0.01 %. After the run of script 53, the print of the budget table was changed (rounding of the level column) and that block of the log printed again from the table.
 ### Compilation
-main.tex (17 pages) and supplement.tex (22 pages) compile with latexmk -pdf in a copy; the number trace passes (563 numbers, 0 failed); the tracked PDFs were not rebuilt.
+main.tex (16 pages) and supplement.tex (22 pages) compile with latexmk -pdf in a copy; the number trace passes (562 numbers, 0 failed); the tracked PDFs were not rebuilt.

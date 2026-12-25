@@ -90,3 +90,9 @@ Agreed to cut Fig. 5 to two panels.
 Asks for a pass over the text: repetition, strays from the main argument, tangents, and what could move to an appendix or the supporting information.
 ### 2026-12-25 14:21 agent
 Fig. 5 done (1af9e88, F23); the other panel changes are proposed only.
+### 2026-12-25 14:20 author
+Agreed to all proposed text cuts, one commit per item, with the symbols table kept in the main text: "otherwise it becomes unreadable".
+### 2026-12-25 14:21 author
+Asks which symbols of the table do not show up in the main text and only in the appendix.
+### 2026-12-25 14:40 agent
+F24 to F40 done, one commit each; the claims follow the text. Symbols counted; the table is unchanged.

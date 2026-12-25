@@ -353,5 +353,228 @@
    "1af9e887886d5d079a17b432b685b635eabade8e"
   ],
   "receipts": []
+ },
+ {
+  "id": "F24",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The point that the numbers are known before the first measurement is made five times.",
+  "suggestion": "Keep the introduction and the opening of the conclusions.",
+  "status": "edited",
+  "commits": [
+   "48713fccb507966e91ee1e64d06463498fa4532a"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F25",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "That a gain beyond geometry rests on a prior is said in the abstract, introduction, discussion and conclusions.",
+  "suggestion": "Cut it from the introduction and trim the discussion.",
+  "status": "edited",
+  "commits": [
+   "945f9a1d93d2ddbced1e1debeebd0be1768b1a21"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F26",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The limit has its own section, a planning step and a sentence in the conclusions.",
+  "suggestion": "Cut it from the discussion.",
+  "status": "edited",
+  "commits": [
+   "6b6912a3716469cded72402940f72a2366e4305d"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F27",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The point is made in the introduction, Section 3.7 and the discussion.",
+  "suggestion": "Make it in Section 3.7; the introduction keeps the cited background.",
+  "status": "edited",
+  "commits": [
+   "3ad2440615e1fc81204be7e4004a0d1da0b5fadd"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F28",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The product form for several features and its test on Poisson-disk designs stand in Section 3.1 and again in Section 3.4.",
+  "suggestion": "Merge both into Section 3.4; the comparison with uniform sites stays in Section S8.",
+  "status": "edited",
+  "commits": [
+   "544b90510731a3249d8a2c71aa3f4a628c7f9b32"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F29",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "Three papers are discussed in both the introduction and the discussion.",
+  "suggestion": "Introduce them in the introduction; the discussion states what is added.",
+  "status": "edited",
+  "commits": [
+   "034cf61118984bea0350b5506eea2ffba2c0126b"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F30",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The paragraph belongs to the work on accountable mapping.",
+  "suggestion": "Keep the sentence on a step at the edge of an inclusion.",
+  "status": "edited",
+  "commits": [
+   "d07667664e8185bef934fb1a8e1cfbca623ddc13"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F31",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The rule is described at a length that belongs to another paper.",
+  "suggestion": "Name it and cite it.",
+  "status": "edited",
+  "commits": [
+   "7e75c0758508a18012955d92bd06f23b2eca8278"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F32",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The statement belongs to the search for a maximum.",
+  "suggestion": "Keep the name and what it means for a staged search.",
+  "status": "edited",
+  "commits": [
+   "04c2425be6e39a2afba61ae835b11ccc9341a92e"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F33",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The paragraph repeats Sections 3.1, 3.2 and 3.6.",
+  "suggestion": "One sentence with the limits that remain.",
+  "status": "edited",
+  "commits": [
+   "b15c68b1ad2e942fb713d8c6d31cc1929c381ef7"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F34",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The condition for a saving in time uses five symbols for a side point.",
+  "suggestion": "Two sentences in the discussion, the formula in the appendix.",
+  "status": "edited",
+  "commits": [
+   "0393f0f78181cb3902006a0f19a1b09380404201"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F35",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The text gives the largest error of each form.",
+  "suggestion": "Move the table by dimension to the supporting information.",
+  "status": "edited",
+  "commits": [
+   "7bf3d65975630f4c8f0c603f970199069971ebbc"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F36",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The text states the outcome.",
+  "suggestion": "Move part (b) of the table to the supporting information.",
+  "status": "edited",
+  "commits": [
+   "9f27aa6db0c5abc56d87131bddbc2b2d740d44ba"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F37",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The table supports one sentence.",
+  "suggestion": "Give the values for the maps in the text and move the table.",
+  "status": "edited",
+  "commits": [
+   "904b3154e3bd89628e9f67ff88c255972ed72185"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F38",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The example reached 0.87 against a target of 0.9 and then corrected itself.",
+  "suggestion": "Give the plan at 0.8 of the minimum distance, compared with a single level of equal find probability.",
+  "status": "edited",
+  "commits": [
+   "70f35d1079362182d75292df443110f43c8f13e8"
+  ],
+  "receipts": [
+   "R28"
+  ]
+ },
+ {
+  "id": "F39",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "Several items repeat statements of the results.",
+  "suggestion": "Keep the assumptions that bear on use.",
+  "status": "edited",
+  "commits": [
+   "3933240cc06935ba133106c6969264b751f072f1"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F40",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "A note in the text asked whether the ratio of 2 is correct.",
+  "suggestion": "It is 2 for the synthetic search and the square root of 2 for the maps and the worked case.",
+  "status": "edited",
+  "commits": [
+   "afb16c90fc368d7f81d09c727673483ce7b1f68e"
+  ],
+  "receipts": []
  }
 ]
