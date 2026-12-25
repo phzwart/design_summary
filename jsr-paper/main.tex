@@ -193,22 +193,7 @@ A design is characterised first by the size of feature that it finds with a give
 \label{fig:curves}
 \end{widefigure}
 
-Beyond the exact ranges the matched binomial takes over (Table~\ref{tab:balls}). Applied over all radii and measured shares its largest error was 0.054, against 0.28 for the Poisson form that ignores the hard core. Every error above 0.02 was an underestimate, with every site measured, where the design comes close to covering the domain, and so lies on the safe side for a plan (supporting information, Section S8).
-
-\begin{widetable}
-\centering
-\caption{Largest absolute error of approximations to the find probability of a ball on Poisson-disk designs, over all radii up to $\rP$ and all measured shares. The hybrid rule uses the exact two-term series up to $\rP$ in one dimension and up to $0.577\,\rP$ otherwise, and the matched binomial beyond.\protect\chk{table_balls}\protect\chk{hybrid_rule}}
-\label{tab:balls}
-\begin{tabular}{lcccccc}
-\toprule
-Dimension & 1 & 2 & 3 & 4 & 5 & 6 \\
-\midrule
-Poisson form & 0.279 & 0.233 & 0.198 & 0.167 & 0.143 & 0.121 \\
-Matched binomial & 0.054 & 0.048 & 0.040 & 0.031 & 0.027 & 0.023 \\
-Hybrid rule & 0.0005 & 0.048 & 0.040 & 0.031 & 0.027 & 0.023 \\
-\bottomrule
-\end{tabular}
-\end{widetable}
+Beyond the exact ranges the matched binomial takes over. Applied over all radii and measured shares its largest error was 0.054, against 0.28 for the Poisson form that ignores the hard core. Every error above 0.02 was an underestimate, with every site measured, where the design comes close to covering the domain, and so lies on the safe side for a plan (supporting information, Section S8).
 
 At equal site density the radius found with probability 0.9 is smallest for a lattice, followed by the Poisson-disk design, the scrambled net, the jittered grid and uniform random sites; the advantage of the Poisson-disk design over uniform sites narrows with dimension\chk{detection_radius_by_design}.
 
@@ -506,7 +491,7 @@ Mean and pair moment for an inclusion $S$ with set covariogram $\gamma_S$ and pa
 \begin{equation}
 \mu = \lambda |S|, \qquad b_2 = \frac{\lambda^2}{2}\int g(t)\,\gamma_S(t)\,dt = \frac{\mu^2}{2}\,G .
 \end{equation}
-Matched binomial, after the classical two-moment approximation \cite{ehm1991,soon1996,barbour1992}, tested here in Table~\ref{tab:balls}. It requires $G < 1$ and $\tilde p = \mu(1-G) \le 1$; the number of trials $\tilde n$ is in general not an integer, so that the form is an interpolation between binomials rather than a probability generating function, and the error bounds of the cited works do not transfer to it:
+Matched binomial, after the classical two-moment approximation \cite{ehm1991,soon1996,barbour1992}, tested in the supporting information, Section S8. It requires $G < 1$ and $\tilde p = \mu(1-G) \le 1$; the number of trials $\tilde n$ is in general not an integer, so that the form is an interpolation between binomials rather than a probability generating function, and the error bounds of the cited works do not transfer to it:
 \begin{equation}
 \tilde p = \mu - \frac{2 b_2}{\mu} = \mu(1-G), \qquad \tilde n = \frac{\mu}{\tilde p} = \frac{1}{1-G}, \qquad P_{\mathrm{find}} \approx 1 - (1 - q\tilde p)^{\tilde n} .
 \end{equation}

@@ -66,7 +66,7 @@ def exact_ranges():
     num("2.9", max(z), note="largest |z| of the two-term identity, d = 1 to 3 (printed log)")
 
 
-@block("Table \\ref{M-tab:balls} and Section \\ref{M-sec:balls}: error of the Poisson form and of the matched binomial",
+@block("Table \\ref{tab:si:balls} and Section \\ref{M-sec:balls}: error of the Poisson form and of the matched binomial",
        "simulations/01_balls_d1_to_3.py", r"pfind_approximations_hardcore\.csv")
 def table_balls():
     lo, hi = csv("pfind_approximations_hardcore.csv"), csv("highdim_pfind_approximations.csv")
@@ -82,7 +82,7 @@ def table_balls():
         small.append((g.binom - g.truth).abs()[share <= 0.2].max())
     num("0.28", (lo.poisson - lo.truth).abs().max(), note="largest Poisson-form error, all d")
     num("0.054", max((lo.binom - lo.truth).abs().max(), (hi.binom - hi.truth).abs().max()),
-        note="abstract and Table 1: largest matched-binomial error, all d")
+        note="largest matched-binomial error, all d")
     num("0.002", max(small), "le", note="matched binomial, measured shares up to 0.2, d = 1 to 6")
 
 
@@ -716,7 +716,7 @@ def exclusion_by_level():
 
 
 
-@block("Table \\ref{M-tab:balls} and Section \\ref{M-sec:balls}: hybrid rule, exact series inside its range and matched binomial beyond",
+@block("Table \\ref{tab:si:balls} and Section \\ref{M-sec:balls}: hybrid rule, exact series inside its range and matched binomial beyond",
        "simulations/44_referee_checks.py", r"hybrid rule")
 def hybrid_rule():
     c = csv("referee_checks.csv").set_index("key").value
