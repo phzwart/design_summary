@@ -84,3 +84,9 @@ Agreed to cut the searching section to two sentences, with the formula moved to 
 Done (d2f737e, F22).
 ### 2026-12-25 14:15 author
 Asks whether every single figure earns its place.
+### 2026-12-25 14:17 author
+Agreed to cut Fig. 5 to two panels.
+### 2026-12-25 14:18 author
+Asks for a pass over the text: repetition, strays from the main argument, tangents, and what could move to an appendix or the supporting information.
+### 2026-12-25 14:21 agent
+Fig. 5 done (1af9e88, F23); the other panel changes are proposed only.

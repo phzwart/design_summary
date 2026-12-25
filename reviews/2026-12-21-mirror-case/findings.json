@@ -340,5 +340,18 @@
   "receipts": [
    "R26"
   ]
+ },
+ {
+  "id": "F23",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "Two of the four panels of Fig. 5 repeat the others or show a small effect on a stretched axis, and the legend of panel a covers data.",
+  "suggestion": "Keep the site law and the rim constant.",
+  "status": "edited",
+  "commits": [
+   "1af9e887886d5d079a17b432b685b635eabade8e"
+  ],
+  "receipts": []
  }
 ]

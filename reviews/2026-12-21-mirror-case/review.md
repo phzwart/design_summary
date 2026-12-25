@@ -27,6 +27,8 @@ A practical case in six dimensions was added to the repository at the author's r
 - [x] `general` **Limit the searching argument to its geometry.** Section 4.2 shortened, climbs removed from Section 3.6; done in 4235708 (F20).
 - [x] `jsr-paper/main.tex:49` **Take search out of the title.** Done in 96699be, with the short title, the supporting information and the paper README (F21).
 - [x] `general` **Cut the searching section to two sentences.** Done in d2f737e (F22).
+- [x] `general` **Cut Fig. 5 to two panels.** Done in 1af9e88 (F23).
+- [ ] `general` **Decide on the other figure panels.** Proposed: drop 8d and 9b, move 7b and 7e to the supporting information, move the scale bar in Fig. 4, show the staged search in Fig. 8.
 
 ## Feedback
 ### Level for a sure climb
