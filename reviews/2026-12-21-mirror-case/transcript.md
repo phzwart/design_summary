@@ -74,3 +74,7 @@ Computed (438451f) and written (82e95a9, F19). A first run merged all maxima thr
 The search for the maximum is "definitely the next thing that we need to look at, but that goes somewhere else. This is about the geometry of mapping mainly." From a family of prior trees the basins can be mapped, with the number of points needed to identify the individual basins.
 ### 2026-12-23 18:00 agent
 Basins and points computed (7064cc7); Section 4.2 shortened to them and the climbs removed from Section 3.6 (4235708, F20). Script 58 stays in the repository, outside the study table.
+### 2026-12-25 14:00 author
+Asked for a new title now that the search is left to separate work; agreed to "The geometry of mapping in probe-based imaging".
+### 2026-12-25 14:03 agent
+Title changed (96699be, F21).

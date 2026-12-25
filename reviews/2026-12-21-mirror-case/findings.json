@@ -310,5 +310,20 @@
   "receipts": [
    "R26"
   ]
+ },
+ {
+  "id": "F21",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex:49",
+  "quote": "\\title{The geometry of mapping and search in probe-based imaging}",
+  "finding": "The title promises search, and the search for a maximum goes to separate work.",
+  "suggestion": "The geometry of mapping in probe-based imaging.",
+  "status": "edited",
+  "commits": [
+   "96699bedbae35e4d4c66f9b365e9c36bcddb7f28"
+  ],
+  "receipts": [
+   "R27"
+  ]
  }
 ]
