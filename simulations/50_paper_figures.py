@@ -73,51 +73,28 @@ def curves():
 
 
 def cost():
-    """Fig. 5: cost of a staged search: site law (a), stages (b), rim constant (c), share measured (d)."""
-    t = pd.read_csv(RES / "staged_search_ratio_law.csv")
-    rl = pd.read_csv(RES / "rim_sine_levels.csv"); rs = pd.read_csv(RES / "rim_sine_summary.csv")
-    fig, axs = plt.subplots(1, 4, figsize=(ps.COL2, 2.2), gridspec_kw=dict(wspace=0.55))
-    a, b, c, d = axs
-    sweeps = list(dict.fromkeys(t.sweep))
-    mk = ["o", "s", "^"]; cc = [ps.CAT["blue"], ps.CAT["orange"], ps.CAT["grey"]]
+    """Fig. 5: cost of a staged search: sites measured against the site law (a), rim constant along a sine edge (b)."""
+    t = pd.read_csv(RES / "staged_search_ratio_law.csv"); rl = pd.read_csv(RES / "rim_sine_levels.csv")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(ps.COL1, 2.1), gridspec_kw=dict(left=0.14, right=0.99, top=0.9, bottom=0.2, wspace=0.42))
     lim = [50, 1000]
     a.plot(lim, lim, color=ps.GREY, lw=0.6, ls=":")
-    labs = ["number of stages", "split over two", "two equal stages"]
-    for s, m, c_, lab_ in zip(sweeps, mk, cc, labs):
+    looks = (("number of stages", "o", "blue"), ("split over two", "s", "orange"), ("two equal stages", "^", "grey"))
+    for s, (lab, m, c) in zip(dict.fromkeys(t.sweep), looks):
         g = t[t.sweep == s]
-        a.plot(g.law_with_rim, g.sites, m, color=c_, ms=4, mec="white", mew=0.4, label=lab_)
-    a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(*lim); a.set_ylim(*lim)
+        a.plot(g.law_with_rim, g.sites, m, color=ps.CAT[c], ms=4, mec="white", mew=0.4, label=lab)
+    a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(*lim); a.set_ylim(50, 3500)
     log_ticks(a, "x", [100, 300, 1000], ["100", "300", "1000"]); log_ticks(a, "y", [100, 300, 1000], ["100", "300", "1000"])
     a.set_xlabel("sites from the site law"); a.set_ylabel("sites measured")
-    a.legend(loc="lower right", handletextpad=0.2, borderaxespad=0.0)
-    a.set_title("Site law"); ps.letter(a, "a", dx=-0.3, dy=1.08)
-    g = t[t.sweep == sweeps[0]].sort_values("levels")
-    st = g.levels.values - 1
-    b.plot(st, g.sites, "-o", color=ps.CAT["blue"], ms=3.5, label="measured")
-    b.plot(st, g.law_with_rim, "--", color=ps.INK, lw=0.8, label="site law")
-    full = g.full_grid_sites.mean()
-    b.text(st.max() + 0.25, 1050, f"full design {full/1000:.0f}k", fontsize=7, color=ps.GREY, ha="right", va="bottom")
-    b.set_yscale("log"); b.set_ylim(80, 1300); log_ticks(b, "y", [100, 300, 1000], ["100", "300", "1000"])
-    b.set_xticks(st); b.set_xlim(st.min() - 0.3, st.max() + 0.3)
-    b.set_xlabel("stages over an area ratio of 256"); b.set_ylabel("sites measured")
-    b.legend(loc="center right", handletextpad=0.3)
-    b.set_title("Stages"); ps.letter(b, "b", dx=-0.3, dy=1.08)
-    for lr, lab, c_, m in ((2.0, "2", ps.CAT["grey"], "o"), (np.sqrt(2), "√2", ps.CAT["blue"], "s")):
+    a.legend(loc="upper left", handletextpad=0.2, borderaxespad=0.1, labelspacing=0.2)
+    ps.letter(a, "a", dx=-0.3, dy=1.03)
+    for lr, lab, c, m in ((2.0, "2", "grey", "o"), (np.sqrt(2), "√2", "blue", "s")):
         g = rl[np.isclose(rl.level_ratio, lr)]
-        c.plot(g.wavelength_over_distance, g.rim_constant, m, color=c_, ms=2.2, alpha=0.7, mew=0, label=f"ratio {lab}")
-        c.axhline(g.rim_expected.iloc[0], color=c_, lw=0.8, ls="--")
-    c.set_xscale("log"); log_ticks(c, "x", [1, 10, 100])
-    c.set_ylim(0, 0.85); c.set_xlabel("period of the edge, in $r_\\mathrm{P}$"); c.set_ylabel("rim constant")
-    c.legend(loc="lower right", handletextpad=0.1, markerscale=1.6)
-    c.set_title("Rim along a sine edge"); ps.letter(c, "c", dx=-0.3, dy=1.08)
-    for lad, lab, c_, m in (("ratio 2", "2", ps.CAT["grey"], "o"), ("ratio sqrt(2)", "√2", ps.CAT["blue"], "s")):
-        g = rs[(rs.ladder == lad) & np.isclose(rs.amplitude, 0.1)].sort_values("perimeter")
-        d.plot(g.perimeter, g.share_measured, "-" + m, color=c_, ms=3, label=f"ratio {lab}")
-    d.axhline(0.5, color=ps.GREY, lw=0.6, ls=":")
-    d.text(1.05, 0.503, "foreground area", color=ps.GREY, fontsize=7, va="bottom")
-    d.set_xscale("log"); log_ticks(d, "x", [1, 3, 10, 30])
-    d.set_ylim(0.49, 0.6); d.set_xlabel("boundary length"); d.set_ylabel("share of finest sites measured")
-    d.set_title("Cost grows with the edge"); ps.letter(d, "d", dx=-0.3, dy=1.08)
+        b.plot(g.wavelength_over_distance, g.rim_constant, m, color=ps.CAT[c], ms=2.2, alpha=0.7, mew=0, label=f"ratio {lab}")
+        b.axhline(g.rim_expected.iloc[0], color=ps.CAT[c], lw=0.8, ls="--")
+    b.set_xscale("log"); log_ticks(b, "x", [1, 10, 100])
+    b.set_ylim(0, 0.85); b.set_xlabel("period of the edge, in $r_\\mathrm{P}$"); b.set_ylabel("rim constant")
+    b.legend(loc="lower right", handletextpad=0.1, markerscale=1.6, borderaxespad=0.1)
+    ps.letter(b, "b", dx=-0.3, dy=1.03)
     fig.savefig("staged_search_cost.png")
     return fig
 

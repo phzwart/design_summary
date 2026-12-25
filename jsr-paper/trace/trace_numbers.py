@@ -579,7 +579,7 @@ def recipe():
     num("always hit", h.loc[1.0] >= 0.9999, "text", note="a disc of radius r_P is always hit (tabulated value %.4f)" % h.loc[1.0])
 
 
-@block("Figure \\ref{M-fig:ratiolaw}c, d and Section \\ref{M-sec:rim}: rim sites along a sine boundary", "simulations/25_rim_sine_benchmark.py", r"rim_sine_levels\.csv")
+@block("Figure \\ref{M-fig:ratiolaw}b and Section \\ref{M-sec:rim}: rim sites along a sine boundary", "simulations/25_rim_sine_benchmark.py", r"rim_sine_levels\.csv")
 def rim_sine():
     g = csv("rim_sine_levels.csv")
     s = csv("rim_sine_summary.csv")
