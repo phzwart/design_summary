@@ -242,6 +242,12 @@ Point probe & $191 \pm 14$ & 0.980 & 0.988 & 34$\times$ & 0.056 \\
 
 \paragraph{Site law.} The ratio of measured to predicted sites followed the area ratio per stage, not the number of stages: 0.95 to 0.96 at ratios of 4 to 6.35, in two stages as in four, and 0.99 to 1.01 at ratios of 8 and more (Section~\ref{M-sec:rim} of the paper). A split of an overall ratio of 256 into 4 and 64 cost 242 sites in either order\chk{ratio_law}. The cost of a stage, $\rho\pi a + 2\pi\kappa\sqrt{a}$, is convex in $\ln a$, so that equal ratios minimise the sum for a given overall ratio by Jensen's inequality. The cost per unit of $\ln a$ is lowest at $a = 3.5$, 3.8 and 3.9 for $\kappa = 0.45$, 0.70 and 0.80\chk{optimal_ratio}.
 
+\paragraph{Time.} The condition holds for acquisition point by point. A raster and a staged search spend a dwell $t_{\mathrm{d}}$ per site alike; the staged search adds a move $t_{\mathrm{m}}$ per site and a latency $t_{\mathrm{r}}$ per stage. With $N_{\mathrm{staged}}$ sites over $n_{\mathrm{s}}$ stages it saves time over a raster of $N_{\mathrm{full}}$ sites, with move $t_{\mathrm{f}}$ between neighbouring sites, when
+\begin{equation}
+N_{\mathrm{staged}}(t_{\mathrm{d}} + t_{\mathrm{m}}) + n_{\mathrm{s}}\,t_{\mathrm{r}} < N_{\mathrm{full}}(t_{\mathrm{d}} + t_{\mathrm{f}}) .
+\end{equation}
+A two-level scheme of overview and fine raster keeps the raster within each stage (Gj{\o}rup \emph{et al.}, 2026).
+
 \section{Limit after a scan without a hit: further results}
 \label{si:outside}
 
