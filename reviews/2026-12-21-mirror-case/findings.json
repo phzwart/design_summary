@@ -752,10 +752,11 @@
   "where": "jsr-paper/supplement.tex:117",
   "quote": "\\todo{reference and acknowledgement for the colony map}",
   "finding": "The colony map has no source and the note prints.",
-  "suggestion": "State that the authors recorded it and that it is unpublished; the author named Neslihan Tas Baas for this map. The beamline is still to be named.",
+  "suggestion": "Credit the map as \"N. Tas Baas, unpublished data\", as the author asked. The beamline is still to be named.",
   "status": "edited",
   "commits": [
-   "81cf2a5182c25fdf42dc9a09bb7f54a03c3f6ba7"
+   "81cf2a5182c25fdf42dc9a09bb7f54a03c3f6ba7",
+   "a480f241621c78261e51d6331a8795be98f5782f"
   ],
   "receipts": [
    "R29"
@@ -773,5 +774,16 @@
   "receipts": [
    "R30"
   ]
+ },
+ {
+  "id": "F56",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex, data availability",
+  "quote": "",
+  "finding": "The colony map is unpublished, and the data availability statement names no archive.",
+  "suggestion": "Deposit the map on Zenodo, as the author plans, and give the DOI here.",
+  "status": "open",
+  "commits": [],
+  "receipts": []
  }
 ]

@@ -108,3 +108,7 @@ The maps were produced by the co-authors. Confirmed Valdespino-Castillo et al. (
 The colony map "has not been published before"; it is the reason Neslihan Taş Baas is a co-author. The pistachio map is the published one of Richardson, Holman, Webb and others.
 ### 2026-12-26 13:40 agent
 Colony sentence written (81cf2a5, F54). The pistachio citation stands as it is. The microbialite note is left in place: the infrared map found in the 2018 paper has another size and step than the one used here (F55).
+### 2026-12-26 13:33 author
+The colony map is to be credited to Neslihan Taş Baas as unpublished data, and "then we dump it in Zenodo somewhere."
+### 2026-12-26 13:45 agent
+Credit changed (a480f24, F54). The Zenodo deposit is listed as open; nothing was uploaded (F56).
