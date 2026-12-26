@@ -96,3 +96,9 @@ Agreed to all proposed text cuts, one commit per item, with the symbols table ke
 Asks which symbols of the table do not show up in the main text and only in the appendix.
 ### 2026-12-25 14:40 agent
 F24 to F40 done, one commit each; the claims follow the text. Symbols counted; the table is unchanged.
+### 2026-12-25 author (time not recorded)
+Asks whether everything in the appendix is earned or belongs in the supporting information.
+### 2026-12-25 20:36 author
+Agreed to the proposed appendix cuts and the clean-up of the symbols table, one commit per item: "Make it so".
+### 2026-12-25 20:39 agent
+F41 to F53 done, one commit each. F52 (pointers) and F53 (list of references in the supporting information) follow from the cuts. Claims rebuilt.

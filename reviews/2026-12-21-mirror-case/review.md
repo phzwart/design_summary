@@ -46,7 +46,19 @@ A practical case in six dimensions was added to the repository at the author's r
 - [x] `general` **Nested worked case: only the plan that meets the target.** Done in 70f35d1 (F38).
 - [x] `general` **Scope: four assumptions in place of seven.** Done in 3933240 (F39).
 - [x] `general` **Level ratio stated for each study.** Done in afb16c9 (F40).
-- [ ] `general` **Symbols that Table 1 lists and the main text does not use.** Appendix only: c_D, n_max, N_full, N_staged, t_d, t_f, t_m, t_r, n_s. Supporting information only: alpha_l, n_eff.
+- [x] `general` **Appendix: sites for a target probability removed.** Done in 9e2c9b7 (F41).
+- [x] `general` **Appendix: bound on the sites in a ball without its derivation.** Done in 5ae612a (F42).
+- [x] `general` **Appendix: one site in each region moved to Section S14.** Done in 9d265e7 (F43).
+- [x] `general` **Appendix: dilation identity removed.** Done in ca08f4e (F44).
+- [x] `general` **Appendix: number found, bound only.** Done in cd54424 (F45).
+- [x] `general` **Advice on stage ratios: once, in Section S9.** Done in bba0f64 (F46).
+- [x] `general` **Time of a staged search moved to Section S9.** Done in 0e550a3 (F47).
+- [x] `general` **Appendix: capped detection, bound only.** Done in 856c17c (F48).
+- [x] `general` **Appendix: scan without a hit, covered share only.** Done in 5e971e3 (F49).
+- [x] `general` **Appendix: a heading for each formula.** Done in 25ca811 (F50).
+- [x] `general` **Symbols table: only symbols of the main text.** Done in 6ceb9b8 (F51).
+- [x] `general` **Pointers and symbols after the appendix cuts.** Done in 1c15f62 (F52).
+- [x] `general` **Supporting information: list of references.** Done in 7b0521e (F53).
 - [ ] `general` **Reference and acknowledgement for the microbialite map.** A note still prints in Section 3.5.
 
 ## Feedback
@@ -59,4 +71,4 @@ The surfaces are simulated, and the inputs of the beam model (clamp load, absorb
 ### Checks
 The geometry reproduces twelve entries of the published table within 2 %; the fast flux agrees with the original evaluation within 0.5 % of the largest flux; the number of pieces agrees on two lattices for 134 of 135 surfaces, and the count of sites in the regions agrees with N|S| within 0.01 %. After the run of script 53, the print of the budget table was changed (rounding of the level column) and that block of the log printed again from the table.
 ### Compilation
-main.tex (16 pages) and supplement.tex (22 pages) compile with latexmk -pdf in a copy; the number trace passes (562 numbers, 0 failed); the tracked PDFs were not rebuilt.
+main.tex (15 pages) and supplement.tex (23 pages) compile with latexmk -pdf in a copy; the number trace passes (562 numbers, 0 failed); the tracked PDFs were not rebuilt.

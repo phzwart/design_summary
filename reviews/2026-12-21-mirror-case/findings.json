@@ -576,5 +576,174 @@
    "afb16c90fc368d7f81d09c727673483ce7b1f68e"
   ],
   "receipts": []
+ },
+ {
+  "id": "F41",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The formula for mu_P stands in Section 3.1.",
+  "suggestion": "Keep it there only.",
+  "status": "edited",
+  "commits": [
+   "9e2c9b7c0faf913472e91fe4171c5b84639a7719"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F42",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The derivation is a cited result.",
+  "suggestion": "Keep the two radii; the derivation goes to Section S8.",
+  "status": "edited",
+  "commits": [
+   "5ae612a340bd1040cea8d2a3917b4694d273cfae"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F43",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "Only Section S14 uses the product.",
+  "suggestion": "Move it there.",
+  "status": "edited",
+  "commits": [
+   "9d265e76a439116e2119a19c6b4b7c03e6b4bb35"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F44",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The identity is a textbook result, stated and cited in the methods.",
+  "suggestion": "Remove the statement and its proof.",
+  "status": "edited",
+  "commits": [
+   "ca08f4e2191714ffa5c6b5441cc22a0c1aced04c"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F45",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The convex order and overlapping inclusions are treated in Section S8.",
+  "suggestion": "Keep the bound that the limit after a scan without a hit uses.",
+  "status": "edited",
+  "commits": [
+   "cd54424b9390020ecfebe44539935fea47c8854c"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F46",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The optimal stage ratio is derived in the appendix and again in Section S9.",
+  "suggestion": "Keep Section S9.",
+  "status": "edited",
+  "commits": [
+   "bba0f647df0a9f2bdec454fff42475ab23c65ca9"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F47",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The condition supports one remark in the discussion.",
+  "suggestion": "Move it to the supporting information.",
+  "status": "edited",
+  "commits": [
+   "0e550a3112b12fba18743df4293e693b74d0a02f"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F48",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The equation repeats the first one of the appendix, and the simulated values are results.",
+  "suggestion": "Keep the bound for a staged search; the values go to Section S9.",
+  "status": "edited",
+  "commits": [
+   "856c17c456aaf9e7f08aa76526be99eea344f485"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F49",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The limit and the rule of three stand in Section 3.4.",
+  "suggestion": "Keep the share of the domain that inclusions can still cover.",
+  "status": "edited",
+  "commits": [
+   "5e971e31d89b1763d803364871371687ff8755f0"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F50",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "Items run into each other.",
+  "suggestion": "One heading per item.",
+  "status": "edited",
+  "commits": [
+   "25ca81172cbc159c7d2fa1a740d6de61eae6fd4a"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F51",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "Eleven symbols appear only in the appendix or the supporting information; the shapes, radii and area ratios of the nesting are missing.",
+  "suggestion": "Remove the eleven, add the three.",
+  "status": "edited",
+  "commits": [
+   "6ceb9b836a8ac01ff7fcfd5c8bdb253924ec94e1"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F52",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "Section 3.4 pointed to a derivation no longer in the appendix, and the shares of regions used the symbol of the probe response.",
+  "suggestion": "Point to the covered share; use another letter for the shares.",
+  "status": "edited",
+  "commits": [
+   "1c15f62165ca596a6e5f87b667d54617d2f2ddc0"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F53",
+  "severity": "minor",
+  "where": "general",
+  "quote": "",
+  "finding": "The supporting information cites by name and year without a list, and two works are now cited only there.",
+  "suggestion": "Add the list, from the bibliography file of the paper.",
+  "status": "edited",
+  "commits": [
+   "7b0521e425fffce8f5cff283dfb3a5fff03ea1bd"
+  ],
+  "receipts": []
  }
 ]
