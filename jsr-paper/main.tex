@@ -489,11 +489,7 @@ N_l \approx (\lambda_l - \lambda_{l-1}) \int \left[1 - e^{-\lambda_l |B_c(x) \ca
 \end{equation}
 For $c$ large against the site spacing the integral tends to the volume of $S_l \oplus B_c$, which for a ball of radius $R$ is $(1 + c/R)^d$ times its own volume; at fixed volumes this factor grows with $d$.
 
-Detection capped at $q$. A site whose probe lies wholly inside the feature reports it with probability $q$, and a graded response becomes $q\,\varphi(o)$. For a point probe and all sites measured,
-\begin{equation}
-P_{\mathrm{find}} = 1 - E\left[(1-q)^K\right] ,
-\end{equation}
-which is the expansion above. For the innermost of three nested shapes on the finest level, with a mean of 1.86 sites inside and none in 0.012 of campaigns, this gave 0.401 and 0.687 for $q = 0.25$ and 0.5 against 0.415 and 0.697 simulated, and the matched binomial gave 0.400 and 0.682. In a staged search each level is entered only through a detection at the level above. For a given position of the shape, with $K_l$ the sites of triggering level $l$ inside the shape, the union bound gives the chance that every triggering level detects the shape as at least $1 - \sum_l (1-q)^{K_l}$ by Boole's inequality, whatever the dependence between levels; the nested levels share sites, so that a product of the level terms is no bound. Where the search measures every site of a triggering level inside a shape once it has entered it, as in every simulated campaign with $q = 1$, this lower bound applies to the chance of reaching the shape, and its mean over positions is a conservative find probability\chk{capped_detection}.
+Detection capped at $q$. In a staged search each level is entered only through a detection at the level above. For a given position of the shape, with $K_l$ the sites of triggering level $l$ inside the shape, every triggering level detects the shape with a chance of at least $1 - \sum_l (1-q)^{K_l}$ by the union bound, whatever the dependence between levels; the nested levels share sites, so that a product of the level terms is no bound. The mean of this lower bound over positions is a conservative find probability where the search measures every site of a triggering level inside a shape once it has entered it.
 
 Scan without a hit. From $P(X = 0) \le (1-p)^n$, a number $n$ of inclusions is excluded at confidence $1-\alpha$ when $(1-p)^n < \alpha$, so that the largest number left by a scan without a hit is
 \begin{equation}

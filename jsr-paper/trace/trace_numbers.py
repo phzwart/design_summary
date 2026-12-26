@@ -522,7 +522,7 @@ def size_shape():
     num("0.38", z.crowded_found, note="their found share")
 
 
-@block("Section \\ref{M-sec:staged} and Appendix \\ref{M-app:formulas}: staged search with capped detection", "simulations/31_staged_search_capped_detection.py",
+@block("Sections \\ref{M-sec:staged} and \\ref{si:nested}: staged search with capped detection", "simulations/31_staged_search_capped_detection.py",
        r"capped_detection_formula_check\.csv")
 def capped_detection():
     F = csv("capped_detection_formula_check.csv").set_index("cap")
