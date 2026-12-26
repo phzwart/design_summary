@@ -738,7 +738,7 @@ def mu_p_errors():
         note="-ln(1 - P) above the simulated mean number of sites for every shape and P")
 
 
-@block("Section \\ref{M-sec:ratiolaw} and Appendix \\ref{M-app:formulas}: stage ratio that minimises the cost per unit of log ratio", "simulations/44_referee_checks.py",
+@block("Sections \\ref{M-sec:ratiolaw} and \\ref{si:nested}: stage ratio that minimises the cost per unit of log ratio", "simulations/44_referee_checks.py",
        r"# 3\. optimal ratio")
 def optimal_ratio():
     c = csv("referee_checks.csv").set_index("key").value
