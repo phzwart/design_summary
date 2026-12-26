@@ -180,6 +180,12 @@ For measured shares up to 0.2 the error of the matched binomial stayed below 0.0
 
 The ratio of the radius found with probability 0.9 on uniform random sites to that on the Poisson-disk design falls from 2.4 in one dimension to 1.07 in six\chk{detection_radius_by_design}, as the pair correlations of saturated random sequential addition weaken with dimension (Torquato \emph{et al.}, 2006).
 
+The radii at which the truncated series are exact follow from the moment of inertia of the sites (Rankin, 1955). For $h$ sites $x_i$ at mutual distance $\rP$ or more inside a ball of centre $x_0$ and radius $r$, with $\bar x$ their mean,
+\begin{equation}
+\binom{h}{2}\rP^2 \le \sum_{i<j}|x_i - x_j|^2 = h\sum_i |x_i - \bar x|^2 \le h\sum_i |x_i - x_0|^2 \le h^2 r^2 ,
+\end{equation}
+so that a ball with $r < \rP\sqrt{(h-1)/(2h)}$ holds at most $h-1$ sites; the radius is reached by a regular simplex for $h \le d+1$.
+
 \paragraph{Shapes.} A shape of diameter less than $\rP$ holds one site at most, so that $P_{\mathrm{hit}} = \mu$ holds exactly; the simulation reproduced it. The average $G$ runs over all pairs of points of the shape, whether or not the segment between them stays inside it. A description by unbroken chords was tested and fails for non-convex shapes: for a ring it predicted a hit probability of 0.87 where the simulation gave 0.63\chk{unbroken_chords}. For 16 families of random-walk chains the binomial stayed within 0.018, also when the area and $G$ of a family were replaced by their means\chk{random_walk_chains}.
 
 Over discs, ellipses of axis ratio up to 64, arcs and random tubes the matched binomial stayed within 0.04 of the simulation\chk{shape_limit}. At $P = 0.9$, $\mu_P$ lay between 0.07 below and 0.05 above the simulated number of sites in relative terms, below it for every elongated or bent shape, and at $P = 0.99$ it overstated the disc by 0.18 and understated the 1:64 ellipse by 0.08\chk{mu_p_errors}. The choice of $-\ln(1-P)$ rests on $G \le 1$, which held for every shape tested, with $G$ at most 0.79; for $G > 1$ the matched binomial does not apply.
