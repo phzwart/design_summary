@@ -131,7 +131,7 @@
    "@type": "prov:Plan",
    "name": "Claims of the paper, quoted from its source",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
-   "prompt_digest": "6966d628fa1b6d8b85e2e4a8c6eb36c34d9a46f1e3f0f03c331744ffd94544b5",
+   "prompt_digest": "8dd2b86eaf5dee920be16465645b0434585bf4db7fef0140a114001b93c4f721",
    "schema_digest": "e1c54ac8a388c820f0e34131f5ab3613eb9d181751cc74c7919f02cece991769"
   },
   {
@@ -141,11 +141,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "The geometry of the measured sites and of the features sought sets what a campaign finds, what it spends and what it can rule out.",
@@ -161,14 +161,14 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
-     "exact": "Geometry thus plays a large part in mapping and search campaigns, and its effect can be read from their outcome.",
+     "exact": "Geometry thus sets the limits of mapping and search campaigns, and its effect can be read from their outcome.",
      "prefix": " the sample (Section~\\ref{sec:limits}). ",
      "suffix": "\n\n\\appendix\n\\setcounter{table}{0}\n\\secti"
     }
@@ -203,7 +203,7 @@
    "plan": "plan:claims",
    "summary": "results/design_overview_miss_probabilities.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/design_overview_miss_probabilities.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/results/design_overview_miss_probabilities.csv",
     "sha256": "c469a0fc0ace5b04d913f7d512f9eef592b7736aec8a7d3dcb89f8f015288a43"
    }
   },
@@ -213,7 +213,7 @@
    "plan": "plan:claims",
    "summary": "simulations/10_overview_figure.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/10_overview_figure.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/simulations/10_overview_figure.py",
     "sha256": "07e2b36a6100d799a11f9303a3c428cc1efc80a22a5778dd69c4fa539401180e"
    }
   },
@@ -224,11 +224,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "The probability that a set of measurement sites reaches a feature can be stated before the measurement, from the site density, the minimum site distance and two numbers for the feature, its area and its pair correlation average.",
@@ -244,11 +244,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "The pair correlation was taken from the simulated designs, which are saturated by random sequential addition.",
@@ -285,7 +285,7 @@
    "plan": "plan:claims",
    "summary": "results/logs/01_balls_d1_to_3.txt",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/logs/01_balls_d1_to_3.txt",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42b9371a85bf798396c69a86145d5b3ac429897e/results/logs/01_balls_d1_to_3.txt",
     "sha256": "c47459ef581ba0ed823d6ac3e9be11af50c12b016c5f801250518a3c1b63def3"
    }
   },
@@ -295,7 +295,7 @@
    "plan": "plan:claims",
    "summary": "simulations/01_balls_d1_to_3.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/01_balls_d1_to_3.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/6fe8586f29074a0a742291be1903b18ed9414992/simulations/01_balls_d1_to_3.py",
     "sha256": "d744e45c6b2e38845831003ccea146d82f4eba1bdd32c1e5c6c6f60e6b847019"
    }
   },
@@ -305,7 +305,7 @@
    "plan": "plan:claims",
    "summary": "results/pfind_approximations_hardcore.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/pfind_approximations_hardcore.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/6fe8586f29074a0a742291be1903b18ed9414992/results/pfind_approximations_hardcore.csv",
     "sha256": "04c7bee0f97e3f53c5016142ca7b67cb55c8b091bf158721b18ae8e2201e796e"
    }
   },
@@ -315,7 +315,7 @@
    "plan": "plan:claims",
    "summary": "results/highdim_pfind_approximations.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/highdim_pfind_approximations.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/6fe8586f29074a0a742291be1903b18ed9414992/results/highdim_pfind_approximations.csv",
     "sha256": "197c7924452418814579551bea56725eb4e46879858ed44bff792e4d9eed9d53"
    }
   },
@@ -325,7 +325,7 @@
    "plan": "plan:claims",
    "summary": "results/disc_union_shapes.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/disc_union_shapes.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/6fe8586f29074a0a742291be1903b18ed9414992/results/disc_union_shapes.csv",
     "sha256": "5562429e6cbce8a52dbb8626ea4005a041840767cfecef1964504f0593b7d9d7"
    }
   },
@@ -335,7 +335,7 @@
    "plan": "plan:claims",
    "summary": "simulations/05_disc_union_shapes.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/05_disc_union_shapes.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/6fe8586f29074a0a742291be1903b18ed9414992/simulations/05_disc_union_shapes.py",
     "sha256": "b43d8b92aeb8f5b10d621f7a585a36e4b6f3f60134af67579ec79770faf4655e"
    }
   },
@@ -346,11 +346,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "A finite probe enters as a dilation of the feature and a graded response as a weight.",
@@ -366,11 +366,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "The probe response was set by two stated points and tested for disc probes on disc inclusions in two dimensions.",
@@ -407,7 +407,7 @@
    "plan": "plan:claims",
    "summary": "results/probe_width_checks.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/probe_width_checks.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/8e03319008cd471fae793bc0fcbc3121ba2a25a6/results/probe_width_checks.csv",
     "sha256": "af07665ce93f77af81ab217c6d06bba0ca02894672692da80e0e029abe509e32"
    }
   },
@@ -417,7 +417,7 @@
    "plan": "plan:claims",
    "summary": "simulations/08_probe_width.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/08_probe_width.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/8e03319008cd471fae793bc0fcbc3121ba2a25a6/simulations/08_probe_width.py",
     "sha256": "f3492619d4bc70c4f8efd954d028c53ca3eed7d5e8e58b0c3711828b095273d6"
    }
   },
@@ -427,7 +427,7 @@
    "plan": "plan:claims",
    "summary": "results/overlap_response_effective_radius.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/overlap_response_effective_radius.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2c2c051f12f74f131e57be6964ebb8e17afee492/results/overlap_response_effective_radius.csv",
     "sha256": "3500c730b7ed6739b63c6b2c31e3e184c5349a07563e5a2cb37a4051b7d9246d"
    }
   },
@@ -437,7 +437,7 @@
    "plan": "plan:claims",
    "summary": "simulations/09_overlap_response.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/09_overlap_response.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/2c2c051f12f74f131e57be6964ebb8e17afee492/simulations/09_overlap_response.py",
     "sha256": "f6ed0110408f17423f4299ab159cb4e7cde711aa686b649011212b41cca1cf85"
    }
   },
@@ -448,11 +448,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "For nested features a staged search at the contact neighbours of hits on a hierarchical design kept the detection probability of the full finest level at one thirty-fourth of its sites in the synthetic case",
@@ -468,11 +468,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "Refining each shape one level finer than its index found the innermost shape in 98.3\\,\\% of campaigns with 191 sites, against 99.0\\,\\% with all 6446 sites of the finest level.",
@@ -488,11 +488,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "The staged search on synthetic inclusions was run with one domain size and one inclusion per domain.",
@@ -530,7 +530,7 @@
    "plan": "plan:claims",
    "summary": "results/staged_nested_search.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/staged_nested_search.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/c6f5a06916e6bf51389e60a833e3e077a7b5fa78/results/staged_nested_search.csv",
     "sha256": "72a9167a9f6a8095fc6fd151fea474e5432212b2874183f9156b3ce301c8fdcc"
    }
   },
@@ -540,7 +540,7 @@
    "plan": "plan:claims",
    "summary": "simulations/12_staged_nested_search.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/12_staged_nested_search.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/c6f5a06916e6bf51389e60a833e3e077a7b5fa78/simulations/12_staged_nested_search.py",
     "sha256": "95dab46154a7aabfb5d2136337104a0117bbe6b4d0db2f8d68642d0d2ff8e260"
    }
   },
@@ -550,7 +550,7 @@
    "plan": "plan:claims",
    "summary": "results/logs/12_staged_nested_search.txt",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/logs/12_staged_nested_search.txt",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42b9371a85bf798396c69a86145d5b3ac429897e/results/logs/12_staged_nested_search.txt",
     "sha256": "90df3a70803c1a8bfa12a8d199e8dd57f397df72455989f5930bb64489680bc9"
    }
   },
@@ -561,11 +561,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "its cost follows from the area ratios of the nesting and from a band of rim sites around each shape",
@@ -581,11 +581,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "the measured number of sites lay within 0.05 of the law in relative terms, with one rim constant, 0.80, fitted to all eight combinations together",
@@ -601,11 +601,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "On measured maps, these laws predicted the cost only in terms of area, as the band form overpredicted the rim by 1.30 and 1.18",
@@ -643,7 +643,7 @@
    "plan": "plan:claims",
    "summary": "results/staged_search_ratio_law.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/staged_search_ratio_law.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/6a5ead44a3742e4e16c0b8f7caf495e8b1b29873/results/staged_search_ratio_law.csv",
     "sha256": "2b441b577c426e22fc1f5e9e9ca9d7c0dfde3a5f788dc45fbffa0003b76e933d"
    }
   },
@@ -653,7 +653,7 @@
    "plan": "plan:claims",
    "summary": "simulations/21_staged_search_ratio_law.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/21_staged_search_ratio_law.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/6a5ead44a3742e4e16c0b8f7caf495e8b1b29873/simulations/21_staged_search_ratio_law.py",
     "sha256": "8e8c1cc6e7362a6f48f1f6f24c623cd1731fb7500af82df45a74640c56bec0cb"
    }
   },
@@ -663,7 +663,7 @@
    "plan": "plan:claims",
    "summary": "results/rim_sine_levels.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/rim_sine_levels.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/51cf12f46b5126519a7aa343c519b445d684ec0b/results/rim_sine_levels.csv",
     "sha256": "a2fde7ea8de6322ef552dbe86474b56efc4406d4c04e2f0941f3070ce9a47e0a"
    }
   },
@@ -673,7 +673,7 @@
    "plan": "plan:claims",
    "summary": "results/rim_sine_summary.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/rim_sine_summary.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/51cf12f46b5126519a7aa343c519b445d684ec0b/results/rim_sine_summary.csv",
     "sha256": "6237b89a7efdccce0c0c2c23a50f5c1846bda7f95abd0f233bfe246b7b6049c7"
    }
   },
@@ -683,7 +683,7 @@
    "plan": "plan:claims",
    "summary": "simulations/25_rim_sine_benchmark.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/25_rim_sine_benchmark.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/82bbd8cdea00aae036b5656aeca5eaedb1250b03/simulations/25_rim_sine_benchmark.py",
     "sha256": "611716d6ee54a9006f10d8fd98d763e90d21e65915e8519b755845c2dfe892d7"
    }
   },
@@ -693,7 +693,7 @@
    "plan": "plan:claims",
    "summary": "results/rim_band_area_sine.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/rim_band_area_sine.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/results/rim_band_area_sine.csv",
     "sha256": "f18ba8b2115ad2742ce19be670dd1f1aece69adbc330bc2686196a1f3ccd34f8"
    }
   },
@@ -703,7 +703,7 @@
    "plan": "plan:claims",
    "summary": "results/rim_band_area_maps.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/rim_band_area_maps.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/results/rim_band_area_maps.csv",
     "sha256": "824a96194b3e53244750d0732e543b39e6d01a9992fd912188a7e53a2e4ee48f"
    }
   },
@@ -713,7 +713,7 @@
    "plan": "plan:claims",
    "summary": "simulations/40_rim_band_area.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/40_rim_band_area.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/simulations/40_rim_band_area.py",
     "sha256": "ccf39a6b47ff33ae95cf5ea170360a2c82551249ee57c86698e8bbd86762bdf0"
    }
   },
@@ -724,11 +724,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "A scan without a hit bounds the number of features that remain, at three divided by the hit probability for 95\\,\\% confidence.",
@@ -744,11 +744,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "For features that may cluster, which a Poisson-disk design misses together more often, the limit is read from the chance of no hit measured on the design",
@@ -785,7 +785,7 @@
    "plan": "plan:claims",
    "summary": "results/null_scan_by_number_present.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/null_scan_by_number_present.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/412fcf0fddc7f1234ef92afbff01c5d122685309/results/null_scan_by_number_present.csv",
     "sha256": "35686c8dc0b7f91a10e9e5ed5f6fb9aaf0d064802a0e77e57b722bd532645d62"
    }
   },
@@ -795,7 +795,7 @@
    "plan": "plan:claims",
    "summary": "simulations/22_null_scan_by_number_present.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/22_null_scan_by_number_present.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/412fcf0fddc7f1234ef92afbff01c5d122685309/simulations/22_null_scan_by_number_present.py",
     "sha256": "c8ef6cfa32243df2f4fd102d88b7ab5bc8ec6c4a7213b52a37fda6a347110992"
    }
   },
@@ -805,7 +805,7 @@
    "plan": "plan:claims",
    "summary": "results/null_scan_independent_designs.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/null_scan_independent_designs.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/results/null_scan_independent_designs.csv",
     "sha256": "a3421f7609dba91e521e52c9c8d606cda5593652281918da130994cd6ff615bb"
    }
   },
@@ -815,7 +815,7 @@
    "plan": "plan:claims",
    "summary": "simulations/39_null_scan_independent_designs.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/39_null_scan_independent_designs.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/simulations/39_null_scan_independent_designs.py",
     "sha256": "b2257f11a0e8101af236bae1e64755ab920102517260b14c19df182c80e20a38"
    }
   },
@@ -825,7 +825,7 @@
    "plan": "plan:claims",
    "summary": "results/hit_curves_by_dimension.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/hit_curves_by_dimension.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0dc6f69be51c62645722dbf750de9b8ddbe47e28/results/hit_curves_by_dimension.csv",
     "sha256": "8d55424d912da5f088f24031b60fac419cbab1132e4fe390265c80d36eb4ec57"
    }
   },
@@ -835,7 +835,7 @@
    "plan": "plan:claims",
    "summary": "results/null_scan_exclusion.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/null_scan_exclusion.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0a722daad133a02935cdd3281248bf91cbc98124/results/null_scan_exclusion.csv",
     "sha256": "4626cfc0596d5bb9df5ba7e240626b044abd3951071430919c609c54ce578386"
    }
   },
@@ -845,7 +845,7 @@
    "plan": "plan:claims",
    "summary": "simulations/19_null_scan_exclusion.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/19_null_scan_exclusion.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0a722daad133a02935cdd3281248bf91cbc98124/simulations/19_null_scan_exclusion.py",
     "sha256": "67359066fb88554a3ca1c2842ca71c664e0b5d85a050fddac92b3ab319449d74"
    }
   },
@@ -855,7 +855,7 @@
    "plan": "plan:claims",
    "summary": "results/absence_neff_limits.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/absence_neff_limits.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ae50589cf1a536e18b509d6b74c285279c7c0972/results/absence_neff_limits.csv",
     "sha256": "8b52d7ca0f0503da6c937dd3612a1ba2a14d563a099a801e53fc6073d97f50db"
    }
   },
@@ -865,7 +865,7 @@
    "plan": "plan:claims",
    "summary": "results/absence_neff.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/absence_neff.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ae50589cf1a536e18b509d6b74c285279c7c0972/results/absence_neff.csv",
     "sha256": "77aa82719d5c91980e9538c10a8263508cd58248e094459d5f0abf5427953d35"
    }
   },
@@ -875,7 +875,7 @@
    "plan": "plan:claims",
    "summary": "simulations/48_absence_neff.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/48_absence_neff.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ae50589cf1a536e18b509d6b74c285279c7c0972/simulations/48_absence_neff.py",
     "sha256": "cf43012a0eba081ba09d2d01ff23a00d61f1f7eea02613be4c29af7c8a7c4d4d"
    }
   },
@@ -886,11 +886,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "They combine into a procedure whose inputs are the sizes of the features sought, nested or single, the probability with which each is to be found, the probe radius, and the expected number of pieces and kind of boundary at each level; its output is a design and its budget.",
@@ -906,11 +906,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "The minimum distance of a design and the ladder of a staged search are set for a feature scale known in advance, from earlier measurements, a survey scan or knowledge of the sample.",
@@ -947,7 +947,7 @@
    "plan": "plan:claims",
    "summary": "simulations/17_hit_curves_figure.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/17_hit_curves_figure.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0dc6f69be51c62645722dbf750de9b8ddbe47e28/simulations/17_hit_curves_figure.py",
     "sha256": "da27f7089dac8a4125e0e9c77af357e7c51f8a97e17487909148c4c4a99c684c"
    }
   },
@@ -957,7 +957,7 @@
    "plan": "plan:claims",
    "summary": "results/shape_series_hit_curves.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/shape_series_hit_curves.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/680673bba1e88061eac6b242de8a26baf5ee6f9a/results/shape_series_hit_curves.csv",
     "sha256": "04ca09cf7aad82eecd8b09a4dfcedff106bd53a9419a19790364415ef15d48e8"
    }
   },
@@ -967,7 +967,7 @@
    "plan": "plan:claims",
    "summary": "simulations/36_shape_series_hit_curves.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/36_shape_series_hit_curves.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/f86c4ddea66dfdd6dace9765a8197f92aaa060d2/simulations/36_shape_series_hit_curves.py",
     "sha256": "d02fa9255dbd6b9f93ac8b13729346747f567513718c7a583e5690ec1aff60dc"
    }
   },
@@ -998,11 +998,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "it measured a quarter of the sites of its finest level and reached 0.99 of the sites that lie in level 3 and 0.78 of its five pieces, the pieces missed being a few pixels across",
@@ -1018,11 +1018,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "The replays therefore test the geometry of the search with detection at a site taken as certain, and the area ratios of the levels follow from the chosen quantiles.",
@@ -1059,7 +1059,7 @@
    "plan": "plan:claims",
    "summary": "results/ir_map_levels.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_map_levels.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/51cf12f46b5126519a7aa343c519b445d684ec0b/results/ir_map_levels.csv",
     "sha256": "44efe8d3923305753a9a909b32a1428a4246189c5f3f14ce8089322299e4fb4f"
    }
   },
@@ -1069,7 +1069,7 @@
    "plan": "plan:claims",
    "summary": "results/ir_map_staged_replay_summary.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_map_staged_replay_summary.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/51cf12f46b5126519a7aa343c519b445d684ec0b/results/ir_map_staged_replay_summary.csv",
     "sha256": "d26afcdc7ad8739afbb449129f84a4450804186a9474799ef15e2f1b79ee3222"
    }
   },
@@ -1079,7 +1079,7 @@
    "plan": "plan:claims",
    "summary": "simulations/24_ir_map_staged_replay.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/24_ir_map_staged_replay.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/51cf12f46b5126519a7aa343c519b445d684ec0b/simulations/24_ir_map_staged_replay.py",
     "sha256": "95c5157480ea7ebb4739187578164a66d850ba0acc4c4208dd0bdb5a51612362"
    }
   },
@@ -1089,7 +1089,7 @@
    "plan": "plan:claims",
    "summary": "results/ir_replay_variants.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_replay_variants.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/results/ir_replay_variants.csv",
     "sha256": "ef4ec0d82cd4c0e44e8a00b98df9a34e5ab519698900d722daaffa8a1ad5adf0"
    }
   },
@@ -1099,7 +1099,7 @@
    "plan": "plan:claims",
    "summary": "simulations/45_ir_replay_variants.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/45_ir_replay_variants.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/simulations/45_ir_replay_variants.py",
     "sha256": "2d91cb4e52531537f1f1114a07b801d47af311764ef8baa0b7466915fb3e698e"
    }
   },
@@ -1109,7 +1109,7 @@
    "plan": "plan:claims",
    "summary": "results/ir_colony_levels.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_colony_levels.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/a114635f9f4ce4bd3ef33123f4445ccd58fcafb3/results/ir_colony_levels.csv",
     "sha256": "feb7f12208856f307e751269455540908a62b0d15311765801cb50ea81eb8a65"
    }
   },
@@ -1119,7 +1119,7 @@
    "plan": "plan:claims",
    "summary": "results/ir_colony_staged_replay_summary.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_colony_staged_replay_summary.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/bcd862646017dbf82147871dd179cfb88c4935ff/results/ir_colony_staged_replay_summary.csv",
     "sha256": "b03d434ba5267a3b95de676c173450b3e26555526f6b541e049af97ae9fff2bd"
    }
   },
@@ -1129,7 +1129,7 @@
    "plan": "plan:claims",
    "summary": "simulations/30_ir_colony_staged_replay.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/30_ir_colony_staged_replay.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/bcd862646017dbf82147871dd179cfb88c4935ff/simulations/30_ir_colony_staged_replay.py",
     "sha256": "f3317dff8f253401850363d70bdbb95ea0a02b041b40098d8fa29dfc85e97b04"
    }
   },
@@ -1139,7 +1139,7 @@
    "plan": "plan:claims",
    "summary": "results/ir_pistachio_hiposa_components_summary.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_pistachio_hiposa_components_summary.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/179bf31ef3aa82766f8740018318ef90be8fa759/results/ir_pistachio_hiposa_components_summary.csv",
     "sha256": "32d9288392e522cbc188a598c67b0ee03d3925c7978cd2eafc8c511366e27385"
    }
   },
@@ -1149,7 +1149,7 @@
    "plan": "plan:claims",
    "summary": "results/detection_size_shape.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/detection_size_shape.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/584c5c65e0b4f4f6b8c801800fc5500d050b1c12/results/detection_size_shape.csv",
     "sha256": "d8f2689ca956c24164902f945f28489a9224b37ed7b28a45f18fbbd7f4de4d1e"
    }
   },
@@ -1159,7 +1159,7 @@
    "plan": "plan:claims",
    "summary": "results/ir_pistachio_lignin_levels.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_pistachio_lignin_levels.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/7f022711512aab7efd155d106721143fa8041272/results/ir_pistachio_lignin_levels.csv",
     "sha256": "0b701c5798b83ab9efc78513b9f24af76f5c2fca60f84ee7c59445795f3253c6"
    }
   },
@@ -1169,7 +1169,7 @@
    "plan": "plan:claims",
    "summary": "simulations/35_ir_pistachio_hiposa_components.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/35_ir_pistachio_hiposa_components.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/f86c4ddea66dfdd6dace9765a8197f92aaa060d2/simulations/35_ir_pistachio_hiposa_components.py",
     "sha256": "aed7cf0a454c45edaf08794111d47eb9ca50dbb4f1336c337c257d48677ca8a2"
    }
   },
@@ -1180,11 +1180,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "The matched binomial, given the volume and $G$ of each region, returned the simulated hit rate within 0.008 as a mean over the 135 pairs at every level and number of sites",
@@ -1200,11 +1200,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "Three families of 45 simulated pairs give the spread of their sizes: polishing error, mount and heat load from a beam model, and the sum of both with metrology error",
@@ -1292,11 +1292,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "Until the first hit every measurement returns nothing, so that a strategy which reacts to its measurements follows one fixed sequence of sites up to that point, and the covered share of the domain cannot exceed $\\min(1, N|S|/V)$.",
@@ -1312,11 +1312,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "Every saving below the coverage limit is thus paid for by a prior.",
@@ -1332,11 +1332,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "A sampler steered by measured values was not simulated.",
@@ -1374,7 +1374,7 @@
    "plan": "plan:claims",
    "summary": "results/free_sampler_bound_exact.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/free_sampler_bound_exact.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/results/free_sampler_bound_exact.csv",
     "sha256": "dc4dcc025fa4eaf50c1823ac231ad84a687d92d6c4c0029195a4d21f6596893c"
    }
   },
@@ -1384,7 +1384,7 @@
    "plan": "plan:claims",
    "summary": "simulations/42_free_sampler_bound_exact.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/42_free_sampler_bound_exact.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/simulations/42_free_sampler_bound_exact.py",
     "sha256": "2ffb88237959ee165dad9a4274ca1259db61e6004c8124a99f2f80686ea76be5"
    }
   },
@@ -1394,7 +1394,7 @@
    "plan": "plan:claims",
    "summary": "results/free_sampler_bound.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/free_sampler_bound.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/e6b07c87bb30ce5aeda3b3c838d0a282c7e433b5/results/free_sampler_bound.csv",
     "sha256": "b67ff5fd32fa3240192a3ef304cc9879c50c1816d3fa3285ea89e3bb14302efc"
    }
   },
@@ -1404,7 +1404,7 @@
    "plan": "plan:claims",
    "summary": "simulations/20_free_sampler_bound_and_levels.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/20_free_sampler_bound_and_levels.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/e6b07c87bb30ce5aeda3b3c838d0a282c7e433b5/simulations/20_free_sampler_bound_and_levels.py",
     "sha256": "146bf4694a53c444e0828acb884e5b9aaf2f529dc67117216a85a18623a72d04"
    }
   },
@@ -1415,11 +1415,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "Steering by a Gaussian process with a fixed kernel places sites by geometry before the model has resolved the sample",
@@ -1435,11 +1435,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "Acquisition by variance alone thus places sites close to a hard-core pattern",
@@ -1455,11 +1455,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "These results hold for a fixed kernel, with the length scale taken as known.",
@@ -1497,7 +1497,7 @@
    "plan": "plan:claims",
    "summary": "results/gp_maxvar_transition_summary.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/gp_maxvar_transition_summary.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/e542061ee0da842f4fc1a9bf4ee39fbd7388ea55/results/gp_maxvar_transition_summary.csv",
     "sha256": "66743d6ac39444e5e7130ad232d1bbbd890ced836c74875ee3f96f2d47621e5d"
    }
   },
@@ -1507,7 +1507,7 @@
    "plan": "plan:claims",
    "summary": "simulations/18_gp_max_variance_sites.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/18_gp_max_variance_sites.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/e542061ee0da842f4fc1a9bf4ee39fbd7388ea55/simulations/18_gp_max_variance_sites.py",
     "sha256": "5957541eb00f8692d19b0345ce4550697c5eb1f3c70280a9a5eeaa75faca387e"
    }
   },
@@ -1517,7 +1517,7 @@
    "plan": "plan:claims",
    "summary": "results/gp_2d_matern_pattern.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/gp_2d_matern_pattern.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/results/gp_2d_matern_pattern.csv",
     "sha256": "dbd74cb9989d58626c03a17436b5f7eb3121478c7894e479bf56ce0c3e7aaeba"
    }
   },
@@ -1527,7 +1527,7 @@
    "plan": "plan:claims",
    "summary": "simulations/43_gp_noise_and_2d.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/43_gp_noise_and_2d.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/simulations/43_gp_noise_and_2d.py",
     "sha256": "4843aeeb360b744313f34fef20ee5f2aa27d0391453d24ef1d22d668f1ecdb6d"
    }
   },
@@ -1537,7 +1537,7 @@
    "plan": "plan:claims",
    "summary": "results/gp_noise_first_repeat.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/gp_noise_first_repeat.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/results/gp_noise_first_repeat.csv",
     "sha256": "551186e09df65ba5ac50fe67ecddcf4f373abd7a2392dfc4f876f94590430c0f"
    }
   },
@@ -1548,11 +1548,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "A staged search therefore pays only where the triggering levels detect almost surely, and the dwell at those levels has to be set for that.",
@@ -1589,7 +1589,7 @@
    "plan": "plan:claims",
    "summary": "results/capped_detection_formula_check.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/capped_detection_formula_check.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/15851dc8dbb9e3e6f5789162c30fd44408941ea3/results/capped_detection_formula_check.csv",
     "sha256": "490de8b4ac2f1b0e1dc7982abbb76218059cc44f6417b0d38f7f336e1622aad7"
    }
   },
@@ -1599,7 +1599,7 @@
    "plan": "plan:claims",
    "summary": "results/staged_search_capped_detection.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/staged_search_capped_detection.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c170eb843578ce7de77fa96cbcc0a3bc01461f0/results/staged_search_capped_detection.csv",
     "sha256": "62badfab3583294aef237e8d5ef25812d1d2ca2ffa9af56c1fee7b3ee307f330"
    }
   },
@@ -1609,7 +1609,7 @@
    "plan": "plan:claims",
    "summary": "results/logs/31_staged_search_capped_detection.txt",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/logs/31_staged_search_capped_detection.txt",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/15851dc8dbb9e3e6f5789162c30fd44408941ea3/results/logs/31_staged_search_capped_detection.txt",
     "sha256": "029f95a50f262106f529cf3581706553893b6c0ad8cf8ac0505021c11532d33a"
    }
   },
@@ -1619,7 +1619,7 @@
    "plan": "plan:claims",
    "summary": "simulations/31_staged_search_capped_detection.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/31_staged_search_capped_detection.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/15851dc8dbb9e3e6f5789162c30fd44408941ea3/simulations/31_staged_search_capped_detection.py",
     "sha256": "8ee20a519f26211d2379c7f0550366f5b2a938971f17e66ef1f35519a5af0cb2"
    }
   },
@@ -1630,11 +1630,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "a level that covers much of the field reduced the saving to about fourfold",
@@ -1650,11 +1650,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "Level 1 covers 0.60 of the map and the area ratios are small, 1.7 to 3.3, so that the area terms alone allow a saving of 7.0; the rim, 0.44 of the sites measured, halves it again",
@@ -1693,11 +1693,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "It hit the region of level 0.9 in 0.86 of the scans with 1279 sites on average, against 0.88 for all 8192 sites, and a single Sobol design needs six times as many sites for the same rate.",
@@ -1713,11 +1713,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "The largest flux, which defines the levels, was taken as known; a campaign has to estimate it, from a model of the mirrors or from the scan itself",
@@ -1785,11 +1785,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "a family of simulated landscapes gives the number of sites that places one in each region",
@@ -1805,11 +1805,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "The search itself, with the choice of its starts and the cost of its climbs, is left to separate work.",
@@ -1867,11 +1867,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "The volume ratios thus set the ideal saving, and the rim takes a share that grows with $d$, one form of the curse of dimensionality \\cite{bellman1957}.",
@@ -1887,11 +1887,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "This overlap volume predicts the number of sites within 4\\,\\% in every dimension, with no fitted constant",
@@ -1907,11 +1907,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "The staged search on synthetic inclusions was run with one domain size and one inclusion per domain.",
@@ -1970,11 +1970,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "for a single level a randomly offset lattice is the more economical design",
@@ -1990,11 +1990,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "The Poisson-disk design earns its place where levels nest at a ratio of the campaign's choosing, where a periodic structure of the sample could alias with a lattice, and where the randomisation behind the limit after a scan without a hit is to come from the design.",
@@ -2031,7 +2031,7 @@
    "plan": "plan:claims",
    "summary": "results/worked_case_lattices.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/worked_case_lattices.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/results/worked_case_lattices.csv",
     "sha256": "16ee0e6c74ffc1f804a00ab1fd327cfd71803cbd633bb936e465606b77f33dd9"
    }
   },
@@ -2042,11 +2042,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "a disc is found with probability 0.9 once its area reaches 1.6\\,$\\rP^2$, a thin tube bent at random only at 3.1\\,$\\rP^2$",
@@ -2083,7 +2083,7 @@
    "plan": "plan:claims",
    "summary": "results/ir_pistachio_hiposa_components_bins.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/ir_pistachio_hiposa_components_bins.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/179bf31ef3aa82766f8740018318ef90be8fa759/results/ir_pistachio_hiposa_components_bins.csv",
     "sha256": "456ced28c5fcfd3cbe318c83159eb6eb9944454a4d8d1750fcf022d337dfd76e"
    }
   },
@@ -2093,7 +2093,7 @@
    "plan": "plan:claims",
    "summary": "simulations/38_detection_size_shape_figure.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/38_detection_size_shape_figure.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/b4b425e0450d662902a59c8672465899cd3433fc/simulations/38_detection_size_shape_figure.py",
     "sha256": "9f53c1b2eae30bfe3d723bfed36fdedc652f01d8aec12b21c7544fd3a636abba"
    }
   },
@@ -2104,11 +2104,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "the cost per unit of logarithmic ratio is lowest near an area ratio of 4 per stage, a halving of the minimum distance",
@@ -2145,7 +2145,7 @@
    "plan": "plan:claims",
    "summary": "results/referee_checks.csv",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/results/referee_checks.csv",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/results/referee_checks.csv",
     "sha256": "36d0c1d992aedfd903834a4278b533d468091928ce5f9f7c5f93f2b51c32d201"
    }
   },
@@ -2155,7 +2155,7 @@
    "plan": "plan:claims",
    "summary": "simulations/44_referee_checks.py",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/ea2a74dfe26e922ae450aae7241280a8e8dc4f6d/simulations/44_referee_checks.py",
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/42fa733f05edefcf731335533a5e87acadd71407/simulations/44_referee_checks.py",
     "sha256": "aa9ae7bc498a20bedc1c0c7fe94818174585a3ac23e3542195365cf1dfac1a03"
    }
   },
@@ -2166,11 +2166,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "A boundary that turns or is ragged within a few minimum distances bounds less band than its length implies, and both forms then overstate the rim",
@@ -2208,11 +2208,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "Smaller pieces were found more often than an isolated piece of the same area, since the search refines around every piece it finds",
@@ -2250,11 +2250,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "For regions this elongated $G$ lies near one, so that the volume sets the hit rate and the arrangement of the sites adds little",
@@ -2292,11 +2292,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "On these, 8050 sites hit the region in 0.88 of the scans and both of its two largest pieces in 0.65",
@@ -2334,11 +2334,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "The way such pieces nest and join as the level is lowered is known as the merge tree of the response",
@@ -2354,11 +2354,11 @@
    "how": "quote",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
    "source": {
-    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
-    "sha256": "e6e8490b25dba09a03f2d784348507599dd5d71c509fbaa47908d207e7ffbfa0"
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
+    "sha256": "b587c405ed7258ac4f72d15bd94a30fe0f8d1e9647d451eac1df076540d31850"
    },
    "target": {
-    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex",
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex",
     "selector": {
      "@type": "oa:TextQuoteSelector",
      "exact": "it fixes which pieces a staged search can reach from a hit at an outer level",

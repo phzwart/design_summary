@@ -99,7 +99,7 @@
     "claim:pieces",
     "claim:merge-tree"
    ],
-   "wasDerivedFrom": "https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex"
+   "wasDerivedFrom": "https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex"
   },
   {
    "@id": "evi:main.q1",
@@ -109,7 +109,7 @@
   },
   {
    "@id": "evi:main.q2",
-   "value": "Geometry thus plays a large part in mapping and search campaigns, and its effect can be read from their outcome.",
+   "value": "Geometry thus sets the limits of mapping and search campaigns, and its effect can be read from their outcome.",
    "@type": "mp:ArticleText",
    "represents": "claim:main"
   },

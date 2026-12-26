@@ -13,7 +13,7 @@
   text: The geometry of the measurement sites and of the features sought sets what a mapping or search campaign can find, what it costs and what it can rule out, and this can be computed before the first measurement.
   quotes:
     - "The geometry of the measured sites and of the features sought sets what a campaign finds, what it spends and what it can rule out."
-    - "Geometry thus plays a large part in mapping and search campaigns, and its effect can be read from their outcome."
+    - "Geometry thus sets the limits of mapping and search campaigns, and its effect can be read from their outcome."
   checks: [figure_overview]
 - id: hit
   role: step

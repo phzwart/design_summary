@@ -1,6 +1,6 @@
 # Claims of the paper
 
-Written by `build_claims.py` from `claims.yaml`; do not edit. Quotes are verbatim from the LaTeX source of the paper ([`main.tex` at the quoted version](https://raw.githubusercontent.com/phzwart/design_summary/1c15f62165ca596a6e5f87b667d54617d2f2ddc0/jsr-paper/main.tex), SHA-256 `e6e8490b25dba09a…`).
+Written by `build_claims.py` from `claims.yaml`; do not edit. Quotes are verbatim from the LaTeX source of the paper ([`main.tex` at the quoted version](https://raw.githubusercontent.com/phzwart/design_summary/21ef1f01461c9b1ef15c168ad87837981eee664e/jsr-paper/main.tex), SHA-256 `b587c405ed7258ac…`).
 
 ## Main claim
 
@@ -19,7 +19,7 @@ The geometry of the measurement sites and of the features sought sets what a map
 > **Quote**, Conclusions, line 437:
 >
 > ```latex
-> Geometry thus plays a large part in mapping and search campaigns, and its effect can be read from their outcome.
+> Geometry thus sets the limits of mapping and search campaigns, and its effect can be read from their outcome.
 > ```
 
 Backed by number checks `figure_overview`.
