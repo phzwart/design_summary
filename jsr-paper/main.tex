@@ -118,7 +118,6 @@ $S$, $|S|$ & inclusion (feature) and its volume \\
 $K$ & number of sites inside $S$; a hit is $K \ge 1$ \\
 $\mu$ & mean of $K$, $\lambda|S|$ \\
 $b_2$, $G$ & expected number of pairs of sites inside $S$, and the mean of $g$ over two random points of $S$, so that $b_2 = \mu^2 G/2$ \\
-$c_D$ & share of the domain covered by the dilated sites of a fixed design $D$ \\
 \midrule
 \multicolumn{2}{l}{\textit{Probe and detection}} \\
 $B$ & footprint of the probe; $S \oplus (-B)$ is the dilated inclusion \\
@@ -131,6 +130,7 @@ $P_{\mathrm{hit}}$, $P_{\mathrm{find}}$ & probability of a hit, $P(K \ge 1)$, an
 $p$ & hit (or find) probability of one feature \\
 \midrule
 \multicolumn{2}{l}{\textit{Staged search and rim}} \\
+$S_l$, $R_l$, $a_l$ & $l$-th of the nested shapes, counted from the outermost; its radius for a disc; and the area ratio $|S_l|/|S_{l+1}|$ of successive shapes \\
 $t(l)$ & depth that a site must reach to count as a hit at level $l$ \\
 $w_{\mathrm{rim}}$ & width of the band outside a boundary that holds the rim, 1.27 minimum distances \\
 $s$ & share of the band sites not measured at a coarser level \\
@@ -138,14 +138,8 @@ $N_{\mathrm{rim},l}$ & rim sites at level $l$ \\
 $L$, $\kappa$ & length of a boundary, and the rim constant, so that a level spends about $\kappa L/r_l$ rim sites \\
 \midrule
 \multicolumn{2}{l}{\textit{Scan without a hit}} \\
-$n$, $n_{\max}$ & number of features present, and its upper limit after a scan without a hit \\
-$\alpha$, $\alpha_l$ & error budget of that limit, and its share for stage $l$ \\
-$n_{\mathrm{eff}}$ & effective number of independent features, $\ln\hat P/\ln(1-p)$, from the observed chance $\hat P$ of no hit \\
-\midrule
-\multicolumn{2}{l}{\textit{Time}} \\
-$N_{\mathrm{full}}$, $N_{\mathrm{staged}}$ & sites of a full raster and of a staged search \\
-$t_{\mathrm{d}}$, $t_{\mathrm{f}}$, $t_{\mathrm{m}}$, $t_{\mathrm{r}}$ & dwell per site, move between neighbouring raster sites, move between scattered sites, and latency per stage \\
-$n_{\mathrm{s}}$ & number of stages \\
+$n$ & number of features present \\
+$\alpha$ & error budget of the limit after a scan without a hit \\
 \bottomrule
 \end{tabular}
 \end{widetable}
