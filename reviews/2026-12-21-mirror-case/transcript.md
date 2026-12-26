@@ -112,3 +112,9 @@ Colony sentence written (81cf2a5, F54). The pistachio citation stands as it is. 
 The colony map is to be credited to Neslihan Taş Baas as unpublished data, and "then we dump it in Zenodo somewhere."
 ### 2026-12-26 13:45 agent
 Credit changed (a480f24, F54). The Zenodo deposit is listed as open; nothing was uploaded (F56).
+### 2026-12-26 13:35 author
+On the claim, asked for a recommendation; to "geometry sets the limits of a mapping campaign" he answered "Make it so." On the microbialite map, told that size and step differ from the published map: "it is from that study."
+### 2026-12-26 13:36 author
+Not sure of the beamline number; both maps come from the beamline of the microbialite paper.
+### 2026-12-26 13:50 agent
+Done in 6b23f8c (F55), 21ef1f0 (F57) and fcb5cb7 (F58). The paper of 2018 names the BSISB infrared beamlines and no number, so none is given. Compiles; trace passes.

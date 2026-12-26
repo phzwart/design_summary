@@ -59,9 +59,12 @@ A practical case in six dimensions was added to the repository at the author's r
 - [x] `general` **Symbols table: only symbols of the main text.** Done in 6ceb9b8 (F51).
 - [x] `general` **Pointers and symbols after the appendix cuts.** Done in 1c15f62 (F52).
 - [x] `general` **Supporting information: list of references.** Done in 7b0521e (F53).
-- [x] `jsr-paper/supplement.tex:117` **State the origin of the colony map.** Credited as N. Taş Baas, unpublished data; done in 81cf2a5 and a480f24 (F54). The beamline is still to be named.
+- [x] `jsr-paper/supplement.tex:117` **State the origin of the colony map.** Credited as N. Taş Baas, unpublished data; done in 81cf2a5 and a480f24 (F54).
 - [ ] `general` **Deposit the colony map on Zenodo and give the DOI in the data availability statement.** Planned by the author; no deposit made (F56).
-- [ ] `general` **Confirm the source of the microbialite map.** The author gives Valdespino-Castillo et al. (2018), whose infrared map differs in size and step from the one used here; the note still prints in Section 3.5 (F55).
+- [x] `general` **State the source of the microbialite map.** From the study of Valdespino-Castillo et al. (2018), confirmed by the author; done in 6b23f8c (F55).
+- [x] `general` **State the main claim at one strength.** Geometry sets the limits of a campaign; done in 21ef1f0 (F57).
+- [x] `general` **Say where the microbialite and colony maps were recorded.** BSISB infrared beamlines, without a number; done in fcb5cb7 (F58).
+- [ ] `general` **Decide whether "search campaigns" stays in the abstract and the conclusions.** The title names mapping only (F57).
 
 ## Feedback
 ### Level for a sure climb

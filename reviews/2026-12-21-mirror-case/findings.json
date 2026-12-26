@@ -768,9 +768,11 @@
   "where": "jsr-paper/main.tex:327 (branch, 66d97ab)",
   "quote": "\\todo{reference and acknowledgement for the infrared map}",
   "finding": "The author gives Valdespino-Castillo et al. (2018) as the source of the microbialite map. The infrared map found in that paper (Fig. 8C) covers 200 by 150 um on squares of 5 um; the map used here is 29 by 42 pixels of 1 um.",
-  "suggestion": "Author or H.-Y. Holman to confirm whether it is a further map from that study; then cite accordingly.",
-  "status": "open",
-  "commits": [],
+  "suggestion": "The author confirms that the map is from that study, although its size and step differ from those of the published figure; cited as \"from the study of\".",
+  "status": "edited",
+  "commits": [
+   "6b23f8c1f4bd7f304fd4f364beff1278a5d122af"
+  ],
   "receipts": [
    "R30"
   ]
@@ -785,5 +787,33 @@
   "status": "open",
   "commits": [],
   "receipts": []
+ },
+ {
+  "id": "F57",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex, abstract and conclusions",
+  "quote": "Geometry thus plays a large part in mapping and search campaigns",
+  "finding": "The main claim is stated at three strengths: influences, sets, plays a large part.",
+  "suggestion": "Geometry sets the limits of a campaign. Open: whether \"search campaigns\" stays in the abstract and the conclusions now that the title names mapping only.",
+  "status": "edited",
+  "commits": [
+   "21ef1f01461c9b1ef15c168ad87837981eee664e"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F58",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex, funding information",
+  "quote": "",
+  "finding": "No beamline is named for the microbialite and colony maps.",
+  "suggestion": "Name the BSISB infrared beamlines, as the 2018 paper does; it gives no beamline number, and the author recalls the same beamline for both maps.",
+  "status": "edited",
+  "commits": [
+   "fcb5cb714d6aa1980c921cb82bbf2f399e3989b8"
+  ],
+  "receipts": [
+   "R31"
+  ]
  }
 ]

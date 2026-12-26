@@ -28,3 +28,4 @@
 {"id": "R28", "kind": "computation", "what": "nested worked case at a dilated radius of 0.8 minimum distances", "how": "python simulations/41_worked_case_lattices.py", "result": "3467 and 13168 sites for grains covering 0.02 and 0.10, against 61560 for a single level of equal find probability 0.93"}
 {"id": "R29", "kind": "paper", "file": "jsr-paper/supplement.tex", "line": 117, "commit": "ab971a6398c54fc292ac16b1108a8d404ba6a599", "quote": "\\todo{reference and acknowledgement for the colony map}"}
 {"id": "R30", "kind": "source", "cite": "valdespino2018", "where": "Methods and Fig. 8 caption, read through a page reader", "quote": "equal-sized 5 × 5-μm squares"}
+{"id": "R31", "kind": "source", "cite": "valdespino2018", "where": "Acknowledgments, read through a page reader", "quote": "Berkeley Synchrotron Infrared Structural Biology (BSISB) imaging program"}
