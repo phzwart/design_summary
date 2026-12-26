@@ -1,0 +1,158 @@
+# Papers cited outside the claims, each with the passage that carries the citation. The papers behind the claims are in sources.yaml.
+# Same fields and rules as sources.yaml. leaves: a use of the paper that the quote does not reach.
+# Every key cited in main.tex is in one of the two files; build_citations.py stops otherwise.
+holman2020:
+  needs: "Autonomous choice of sites in infrared spectromicroscopy."
+  quote: "this grid-less adaptive sampling approach outperformed standard uniform grid sampling"
+  uri: https://pmc.ncbi.nlm.nih.gov/articles/PMC7676237/
+  sha256: 8fef2235a726be03326d1b3cd334b280d32adc0b9f82bef877525487ad8bf0ea
+  via: "text of the article as served by PubMed; the hash is that of the text"
+agustsson2024:
+  needs: "Photoemission mapped over a sample, with sites chosen by a model."
+  quote: "we implement a protocol to autonomously search both k- and real space"
+  uri: https://arxiv.org/pdf/2403.13815v1
+  sha256: 1b4436104bdc0ab7dd6c88f4d9ce16a4f97e1f667ccb20ab2071bff463488eac
+  via: "preprint, PDF"
+lin2024:
+  needs: "Steering of the scan in X-ray ptychography."
+  quote: "offers automated guidance for the scan trajectory along an object’s boundary"
+  uri: https://pmc.ncbi.nlm.nih.gov/articles/PMC10833418/
+  sha256: 4afc75ad013fcda97ceac676d48eae9f935e2bf65a943e7f1bbc9d52437d9120
+  via: "text of the article as served by PubMed; the hash is that of the text"
+koepp2025:
+  needs: "A tool that chooses where to measure next at synchrotrons."
+  quote: "enabling efficient decision-making and adaptive data acquisition"
+  uri: https://pmc.ncbi.nlm.nih.gov/articles/PMC13614438/
+  sha256: 7ea8dbd163af8ca5e6090c656a255921153a5abde7f5d477d8796fb6c89e1974
+  via: "text of the article as served by PubMed; the hash is that of the text"
+schloz2023:
+  needs: "Choice of the next scan position in ptychography."
+  quote: "The scan positions are predicted sequentially during the experiment"
+  uri: https://arxiv.org/pdf/2203.15413v1
+  sha256: bb7fc2cdf42923dc4c1dbeb94d194e1784286903fe6a8801540fc12e2efd2767
+  via: "preprint, PDF"
+kandel2023:
+  needs: "Choice of the next site in scanning microscopy."
+  quote: "computes the candidate points to be measured next"
+  uri: https://arxiv.org/pdf/2301.05286v1
+  sha256: 0e3782100b5db017cd6fdd8bdae6657fd788573f37bb51eb21cb03e8083357ca
+  via: "preprint, PDF"
+kusne2020:
+  needs: "A space of compositions divided into regions of one phase."
+  quote: "Structural phase maps, which describe the dependence of materials structure on composition"
+  uri: https://arxiv.org/pdf/2006.06141v2
+  sha256: f834d5d6c2a1e656a0f8e1afa874b35286eff6772ca448da78397f065058ee62
+  via: "preprint, PDF"
+valdespino2018:
+  needs: "Calcite at lipid- and protein-rich sites inside a carbohydrate layer; source of the microbialite map."
+  quote: "spatially converges with sites rich in lipids and protein amides II"
+  uri: https://pmc.ncbi.nlm.nih.gov/articles/PMC5891642/
+  sha256: 8624d6f2ca2a0be4c8b6b14968fba28de8bbe3405e1e65b6b1f19c6d65db2e98
+  via: "text of the article as served by PubMed; the hash is that of the text"
+  leaves: "The use as source of the map: the author confirms the study, and the published map has another size and step."
+lisi2021:
+  needs: "An area of uniform twist angle inside a device."
+  quote: "large areas with homogeneous twist angle that support a flat band"
+  uri: https://arxiv.org/pdf/2002.02289v1
+  sha256: 535444f37640c2debfcb93f17d8b7ee8754ef7dd10ec697fa331ee3be66fa855
+  via: "preprint, PDF"
+gjorup2026:
+  needs: "A coarse overview, then a fine raster in the region found; time saved follows the area left out."
+  quote: "reduction in required measurement time was nearly proportional to the reduction in scanned area"
+  uri: https://pmc.ncbi.nlm.nih.gov/articles/PMC13636037/
+  sha256: 93fd8c44ebf0fa59abaf0f1caf6c2bebc9aa83d068d5d26c35d5d8236613cee4
+  via: "text of the article as served by PubMed; the hash is that of the text"
+  leaves: "The overview raster and its segmentation, which the paper describes in its introduction."
+torquato2006:
+  needs: "Voids of hard-core patterns; the jamming limit of random sequential addition."
+  quote: "the space exterior to the union of the exclusion spheres of radius D"
+  uri: https://arxiv.org/pdf/cond-mat/0608402
+  sha256: 44646d022c632723ebdccb4b6a4a76383db1674f72b7dcc898b53b924029ff1a
+  via: "preprint, PDF"
+  leaves: "The jamming (saturation) limit, which the paper reports for one to six dimensions."
+kailkhura2018:
+  needs: "Poisson-disk patterns as space-filling designs."
+  quote: "no two samples are closer than a given minimum distance"
+  uri: https://arxiv.org/pdf/1712.06028
+  sha256: 15331e56030a93be822bed841913b93a0d0b7d622c1daf15a617092ab2a63870
+  via: "preprint, PDF"
+haupt2011:
+  needs: "Refinement in stages finds weaker sparse signals than a fixed design."
+  quote: "can detect and localize far weaker signals than possible from non-adaptive measurements"
+  uri: https://arxiv.org/pdf/1001.5311
+  sha256: 7c9c8ee644b1a69eadfc95afc5f107ba87da1b78e0b5384dcc2c17998405133b
+  via: "preprint, PDF"
+davenport2012:
+  needs: "A tree search for a sparse signal."
+  quote: "a recursive bisection method which we dub the compressive binary search"
+  uri: https://arxiv.org/pdf/1202.0937
+  sha256: dcf03bea3cdbc779a456d99234e8c5ea5d1dde92d22dcde9016d008bf1ce98c8
+  via: "preprint, PDF"
+wang2021:
+  needs: "A tree search for rare events."
+  quote: "information-directed random walk (IRW) on the tree-structured observation hierarchy"
+  uri: https://arxiv.org/pdf/1612.09067
+  sha256: 1dfa28fde4047d96eb5b75d1fe9d703bbc10e77fbec20912f04bef18151b686e
+  via: "preprint, PDF"
+meinshausen2009:
+  needs: "A search over a hierarchy of resolutions."
+  quote: "a hierarchical search is to start at a coarse resolution level"
+  uri: https://arxiv.org/pdf/0712.1663v4
+  sha256: db204ae8170142f805bdafe8b933af1a3e81931f8c59d4e4c2a6abb632ff3e79
+  via: "preprint, PDF"
+demarchi2005:
+  needs: "Greedy selection at the largest posterior variance spreads the sites evenly."
+  candidate: "produces well-distributed point sets"
+  where: "Section 4"
+  uri: https://num.math.uni-goettingen.de/schaback/research/papers/ODIPLfRBFI.pdf
+sacks1989:
+  needs: "A covariance fixed in advance as the assumption about the response."
+  candidate: "the correlation R(w, x) has to be specified"
+  where: "Section 4"
+  uri: https://www.academia.edu/1102035/Design_and_analysis_of_computer_experiments
+drew1979:
+  needs: "The probability that a regular grid hits an elliptical target."
+davidson1995:
+  needs: "The same, for grids."
+sego2007:
+  needs: "The same, with missed detections."
+astm2022:
+  needs: "The same, as a standard practice."
+matheron1975:
+  needs: "The hit probability of a set as the capacity functional."
+hall1988:
+  needs: "The same, for coverage processes."
+torquato2002:
+  needs: "The voids of hard-core point patterns."
+ebeida2012:
+  needs: "A Poisson-disk pattern whose gaps are all filled."
+thompson1990:
+  needs: "A sample that grows by the neighbours of units that meet a condition."
+cook1986:
+  needs: "The spectrum of a Poisson-disk pattern, and aliasing turned into noise."
+dippe1985:
+  needs: "Aliasing turned into broadband noise by irregular sampling."
+thibault2009:
+  needs: "The artefact of a regular grid in ptychography, and non-periodic positions as the remedy."
+ehm1991:
+  needs: "The binomial approximation with an error bound."
+soon1996:
+  needs: "The same for dependent indicators, with matched mean and variance."
+barbour1992:
+  needs: "Binomial approximation with two matched moments."
+renyi1958:
+  needs: "The jamming limit of random sequential addition."
+sobol1967:
+  needs: "The Sobol sequence."
+bellman1957:
+  needs: "The curse of dimensionality."
+shannon1949:
+  needs: "Band limitation in the sampling theorem."
+donoho2006:
+  needs: "Sparsity as the assumption of compressed sensing."
+brown2008:
+  needs: "The name and role of edge units."
+rinnooykan1987:
+  needs: "The region of attraction of a maximum."
+zwart2026accountable:
+  needs: "A conformal rule that fixes thresholds before the map exists. Own paper, in preparation; quote it once a preprint exists."

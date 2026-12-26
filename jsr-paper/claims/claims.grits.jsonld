@@ -2536,7 +2536,7 @@
    "plan": "plan:claims",
    "how": "unknown",
    "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
-   "summary": "Passage still to be quoted. Needed: The posterior variance depends on the measured positions and not on the measured values."
+   "summary": "Candidate passage, not yet compared with the file at https://research.cs.wisc.edu/areas/ai/airg/gpchap2.pdf: \"does not depend on the observed targets, but only on the inputs\". Needed: The posterior variance depends on the measured positions and not on the measured values."
   },
   {
    "@id": "evi:src.johnson1990",

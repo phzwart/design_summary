@@ -1,0 +1,3583 @@
+{
+ "@context": {
+  "prov": "http://www.w3.org/ns/prov#",
+  "oa": "http://www.w3.org/ns/oa#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "xsd": "http://www.w3.org/2001/XMLSchema#",
+  "schema": "http://schema.org/",
+  "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  "pplan": "http://purl.org/net/p-plan#",
+  "grits": "https://phzwart.github.io/pygrits/ns#",
+  "plan": {
+   "@id": "grits:plan",
+   "@type": "@id"
+  },
+  "used": {
+   "@id": "prov:used",
+   "@type": "@id",
+   "@container": "@list"
+  },
+  "generated": {
+   "@id": "prov:generated",
+   "@type": "@id",
+   "@container": "@list"
+  },
+  "agent": {
+   "@id": "prov:wasAttributedTo"
+  },
+  "performed_by": {
+   "@id": "prov:wasAssociatedWith"
+  },
+  "source": {
+   "@id": "prov:hadPrimarySource"
+  },
+  "target": {
+   "@id": "oa:hasTarget"
+  },
+  "hasSource": {
+   "@id": "oa:hasSource",
+   "@type": "@id"
+  },
+  "selector": {
+   "@id": "oa:hasSelector"
+  },
+  "exact": {
+   "@id": "oa:exact"
+  },
+  "prefix": {
+   "@id": "oa:prefix"
+  },
+  "suffix": {
+   "@id": "oa:suffix"
+  },
+  "start": {
+   "@id": "oa:start",
+   "@type": "xsd:nonNegativeInteger"
+  },
+  "end": {
+   "@id": "oa:end",
+   "@type": "xsd:nonNegativeInteger"
+  },
+  "conformsTo": {
+   "@id": "dcterms:conformsTo",
+   "@type": "@id"
+  },
+  "value": {
+   "@id": "rdf:value"
+  },
+  "summary": {
+   "@id": "dcterms:description"
+  },
+  "name": {
+   "@id": "schema:name"
+  },
+  "how": {
+   "@id": "grits:how"
+  },
+  "kind": {
+   "@id": "grits:kind"
+  },
+  "rationale": {
+   "@id": "grits:rationale"
+  },
+  "result": {
+   "@id": "grits:result"
+  },
+  "payload": {
+   "@id": "grits:payloadSchema",
+   "@type": "@id"
+  },
+  "payload_ref": {
+   "@id": "grits:payloadRef"
+  },
+  "content_hash": {
+   "@id": "grits:contentHash"
+  },
+  "prompt_digest": {
+   "@id": "grits:promptDigest"
+  },
+  "schema_digest": {
+   "@id": "grits:schemaDigest"
+  },
+  "uri": {
+   "@id": "@id"
+  },
+  "sha256": {
+   "@id": "grits:sha256"
+  },
+  "media_type": {
+   "@id": "dcterms:format"
+  },
+  "plan_step": {
+   "@id": "pplan:correspondsToStep",
+   "@type": "@id"
+  },
+  "plan_variable": {
+   "@id": "pplan:correspondsToVariable",
+   "@type": "@id"
+  },
+  "started_at": {
+   "@id": "prov:startedAtTime",
+   "@type": "xsd:dateTime"
+  },
+  "ended_at": {
+   "@id": "prov:endedAtTime",
+   "@type": "xsd:dateTime"
+  }
+ },
+ "@graph": [
+  {
+   "@id": "plan:citations",
+   "@type": "prov:Plan",
+   "name": "Citations of the paper, each with a passage of the cited work",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "prompt_digest": "4e3025b6bddfc48e056cc8fe98326208d642ade7b84a7ebe10b4cdfa840f9881",
+   "schema_digest": "e1c54ac8a388c820f0e34131f5ab3613eb9d181751cc74c7919f02cece991769"
+  },
+  {
+   "@id": "evi:src.santin2017",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "preprint, PDF",
+   "source": {
+    "uri": "https://arxiv.org/pdf/1612.02672v1",
+    "sha256": "74fee63e34f518cec4b3e03383b54dee5dd074d1c721cafa6beaddea593e4595"
+   },
+   "target": {
+    "hasSource": "https://arxiv.org/pdf/1612.02672v1",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "the points selected by the algorithm are asymptotically uniformly distributed"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.wenzel2021",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "preprint, PDF",
+   "source": {
+    "uri": "https://arxiv.org/pdf/1911.04352v1",
+    "sha256": "5ff36eeb1f868d30b7ee22f89de0d21ffbbd1599fcb808ad235fd3bee6062fbb"
+   },
+   "target": {
+    "hasSource": "https://arxiv.org/pdf/1911.04352v1",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "combining the first two results we prove that the selected points are asymptotically uniform"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.nazaretski2022",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "text of the article as served by PubMed; the hash is that of the text",
+   "source": {
+    "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9455213/",
+    "sha256": "f64ac5db260efbf89080f20e28fd7ef3b6e6513bf7658996528eb424a6bbf24b"
+   },
+   "target": {
+    "hasSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9455213/",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The key instrument parameters for the developed nano-KB system are summarized in Table 1"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.richardson2026",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "text of the article as served by PubMed; the hash is that of the text",
+   "source": {
+    "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13662981/",
+    "sha256": "f1ceaf559703a98638ec37ceade8a9a0c2cc9e249bb459a2541dddc35ca71844"
+   },
+   "target": {
+    "hasSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13662981/",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Two sections, one control and one from the salinity treated sample"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.chiu2013",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The hit probability of a set as the capacity functional, its expansion in factorial moments, and the dilation by a footprint."
+  },
+  {
+   "@id": "evi:src.torquato1990",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The pair moment as an integral of the pair correlation over a region."
+  },
+  {
+   "@id": "evi:src.rankin1955",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The bound on the number of points at a mutual distance that a ball can hold."
+  },
+  {
+   "@id": "evi:src.schneider2013",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The Steiner formula for the volume of a dilated convex body."
+  },
+  {
+   "@id": "evi:src.hanley1983",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The rule of three for a zero count."
+  },
+  {
+   "@id": "evi:src.joagdev1983",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: Counts of independent sites in disjoint sets are negatively associated, so that joint misses are at most the product."
+  },
+  {
+   "@id": "evi:src.koopman1956",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The detection bound of a search before its first detection."
+  },
+  {
+   "@id": "evi:src.stone1975",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The same bound, in the general theory of search."
+  },
+  {
+   "@id": "evi:src.rasmussen2006",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Candidate passage, not yet compared with the file at https://research.cs.wisc.edu/areas/ai/airg/gpchap2.pdf: \"does not depend on the observed targets, but only on the inputs\". Needed: The posterior variance depends on the measured positions and not on the measured values."
+  },
+  {
+   "@id": "evi:src.johnson1990",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The link between kernel-optimal and maximin designs."
+  },
+  {
+   "@id": "evi:src.noack2021",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Candidate passage, not yet compared with the file at https://escholarship.org/content/qt4z5380qs/qt4z5380qs.pdf: \"the latter tends to form measurement-point clusters, whereas GP sampling is inherently self-avoiding\". Needed: The result that the claim reads as geometry. Self-avoidance under variance steering is older and rests on santin2017, wenzel2021 and johnson1990."
+  },
+  {
+   "@id": "evi:src.carr2003",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The tree of nested components over the levels of a function (join tree, merge tree)."
+  },
+  {
+   "@id": "evi:src.holman2020",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "text of the article as served by PubMed; the hash is that of the text",
+   "source": {
+    "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7676237/",
+    "sha256": "8fef2235a726be03326d1b3cd334b280d32adc0b9f82bef877525487ad8bf0ea"
+   },
+   "target": {
+    "hasSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7676237/",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "this grid-less adaptive sampling approach outperformed standard uniform grid sampling"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.agustsson2024",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "preprint, PDF",
+   "source": {
+    "uri": "https://arxiv.org/pdf/2403.13815v1",
+    "sha256": "1b4436104bdc0ab7dd6c88f4d9ce16a4f97e1f667ccb20ab2071bff463488eac"
+   },
+   "target": {
+    "hasSource": "https://arxiv.org/pdf/2403.13815v1",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "we implement a protocol to autonomously search both k- and real space"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.lin2024",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "text of the article as served by PubMed; the hash is that of the text",
+   "source": {
+    "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10833418/",
+    "sha256": "4afc75ad013fcda97ceac676d48eae9f935e2bf65a943e7f1bbc9d52437d9120"
+   },
+   "target": {
+    "hasSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10833418/",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "offers automated guidance for the scan trajectory along an object’s boundary"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.koepp2025",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "text of the article as served by PubMed; the hash is that of the text",
+   "source": {
+    "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13614438/",
+    "sha256": "7ea8dbd163af8ca5e6090c656a255921153a5abde7f5d477d8796fb6c89e1974"
+   },
+   "target": {
+    "hasSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13614438/",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "enabling efficient decision-making and adaptive data acquisition"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.schloz2023",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "preprint, PDF",
+   "source": {
+    "uri": "https://arxiv.org/pdf/2203.15413v1",
+    "sha256": "bb7fc2cdf42923dc4c1dbeb94d194e1784286903fe6a8801540fc12e2efd2767"
+   },
+   "target": {
+    "hasSource": "https://arxiv.org/pdf/2203.15413v1",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The scan positions are predicted sequentially during the experiment"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.kandel2023",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "preprint, PDF",
+   "source": {
+    "uri": "https://arxiv.org/pdf/2301.05286v1",
+    "sha256": "0e3782100b5db017cd6fdd8bdae6657fd788573f37bb51eb21cb03e8083357ca"
+   },
+   "target": {
+    "hasSource": "https://arxiv.org/pdf/2301.05286v1",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "computes the candidate points to be measured next"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.kusne2020",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "preprint, PDF",
+   "source": {
+    "uri": "https://arxiv.org/pdf/2006.06141v2",
+    "sha256": "f834d5d6c2a1e656a0f8e1afa874b35286eff6772ca448da78397f065058ee62"
+   },
+   "target": {
+    "hasSource": "https://arxiv.org/pdf/2006.06141v2",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Structural phase maps, which describe the dependence of materials structure on composition"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.valdespino2018",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "text of the article as served by PubMed; the hash is that of the text",
+   "source": {
+    "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5891642/",
+    "sha256": "8624d6f2ca2a0be4c8b6b14968fba28de8bbe3405e1e65b6b1f19c6d65db2e98"
+   },
+   "target": {
+    "hasSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5891642/",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "spatially converges with sites rich in lipids and protein amides II"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.lisi2021",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "preprint, PDF",
+   "source": {
+    "uri": "https://arxiv.org/pdf/2002.02289v1",
+    "sha256": "535444f37640c2debfcb93f17d8b7ee8754ef7dd10ec697fa331ee3be66fa855"
+   },
+   "target": {
+    "hasSource": "https://arxiv.org/pdf/2002.02289v1",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "large areas with homogeneous twist angle that support a flat band"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.gjorup2026",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "text of the article as served by PubMed; the hash is that of the text",
+   "source": {
+    "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13636037/",
+    "sha256": "93fd8c44ebf0fa59abaf0f1caf6c2bebc9aa83d068d5d26c35d5d8236613cee4"
+   },
+   "target": {
+    "hasSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13636037/",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "reduction in required measurement time was nearly proportional to the reduction in scanned area"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.torquato2006",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "preprint, PDF",
+   "source": {
+    "uri": "https://arxiv.org/pdf/cond-mat/0608402",
+    "sha256": "44646d022c632723ebdccb4b6a4a76383db1674f72b7dcc898b53b924029ff1a"
+   },
+   "target": {
+    "hasSource": "https://arxiv.org/pdf/cond-mat/0608402",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "the space exterior to the union of the exclusion spheres of radius D"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.kailkhura2018",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "preprint, PDF",
+   "source": {
+    "uri": "https://arxiv.org/pdf/1712.06028",
+    "sha256": "15331e56030a93be822bed841913b93a0d0b7d622c1daf15a617092ab2a63870"
+   },
+   "target": {
+    "hasSource": "https://arxiv.org/pdf/1712.06028",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "no two samples are closer than a given minimum distance"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.haupt2011",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "preprint, PDF",
+   "source": {
+    "uri": "https://arxiv.org/pdf/1001.5311",
+    "sha256": "7c9c8ee644b1a69eadfc95afc5f107ba87da1b78e0b5384dcc2c17998405133b"
+   },
+   "target": {
+    "hasSource": "https://arxiv.org/pdf/1001.5311",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "can detect and localize far weaker signals than possible from non-adaptive measurements"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.davenport2012",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "preprint, PDF",
+   "source": {
+    "uri": "https://arxiv.org/pdf/1202.0937",
+    "sha256": "dcf03bea3cdbc779a456d99234e8c5ea5d1dde92d22dcde9016d008bf1ce98c8"
+   },
+   "target": {
+    "hasSource": "https://arxiv.org/pdf/1202.0937",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "a recursive bisection method which we dub the compressive binary search"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.wang2021",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "preprint, PDF",
+   "source": {
+    "uri": "https://arxiv.org/pdf/1612.09067",
+    "sha256": "1dfa28fde4047d96eb5b75d1fe9d703bbc10e77fbec20912f04bef18151b686e"
+   },
+   "target": {
+    "hasSource": "https://arxiv.org/pdf/1612.09067",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "information-directed random walk (IRW) on the tree-structured observation hierarchy"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.meinshausen2009",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "quote",
+   "summary": "preprint, PDF",
+   "source": {
+    "uri": "https://arxiv.org/pdf/0712.1663v4",
+    "sha256": "db204ae8170142f805bdafe8b933af1a3e81931f8c59d4e4c2a6abb632ff3e79"
+   },
+   "target": {
+    "hasSource": "https://arxiv.org/pdf/0712.1663v4",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "a hierarchical search is to start at a coarse resolution level"
+    }
+   }
+  },
+  {
+   "@id": "evi:src.demarchi2005",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Candidate passage, not yet compared with the file at https://num.math.uni-goettingen.de/schaback/research/papers/ODIPLfRBFI.pdf: \"produces well-distributed point sets\". Needed: Greedy selection at the largest posterior variance spreads the sites evenly."
+  },
+  {
+   "@id": "evi:src.sacks1989",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Candidate passage, not yet compared with the file at https://www.academia.edu/1102035/Design_and_analysis_of_computer_experiments: \"the correlation R(w, x) has to be specified\". Needed: A covariance fixed in advance as the assumption about the response."
+  },
+  {
+   "@id": "evi:src.drew1979",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The probability that a regular grid hits an elliptical target."
+  },
+  {
+   "@id": "evi:src.davidson1995",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The same, for grids."
+  },
+  {
+   "@id": "evi:src.sego2007",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The same, with missed detections."
+  },
+  {
+   "@id": "evi:src.astm2022",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The same, as a standard practice."
+  },
+  {
+   "@id": "evi:src.matheron1975",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The hit probability of a set as the capacity functional."
+  },
+  {
+   "@id": "evi:src.hall1988",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The same, for coverage processes."
+  },
+  {
+   "@id": "evi:src.torquato2002",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The voids of hard-core point patterns."
+  },
+  {
+   "@id": "evi:src.ebeida2012",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: A Poisson-disk pattern whose gaps are all filled."
+  },
+  {
+   "@id": "evi:src.thompson1990",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: A sample that grows by the neighbours of units that meet a condition."
+  },
+  {
+   "@id": "evi:src.cook1986",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The spectrum of a Poisson-disk pattern, and aliasing turned into noise."
+  },
+  {
+   "@id": "evi:src.dippe1985",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: Aliasing turned into broadband noise by irregular sampling."
+  },
+  {
+   "@id": "evi:src.thibault2009",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The artefact of a regular grid in ptychography, and non-periodic positions as the remedy."
+  },
+  {
+   "@id": "evi:src.ehm1991",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The binomial approximation with an error bound."
+  },
+  {
+   "@id": "evi:src.soon1996",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The same for dependent indicators, with matched mean and variance."
+  },
+  {
+   "@id": "evi:src.barbour1992",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: Binomial approximation with two matched moments."
+  },
+  {
+   "@id": "evi:src.renyi1958",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The jamming limit of random sequential addition."
+  },
+  {
+   "@id": "evi:src.sobol1967",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The Sobol sequence."
+  },
+  {
+   "@id": "evi:src.bellman1957",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The curse of dimensionality."
+  },
+  {
+   "@id": "evi:src.shannon1949",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: Band limitation in the sampling theorem."
+  },
+  {
+   "@id": "evi:src.donoho2006",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: Sparsity as the assumption of compressed sensing."
+  },
+  {
+   "@id": "evi:src.brown2008",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The name and role of edge units."
+  },
+  {
+   "@id": "evi:src.rinnooykan1987",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: The region of attraction of a maximum."
+  },
+  {
+   "@id": "evi:src.zwart2026accountable",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "how": "unknown",
+   "summary": "Passage still to be quoted. Needed: A conformal rule that fixes thresholds before the map exists. Own paper, in preparation; quote it once a preprint exists."
+  },
+  {
+   "@id": "evi:text.1",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Example applications include recording an infrared spectrum in synchrotron infrared spectromicroscopy \\cite{holman2020}, capturing an energy and momentum distribution in spatially resolved angle-resolved photoemission \\cite{agustsson2024}, and obtaining a diffraction pattern in scanning X-ray diffraction and ptychography \\cite{lin2024}.",
+     "prefix": " can be achieved with finite resources. ",
+     "suffix": " The measurements at each position cost "
+    }
+   }
+  },
+  {
+   "@id": "act:cite.1.holman2020",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.1",
+    "evi:src.holman2020"
+   ],
+   "generated": [
+    "cite:1.holman2020"
+   ]
+  },
+  {
+   "@id": "cite:1.holman2020",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of holman2020, line 78.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.1.agustsson2024",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.1",
+    "evi:src.agustsson2024"
+   ],
+   "generated": [
+    "cite:1.agustsson2024"
+   ]
+  },
+  {
+   "@id": "cite:1.agustsson2024",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of agustsson2024, line 78.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.1.lin2024",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.1",
+    "evi:src.lin2024"
+   ],
+   "generated": [
+    "cite:1.lin2024"
+   ]
+  },
+  {
+   "@id": "cite:1.lin2024",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of lin2024, line 78.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.2",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "In a microbialite, infrared spectromicroscopy finds calcite at lipid- and protein-rich sites inside a carbohydrate layer \\cite{valdespino2018}; in photoemission, an area of uniform twist angle lies inside a twisted bilayer inside a stacked device \\cite{lisi2021}.",
+     "prefix": "rest are often hierarchical and nested. ",
+     "suffix": " Reaching the innermost feature at an af"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.2.valdespino2018",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.2",
+    "evi:src.valdespino2018"
+   ],
+   "generated": [
+    "cite:2.valdespino2018"
+   ]
+  },
+  {
+   "@id": "cite:2.valdespino2018",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of valdespino2018, line 78.",
+   "rationale": "Joins the citing sentence to the passage of the cited work. Not reached by the quote: The use as source of the map: the author confirms the study, and the published map has another size and step."
+  },
+  {
+   "@id": "act:cite.2.lisi2021",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.2",
+    "evi:src.lisi2021"
+   ],
+   "generated": [
+    "cite:2.lisi2021"
+   ]
+  },
+  {
+   "@id": "cite:2.lisi2021",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of lisi2021, line 78.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.3",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The same task arises in a space of compositions or process conditions, where a scattering pattern is recorded for each mixture and the region of one phase takes the place of a spatial feature \\cite{kusne2020}.",
+     "prefix": "s is then the first task of a campaign. ",
+     "suffix": "\n\nTools that choose where to measure nex"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.3.kusne2020",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.3",
+    "evi:src.kusne2020"
+   ],
+   "generated": [
+    "cite:3.kusne2020"
+   ]
+  },
+  {
+   "@id": "cite:3.kusne2020",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of kusne2020, line 78.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.4",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Tools that choose where to measure next are spreading through synchrotron science \\cite{holman2020,agustsson2024,noack2021,koepp2025,lin2024,schloz2023,kandel2023}, and coarse-to-fine rastering is in routine use: an overview raster is segmented and a fine raster is run inside the region found \\cite{gjorup2026}.",
+     "prefix": "of a spatial feature \\cite{kusne2020}.\n\n",
+     "suffix": " Model-driven acquisition behaves alike "
+    }
+   }
+  },
+  {
+   "@id": "act:cite.4.holman2020",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.4",
+    "evi:src.holman2020"
+   ],
+   "generated": [
+    "cite:4.holman2020"
+   ]
+  },
+  {
+   "@id": "cite:4.holman2020",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of holman2020, line 80.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.4.agustsson2024",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.4",
+    "evi:src.agustsson2024"
+   ],
+   "generated": [
+    "cite:4.agustsson2024"
+   ]
+  },
+  {
+   "@id": "cite:4.agustsson2024",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of agustsson2024, line 80.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.4.noack2021",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.4",
+    "evi:src.noack2021"
+   ],
+   "generated": [
+    "cite:4.noack2021"
+   ]
+  },
+  {
+   "@id": "cite:4.noack2021",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of noack2021, line 80.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.4.koepp2025",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.4",
+    "evi:src.koepp2025"
+   ],
+   "generated": [
+    "cite:4.koepp2025"
+   ]
+  },
+  {
+   "@id": "cite:4.koepp2025",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of koepp2025, line 80.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.4.lin2024",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.4",
+    "evi:src.lin2024"
+   ],
+   "generated": [
+    "cite:4.lin2024"
+   ]
+  },
+  {
+   "@id": "cite:4.lin2024",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of lin2024, line 80.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.4.schloz2023",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.4",
+    "evi:src.schloz2023"
+   ],
+   "generated": [
+    "cite:4.schloz2023"
+   ]
+  },
+  {
+   "@id": "cite:4.schloz2023",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of schloz2023, line 80.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.4.kandel2023",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.4",
+    "evi:src.kandel2023"
+   ],
+   "generated": [
+    "cite:4.kandel2023"
+   ]
+  },
+  {
+   "@id": "cite:4.kandel2023",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of kandel2023, line 80.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.4.gjorup2026",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.4",
+    "evi:src.gjorup2026"
+   ],
+   "generated": [
+    "cite:4.gjorup2026"
+   ]
+  },
+  {
+   "@id": "cite:4.gjorup2026",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of gjorup2026, line 80.",
+   "rationale": "Joins the citing sentence to the passage of the cited work. Not reached by the quote: The overview raster and its segmentation, which the paper describes in its introduction."
+  },
+  {
+   "@id": "evi:text.5",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "With little known about the sample, the predicted uncertainty is largest in the widest gaps, and greedy selection by posterior variance spreads the sites quasi-uniformly \\cite{demarchi2005,santin2017,wenzel2021}.",
+     "prefix": "ition behaves alike in its early stage. ",
+     "suffix": " Until a site reaches a feature, the geo"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.5.demarchi2005",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.5",
+    "evi:src.demarchi2005"
+   ],
+   "generated": [
+    "cite:5.demarchi2005"
+   ]
+  },
+  {
+   "@id": "cite:5.demarchi2005",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of demarchi2005, line 80.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.5.santin2017",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.5",
+    "evi:src.santin2017"
+   ],
+   "generated": [
+    "cite:5.santin2017"
+   ]
+  },
+  {
+   "@id": "cite:5.santin2017",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of santin2017, line 80.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.5.wenzel2021",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.5",
+    "evi:src.wenzel2021"
+   ],
+   "generated": [
+    "cite:5.wenzel2021"
+   ]
+  },
+  {
+   "@id": "cite:5.wenzel2021",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of wenzel2021, line 80.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.6",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Environmental and geological sampling give the probability that a regular grid hits a circular or elliptical target \\cite{drew1979,davidson1995,sego2007,astm2022}, and search theory treats detection under repeated looks \\cite{koopman1956,stone1975}.",
+     "prefix": "plan exist, spread over several fields. ",
+     "suffix": " Stochastic geometry gives the hit proba"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.6.drew1979",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.6",
+    "evi:src.drew1979"
+   ],
+   "generated": [
+    "cite:6.drew1979"
+   ]
+  },
+  {
+   "@id": "cite:6.drew1979",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of drew1979, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.6.davidson1995",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.6",
+    "evi:src.davidson1995"
+   ],
+   "generated": [
+    "cite:6.davidson1995"
+   ]
+  },
+  {
+   "@id": "cite:6.davidson1995",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of davidson1995, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.6.sego2007",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.6",
+    "evi:src.sego2007"
+   ],
+   "generated": [
+    "cite:6.sego2007"
+   ]
+  },
+  {
+   "@id": "cite:6.sego2007",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of sego2007, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.6.astm2022",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.6",
+    "evi:src.astm2022"
+   ],
+   "generated": [
+    "cite:6.astm2022"
+   ]
+  },
+  {
+   "@id": "cite:6.astm2022",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of astm2022, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.6.koopman1956",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.6",
+    "evi:src.koopman1956"
+   ],
+   "generated": [
+    "cite:6.koopman1956"
+   ]
+  },
+  {
+   "@id": "cite:6.koopman1956",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of koopman1956, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.6.stone1975",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.6",
+    "evi:src.stone1975"
+   ],
+   "generated": [
+    "cite:6.stone1975"
+   ]
+  },
+  {
+   "@id": "cite:6.stone1975",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of stone1975, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.7",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Stochastic geometry gives the hit probability of a set as the capacity functional of a point pattern \\cite{matheron1975,hall1988,chiu2013}, and integral geometry the volume of a set dilated by a probe \\cite{schneider2013}.",
+     "prefix": "ted looks \\cite{koopman1956,stone1975}. ",
+     "suffix": " Statistical physics describes the voids"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.7.matheron1975",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.7",
+    "evi:src.matheron1975"
+   ],
+   "generated": [
+    "cite:7.matheron1975"
+   ]
+  },
+  {
+   "@id": "cite:7.matheron1975",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of matheron1975, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.7.hall1988",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.7",
+    "evi:src.hall1988"
+   ],
+   "generated": [
+    "cite:7.hall1988"
+   ]
+  },
+  {
+   "@id": "cite:7.hall1988",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of hall1988, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.7.chiu2013",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.7",
+    "evi:src.chiu2013"
+   ],
+   "generated": [
+    "cite:7.chiu2013"
+   ]
+  },
+  {
+   "@id": "cite:7.chiu2013",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of chiu2013, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.7.schneider2013",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.7",
+    "evi:src.schneider2013"
+   ],
+   "generated": [
+    "cite:7.schneider2013"
+   ]
+  },
+  {
+   "@id": "cite:7.schneider2013",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of schneider2013, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.8",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Statistical physics describes the voids of hard-core point patterns \\cite{torquato1990,torquato2002,torquato2006}, and design studies use Poisson-disk patterns as space-filling designs \\cite{ebeida2012,kailkhura2018}.",
+     "prefix": "ilated by a probe \\cite{schneider2013}. ",
+     "suffix": " Adaptive cluster sampling grows a sampl"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.8.torquato1990",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.8",
+    "evi:src.torquato1990"
+   ],
+   "generated": [
+    "cite:8.torquato1990"
+   ]
+  },
+  {
+   "@id": "cite:8.torquato1990",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of torquato1990, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.8.torquato2002",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.8",
+    "evi:src.torquato2002"
+   ],
+   "generated": [
+    "cite:8.torquato2002"
+   ]
+  },
+  {
+   "@id": "cite:8.torquato2002",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of torquato2002, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.8.torquato2006",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.8",
+    "evi:src.torquato2006"
+   ],
+   "generated": [
+    "cite:8.torquato2006"
+   ]
+  },
+  {
+   "@id": "cite:8.torquato2006",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of torquato2006, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work. Not reached by the quote: The jamming (saturation) limit, which the paper reports for one to six dimensions."
+  },
+  {
+   "@id": "act:cite.8.ebeida2012",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.8",
+    "evi:src.ebeida2012"
+   ],
+   "generated": [
+    "cite:8.ebeida2012"
+   ]
+  },
+  {
+   "@id": "cite:8.ebeida2012",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of ebeida2012, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.8.kailkhura2018",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.8",
+    "evi:src.kailkhura2018"
+   ],
+   "generated": [
+    "cite:8.kailkhura2018"
+   ]
+  },
+  {
+   "@id": "cite:8.kailkhura2018",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of kailkhura2018, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.9",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Adaptive cluster sampling grows a sample by adding the neighbours of any unit that meets a condition \\cite{thompson1990}, and sequential refinement chooses sites in stages to outperform non-adaptive designs for sparse signals \\cite{haupt2011}.",
+     "prefix": "esigns \\cite{ebeida2012,kailkhura2018}. ",
+     "suffix": " A scanned probe adds a finite footprint"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.9.thompson1990",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.9",
+    "evi:src.thompson1990"
+   ],
+   "generated": [
+    "cite:9.thompson1990"
+   ]
+  },
+  {
+   "@id": "cite:9.thompson1990",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of thompson1990, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.9.haupt2011",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.9",
+    "evi:src.haupt2011"
+   ],
+   "generated": [
+    "cite:9.haupt2011"
+   ]
+  },
+  {
+   "@id": "cite:9.haupt2011",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of haupt2011, line 84.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.10",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The reference design is a Poisson-disk pattern: no two sites are closer than $\\rP$, and gaps that could take a further site are filled \\cite{ebeida2012}.",
+     "prefix": "ide for $q = 1$.\n\n\\subsection{Designs}\n\n",
+     "suffix": " Generated by random sequential addition"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.10.ebeida2012",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.10",
+    "evi:src.ebeida2012"
+   ],
+   "generated": [
+    "cite:10.ebeida2012"
+   ]
+  },
+  {
+   "@id": "cite:10.ebeida2012",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of ebeida2012, line 151.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.11",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Such a pattern is blue noise: a point pattern whose power spectrum is flat except near the origin, where it vanishes, so the normalised variance of the Fourier components of the site density lies below one \\cite{cook1986}.",
+     "prefix": "differ in density and pair correlation. ",
+     "suffix": " A regular raster aliases periodic struc"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.11.cook1986",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.11",
+    "evi:src.cook1986"
+   ],
+   "generated": [
+    "cite:11.cook1986"
+   ]
+  },
+  {
+   "@id": "cite:11.cook1986",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of cook1986, line 151.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.12",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "A regular raster aliases periodic structure of the sample onto its grid, and sampling with such a spectrum turns that aliasing into broadband noise \\cite{dippe1985,cook1986}; in ptychography the same artefact of a regular grid led to non-periodic scan positions \\cite{thibault2009}.",
+     "prefix": "density lies below one \\cite{cook1986}. ",
+     "suffix": " Freedom from aliasing is the main reaso"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.12.dippe1985",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.12",
+    "evi:src.dippe1985"
+   ],
+   "generated": [
+    "cite:12.dippe1985"
+   ]
+  },
+  {
+   "@id": "cite:12.dippe1985",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of dippe1985, line 151.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.12.cook1986",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.12",
+    "evi:src.cook1986"
+   ],
+   "generated": [
+    "cite:12.cook1986"
+   ]
+  },
+  {
+   "@id": "cite:12.cook1986",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of cook1986, line 151.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.12.thibault2009",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.12",
+    "evi:src.thibault2009"
+   ],
+   "generated": [
+    "cite:12.thibault2009"
+   ]
+  },
+  {
+   "@id": "cite:12.thibault2009",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of thibault2009, line 151.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.13",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The find probability is the complement of the probability generating function of $K$ at $1-q$, and expands in the factorial moments of $K$ \\cite{chiu2013} (Appendix~\\ref{app:formulas}).",
+     "prefix": "sites and serves below as a comparison. ",
+     "suffix": " The first term is the mean number of si"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.13.chiu2013",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.13",
+    "evi:src.chiu2013"
+   ],
+   "generated": [
+    "cite:13.chiu2013"
+   ]
+  },
+  {
+   "@id": "cite:13.chiu2013",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of chiu2013, line 155.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.14",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The number of sites at mutual distance $\\rP$ or more that a ball can hold follows from an inequality on the moment of inertia of the sites \\cite{rankin1955} (Appendix~\\ref{app:formulas}).",
+     "prefix": "s $P_{\\mathrm{find}} = q\\mu - q^2 b_2$. ",
+     "suffix": " Beyond these ranges a binomial distribu"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.14.rankin1955",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.14",
+    "evi:src.rankin1955"
+   ],
+   "generated": [
+    "cite:14.rankin1955"
+   ]
+  },
+  {
+   "@id": "cite:14.rankin1955",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of rankin1955, line 155.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.15",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The approximation of a count by a binomial of matched mean and variance is classical, with error bounds for an integer number of trials \\cite{ehm1991,soon1996,barbour1992}; here the number of trials is not an integer, and the form serves as an interpolation guided by those results.",
+     "prefix": "erred to below as the matched binomial. ",
+     "suffix": " The hybrid rule uses the exact truncate"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.15.ehm1991",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.15",
+    "evi:src.ehm1991"
+   ],
+   "generated": [
+    "cite:15.ehm1991"
+   ]
+  },
+  {
+   "@id": "cite:15.ehm1991",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of ehm1991, line 155.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.15.soon1996",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.15",
+    "evi:src.soon1996"
+   ],
+   "generated": [
+    "cite:15.soon1996"
+   ]
+  },
+  {
+   "@id": "cite:15.soon1996",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of soon1996, line 155.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.15.barbour1992",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.15",
+    "evi:src.barbour1992"
+   ],
+   "generated": [
+    "cite:15.barbour1992"
+   ]
+  },
+  {
+   "@id": "cite:15.barbour1992",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of barbour1992, line 155.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.16",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The pair moment is the integral of the pair correlation $g$ of the design against the set covariogram of the inclusion \\cite{torquato1990,chiu2013}.",
+     "prefix": "nd it has to be known before measuring. ",
+     "suffix": " For an inclusion of any shape it takes "
+    }
+   }
+  },
+  {
+   "@id": "act:cite.16.torquato1990",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.16",
+    "evi:src.torquato1990"
+   ],
+   "generated": [
+    "cite:16.torquato1990"
+   ]
+  },
+  {
+   "@id": "cite:16.torquato1990",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of torquato1990, line 157.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.16.chiu2013",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.16",
+    "evi:src.chiu2013"
+   ],
+   "generated": [
+    "cite:16.chiu2013"
+   ]
+  },
+  {
+   "@id": "cite:16.chiu2013",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of chiu2013, line 157.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.17",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The probe overlaps the inclusion exactly when the site lies in the dilation of $S$ by the reflected footprint, the Minkowski sum $S \\oplus (-B)$ \\cite{chiu2013}.",
+     "prefix": "es a footprint $B$ centred on its site. ",
+     "suffix": " Detection by any overlap is therefore t"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.17.chiu2013",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.17",
+    "evi:src.chiu2013"
+   ],
+   "generated": [
+    "cite:17.chiu2013"
+   ]
+  },
+  {
+   "@id": "cite:17.chiu2013",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of chiu2013, line 163.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.18",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Detection by any overlap is therefore the point-probe problem on the dilated inclusion, whose volume for convex sets follows from the Steiner formula \\cite{schneider2013}.",
+     "prefix": "ki sum $S \\oplus (-B)$ \\cite{chiu2013}. ",
+     "suffix": "\n\nA graded response assigns to a probe t"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.18.schneider2013",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.18",
+    "evi:src.schneider2013"
+   ],
+   "generated": [
+    "cite:18.schneider2013"
+   ]
+  },
+  {
+   "@id": "cite:18.schneider2013",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of schneider2013, line 163.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.19",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Poisson-disk patterns were generated by dart throwing in batches followed by filling of every gap that remained on a grid of spacing $\\rP/16$ ($\\rP/12$ in three dimensions), which brings a pattern close to the jamming limit of random sequential addition \\cite{renyi1958,torquato2006}.",
+     "prefix": "rest, with inclusions placed at random. ",
+     "suffix": " Nested inclusions were unions of 14, 8 "
+    }
+   }
+  },
+  {
+   "@id": "act:cite.19.renyi1958",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.19",
+    "evi:src.renyi1958"
+   ],
+   "generated": [
+    "cite:19.renyi1958"
+   ]
+  },
+  {
+   "@id": "cite:19.renyi1958",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of renyi1958, line 173.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.19.torquato2006",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.19",
+    "evi:src.torquato2006"
+   ],
+   "generated": [
+    "cite:19.torquato2006"
+   ]
+  },
+  {
+   "@id": "cite:19.torquato2006",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of torquato2006, line 173.",
+   "rationale": "Joins the citing sentence to the passage of the cited work. Not reached by the quote: The jamming (saturation) limit, which the paper reports for one to six dimensions."
+  },
+  {
+   "@id": "evi:text.20",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Figure~\\ref{fig:curves} shows the hit probability of a ball against its radius, the spherical contact distribution of the design \\cite{chiu2013}, for Poisson-disk designs.",
+     "prefix": "that it finds with a given probability. ",
+     "suffix": " The one-term form is exact for radii up"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.20.chiu2013",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.20",
+    "evi:src.chiu2013"
+   ],
+   "generated": [
+    "cite:20.chiu2013"
+   ]
+  },
+  {
+   "@id": "cite:20.chiu2013",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of chiu2013, line 182.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.21",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "A sampler that is free to place its sites at any distance needs a limit as well, and the product of the number of measurements and the volume share of the feature supplies it, the classical bound of a search before its first detection \\cite{koopman1956,stone1975}.",
+     "prefix": " a minimum distance.}\n\\label{sec:free}\n\n",
+     "suffix": " Until the first hit every measurement r"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.21.koopman1956",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.21",
+    "evi:src.koopman1956"
+   ],
+   "generated": [
+    "cite:21.koopman1956"
+   ]
+  },
+  {
+   "@id": "cite:21.koopman1956",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of koopman1956, line 230.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.21.stone1975",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.21",
+    "evi:src.stone1975"
+   ],
+   "generated": [
+    "cite:21.stone1975"
+   ]
+  },
+  {
+   "@id": "cite:21.stone1975",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of stone1975, line 230.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.22",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Three nested balls, each one eighth of the volume of the ball before it, were searched in two to six dimensions on nested levels of 128, 1024 and 8192 sites of a Sobol sequence \\cite{sobol1967}.",
+     "prefix": "s to it with volumes in place of areas. ",
+     "suffix": " Each level was refined around the hits "
+    }
+   }
+  },
+  {
+   "@id": "act:cite.22.sobol1967",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.22",
+    "evi:src.sobol1967"
+   ],
+   "generated": [
+    "cite:22.sobol1967"
+   ]
+  },
+  {
+   "@id": "cite:22.sobol1967",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of sobol1967, line 291.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.23",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The volume ratios thus set the ideal saving, and the rim takes a share that grows with $d$, one form of the curse of dimensionality \\cite{bellman1957}.",
+     "prefix": " fitted constant\\chk{staged_dimension}. ",
+     "suffix": "\n\n\\begin{figure}\n\\includegraphics[width="
+    }
+   }
+  },
+  {
+   "@id": "act:cite.23.bellman1957",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.23",
+    "evi:src.bellman1957"
+   ],
+   "generated": [
+    "cite:23.bellman1957"
+   ]
+  },
+  {
+   "@id": "cite:23.bellman1957",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of bellman1957, line 293.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.24",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "With $p$ the find probability of a single feature, the chance that none of $n$ features is found is at most $(1-p)^n$ for sites drawn independently and uniformly and for features whose dilations by the probe footprint are disjoint, since the counts in disjoint sets are then negatively associated \\cite{joagdev1983} (Appendix~\\ref{app:formulas}).",
+     "prefix": "to a limit on what the sample can hold. ",
+     "suffix": " A null scan excludes, at confidence $1-"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.24.joagdev1983",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.24",
+    "evi:src.joagdev1983"
+   ],
+   "generated": [
+    "cite:24.joagdev1983"
+   ]
+  },
+  {
+   "@id": "cite:24.joagdev1983",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of joagdev1983, line 316.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.25",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The largest number that remains is $\\ln\\alpha/\\ln(1-p)$, at most $3/p$ at 95\\,\\% confidence, the rule of three for a zero count \\cite{hanley1983}, an upper confidence limit obtained by inverting a test.",
+     "prefix": "ha$, every $n$ with $(1-p)^n < \\alpha$. ",
+     "suffix": " The share of the domain that the remain"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.25.hanley1983",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.25",
+    "evi:src.hanley1983"
+   ],
+   "generated": [
+    "cite:25.hanley1983"
+   ]
+  },
+  {
+   "@id": "cite:25.hanley1983",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of hanley1983, line 316.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.26",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "A campaign has to fix such thresholds before the map exists, for instance by a conformal rule \\cite{zwart2026accountable}.",
+     "prefix": "evels follow from the chosen quantiles. ",
+     "suffix": " Table~\\ref{tab:maps} summarises the thr"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.26.zwart2026accountable",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.26",
+    "evi:src.zwart2026accountable"
+   ],
+   "generated": [
+    "cite:26.zwart2026accountable"
+   ]
+  },
+  {
+   "@id": "cite:26.zwart2026accountable",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of zwart2026accountable, line 325.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.27",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "An infrared absorbance map of a microbialite sample from the study of \\citeasnoun{valdespino2018}, 29 by 42 pixels of 1~\\textmu m, was divided into three nested levels by thresholds on two bands.",
+     "prefix": "f{tab:maps} summarises the three maps.\n\n",
+     "suffix": " Level 1 holds the upper 60\\,\\% of the m"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.27.valdespino2018",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.27",
+    "evi:src.valdespino2018"
+   ],
+   "generated": [
+    "cite:27.valdespino2018"
+   ]
+  },
+  {
+   "@id": "cite:27.valdespino2018",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of valdespino2018, line 327.",
+   "rationale": "Joins the citing sentence to the passage of the cited work. Not reached by the quote: The use as source of the map: the author confirms the study, and the published map has another size and step."
+  },
+  {
+   "@id": "evi:text.28",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "A cross-section of pistachio stem \\cite{richardson2026}, 274 by 276 pixels of 10~\\textmu m, carries the aromatic ring band of lignin near 1510~cm$^{-1}$ along its rim, in compact patches and in streaks along cell walls.",
+     "prefix": " the detection of pieces of real shape. ",
+     "suffix": " Level 1 holds the tissue; levels 2 and "
+    }
+   }
+  },
+  {
+   "@id": "act:cite.28.richardson2026",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.28",
+    "evi:src.richardson2026"
+   ],
+   "generated": [
+    "cite:28.richardson2026"
+   ]
+  },
+  {
+   "@id": "cite:28.richardson2026",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of richardson2026, line 331.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.29",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Dots: the sites measured by the staged search, shaded and sized by stage: the coarse stage over the whole map (large, dark), then the refinement around level 1, level 2 and level 3 (smaller, lighter): microbialite and colonies, one of 200 designs; pistachio stem \\cite{richardson2026}, one of 50 shifted designs.",
+     "prefix": "s: the boundaries of levels 1, 2 and 3. ",
+     "suffix": " The counts in the text are means over d"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.29.richardson2026",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.29",
+    "evi:src.richardson2026"
+   ],
+   "generated": [
+    "cite:29.richardson2026"
+   ]
+  },
+  {
+   "@id": "cite:29.richardson2026",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of richardson2026, line 358.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.30",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The geometry follows the published design of a nanofocusing pair \\cite{nazaretski2022}, to which benders are added.",
+     "prefix": "rough a pinhole of 300~nm at the focus. ",
+     "suffix": " The features are the nested regions in "
+    }
+   }
+  },
+  {
+   "@id": "act:cite.30.nazaretski2022",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.30",
+    "evi:src.nazaretski2022"
+   ],
+   "generated": [
+    "cite:30.nazaretski2022"
+   ]
+  },
+  {
+   "@id": "cite:30.nazaretski2022",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of nazaretski2022, line 365.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.31",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The way such pieces nest and join as the level is lowered is known as the merge tree of the response \\cite{carr2003}; it fixes which pieces a staged search can reach from a hit at an outer level.",
+     "prefix": "he volume of the smallest piece sought. ",
+     "suffix": "\n\nThe nesting of the regions lowers the "
+    }
+   }
+  },
+  {
+   "@id": "act:cite.31.carr2003",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.31",
+    "evi:src.carr2003"
+   ],
+   "generated": [
+    "cite:31.carr2003"
+   ]
+  },
+  {
+   "@id": "cite:31.carr2003",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of carr2003, line 375.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.32",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Steering by a Gaussian process with a fixed kernel places sites by geometry before the model has resolved the sample, since the posterior variance then depends on the measured positions alone \\cite{rasmussen2006}.",
+     "prefix": " by posterior variance}\n\\label{sec:gp}\n\n",
+     "suffix": " A direct test shows the resulting patte"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.32.rasmussen2006",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.32",
+    "evi:src.rasmussen2006"
+   ],
+   "generated": [
+    "cite:32.rasmussen2006"
+   ]
+  },
+  {
+   "@id": "cite:32.rasmussen2006",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of rasmussen2006, line 382.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.33",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Acquisition by variance alone thus places sites close to a hard-core pattern, as the link between kernel-optimal and maximin designs leads one to expect \\cite{johnson1990}, until the spacing reaches a fraction of the length scale that the noise term fixes (supporting information, Section S12)\\chk{gp_noise}.",
+     "prefix": "05 for uniform random sites\\chk{gp_2d}. ",
+     "suffix": " A campaign steered by variance alone is"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.33.johnson1990",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.33",
+    "evi:src.johnson1990"
+   ],
+   "generated": [
+    "cite:33.johnson1990"
+   ]
+  },
+  {
+   "@id": "cite:33.johnson1990",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of johnson1990, line 382.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.34",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The measured quantity supplies such information where it varies smoothly, as on the response surface of an optimisation; elsewhere an assumption about the sample supplies it: band limitation in the sampling theorem \\cite{shannon1949}, sparsity in compressed sensing \\cite{donoho2006}, a covariance kernel in Gaussian-process acquisition \\cite{sacks1989}.",
+     "prefix": "m a feature to carry information on it. ",
+     "suffix": " Every saving below the coverage limit i"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.34.shannon1949",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.34",
+    "evi:src.shannon1949"
+   ],
+   "generated": [
+    "cite:34.shannon1949"
+   ]
+  },
+  {
+   "@id": "cite:34.shannon1949",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of shannon1949, line 413.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.34.donoho2006",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.34",
+    "evi:src.donoho2006"
+   ],
+   "generated": [
+    "cite:34.donoho2006"
+   ]
+  },
+  {
+   "@id": "cite:34.donoho2006",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of donoho2006, line 413.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.34.sacks1989",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.34",
+    "evi:src.sacks1989"
+   ],
+   "generated": [
+    "cite:34.sacks1989"
+   ]
+  },
+  {
+   "@id": "cite:34.sacks1989",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of sacks1989, line 413.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.35",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The early stage of the Gaussian-process campaigns at synchrotron and neutron sources reviewed by \\citeasnoun{noack2021} shows the geometry of Section~\\ref{sec:gp}: points spread over empty space and then fill the gaps, and the advantage over random sampling on the microbialite map used here was attributed to the clusters that random points form (Section~\\ref{sec:inside}).",
+     "prefix": "r it understates the chance of a miss.\n\n",
+     "suffix": "\n\n\\subsection{Context and scope}\n\nThe st"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.35.noack2021",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.35",
+    "evi:src.noack2021"
+   ],
+   "generated": [
+    "cite:35.noack2021"
+   ]
+  },
+  {
+   "@id": "cite:35.noack2021",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of noack2021, line 415.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.36",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "In its two-level form the time saved follows the area left out \\cite{gjorup2026}, which is the area term of the site law, and the sites spent on the rim of a cluster are known as edge units in adaptive cluster sampling \\cite{brown2008}.",
+     "prefix": "on practice and on several literatures. ",
+     "suffix": " Tree searches over a hierarchy are anal"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.36.gjorup2026",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.36",
+    "evi:src.gjorup2026"
+   ],
+   "generated": [
+    "cite:36.gjorup2026"
+   ]
+  },
+  {
+   "@id": "cite:36.gjorup2026",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of gjorup2026, line 419.",
+   "rationale": "Joins the citing sentence to the passage of the cited work. Not reached by the quote: The overview raster and its segmentation, which the paper describes in its introduction."
+  },
+  {
+   "@id": "act:cite.36.brown2008",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.36",
+    "evi:src.brown2008"
+   ],
+   "generated": [
+    "cite:36.brown2008"
+   ]
+  },
+  {
+   "@id": "cite:36.brown2008",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of brown2008, line 419.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.37",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "Tree searches over a hierarchy are analysed for rare events and for sparse signals in noise \\cite{davenport2012,wang2021,meinshausen2009}, with population estimates and noise limits as their aim.",
+     "prefix": "tive cluster sampling \\cite{brown2008}. ",
+     "suffix": " The present combination adds nested sha"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.37.davenport2012",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.37",
+    "evi:src.davenport2012"
+   ],
+   "generated": [
+    "cite:37.davenport2012"
+   ]
+  },
+  {
+   "@id": "cite:37.davenport2012",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of davenport2012, line 419.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.37.wang2021",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.37",
+    "evi:src.wang2021"
+   ],
+   "generated": [
+    "cite:37.wang2021"
+   ]
+  },
+  {
+   "@id": "cite:37.wang2021",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of wang2021, line 419.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.37.meinshausen2009",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.37",
+    "evi:src.meinshausen2009"
+   ],
+   "generated": [
+    "cite:37.meinshausen2009"
+   ]
+  },
+  {
+   "@id": "cite:37.meinshausen2009",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of meinshausen2009, line 419.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.38",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "The same geometry applies to a search for the best setting, where the feature to hit is the region of attraction of a maximum, the set of settings from which a hill climb ends there \\cite{rinnooykan1987}, and a family of simulated landscapes gives the number of sites that places one in each region (supporting information, Section S14).",
+     "prefix": "utside the periodic domains used here.\n\n",
+     "suffix": " The search itself, with the choice of i"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.38.rinnooykan1987",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.38",
+    "evi:src.rinnooykan1987"
+   ],
+   "generated": [
+    "cite:38.rinnooykan1987"
+   ]
+  },
+  {
+   "@id": "cite:38.rinnooykan1987",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of rinnooykan1987, line 425.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.39",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "\\paragraph{Find probability.} The find probability expands in the factorial moments $b_j = E\\binom{K}{j}$ of the count \\cite{chiu2013}:",
+     "prefix": "section{Formulas}\n\\label{app:formulas}\n\n",
+     "suffix": "\n\\begin{equation}\nP_{\\mathrm{find}} = 1 "
+    }
+   }
+  },
+  {
+   "@id": "act:cite.39.chiu2013",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.39",
+    "evi:src.chiu2013"
+   ],
+   "generated": [
+    "cite:39.chiu2013"
+   ]
+  },
+  {
+   "@id": "cite:39.chiu2013",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of chiu2013, line 444.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.40",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "\\paragraph{Moments.} The mean and the pair moment for an inclusion $S$ with set covariogram $\\gamma_S$ and pair correlation $g$ of the design \\cite{torquato1990,chiu2013}:",
+     "prefix": "1} (-1)^{j+1} q^j b_j .\n\\end{equation}\n\n",
+     "suffix": "\n\\begin{equation}\n\\mu = \\lambda |S|, \\qq"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.40.torquato1990",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.40",
+    "evi:src.torquato1990"
+   ],
+   "generated": [
+    "cite:40.torquato1990"
+   ]
+  },
+  {
+   "@id": "cite:40.torquato1990",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of torquato1990, line 449.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.40.chiu2013",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.40",
+    "evi:src.chiu2013"
+   ],
+   "generated": [
+    "cite:40.chiu2013"
+   ]
+  },
+  {
+   "@id": "cite:40.chiu2013",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of chiu2013, line 449.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.41",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "\\paragraph{Matched binomial.} The form follows the classical two-moment approximation \\cite{ehm1991,soon1996,barbour1992}, tested in the supporting information, Section S8.",
+     "prefix": " = \\frac{\\mu^2}{2}\\,G .\n\\end{equation}\n\n",
+     "suffix": " It requires $G < 1$ and $\\tilde p = \\mu"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.41.ehm1991",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.41",
+    "evi:src.ehm1991"
+   ],
+   "generated": [
+    "cite:41.ehm1991"
+   ]
+  },
+  {
+   "@id": "cite:41.ehm1991",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of ehm1991, line 454.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.41.soon1996",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.41",
+    "evi:src.soon1996"
+   ],
+   "generated": [
+    "cite:41.soon1996"
+   ]
+  },
+  {
+   "@id": "cite:41.soon1996",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of soon1996, line 454.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "act:cite.41.barbour1992",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.41",
+    "evi:src.barbour1992"
+   ],
+   "generated": [
+    "cite:41.barbour1992"
+   ]
+  },
+  {
+   "@id": "cite:41.barbour1992",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of barbour1992, line 454.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.42",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "\\paragraph{Sites in a ball.} The number of sites of a hard-core design that a ball can hold \\cite{rankin1955}: a ball with $r < \\rP\\sqrt{(h-1)/(2h)}$ holds at most $h-1$ sites, in any dimension.",
+     "prefix": "q\\tilde p)^{\\tilde n} .\n\\end{equation}\n\n",
+     "suffix": " For $h = 2$ and 3 this gives $0.5\\,\\rP$"
+    }
+   }
+  },
+  {
+   "@id": "act:cite.42.rankin1955",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.42",
+    "evi:src.rankin1955"
+   ],
+   "generated": [
+    "cite:42.rankin1955"
+   ]
+  },
+  {
+   "@id": "cite:42.rankin1955",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of rankin1955, line 459.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  },
+  {
+   "@id": "evi:text.43",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "quote",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "source": {
+    "uri": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "sha256": "090e61349fe44203fac9bbcde751ac43d5f6f10faa8b9914ae2b9c8155e93b2a"
+   },
+   "target": {
+    "hasSource": "https://raw.githubusercontent.com/phzwart/design_summary/0768b520db6df97316fde435806547610a9c2825/jsr-paper/main.tex",
+    "selector": {
+     "@type": "oa:TextQuoteSelector",
+     "exact": "For independent uniform sites the counts in disjoint sets are negatively associated \\cite{joagdev1983}, which gives",
+     "prefix": "sjoint, each with find probability $p$. ",
+     "suffix": "\n\\begin{equation}\nP(X = 0) \\le (1-p)^n ."
+    }
+   }
+  },
+  {
+   "@id": "act:cite.43.joagdev1983",
+   "@type": "prov:Activity",
+   "plan": "plan:citations",
+   "kind": "derivation",
+   "performed_by": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "used": [
+    "evi:text.43",
+    "evi:src.joagdev1983"
+   ],
+   "generated": [
+    "cite:43.joagdev1983"
+   ]
+  },
+  {
+   "@id": "cite:43.joagdev1983",
+   "@type": "prov:Entity",
+   "plan": "plan:citations",
+   "how": "derived",
+   "agent": "claude-opus-5-6 via Claude chat, for P. H. Zwart",
+   "summary": "Citation of joagdev1983, line 472.",
+   "rationale": "Joins the citing sentence to the passage of the cited work."
+  }
+ ]
+}

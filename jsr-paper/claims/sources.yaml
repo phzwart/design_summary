@@ -47,6 +47,9 @@ stone1975:
   needs: The same bound, in the general theory of search.
 rasmussen2006:
   needs: The posterior variance depends on the measured positions and not on the measured values.
+  candidate: does not depend on the observed targets, but only on the inputs
+  where: Section 2.2, page 18
+  uri: https://research.cs.wisc.edu/areas/ai/airg/gpchap2.pdf
 johnson1990:
   needs: The link between kernel-optimal and maximin designs.
 noack2021:

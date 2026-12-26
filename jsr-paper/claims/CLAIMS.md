@@ -496,7 +496,7 @@ Backed by references carr2003.
 | joagdev1983 | absence | Counts of independent sites in disjoint sets are negatively associated, so that joint misses are at most the product. | open |
 | koopman1956 | prior | The detection bound of a search before its first detection. | open |
 | stone1975 | prior | The same bound, in the general theory of search. | open |
-| rasmussen2006 | variance | The posterior variance depends on the measured positions and not on the measured values. | open |
+| rasmussen2006 | variance | The posterior variance depends on the measured positions and not on the measured values. | to confirm: "does not depend on the observed targets, but only on the inputs" ([source](https://research.cs.wisc.edu/areas/ai/airg/gpchap2.pdf)) |
 | johnson1990 | variance | The link between kernel-optimal and maximin designs. | open |
 | noack2021 | variance (reframed) | The result that the claim reads as geometry. Self-avoidance under variance steering is older and rests on santin2017, wenzel2021 and johnson1990. Result: On the infrared map used here, sites chosen by posterior variance gave a lower reconstruction error than random or grid sampling, which the review puts down to the clusters that random points form. | to confirm: "the latter tends to form measurement-point clusters, whereas GP sampling is inherently self-avoiding" ([source](https://escholarship.org/content/qt4z5380qs/qt4z5380qs.pdf)) |
 | carr2003 | merge-tree | The tree of nested components over the levels of a function (join tree, merge tree). | open |
