@@ -745,5 +745,33 @@
    "7b0521e425fffce8f5cff283dfb3a5fff03ea1bd"
   ],
   "receipts": []
+ },
+ {
+  "id": "F54",
+  "severity": "major",
+  "where": "jsr-paper/supplement.tex:117",
+  "quote": "\\todo{reference and acknowledgement for the colony map}",
+  "finding": "The colony map has no source and the note prints.",
+  "suggestion": "State that the authors recorded it and that it is unpublished; the author named Neslihan Tas Baas for this map. The beamline is still to be named.",
+  "status": "edited",
+  "commits": [
+   "81cf2a5182c25fdf42dc9a09bb7f54a03c3f6ba7"
+  ],
+  "receipts": [
+   "R29"
+  ]
+ },
+ {
+  "id": "F55",
+  "severity": "major",
+  "where": "jsr-paper/main.tex:327 (branch, 66d97ab)",
+  "quote": "\\todo{reference and acknowledgement for the infrared map}",
+  "finding": "The author gives Valdespino-Castillo et al. (2018) as the source of the microbialite map. The infrared map found in that paper (Fig. 8C) covers 200 by 150 um on squares of 5 um; the map used here is 29 by 42 pixels of 1 um.",
+  "suggestion": "Author or H.-Y. Holman to confirm whether it is a further map from that study; then cite accordingly.",
+  "status": "open",
+  "commits": [],
+  "receipts": [
+   "R30"
+  ]
  }
 ]

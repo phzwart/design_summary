@@ -102,3 +102,9 @@ Asks whether everything in the appendix is earned or belongs in the supporting i
 Agreed to the proposed appendix cuts and the clean-up of the symbols table, one commit per item: "Make it so".
 ### 2026-12-25 20:39 agent
 F41 to F53 done, one commit each. F52 (pointers) and F53 (list of references in the supporting information) follow from the cuts. Claims rebuilt.
+### 2026-12-26 13:32 author
+The maps were produced by the co-authors. Confirmed Valdespino-Castillo et al. (2018) as the source of the microbialite map.
+### 2026-12-26 13:33 author
+The colony map "has not been published before"; it is the reason Neslihan Taş Baas is a co-author. The pistachio map is the published one of Richardson, Holman, Webb and others.
+### 2026-12-26 13:40 agent
+Colony sentence written (81cf2a5, F54). The pistachio citation stands as it is. The microbialite note is left in place: the infrared map found in the 2018 paper has another size and step than the one used here (F55).
