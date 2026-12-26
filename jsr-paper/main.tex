@@ -491,14 +491,11 @@ For $c$ large against the site spacing the integral tends to the volume of $S_l 
 
 Detection capped at $q$. In a staged search each level is entered only through a detection at the level above. For a given position of the shape, with $K_l$ the sites of triggering level $l$ inside the shape, every triggering level detects the shape with a chance of at least $1 - \sum_l (1-q)^{K_l}$ by the union bound, whatever the dependence between levels; the nested levels share sites, so that a product of the level terms is no bound. The mean of this lower bound over positions is a conservative find probability where the search measures every site of a triggering level inside a shape once it has entered it.
 
-Scan without a hit. From $P(X = 0) \le (1-p)^n$, a number $n$ of inclusions is excluded at confidence $1-\alpha$ when $(1-p)^n < \alpha$, so that the largest number left by a scan without a hit is
+Scan without a hit. The largest number of inclusions left at confidence $1-\alpha$ is $n_{\max} = \lfloor \ln\alpha/\ln(1-p) \rfloor \le -\ln\alpha/p$ (Section~\ref{sec:outside}). In the exact range, $p = N|S|/V$, and the share of the domain covered by the inclusions that remain obeys
 \begin{equation}
-n_{\max} = \left\lfloor \frac{\ln\alpha}{\ln(1-p)} \right\rfloor \le \frac{-\ln\alpha}{p} ,
+\frac{n_{\max}|S|}{V} \le \frac{-\ln\alpha}{N} ,
 \end{equation}
-where the inequality follows from $-\ln(1-p) \ge p$ for $0 \le p < 1$. At $\alpha = 0.05$, $-\ln\alpha = 3.00$\chk{null_scan_exclusion}, which gives the rule of three, $n_{\max} \le 3/p$ \cite{hanley1983}. In the exact range, $p = N|S|/V$, and the share of the domain covered by the inclusions that remain obeys
-\begin{equation}
-\frac{n_{\max}|S|}{V} \le \frac{-\ln\alpha}{N} .
-\end{equation}
+with $-\ln\alpha = 3.00$ at $\alpha = 0.05$\chk{null_scan_exclusion}.
 
 \ack{This work was prepared with the assistance of Claude (Anthropic). Derivations, simulation code, literature search and drafting were produced by the model under the direction of the corresponding author; the authors are responsible for the content.}
 
