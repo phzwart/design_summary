@@ -194,8 +194,10 @@
   "quote": "a covariance kernel in Gaussian-process acquisition \\cite{noack2021}",
   "finding": "The covariance kernel as a prior is credited to the review, while sampling theorem and compressed sensing in the same sentence are credited to original papers.",
   "suggestion": "Cite an original source for the kernel as a prior; the author is to choose it.",
-  "status": "open",
-  "commits": [],
+  "status": "edited",
+  "commits": [
+   "0768b520db6df97316fde435806547610a9c2825"
+  ],
   "receipts": [
    "R17"
   ]
