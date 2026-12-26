@@ -794,7 +794,7 @@
   "where": "jsr-paper/main.tex, abstract and conclusions",
   "quote": "Geometry thus plays a large part in mapping and search campaigns",
   "finding": "The main claim is stated at three strengths: influences, sets, plays a large part.",
-  "suggestion": "Geometry sets the limits of a campaign. Open: whether \"search campaigns\" stays in the abstract and the conclusions now that the title names mapping only.",
+  "suggestion": "Geometry sets the limits of a campaign.",
   "status": "edited",
   "commits": [
    "21ef1f01461c9b1ef15c168ad87837981eee664e"
@@ -814,6 +814,34 @@
   ],
   "receipts": [
    "R31"
+  ]
+ },
+ {
+  "id": "F59",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex, abstract and conclusions",
+  "quote": "Geometry thus sets the limits of mapping and search campaigns",
+  "finding": "The title names mapping only; the abstract and the conclusions still name search campaigns.",
+  "suggestion": "Mapping campaigns in both. Staged search stays as the name of the method.",
+  "status": "edited",
+  "commits": [
+   "845268c54fe281cbe14bea9fec33796f51125580"
+  ],
+  "receipts": []
+ },
+ {
+  "id": "F60",
+  "severity": "minor",
+  "where": "jsr-paper/main.tex, discussion",
+  "quote": "a covariance kernel in Gaussian-process acquisition \\cite{noack2021}",
+  "finding": "The review of 2021 is cited for an idea that is older.",
+  "suggestion": "Cite Sacks et al. (1989), where sites are chosen from a prediction error that needs the correlation function first; the review stays in the paragraph on its own campaigns.",
+  "status": "edited",
+  "commits": [
+   "0768b520db6df97316fde435806547610a9c2825"
+  ],
+  "receipts": [
+   "R32"
   ]
  }
 ]

@@ -29,3 +29,4 @@
 {"id": "R29", "kind": "paper", "file": "jsr-paper/supplement.tex", "line": 117, "commit": "ab971a6398c54fc292ac16b1108a8d404ba6a599", "quote": "\\todo{reference and acknowledgement for the colony map}"}
 {"id": "R30", "kind": "source", "cite": "valdespino2018", "where": "Methods and Fig. 8 caption, read through a page reader", "quote": "equal-sized 5 × 5-μm squares"}
 {"id": "R31", "kind": "source", "cite": "valdespino2018", "where": "Acknowledgments, read through a page reader", "quote": "Berkeley Synchrotron Infrared Structural Biology (BSISB) imaging program"}
+{"id": "R32", "kind": "source", "cite": "sacks1989", "where": "Section 4 (correlation) and Section 5.2 (IMSE criterion), read through a page reader", "quote": "the correlation R(w, x) has to be specified"}

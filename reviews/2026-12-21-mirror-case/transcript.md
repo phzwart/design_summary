@@ -118,3 +118,7 @@ On the claim, asked for a recommendation; to "geometry sets the limits of a mapp
 Not sure of the beamline number; both maps come from the beamline of the microbialite paper.
 ### 2026-12-26 13:50 agent
 Done in 6b23f8c (F55), 21ef1f0 (F57) and fcb5cb7 (F58). The paper of 2018 names the BSISB infrared beamlines and no number, so none is given. Compiles; trace passes.
+### 2026-12-26 15:18 author
+Agreed to drop "search campaigns" and to replace the citation for the kernel.
+### 2026-12-26 15:25 agent
+Done in 845268c (F59) and 0768b52 (F60). Sacks et al. (1989) was read for the point it is cited for.

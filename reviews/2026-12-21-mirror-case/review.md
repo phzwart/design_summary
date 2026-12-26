@@ -64,7 +64,8 @@ A practical case in six dimensions was added to the repository at the author's r
 - [x] `general` **State the source of the microbialite map.** From the study of Valdespino-Castillo et al. (2018), confirmed by the author; done in 6b23f8c (F55).
 - [x] `general` **State the main claim at one strength.** Geometry sets the limits of a campaign; done in 21ef1f0 (F57).
 - [x] `general` **Say where the microbialite and colony maps were recorded.** BSISB infrared beamlines, without a number; done in fcb5cb7 (F58).
-- [ ] `general` **Decide whether "search campaigns" stays in the abstract and the conclusions.** The title names mapping only (F57).
+- [x] `general` **Drop "search campaigns" from the abstract and the conclusions.** Done in 845268c (F59).
+- [x] `general` **Cite the covariance kernel to an original paper.** Sacks et al. (1989); done in 0768b52 (F60).
 
 ## Feedback
 ### Level for a sure climb
