@@ -447,21 +447,24 @@ The probability that a set of measurement sites reaches a feature can be stated 
 \section{Formulas}
 \label{app:formulas}
 
-Find probability and its expansion in the factorial moments $b_j = E\binom{K}{j}$ of the count \cite{chiu2013}:
+\paragraph{Find probability.} The find probability expands in the factorial moments $b_j = E\binom{K}{j}$ of the count \cite{chiu2013}:
 \begin{equation}
 P_{\mathrm{find}} = 1 - E\left[(1-q)^K\right] = \sum_{j\ge 1} (-1)^{j+1} q^j b_j .
 \end{equation}
-Mean and pair moment for an inclusion $S$ with set covariogram $\gamma_S$ and pair correlation $g$ of the design \cite{torquato1990,chiu2013}:
+
+\paragraph{Moments.} The mean and the pair moment for an inclusion $S$ with set covariogram $\gamma_S$ and pair correlation $g$ of the design \cite{torquato1990,chiu2013}:
 \begin{equation}
 \mu = \lambda |S|, \qquad b_2 = \frac{\lambda^2}{2}\int g(t)\,\gamma_S(t)\,dt = \frac{\mu^2}{2}\,G .
 \end{equation}
-Matched binomial, after the classical two-moment approximation \cite{ehm1991,soon1996,barbour1992}, tested in the supporting information, Section S8. It requires $G < 1$ and $\tilde p = \mu(1-G) \le 1$; the number of trials $\tilde n$ is in general not an integer, so that the form is an interpolation between binomials rather than a probability generating function, and the error bounds of the cited works do not transfer to it:
+
+\paragraph{Matched binomial.} The form follows the classical two-moment approximation \cite{ehm1991,soon1996,barbour1992}, tested in the supporting information, Section S8. It requires $G < 1$ and $\tilde p = \mu(1-G) \le 1$; the number of trials $\tilde n$ is in general not an integer, so that the form is an interpolation between binomials rather than a probability generating function, and the error bounds of the cited works do not transfer to it:
 \begin{equation}
 \tilde p = \mu - \frac{2 b_2}{\mu} = \mu(1-G), \qquad \tilde n = \frac{\mu}{\tilde p} = \frac{1}{1-G}, \qquad P_{\mathrm{find}} \approx 1 - (1 - q\tilde p)^{\tilde n} .
 \end{equation}
-Number of sites of a hard-core design that a ball can hold \cite{rankin1955}: a ball with $r < \rP\sqrt{(h-1)/(2h)}$ holds at most $h-1$ sites, in any dimension. For $h = 2$ and 3 this gives $0.5\,\rP$ and $0.577\,\rP$ (supporting information, Section S8).
 
-Graded response, with $o(x) = |(x+B)\cap S|/|B|$:
+\paragraph{Sites in a ball.} The number of sites of a hard-core design that a ball can hold \cite{rankin1955}: a ball with $r < \rP\sqrt{(h-1)/(2h)}$ holds at most $h-1$ sites, in any dimension. For $h = 2$ and 3 this gives $0.5\,\rP$ and $0.577\,\rP$ (supporting information, Section S8).
+
+\paragraph{Graded response.} With $o(x) = |(x+B)\cap S|/|B|$:
 \begin{equation}
 P_{\mathrm{find}} = 1 - E\Big[\prod_i \big(1 - q\,\varphi(o(x_i))\big)\Big] .
 \end{equation}
@@ -471,27 +474,27 @@ V_\varphi = \int \varphi(o(x))\,dx, \qquad \mu_\varphi = \lambda V_\varphi .
 \begin{equation}
 b_{2,\varphi} = \frac{\lambda^2}{2}\iint g(x-y)\,\varphi(o(x))\,\varphi(o(y))\,dx\,dy .
 \end{equation}
-Number $X$ found among $n$ inclusions whose dilations $S_i \oplus (-B)$ are disjoint, each with find probability $p$. For independent uniform sites the counts in disjoint sets are negatively associated \cite{joagdev1983}, which gives
+
+\paragraph{Several inclusions.} The number $X$ found among $n$ inclusions whose dilations $S_i \oplus (-B)$ are disjoint, each with find probability $p$. For independent uniform sites the counts in disjoint sets are negatively associated \cite{joagdev1983}, which gives
 \begin{equation}
 P(X = 0) \le (1-p)^n .
 \end{equation}
 For Poisson-disk designs the form is an approximation (Section~\ref{sec:outside}); the tails of $X$ and inclusions free to overlap are treated in the supporting information, Section S8.
 
-Sites of a staged search, the site law, an empirical form with the rim constant $\kappa$ fitted to simulation (Section~\ref{sec:ratiolaw}), for nested discs of radii $R_1 > \dots > R_M$ on a design whose level $l$ has minimum distance $R_{l+1}$, with $\rho$ the site density of a maximal design in units of its minimum distance and $a_l = |S_l|/|S_{l+1}|$:
+\paragraph{Site law.} The number of sites, an empirical form with the rim constant $\kappa$ fitted to simulation (Section~\ref{sec:ratiolaw}), for nested discs of radii $R_1 > \dots > R_M$ on a design whose level $l$ has minimum distance $R_{l+1}$, with $\rho$ the site density of a maximal design in units of its minimum distance and $a_l = |S_l|/|S_{l+1}|$:
 \begin{equation}
 N_{\mathrm{staged}} \approx \frac{\rho V}{R_1^2} + \sum_{l=1}^{M-1}\left[\rho\pi a_l + 2\pi \kappa\sqrt{a_l}\right], \qquad N_{\mathrm{single}} = \frac{\rho V}{R_M^2} .
 \end{equation}
 
-
-Sites of a staged search in $d$ dimensions, for a refinement that measures every site of level $l$ within a distance $c$ of a hit in $S_l$. A site at $x$ has on average $\lambda_l\,|B_c(x) \cap S_l|$ sites of the level inside both the shape and the ball $B_c(x)$ of radius $c$ around it, with $\lambda_l$ the site density of the level. If the sites are taken as independent and every site inside $S_l$ is reached, the level adds
+\paragraph{Staged search in $d$ dimensions.} For a refinement that measures every site of level $l$ within a distance $c$ of a hit in $S_l$. A site at $x$ has on average $\lambda_l\,|B_c(x) \cap S_l|$ sites of the level inside both the shape and the ball $B_c(x)$ of radius $c$ around it, with $\lambda_l$ the site density of the level. If the sites are taken as independent and every site inside $S_l$ is reached, the level adds
 \begin{equation}
 N_l \approx (\lambda_l - \lambda_{l-1}) \int \left[1 - e^{-\lambda_l |B_c(x) \cap S_l|}\right] dx .
 \end{equation}
 For $c$ large against the site spacing the integral tends to the volume of $S_l \oplus B_c$, which for a ball of radius $R$ is $(1 + c/R)^d$ times its own volume; at fixed volumes this factor grows with $d$.
 
-Detection capped at $q$. In a staged search each level is entered only through a detection at the level above. For a given position of the shape, with $K_l$ the sites of triggering level $l$ inside the shape, every triggering level detects the shape with a chance of at least $1 - \sum_l (1-q)^{K_l}$ by the union bound, whatever the dependence between levels; the nested levels share sites, so that a product of the level terms is no bound. The mean of this lower bound over positions is a conservative find probability where the search measures every site of a triggering level inside a shape once it has entered it.
+\paragraph{Weak detection in a staged search.} In a staged search each level is entered only through a detection at the level above. For a given position of the shape, with $K_l$ the sites of triggering level $l$ inside the shape, every triggering level detects the shape with a chance of at least $1 - \sum_l (1-q)^{K_l}$ by the union bound, whatever the dependence between levels; the nested levels share sites, so that a product of the level terms is no bound. The mean of this lower bound over positions is a conservative find probability where the search measures every site of a triggering level inside a shape once it has entered it.
 
-Scan without a hit. The largest number of inclusions left at confidence $1-\alpha$ is $n_{\max} = \lfloor \ln\alpha/\ln(1-p) \rfloor \le -\ln\alpha/p$ (Section~\ref{sec:outside}). In the exact range, $p = N|S|/V$, and the share of the domain covered by the inclusions that remain obeys
+\paragraph{Scan without a hit.} The largest number of inclusions left at confidence $1-\alpha$ is $n_{\max} = \lfloor \ln\alpha/\ln(1-p) \rfloor \le -\ln\alpha/p$ (Section~\ref{sec:outside}). In the exact range, $p = N|S|/V$, and the share of the domain covered by the inclusions that remain obeys
 \begin{equation}
 \frac{n_{\max}|S|}{V} \le \frac{-\ln\alpha}{N} ,
 \end{equation}
