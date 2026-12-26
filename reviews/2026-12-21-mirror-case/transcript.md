@@ -122,3 +122,7 @@ Done in 6b23f8c (F55), 21ef1f0 (F57) and fcb5cb7 (F58). The paper of 2018 names 
 Agreed to drop "search campaigns" and to replace the citation for the kernel.
 ### 2026-12-26 15:25 agent
 Done in 845268c (F59) and 0768b52 (F60). Sacks et al. (1989) was read for the point it is cited for.
+### 2026-12-26 15:22 author
+"I want every single citation to be linked to a quote in the paper." This widens the choice of 23 December, which kept quotes to the papers behind a claim.
+### 2026-12-26 15:40 agent
+Record and check written (7f5eb02, F61). Sixteen papers read from arXiv and PubMed Central and quoted; the rest is listed as open.

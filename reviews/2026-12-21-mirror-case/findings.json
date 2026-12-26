@@ -845,5 +845,20 @@
   "receipts": [
    "R32"
   ]
+ },
+ {
+  "id": "F61",
+  "severity": "minor",
+  "where": "jsr-paper/claims/",
+  "quote": "",
+  "finding": "Quotes from cited papers were kept only where a claim builds on them; the author now wants every citation linked to a quote.",
+  "suggestion": "57 works in 83 citations: 20 quoted, 4 with a passage to confirm, 33 open. The open ones need the text of the paper.",
+  "status": "open",
+  "commits": [
+   "7f5eb0260261390765c7dc4142b3f27cd1f3d960"
+  ],
+  "receipts": [
+   "R33"
+  ]
  }
 ]

@@ -14,7 +14,7 @@ A practical case in six dimensions was added to the repository at the author's r
 - [x] `general` **Name the merge tree in one sentence, and take script 54 out of the study table.** Done in 025c811 and d609055 (F9, F7).
 - [x] `general` **State the main claim for the sites and the features.** Done in 2716ce3 (F10).
 - [ ] `general` **Read the claims in `jsr-paper/claims/CLAIMS.md`.** Wording, role and basis were set by the agent; built in 2db7766 (F11).
-- [ ] `general` **Supply the 12 cited papers still open in `jsr-paper/claims/sources.yaml`.** A claim built on a paper needs its passage (F11).
+- [ ] `general` **Supply the cited papers still open.** Every citation is to carry a quote; 33 works are open and 4 passages are to be confirmed, listed in `jsr-paper/claims/CITATIONS.md`; begun in 7f5eb02 (F11, F61).
 - [x] `jsr-paper/main.tex:80` **Cite the kernel papers alone for the spread of variance-selected sites.** The review stays as an example of use at synchrotrons; done in 2a373ba (F12).
 - [x] `jsr-paper/main.tex:438` **Choose an original source for the covariance kernel as a prior.** Sacks et al. (1989), checked; see F60 (F13).
 - [ ] `general` **Check every citation of an idea against its original paper, in a pygrits session.** The author's rule is to cite original ideas from original papers; only the citations of Noack et al. (2021) were checked (F14).
